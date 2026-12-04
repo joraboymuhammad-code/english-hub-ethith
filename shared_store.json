@@ -24429,7 +24429,8 @@
       },
       "learningLessons": 0,
       "durationUpdatedAt": 1795183637534,
-      "pinnedIds": []
+      "pinnedIds": [],
+      "pinnedId": null
     },
     {
       "id": "cls_urolov_azizbek_intermediate",
@@ -25098,7 +25099,8 @@
       },
       "learningLessons": 0,
       "durationUpdatedAt": 1795183637781,
-      "pinnedIds": []
+      "pinnedIds": [],
+      "pinnedId": null
     },
     {
       "id": "cls_urolov_azizbek_practice",
@@ -25594,7 +25596,8 @@
       "customStudentNamesTs": {},
       "learningLessons": 0,
       "durationUpdatedAt": 1795183638026,
-      "pinnedIds": []
+      "pinnedIds": [],
+      "pinnedId": null
     },
     {
       "id": "cls_1793728994224",
@@ -27144,7 +27147,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_root",
@@ -27195,7 +27198,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "sardorbek@ethith.uz",
@@ -27371,7 +27374,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "std_13",
@@ -27536,7 +27539,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27560,7 +27563,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27581,7 +27584,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27602,7 +27605,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27626,7 +27629,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27650,7 +27653,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27672,7 +27675,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27694,7 +27697,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27718,7 +27721,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27739,7 +27742,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27761,7 +27764,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27783,7 +27786,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27805,7 +27808,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27829,7 +27832,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27853,7 +27856,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27877,7 +27880,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "admin_official_teacher",
@@ -27898,7 +27901,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "st_998901239988",
@@ -27947,7 +27950,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796402453814
+      "lastSeen": 1796402606297
     },
     {
       "id": "shamshodbekibrohimov@telegram.org",
@@ -28565,8 +28568,8 @@
         "exercise": "5",
         "group": "5.2",
         "word": "out",
-        "top": 46.5,
-        "left": 23.5,
+        "top": 44.3,
+        "left": 13.7,
         "width": 2,
         "height": 1.6,
         "correct": true
@@ -28578,8 +28581,8 @@
         "exercise": "5",
         "group": "5.3",
         "word": "on",
-        "top": 48.6,
-        "left": 11.2,
+        "top": 45.5,
+        "left": 24.2,
         "width": 2,
         "height": 1.6,
         "correct": true
@@ -28591,8 +28594,8 @@
         "exercise": "5",
         "group": "5.4",
         "word": "in",
-        "top": 50.8,
-        "left": 23.5,
+        "top": 49.3,
+        "left": 24.4,
         "width": 2,
         "height": 1.6,
         "correct": true
@@ -28604,9 +28607,9 @@
         "exercise": "5",
         "group": "5.5",
         "word": "with",
-        "top": 53,
-        "left": 14.5,
-        "width": 2,
+        "top": 51.4,
+        "left": 19.5,
+        "width": 1.8,
         "height": 1.6,
         "correct": true
       },
@@ -147636,7 +147639,7 @@
   },
   "workbookOverridesTs": {
     "4": 1793629954889,
-    "5": 1793629954889,
+    "5": 1796402585291,
     "6": 1793734006280,
     "7": 1793734006280,
     "8": 1794957952633,
@@ -438349,8 +438352,8 @@
       "authorLogin": "azizbek77",
       "authorName": "Azizbek Urolov",
       "authorRole": "teacher",
-      "updatedAt": "2026-12-04 21:40",
-      "updatedTs": 1796402437167,
+      "updatedAt": "2026-12-04 21:43",
+      "updatedTs": 1796402598071,
       "data": [
         {
           "name": "Sheet1",
@@ -481877,5 +481880,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796402455095
+  "updatedAt": 1796402609494
 }
