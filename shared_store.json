@@ -23690,6 +23690,167 @@
           "status": "unpaid",
           "method": "—",
           "date": "To‘lanmagan"
+        },
+        "std_azimjon_848_toirov": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_behruz_942_oktamov": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_charos_386_baxtiyorova": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_diyor_772_suyundikov": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_gulruh_365_tangirova": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_jamshid_843_komilov": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_kamron_187_raimberdiyev": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_navroz_651_shavkatov": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_niyatullo_582_asatullayev": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_nurlan_856_tangatov": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_oktamova_798_zarina": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_orazaliyev_514_amirshox": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_orozboyev_391_ollohberdi": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_otkir_903_tursunmatov": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_odina_419_zoirova": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_ozodbek_578_mamatqulov": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_rayhona_554_qoshqarova": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_sabina_672_ibodullayeva": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_shohista_786_nosurname": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_shohsasnam_517_bayrbekova": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_xudoyberdiyeva_775_madina": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_yulduz_938_nosurname": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "std_ziyoda_799_regdfggyj": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
         }
       },
       "activeHomework": {
@@ -24267,7 +24428,8 @@
         "std_bahora_901_nosurname": 0
       },
       "learningLessons": 0,
-      "durationUpdatedAt": 1795183637534
+      "durationUpdatedAt": 1795183637534,
+      "pinnedIds": []
     },
     {
       "id": "cls_urolov_azizbek_intermediate",
@@ -24935,7 +25097,8 @@
         "std_zebo_198_abduganiyeva": 1793606286867
       },
       "learningLessons": 0,
-      "durationUpdatedAt": 1795183637781
+      "durationUpdatedAt": 1795183637781,
+      "pinnedIds": []
     },
     {
       "id": "cls_urolov_azizbek_practice",
@@ -25430,7 +25593,8 @@
       "deletedStudentIds": [],
       "customStudentNamesTs": {},
       "learningLessons": 0,
-      "durationUpdatedAt": 1795183638026
+      "durationUpdatedAt": 1795183638026,
+      "pinnedIds": []
     },
     {
       "id": "cls_1793728994224",
@@ -26980,7 +27144,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_root",
@@ -27031,7 +27195,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "sardorbek@ethith.uz",
@@ -27207,7 +27371,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "std_13",
@@ -27372,7 +27536,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27396,7 +27560,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27417,7 +27581,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27438,7 +27602,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27462,7 +27626,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27486,7 +27650,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27508,7 +27672,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27530,7 +27694,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27554,7 +27718,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27575,7 +27739,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27597,7 +27761,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27619,7 +27783,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27641,7 +27805,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27665,7 +27829,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27689,7 +27853,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27713,7 +27877,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "admin_official_teacher",
@@ -27734,7 +27898,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "st_998901239988",
@@ -27783,7 +27947,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796401800414
+      "lastSeen": 1796402440618
     },
     {
       "id": "shamshodbekibrohimov@telegram.org",
@@ -438183,10 +438347,10 @@
       "name": "Asosiy Jadval",
       "authorId": "admin_official_teacher",
       "authorLogin": "azizbek77",
-      "authorName": "Ustoz",
+      "authorName": "Azizbek Urolov",
       "authorRole": "teacher",
-      "updatedAt": "2026-11-26 20:52",
-      "updatedTs": 1795708377738,
+      "updatedAt": "2026-12-04 21:40",
+      "updatedTs": 1796402437167,
       "data": [
         {
           "name": "Sheet1",
@@ -481713,5 +481877,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796401800992
+  "updatedAt": 1796402440976
 }
