@@ -26994,12 +26994,11 @@
       "level": "C2",
       "dailyMinutes": 0,
       "updatedAt": 1792612388994,
-      "isLoggedOut": false,
+      "isLoggedOut": true,
       "hasLoggedIn": true,
-      "isOnline": true,
+      "isOnline": false,
       "login": "admin_12038f1aq8syash",
-      "loggedOutAt": 1795333637556,
-      "lastSeen": 1796401622217
+      "loggedOutAt": 1796401761999
     },
     {
       "id": "tg_98124765",
@@ -481711,5 +481710,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796401624493
+  "updatedAt": 1796401771244
 }
