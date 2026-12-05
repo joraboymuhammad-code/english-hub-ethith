@@ -14,110 +14,83 @@
 
 (function(window) {
 // ============================================================================
-// GLOBAL STRICT ZERO-FINANCE ENFORCEMENT ON SCRIPT LOAD
-// (Eradicates any leftover paid cache from previous sessions until admin starts live)
+// IMMUTABLE MONTHLY FINANCE ARCHIVE PROTECTION
+// Preserves all closed, current, and future monthly reports across reloads.
 // ============================================================================
-(function globalZeroFinanceEnforceImmediate() {
+function persistImmutableFinanceBackup(finObj) {
+  if (!finObj || typeof finObj !== 'object') return;
   try {
-    var storageKeys = ['ethith_state', 'ETHITH_SHARED_STORE', 'ETHITH_ENTERPRISE_STORE_V4', 'ethith_attendance_store'];
-    storageKeys.forEach(function(k) {
-      try {
-        var str = localStorage.getItem(k);
-        if (str) {
-          var data = JSON.parse(str);
-          var clsArr = [];
-          if (Array.isArray(data.classes)) clsArr = data.classes;
-          else if (data.classes && typeof data.classes === 'object') clsArr = Object.values(data.classes);
-
-          clsArr.forEach(function(c) {
-            if (c) {
-              if (c.studentPayments) {
-                for (var sid in c.studentPayments) {
-                  c.studentPayments[sid] = { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
-                }
-              }
-              // Reset any seeded fake students back to tester_1..tester_18
-              if (Array.isArray(c.students)) {
-                c.students = c.students.filter(function(st) {
-                  return st && st.manuallyEnrolled === true && !st.isTester && st.name && !st.name.toLowerCase().startsWith('tester_');
-                });
-                var curIdx = 1;
-                while (c.students.length < 18) {
-                  var slotName = 'tester_' + curIdx;
-                  while (c.students.some(function(s) { return s.name === slotName; })) {
-                    curIdx++;
-                    slotName = 'tester_' + curIdx;
-                  }
-                  c.students.push({
-                    id: c.id + '_std_' + curIdx,
-                    name: slotName,
-                    email: c.id + '_std_' + curIdx + '@ethith.uz',
-                    role: 'student',
-                    phone: '',
-                    parentPhone: '',
-                    login: '',
-                    password: '',
-                    joinedAt: '2026-10-28',
-                    dailyMinutes: 0,
-                    coins: 0,
-                    isTester: true,
-                    isOnline: false,
-                    lastLogin: null
-                  });
-                  curIdx++;
-                }
-              }
-            }
-          });
-
-          if (data.finance) {
-            data.finance.totalRevenue = 0;
-            data.finance.totalCollected = 0;
-            data.finance.totalPaid = 0;
-            data.finance.totalExpenses = 0;
-            data.finance.totalReceivables = 0;
-            data.finance.netProfit = 0;
-            data.finance.studentFees = {};
-            data.finance.expenses = [];
-          }
-          if (Array.isArray(data.accounts)) {
-            data.accounts = data.accounts.filter(function(a) {
-              return a.role === 'admin' || a.role === 'teacher' || a.role === 'superadmin';
-            });
-          }
-          localStorage.setItem(k, JSON.stringify(data));
-        }
-      } catch(e) {}
-    });
-
-    // Also reset in active memory objects
-    var memStores = [window.S, window.ETHITH_INITIAL_STORE, (window.EthithApp && window.EthithApp.state)];
-    memStores.forEach(function(st) {
-      if (!st) return;
-      var cArr = [];
-      if (Array.isArray(st.classes)) cArr = st.classes;
-      else if (st.classes && typeof st.classes === 'object') cArr = Object.values(st.classes);
-
-      cArr.forEach(function(c) {
-        if (c && c.studentPayments) {
-          for (var sid in c.studentPayments) {
-            c.studentPayments[sid] = { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
-          }
+    var existingBak = {};
+    try { existingBak = JSON.parse(localStorage.getItem('ethith_finance_immutable_backup_v1') || '{}'); } catch(e) {}
+    if (!existingBak || typeof existingBak !== 'object') existingBak = {};
+    var mergedHistory = Object.assign({}, existingBak.monthlyHistory || {});
+    if (finObj.monthlyHistory && typeof finObj.monthlyHistory === 'object') {
+      Object.keys(finObj.monthlyHistory).forEach(function(mk) {
+        var incoming = finObj.monthlyHistory[mk];
+        var cur = mergedHistory[mk];
+        if (!incoming) return;
+        // Once a month archive is saved with data/closedAt, never replace it with an empty shell
+        if (!cur || (!cur.immutable && !cur.closedAt && Number(incoming.grossRevenue || 0) >= Number(cur.grossRevenue || 0))) {
+          mergedHistory[mk] = JSON.parse(JSON.stringify(incoming));
+        } else if (cur && Number(cur.grossRevenue || 0) === 0 && Number(incoming.grossRevenue || 0) > 0) {
+          mergedHistory[mk] = JSON.parse(JSON.stringify(incoming));
         }
       });
+    }
+    var payload = {
+      lastActiveMonthKey: (finObj.lastActiveMonthKey && (!existingBak.lastActiveMonthKey || finObj.lastActiveMonthKey >= existingBak.lastActiveMonthKey))
+        ? finObj.lastActiveMonthKey
+        : (existingBak.lastActiveMonthKey || finObj.lastActiveMonthKey || ''),
+      monthlyHistory: mergedHistory,
+      updatedAt: Date.now()
+    };
+    localStorage.setItem('ethith_finance_immutable_backup_v1', JSON.stringify(payload));
+  } catch(e) {}
+}
 
-      if (st.finance) {
-        st.finance.totalRevenue = 0;
-        st.finance.totalCollected = 0;
-        st.finance.totalPaid = 0;
-        st.finance.totalExpenses = 0;
-        st.finance.netProfit = 0;
-        st.finance.studentFees = {};
-        st.finance.expenses = [];
+function persistCompactActiveFinance(st) {
+  if (!st || typeof st !== 'object') return;
+  try {
+    var classPays = {};
+    (st.classes || []).forEach(function(c) {
+      if (c && c.id && c.studentPayments) {
+        classPays[c.id] = c.studentPayments;
+      }
+    });
+    var activePayload = {
+      lastActiveMonthKey: (st.finance && st.finance.lastActiveMonthKey) || '',
+      expenses: (st.finance && Array.isArray(st.finance.expenses)) ? st.finance.expenses : [],
+      studentFees: (st.finance && st.finance.studentFees) ? st.finance.studentFees : {},
+      classPayments: classPays,
+      updatedAt: Date.now()
+    };
+    localStorage.setItem('ethith_active_finance_v1', JSON.stringify(activePayload));
+  } catch(e) {}
+}
+
+(function restoreImmutableFinanceOnBoot() {
+  try {
+    var bakStr = localStorage.getItem('ethith_finance_immutable_backup_v1');
+    var bak = bakStr ? JSON.parse(bakStr) : null;
+    var initHist = (window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.finance && window.ETHITH_INITIAL_STORE.finance.monthlyHistory) || {};
+    var memStores = [window.S, (window.EthithApp && window.EthithApp.state)];
+    memStores.forEach(function(st) {
+      if (!st) return;
+      if (!st.finance) st.finance = {};
+      if (!st.finance.monthlyHistory) st.finance.monthlyHistory = {};
+      Object.keys(initHist).forEach(function(mk) {
+        if (!st.finance.monthlyHistory[mk]) st.finance.monthlyHistory[mk] = JSON.parse(JSON.stringify(initHist[mk]));
+      });
+      if (bak && bak.monthlyHistory) {
+        Object.keys(bak.monthlyHistory).forEach(function(mk) {
+          if (!st.finance.monthlyHistory[mk]) {
+            st.finance.monthlyHistory[mk] = JSON.parse(JSON.stringify(bak.monthlyHistory[mk]));
+          }
+        });
       }
     });
   } catch(err) {
-    console.error('Zero finance enforce error:', err);
+    console.warn('Finance archive boot restore error:', err);
   }
 })();
 
@@ -306,13 +279,82 @@
       return c && c.id !== 'cnt_kuzgi_2026';
     });
     if (!appState.payments) appState.payments = {};
+    if (!appState.finance) {
+      appState.finance = { studentFees: {}, expenses: [], lastActiveMonthKey: '', monthlyHistory: {} };
+    }
+    if (!appState.finance.monthlyHistory) appState.finance.monthlyHistory = {};
+    try {
+      var actFinRaw = localStorage.getItem('ethith_active_finance_v1');
+      if (actFinRaw) {
+        var actFin = JSON.parse(actFinRaw);
+        if (actFin) {
+          if (actFin.lastActiveMonthKey && (!appState.finance.lastActiveMonthKey || actFin.lastActiveMonthKey >= appState.finance.lastActiveMonthKey)) {
+            appState.finance.lastActiveMonthKey = actFin.lastActiveMonthKey;
+          }
+          if (Array.isArray(actFin.expenses) && (!Array.isArray(appState.finance.expenses) || appState.finance.expenses.length === 0)) {
+            appState.finance.expenses = actFin.expenses;
+          }
+          if (actFin.studentFees && typeof actFin.studentFees === 'object') {
+            if (!appState.finance.studentFees) appState.finance.studentFees = {};
+            Object.keys(actFin.studentFees).forEach(function(sfk) {
+              var af = actFin.studentFees[sfk];
+              var curF = appState.finance.studentFees[sfk];
+              if (af && (!curF || (Number(curF.paid || 0) === 0 && Number(af.paid || 0) > 0) || (af.updatedAt || 0) > (curF.updatedAt || 0))) {
+                appState.finance.studentFees[sfk] = af;
+              }
+            });
+          }
+          if (actFin.classPayments && Array.isArray(appState.classes)) {
+            appState.classes.forEach(function(c) {
+              if (!c || !c.id || !actFin.classPayments[c.id]) return;
+              if (!c.studentPayments) c.studentPayments = {};
+              var cpMap = actFin.classPayments[c.id];
+              Object.keys(cpMap).forEach(function(sid) {
+                var rp = cpMap[sid];
+                var lp = c.studentPayments[sid];
+                if (rp && (!lp || (Number(lp.paid || 0) === 0 && Number(rp.paid || 0) > 0) || (rp.updatedAt || 0) > (lp.updatedAt || 0))) {
+                  c.studentPayments[sid] = rp;
+                }
+              });
+            });
+          }
+        }
+      }
+      var finBakRaw = localStorage.getItem('ethith_finance_immutable_backup_v1');
+      if (finBakRaw) {
+        var finBak = JSON.parse(finBakRaw);
+        if (finBak && finBak.monthlyHistory) {
+          Object.keys(finBak.monthlyHistory).forEach(function(mk) {
+            if (!appState.finance.monthlyHistory[mk]) {
+              appState.finance.monthlyHistory[mk] = finBak.monthlyHistory[mk];
+            }
+          });
+        }
+        if (finBak && finBak.lastActiveMonthKey && (!appState.finance.lastActiveMonthKey || finBak.lastActiveMonthKey > appState.finance.lastActiveMonthKey)) {
+          appState.finance.lastActiveMonthKey = finBak.lastActiveMonthKey;
+        }
+      }
+      if (window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.finance) {
+        if (!appState.finance.lastActiveMonthKey && window.ETHITH_INITIAL_STORE.finance.lastActiveMonthKey) {
+          appState.finance.lastActiveMonthKey = window.ETHITH_INITIAL_STORE.finance.lastActiveMonthKey;
+        }
+        if (window.ETHITH_INITIAL_STORE.finance.monthlyHistory) {
+          var initFinHist = window.ETHITH_INITIAL_STORE.finance.monthlyHistory;
+          Object.keys(initFinHist).forEach(function(mk) {
+            if (!appState.finance.monthlyHistory[mk]) {
+              appState.finance.monthlyHistory[mk] = JSON.parse(JSON.stringify(initFinHist[mk]));
+            }
+          });
+        }
+      }
+    } catch(e) {}
     if (Array.isArray(appState.teachers)) {
       appState.teachers.forEach(function(t) {
         if (!t) return;
-        t.teachingHours = 0;
-        t.monthlySalary = 0;
-        t.paidThisMonth = false;
-        t.unpaidMonths = 0;
+        if (t.teachingHours === undefined) t.teachingHours = 0;
+        if (t.monthlySalary === undefined) t.monthlySalary = 0;
+        if (t.paidThisMonth === undefined) t.paidThisMonth = false;
+        if (t.unpaidMonths === undefined) t.unpaidMonths = 0;
       });
     }
     if (!appState.classes || appState.classes.length === 0) {
@@ -438,6 +480,10 @@
 
   function saveStore() {
     var st = getStore();
+    if (st.finance) {
+      persistImmutableFinanceBackup(st.finance);
+    }
+    persistCompactActiveFinance(st);
     try {
       localStorage.setItem('ethith_enterprise_store', JSON.stringify(st));
       if (st.fileExplorer) localStorage.setItem('ethith_file_explorer', JSON.stringify(st.fileExplorer));
@@ -451,6 +497,14 @@
     idbSet('customCurriculumTests', st.customCurriculumTests);
     idbSet('allCurriculumTests', st.allCurriculumTests);
     idbSet('fileExplorer', st.fileExplorer);
+    if (st.finance) {
+      idbSet('financeArchiveBackup', {
+        lastActiveMonthKey: st.finance.lastActiveMonthKey || '',
+        monthlyHistory: st.finance.monthlyHistory || {},
+        expenses: st.finance.expenses || [],
+        studentFees: st.finance.studentFees || {}
+      });
+    }
 
     // 1. In-memory instant update (0.01ms)
     if (window.EthithApp && window.EthithApp.state) {
@@ -545,6 +599,21 @@
     if (!S.finance) S.finance = {};
     if (!S.finance.monthlyHistory) S.finance.monthlyHistory = {};
 
+    // Restore any missing immutable archived months before evaluating transition
+    try {
+      var bakRaw = localStorage.getItem('ethith_finance_immutable_backup_v1');
+      if (bakRaw) {
+        var bak = JSON.parse(bakRaw);
+        if (bak && bak.monthlyHistory) {
+          Object.keys(bak.monthlyHistory).forEach(function(mk) {
+            if (!S.finance.monthlyHistory[mk]) {
+              S.finance.monthlyHistory[mk] = JSON.parse(JSON.stringify(bak.monthlyHistory[mk]));
+            }
+          });
+        }
+      }
+    } catch(e) {}
+
     var curCalendarMonth = getActiveMonthKey();
     var lastMonth = S.finance.lastActiveMonthKey;
 
@@ -554,22 +623,27 @@
       return;
     }
 
-    if (lastMonth !== curCalendarMonth) {
-      console.log('=== AUTO MONTH CYCLE: Transitioning from ' + lastMonth + ' to ' + curCalendarMonth + ' ===');
-      EE.advanceToNewMonth(S, curCalendarMonth);
+    // Advance sequentially month-by-month if one or more calendar months elapsed (100% lossless archive)
+    var safetyCounter = 0;
+    while (S.finance.lastActiveMonthKey && S.finance.lastActiveMonthKey < curCalendarMonth && safetyCounter < 24) {
+      var nextMk = EE.getNextMonthKey(S.finance.lastActiveMonthKey);
+      if (!nextMk || nextMk <= S.finance.lastActiveMonthKey) break;
+      console.log('=== AUTO MONTH CYCLE: Archiving ' + S.finance.lastActiveMonthKey + ' -> ' + nextMk + ' ===');
+      EE.advanceToNewMonth(S, nextMk);
+      safetyCounter++;
     }
   };
 
-  // Master advance month execution
+  // Master advance month execution (creates immutable undeletable archive snapshot)
   EE.advanceToNewMonth = function(S, targetMonthKey) {
     if (!S) S = getStore();
     if (!S.finance) S.finance = {};
     if (!S.finance.monthlyHistory) S.finance.monthlyHistory = {};
 
-    var oldMonthKey = S.finance.lastActiveMonthKey || EE.getPrevMonthKey(targetMonthKey);
+    var oldMonthKey = S.finance.lastActiveMonthKey || EE.getPrevMonthKey(targetMonthKey || getActiveMonthKey());
     if (!targetMonthKey) targetMonthKey = EE.getNextMonthKey(oldMonthKey);
 
-    // 1. Snapshot previous month
+    // 1. Snapshot closing month accurately (never overwrite an already-locked archive)
     var octPayments = {};
     var octSalaries = {};
     var rev = 0;
@@ -580,7 +654,7 @@
         var stId = st.id || st.email;
         var p = (cls.studentPayments && cls.studentPayments[stId]) ||
                 (S.finance.studentFees && S.finance.studentFees[stId]) ||
-                { fee: 300000, paid: 0, status: 'unpaid' };
+                { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
         if (p.status === 'paid' || Number(p.paid) > 0) rev += (Number(p.paid) || 0);
         octPayments[stId] = Object.assign({}, p, { classId: cls.id, className: cls.name, studentName: st.name });
       });
@@ -588,11 +662,13 @@
 
     (S.teachers || []).forEach(function(t) {
       var sal = Number(t.computedLiveSalary) || Number(t.monthlySalary) || 0;
-      var coll = Number(t.liveCollectedRevenue) || (sal * 2);
+      var share = (t.salarySharePercent !== undefined) ? Number(t.salarySharePercent) : 50;
+      var coll = Number(t.liveCollectedRevenue) || (share > 0 ? Math.round(sal / (share / 100)) : 0);
       var retain = Number(t.centerRetainedShare) || (coll - sal);
       if (t.paidThisMonth === true) payout += sal;
       octSalaries[t.id] = {
         name: t.name,
+        email: t.email || '',
         paidThisMonth: (t.paidThisMonth === true),
         amount: sal,
         collectedRevenue: coll,
@@ -601,23 +677,27 @@
       };
     });
 
-    var expenses = (S.finance.expenses || []).slice();
+    var expenses = JSON.parse(JSON.stringify(S.finance.expenses || []));
     var expTotal = expenses.reduce(function(a, b) { return a + (Number(b.amount) || 0); }, 0);
 
-    S.finance.monthlyHistory[oldMonthKey] = {
-      monthKey: oldMonthKey,
-      monthName: EE.getMonthDisplayName(oldMonthKey),
-      grossRevenue: rev,
-      paidTeacherPayout: payout,
-      expensesTotal: expTotal,
-      netProfit: rev - payout - expTotal,
-      studentPayments: octPayments,
-      teacherSalaries: octSalaries,
-      expenses: expenses,
-      closedAt: new Date().toISOString()
-    };
+    var existingArch = S.finance.monthlyHistory[oldMonthKey];
+    if (!existingArch || (!existingArch.immutable && !existingArch.closedAt)) {
+      S.finance.monthlyHistory[oldMonthKey] = {
+        monthKey: oldMonthKey,
+        monthName: EE.getMonthDisplayName(oldMonthKey),
+        grossRevenue: rev,
+        paidTeacherPayout: payout,
+        expensesTotal: expTotal,
+        netProfit: rev - payout - expTotal,
+        studentPayments: octPayments,
+        teacherSalaries: octSalaries,
+        expenses: expenses,
+        immutable: true,
+        closedAt: new Date().toISOString()
+      };
+    }
 
-    // 2. Reset student payments for new month & advance unpaidMonths
+    // 2. Reset active student payments & expenses for new month (archive snapshot is safely locked above)
     (S.classes || []).forEach(function(cls) {
       if (!cls.studentPayments) cls.studentPayments = {};
       (cls.students || []).forEach(function(st) {
@@ -638,6 +718,8 @@
         };
       });
     });
+
+    S.finance.expenses = [];
 
     if (S.finance.studentFees) {
       Object.keys(S.finance.studentFees).forEach(function(sid) {
@@ -725,11 +807,12 @@
   function showToast(msg, isErr) {
     var old = document.getElementById('eeToast');
     if (old) old.remove();
+    var icoFn = window.ethIcon ? window.ethIcon : function() { return ''; };
     var t = document.createElement('div');
     t.id = 'eeToast';
     t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:2147483647;padding:12px 20px;border-radius:12px;font-weight:800;font-size:13.5px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,0.5);display:flex;align-items:center;gap:10px;animation:eeFadeIn 0.25s ease;background:' + 
       (isErr ? 'linear-gradient(135deg,#ef4444,#dc2626)' : 'linear-gradient(135deg,#10b981,#059669)') + ';';
-    t.innerHTML = (isErr ? '⚠️ ' : '✅ ') + esc(msg);
+    t.innerHTML = icoFn(isErr ? 'warning' : 'check') + '<span>' + esc(msg) + '</span>';
     document.body.appendChild(t);
     setTimeout(function() { if (t && t.parentNode) t.remove(); }, 3500);
   }
@@ -3940,18 +4023,21 @@
     var displayTeachers = [];
 
     if (isArchive) {
-      // ARCHIVE MODE (O'tgan oy hisoboti)
+      // ARCHIVE MODE (O'tgan oy hisoboti — 100% immutable historical accuracy)
       var archPays = archData.studentPayments || {};
+      var addedArchStIds = {};
       (S.classes || []).forEach(function(cls) {
         (cls.students || []).forEach(function(st) {
           var stId = st.id || st.email;
+          if (!stId) return;
+          addedArchStIds[stId] = true;
           var feeInfo = archPays[stId] || { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
           studentList.push({
             id: stId,
-            name: st.name || ("O'quvchi " + (studentList.length + 1)),
+            name: feeInfo.studentName || st.name || ("O'quvchi " + (studentList.length + 1)),
             email: st.email || (stId + '@ethith.uz'),
-            classId: cls.id,
-            className: cls.name,
+            classId: feeInfo.classId || cls.id,
+            className: feeInfo.className || cls.name,
             fee: Number(feeInfo.fee) || 300000,
             paid: Number(feeInfo.paid) || 0,
             status: feeInfo.status || (feeInfo.paid >= feeInfo.fee ? 'paid' : (feeInfo.paid > 0 ? 'partial' : 'unpaid')),
@@ -3960,24 +4046,59 @@
           });
         });
       });
+      // Also preserve archived records for students who moved/left groups later
+      Object.keys(archPays).forEach(function(archStId) {
+        if (addedArchStIds[archStId]) return;
+        var feeInfo = archPays[archStId];
+        if (!feeInfo) return;
+        studentList.push({
+          id: archStId,
+          name: feeInfo.studentName || archStId,
+          email: archStId.indexOf('@') !== -1 ? archStId : (archStId + '@ethith.uz'),
+          classId: feeInfo.classId || '',
+          className: feeInfo.className || 'Arxiv Guruhi',
+          fee: Number(feeInfo.fee) || 300000,
+          paid: Number(feeInfo.paid) || 0,
+          status: feeInfo.status || (feeInfo.paid >= feeInfo.fee ? 'paid' : (feeInfo.paid > 0 ? 'partial' : 'unpaid')),
+          method: feeInfo.method || 'Click',
+          date: feeInfo.date || 'To‘langan'
+        });
+      });
 
-      totalRevenue = Number(archData.grossRevenue) || studentList.reduce(function(a, s) { return a + (Number(s.paid) || 0); }, 0);
+      totalRevenue = archData.grossRevenue !== undefined ? Number(archData.grossRevenue) : studentList.reduce(function(a, s) { return a + (Number(s.paid) || 0); }, 0);
       totalExpected = studentList.reduce(function(a, s) { return a + (Number(s.fee) || 0); }, 0);
       paidTeacherPayout = Number(archData.paidTeacherPayout) || 0;
       totalTeacherPayout = paidTeacherPayout;
       pendingTeacherPayout = 0;
-      totalExpenses = Number(archData.expensesTotal) || (archData.expenses || []).reduce(function(a, e) { return a + (Number(e.amount) || 0); }, 0);
+      totalExpenses = archData.expensesTotal !== undefined ? Number(archData.expensesTotal) : (archData.expenses || []).reduce(function(a, e) { return a + (Number(e.amount) || 0); }, 0);
       netProfit = archData.netProfit !== undefined ? archData.netProfit : (totalRevenue - paidTeacherPayout - totalExpenses);
 
       var archTMap = archData.teacherSalaries || {};
+      var addedArchT = {};
       displayTeachers = (S.teachers || []).map(function(t) {
+        addedArchT[t.id] = true;
         var at = archTMap[t.id] || {};
         return Object.assign({}, t, {
-          computedLiveSalary: at.amount !== undefined ? at.amount : t.computedLiveSalary,
+          computedLiveSalary: at.amount !== undefined ? at.amount : 0,
           liveCollectedRevenue: at.collectedRevenue !== undefined ? at.collectedRevenue : (at.amount ? at.amount * 2 : 0),
           centerRetainedShare: at.centerRetainedShare !== undefined ? at.centerRetainedShare : (at.amount ? at.amount : 0),
           paidThisMonth: at.paidThisMonth === true,
           unpaidMonths: at.unpaidMonths || 0
+        });
+      });
+      Object.keys(archTMap).forEach(function(tid) {
+        if (addedArchT[tid] || !archTMap[tid]) return;
+        var at = archTMap[tid];
+        displayTeachers.push({
+          id: tid,
+          name: at.name || 'Ustoz',
+          email: at.email || '',
+          computedLiveSalary: Number(at.amount) || 0,
+          liveCollectedRevenue: Number(at.collectedRevenue) || 0,
+          centerRetainedShare: Number(at.centerRetainedShare) || 0,
+          paidThisMonth: at.paidThisMonth === true,
+          unpaidMonths: Number(at.unpaidMonths) || 0,
+          salarySharePercent: 50
         });
       });
     } else {
@@ -4059,30 +4180,33 @@
     var curMonthDispName = EE.getMonthDisplayName(curActiveMonth);
     var selectedMonthDisp = isArchive ? EE.getMonthDisplayName(selectedMonthKey) : curMonthDispName;
 
+    var fIco = window.ethIcon ? window.ethIcon : function() { return ''; };
+    var fTile = window.ethTile ? window.ethTile : function() { return ''; };
+
     // Build Modern Cyber-Glass Obsidian Dark Layout
     var h = '<div class="ee-finance-wrap" style="max-width:1280px;margin:0 auto;padding:16px 20px 80px;">' +
 
       // ARCHIVE NOTIFICATION BANNER IF VIEWING PAST MONTH
       (isArchive ? '<div style="background:rgba(2,132,199,0.22);border:1.5px solid #0284c7;border-radius:18px;padding:16px 22px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;box-shadow:0 0 30px rgba(2,132,199,0.3);animation:eeFadeIn 0.3s ease;">' +
         '<div style="display:flex;align-items:center;gap:12px;">' +
-          '<span style="font-size:24px;">📜</span>' +
+          fTile('scroll', 'sky') +
           '<div>' +
             '<div style="font-size:15px;font-weight:900;color:#fff;">Siz ' + esc(selectedMonthDisp) + ' oyi arxiv hisobotini ko‘rmoqdasiz</div>' +
-            '<div style="font-size:12.5px;color:#94a3b8;margin-top:2px;">O‘qituvchilar va o‘quv markazining o‘tgan oyda qancha olgani va sof foydasi to‘liq saqlangan.</div>' +
+            '<div style="font-size:12.5px;color:#94a3b8;margin-top:2px;">O‘qituvchilar va o‘quv markazining o‘tgan oyda qancha olgani hamda sof foydasi o‘chirib bo‘lmaydigan tarzda saqlangan.</div>' +
           '</div>' +
         '</div>' +
-        '<button id="eeBtnReturnToCurrentMonth" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 15px rgba(2,132,199,0.4);">Joriy oyga qaytish ↩</button>' +
+        '<button id="eeBtnReturnToCurrentMonth" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 15px rgba(2,132,199,0.4);">' + fIco('arrowLeft') + ' Joriy oyga qaytish</button>' +
       '</div>' : '') +
 
       // HERO HEADER CARD
       '<div style="background:radial-gradient(circle at 10% 20%, rgba(56,189,248,0.22), transparent 40%), radial-gradient(circle at 90% 80%, rgba(168,85,247,0.25), transparent 45%), linear-gradient(135deg, rgba(15,23,42,0.96) 0%, rgba(30,41,59,0.92) 100%);border:1px solid rgba(56,189,248,0.35);border-radius:24px;padding:26px 30px;box-shadow:0 20px 60px rgba(0,0,0,0.65), 0 0 40px rgba(56,189,248,0.12);backdrop-filter:blur(24px);margin-bottom:24px;position:relative;overflow:hidden;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;">' +
           '<div style="display:flex;align-items:center;gap:16px;">' +
-            '<div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#0284c7,#2563eb);display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 8px 25px rgba(2,132,199,0.4);flex-shrink:0;">🏛️</div>' +
+            fTile('bank', 'blue', 'lg') +
             '<div>' +
-              '<h1 style="margin:0;font-size:24px;font-weight:900;letter-spacing:-0.4px;color:#fff;display:flex;align-items:center;gap:10px;">' +
+              '<h1 style="margin:0;font-size:24px;font-weight:900;letter-spacing:-0.4px;color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
                 'ETHITH Tartibli Moliya va Analitika Markazi' +
-                '<span style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:11px;font-weight:900;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em;box-shadow:0 0 14px rgba(16,185,129,0.5);">' + (isArchive ? '● ARXIV HISOBOT' : '● LIVE REALTIME') + '</span>' +
+                '<span style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-size:11px;font-weight:900;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em;box-shadow:0 0 14px rgba(16,185,129,0.5);display:inline-flex;align-items:center;gap:5px;">' + fIco(isArchive ? 'lock' : 'dotGreen') + ' ' + (isArchive ? 'ARXIV HISOBOT' : 'LIVE REALTIME') + '</span>' +
               '</h1>' +
               '<div style="margin-top:4px;font-size:13.5px;color:#94a3b8;font-weight:600;">O‘quvchilar to‘lovlari, o‘qituvchilar maoshi, markaz sof foydasi va oylik arxivlar.</div>' +
             '</div>' +
@@ -4090,29 +4214,29 @@
           '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
 
             // MONTH SELECTOR DROPDOWN (O'tgan oylar hisoboti)
-            '<div style="display:flex;align-items:center;gap:6px;background:rgba(15,23,42,0.8);border:1.5px solid #0284c7;border-radius:12px;padding:4px 10px;">' +
-              '<span style="font-size:12px;color:#38bdf8;font-weight:800;">📅 Oy:</span>' +
+            '<div style="display:flex;align-items:center;gap:7px;background:rgba(15,23,42,0.86);border:1.5px solid #0284c7;border-radius:12px;padding:6px 12px;">' +
+              '<span style="font-size:12px;color:#38bdf8;font-weight:800;display:inline-flex;align-items:center;gap:5px;">' + fIco('calendar') + ' Oy:</span>' +
               '<select id="eeFinMonthSelect" style="background:transparent;color:#fff;border:none;font-weight:900;font-size:13px;outline:none;cursor:pointer;">' +
-                '<option value="current" style="background:#0f172a;color:#fff;" ' + (selectedMonthKey === 'current' ? 'selected' : '') + '>📅 Joriy Oy (' + esc(curMonthDispName) + ')</option>' +
+                '<option value="current" style="background:#0f172a;color:#fff;" ' + (selectedMonthKey === 'current' ? 'selected' : '') + '>Joriy Oy (' + esc(curMonthDispName) + ')</option>' +
                 Object.keys(S.finance.monthlyHistory || {}).sort().reverse().map(function(mk) {
                   var mItem = S.finance.monthlyHistory[mk];
-                  return '<option value="' + mk + '" style="background:#0f172a;color:#38bdf8;" ' + (selectedMonthKey === mk ? 'selected' : '') + '>📜 ' + esc(mItem.monthName || mk) + ' (Arxiv)</option>';
+                  return '<option value="' + mk + '" style="background:#0f172a;color:#38bdf8;" ' + (selectedMonthKey === mk ? 'selected' : '') + '>' + esc(mItem.monthName || mk) + ' (Arxiv)</option>';
                 }).join('') +
               '</select>' +
             '</div>' +
 
-            (isStaff && !isArchive ? '<button id="eeBtnOpenPayModal" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 15px rgba(16,185,129,0.35);transition:all 0.2s;">💵 To‘lov Qabul Qilish</button>' : '') +
-            (isStaff && !isArchive ? '<button id="eeBtnOpenExpModal" style="background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;transition:all 0.2s;">+ Xarajat</button>' : '') +
-            '<button id="eeBtnExportFinExcel" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;transition:all 0.2s;">📥 Excel Hisobot</button>' +
+            (isStaff && !isArchive ? '<button id="eeBtnOpenPayModal" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:0 4px 15px rgba(16,185,129,0.35);transition:all 0.2s;">' + fIco('money') + ' To‘lov Qabul Qilish</button>' : '') +
+            (isStaff && !isArchive ? '<button id="eeBtnOpenExpModal" style="background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s;">' + fIco('plus') + ' Xarajat</button>' : '') +
+            '<button id="eeBtnExportFinExcel" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all 0.2s;">' + fIco('download') + ' Excel Hisobot</button>' +
           '</div>' +
         '</div>' +
 
         // Segmented Tabs Switcher
         '<div style="display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;">' +
-          '<button class="ee-fin-tab-btn" data-tab="overview" style="background:' + (activeTab === 'overview' ? 'linear-gradient(135deg,#0284c7,#2563eb)' : 'rgba(255,255,255,0.06)') + ';color:' + (activeTab === 'overview' ? '#fff' : '#94a3b8') + ';border:1px solid ' + (activeTab === 'overview' ? 'transparent' : 'rgba(255,255,255,0.1)') + ';border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;">📊 Umumiy Tahlil &amp; Radarlar</button>' +
-          '<button class="ee-fin-tab-btn" data-tab="students" style="background:' + (activeTab === 'students' ? 'linear-gradient(135deg,#0284c7,#2563eb)' : 'rgba(255,255,255,0.06)') + ';color:' + (activeTab === 'students' ? '#fff' : '#94a3b8') + ';border:1px solid ' + (activeTab === 'students' ? 'transparent' : 'rgba(255,255,255,0.1)') + ';border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;">👥 O‘quvchilar To‘lovi (' + studentList.length + ')</button>' +
-          '<button class="ee-fin-tab-btn" data-tab="teachers" style="background:' + (activeTab === 'teachers' ? 'linear-gradient(135deg,#0284c7,#2563eb)' : 'rgba(255,255,255,0.06)') + ';color:' + (activeTab === 'teachers' ? '#fff' : '#94a3b8') + ';border:1px solid ' + (activeTab === 'teachers' ? 'transparent' : 'rgba(255,255,255,0.1)') + ';border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;">👨‍🏫 O‘qituvchilar Shtati &amp; Payroll (' + displayTeachers.length + ')</button>' +
-          '<button class="ee-fin-tab-btn" data-tab="expenses" style="background:' + (activeTab === 'expenses' ? 'linear-gradient(135deg,#0284c7,#2563eb)' : 'rgba(255,255,255,0.06)') + ';color:' + (activeTab === 'expenses' ? '#fff' : '#94a3b8') + ';border:1px solid ' + (activeTab === 'expenses' ? 'transparent' : 'rgba(255,255,255,0.1)') + ';border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;">💸 Xarajatlar Boshqaruvi</button>' +
+          '<button class="ee-fin-tab-btn" data-tab="overview" style="background:' + (activeTab === 'overview' ? 'linear-gradient(135deg,#0284c7,#2563eb)' : 'rgba(255,255,255,0.06)') + ';color:' + (activeTab === 'overview' ? '#fff' : '#94a3b8') + ';border:1px solid ' + (activeTab === 'overview' ? 'transparent' : 'rgba(255,255,255,0.1)') + ';border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:7px;">' + fIco('chartBar') + ' Umumiy Tahlil &amp; Radarlar</button>' +
+          '<button class="ee-fin-tab-btn" data-tab="students" style="background:' + (activeTab === 'students' ? 'linear-gradient(135deg,#0284c7,#2563eb)' : 'rgba(255,255,255,0.06)') + ';color:' + (activeTab === 'students' ? '#fff' : '#94a3b8') + ';border:1px solid ' + (activeTab === 'students' ? 'transparent' : 'rgba(255,255,255,0.1)') + ';border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:7px;">' + fIco('users') + ' O‘quvchilar To‘lovi (' + studentList.length + ')</button>' +
+          '<button class="ee-fin-tab-btn" data-tab="teachers" style="background:' + (activeTab === 'teachers' ? 'linear-gradient(135deg,#0284c7,#2563eb)' : 'rgba(255,255,255,0.06)') + ';color:' + (activeTab === 'teachers' ? '#fff' : '#94a3b8') + ';border:1px solid ' + (activeTab === 'teachers' ? 'transparent' : 'rgba(255,255,255,0.1)') + ';border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:7px;">' + fIco('teacher') + ' O‘qituvchilar Shtati &amp; Payroll (' + displayTeachers.length + ')</button>' +
+          '<button class="ee-fin-tab-btn" data-tab="expenses" style="background:' + (activeTab === 'expenses' ? 'linear-gradient(135deg,#0284c7,#2563eb)' : 'rgba(255,255,255,0.06)') + ';color:' + (activeTab === 'expenses' ? '#fff' : '#94a3b8') + ';border:1px solid ' + (activeTab === 'expenses' ? 'transparent' : 'rgba(255,255,255,0.1)') + ';border-radius:10px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:7px;">' + fIco('receipt') + ' Xarajatlar Boshqaruvi</button>' +
         '</div>' +
       '</div>';
 
@@ -4472,12 +4596,13 @@
     var rentabellikScore = (totalRevenue > 0 && netProfit > 0) ? Math.min(100, Math.round((netProfit / totalRevenue) * 100)) : 0;
     var radarScore = (totalRevenue > 0) ? Math.round((payIntizom + teacherKpiScore + davomatFoizi + rentabellikScore) / 4) : 0;
 
+    var oIco = window.ethIcon ? window.ethIcon : function() { return ''; };
     var h = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px;">' +
 
       // KPI 1: Revenue
       '<div style="background:rgba(15,23,42,0.88);border:1px solid rgba(16,185,129,0.4);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.4);backdrop-filter:blur(16px);position:relative;overflow:hidden;">' +
         '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#34d399);"></div>' +
-        '<div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.04em;">🏛️ Jami Tushum</div>' +
+        '<div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.04em;display:flex;align-items:center;gap:6px;">' + oIco('bank') + ' Jami Tushum</div>' +
         '<div style="font-size:24px;font-weight:900;color:#fff;margin:8px 0 4px;letter-spacing:-0.5px;">' + fmtShortUZS(totalRevenue) + '</div>' +
         '<div style="font-size:11.5px;color:#94a3b8;">' + (data.studentList ? data.studentList.length : 0) + ' ta o‘quvchidan tushgan</div>' +
       '</div>' +
@@ -4485,7 +4610,7 @@
       // KPI 2: Paid Teacher Salaries (Deducted from center funds)
       '<div style="background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.4);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.4);backdrop-filter:blur(16px);position:relative;overflow:hidden;">' +
         '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0284c7,#38bdf8);"></div>' +
-        '<div style="font-size:11px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.04em;">👨‍🏫 To‘langan Oyliklar</div>' +
+        '<div style="font-size:11px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.04em;display:flex;align-items:center;gap:6px;">' + oIco('teacher') + ' To‘langan Oyliklar</div>' +
         '<div style="font-size:24px;font-weight:900;color:#38bdf8;margin:8px 0 4px;letter-spacing:-0.5px;">' + fmtShortUZS(paidTeacherPayout) + '</div>' +
         '<div style="font-size:11.5px;color:#94a3b8;">Kassa mablag‘idan yechilgan</div>' +
       '</div>' +
@@ -4493,7 +4618,7 @@
       // KPI 3: Pending Teacher Salaries (Not yet paid)
       '<div style="background:rgba(15,23,42,0.88);border:1px solid rgba(245,158,11,0.35);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.4);backdrop-filter:blur(16px);position:relative;overflow:hidden;">' +
         '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f59e0b,#fbbf24);"></div>' +
-        '<div style="font-size:11px;font-weight:800;color:#fbbf24;text-transform:uppercase;letter-spacing:0.04em;">⏳ Kutilayotgan Maoshlar</div>' +
+        '<div style="font-size:11px;font-weight:800;color:#fbbf24;text-transform:uppercase;letter-spacing:0.04em;display:flex;align-items:center;gap:6px;">' + oIco('hourglass') + ' Kutilayotgan Maoshlar</div>' +
         '<div style="font-size:24px;font-weight:900;color:#fbbf24;margin:8px 0 4px;letter-spacing:-0.5px;">' + fmtShortUZS(pendingTeacherPayout) + '</div>' +
         '<div style="font-size:11.5px;color:#94a3b8;">Oylik berilganda yechiladi</div>' +
       '</div>' +
@@ -4501,7 +4626,7 @@
       // KPI 4: Center Expenses
       '<div style="background:rgba(15,23,42,0.88);border:1px solid rgba(239,68,68,0.35);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.4);backdrop-filter:blur(16px);position:relative;overflow:hidden;">' +
         '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ef4444,#f87171);"></div>' +
-        '<div style="font-size:11px;font-weight:800;color:#f87171;text-transform:uppercase;letter-spacing:0.04em;">💸 Markaz Xarajatlari</div>' +
+        '<div style="font-size:11px;font-weight:800;color:#f87171;text-transform:uppercase;letter-spacing:0.04em;display:flex;align-items:center;gap:6px;">' + oIco('receipt') + ' Markaz Xarajatlari</div>' +
         '<div style="font-size:24px;font-weight:900;color:#fff;margin:8px 0 4px;letter-spacing:-0.5px;">' + fmtShortUZS(totalExpenses) + '</div>' +
         '<div style="font-size:11.5px;color:#94a3b8;">Ijara, tok, internet va h.k.</div>' +
       '</div>' +
@@ -4510,7 +4635,7 @@
       '<div style="background:radial-gradient(circle at 80% 20%, rgba(16,185,129,0.2), transparent 50%), rgba(15,23,42,0.92);border:2px solid ' + (netProfit >= 0 ? '#10b981' : '#ef4444') + ';border-radius:18px;padding:18px;box-shadow:0 10px 35px rgba(0,0,0,0.5), 0 0 25px ' + (netProfit >= 0 ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)') + ';backdrop-filter:blur(16px);position:relative;overflow:hidden;">' +
         '<div style="position:absolute;top:0;left:0;right:0;height:4px;background:' + (netProfit >= 0 ? 'linear-gradient(90deg,#10b981,#34d399)' : 'linear-gradient(90deg,#ef4444,#dc2626)') + ';"></div>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;">' +
-          '<div style="font-size:11.5px;font-weight:900;color:' + (netProfit >= 0 ? '#34d399' : '#f87171') + ';text-transform:uppercase;letter-spacing:0.05em;">💎 MARKAZ SOF FOYDASI</div>' +
+          '<div style="font-size:11.5px;font-weight:900;color:' + (netProfit >= 0 ? '#34d399' : '#f87171') + ';text-transform:uppercase;letter-spacing:0.05em;display:flex;align-items:center;gap:6px;">' + oIco('gem') + ' MARKAZ SOF FOYDASI</div>' +
           '<span style="background:' + (netProfit >= 0 ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)') + ';color:' + (netProfit >= 0 ? '#34d399' : '#f87171') + ';font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;">SOF</span>' +
         '</div>' +
         '<div style="font-size:26px;font-weight:900;color:' + (netProfit >= 0 ? '#4ade80' : '#f87171') + ';margin:8px 0 4px;letter-spacing:-0.5px;text-shadow:0 0 15px ' + (netProfit >= 0 ? 'rgba(74,222,128,0.5)' : 'rgba(248,113,113,0.5)') + ';">' + fmtShortUZS(netProfit) + '</div>' +
@@ -4523,15 +4648,15 @@
     h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">' +
       '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:22px;backdrop-filter:blur(20px);">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">' +
-          '<h3 style="margin:0;font-size:15.5px;font-weight:900;color:#fff;">📈 30 Kunlik Real Vaqt Moliya Dinamikasi (Tushum & Chiqim O‘sishi)</h3>' +
-          '<span style="font-size:11px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.15);padding:3px 9px;border-radius:6px;border:1px solid rgba(56,189,248,0.3);">● LIVE 30 KUN</span>' +
+          '<h3 style="margin:0;font-size:15.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;">' + oIco('chartUp') + ' 30 Kunlik Real Vaqt Moliya Dinamikasi (Tushum &amp; Chiqim)</h3>' +
+          '<span style="font-size:11px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.15);padding:3px 9px;border-radius:6px;border:1px solid rgba(56,189,248,0.3);">LIVE 30 KUN</span>' +
         '</div>' +
         '<div style="position:relative;height:250px;width:100%;"><canvas id="eeFinanceStreamBarChart"></canvas></div>' +
       '</div>' +
       '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:22px;backdrop-filter:blur(20px);">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">' +
-          '<h3 style="margin:0;font-size:15.5px;font-weight:900;color:#fff;">🎯 360° Moliya va Markaz Rentabellik Radari</h3>' +
-          '<span style="font-size:11px;font-weight:800;color:#10b981;background:rgba(16,185,129,0.15);padding:3px 9px;border-radius:6px;border:1px solid rgba(16,185,129,0.3);">● 6 O‘Q TIZIMI</span>' +
+          '<h3 style="margin:0;font-size:15.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;">' + oIco('target') + ' 360° Moliya va Markaz Rentabellik Radari</h3>' +
+          '<span style="font-size:11px;font-weight:800;color:#10b981;background:rgba(16,185,129,0.15);padding:3px 9px;border-radius:6px;border:1px solid rgba(16,185,129,0.3);">6 O‘Q TIZIMI</span>' +
         '</div>' +
         '<div style="position:relative;height:250px;width:100%;"><canvas id="eeFinanceRadarChart"></canvas></div>' +
       '</div>' +
@@ -4544,34 +4669,35 @@
     var S = getStore();
     var isArchive = (selectedMonthKey && selectedMonthKey !== 'current' && selectedMonthKey !== (S.finance.lastActiveMonthKey || EE.getActiveMonthKey()));
 
-    var h = '<div style="background:rgba(15,23,42,0.92);border:1px solid rgba(255,255,255,0.1);border-radius:22px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,0.4);">' +
+    var sIco = window.ethIcon ? window.ethIcon : function() { return ''; };
+    var h = '<div style="background:rgba(15,23,42,0.92);border:1px solid rgba(255,255,255,0.1);border-radius:22px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,0.4);">' +
       // Toolbar with Search, Filters and Cyber-Neon Global Tariff Button
       '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;">' +
-        '<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:240px;">' +
+        '<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px;">' +
           '<input type="text" id="eeFinStudentSearchInp" placeholder="Ism, Gmail yoki guruh bo‘yicha qidiring..." style="width:100%;padding:11px 16px;background:#1e293b;border:1px solid rgba(56,189,248,0.3);border-radius:12px;color:#fff;font-weight:700;font-size:13.5px;outline:none;" />' +
         '</div>' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+        '<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">' +
           '<button class="ee-fin-st-filter-btn active" data-filter="all" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer;">Barchasi</button>' +
-          '<button class="ee-fin-st-filter-btn" data-filter="paid" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer;">✓ To‘laganlar</button>' +
-          '<button class="ee-fin-st-filter-btn" data-filter="overdue_2m" style="background:rgba(234,179,8,0.22);color:#facc15;border:1px solid #facc15;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 0 10px rgba(250,204,21,0.3);">⚠️ 2+ oy qarzdorlar (Sariq Neon)</button>' +
-          '<button class="ee-fin-st-filter-btn" data-filter="unpaid" style="background:rgba(239,68,68,0.18);color:#f87171;border:1px solid rgba(239,68,68,0.4);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer;">✗ 1 oylik kutilmoqda</button>' +
-          (!isArchive ? '<button id="eeBtnSetGlobalTariff" title="Barcha o‘quvchilar uchun bir xil narx belgilash" style="background:linear-gradient(135deg,rgba(56,189,248,0.22),rgba(14,165,233,0.35));color:#38bdf8;border:1.5px solid #38bdf8;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 15px rgba(56,189,248,0.3);margin-left:6px;">⚡ Hamma Uchun Tarif Belgilash</button>' : '') +
+          '<button class="ee-fin-st-filter-btn" data-filter="paid" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:8px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' + sIco('check') + ' To‘laganlar</button>' +
+          '<button class="ee-fin-st-filter-btn" data-filter="overdue_2m" style="background:rgba(234,179,8,0.2);color:#facc15;border:1px solid #facc15;border-radius:8px;padding:7px 13px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 0 10px rgba(250,204,21,0.28);">' + sIco('warning') + ' 2+ oy qarzdorlar</button>' +
+          '<button class="ee-fin-st-filter-btn" data-filter="unpaid" style="background:rgba(239,68,68,0.18);color:#f87171;border:1px solid rgba(239,68,68,0.4);border-radius:8px;padding:7px 13px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' + sIco('close') + ' 1 oylik kutilmoqda</button>' +
+          (!isArchive ? '<button id="eeBtnSetGlobalTariff" title="Barcha o‘quvchilar uchun bir xil narx belgilash" style="background:linear-gradient(135deg,rgba(56,189,248,0.22),rgba(14,165,233,0.35));color:#38bdf8;border:1.5px solid #38bdf8;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 0 15px rgba(56,189,248,0.3);">' + sIco('bolt') + ' Hamma Uchun Tarif</button>' : '') +
         '</div>' +
       '</div>' +
 
-      // Table Container
-      '<div style="overflow-x:auto;">' +
-        '<table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">' +
+      // Table Container with sticky right Actions so To'lov / Tarif never clip
+      '<div class="ee-fin-table-scroll">' +
+        '<table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;">' +
           '<thead>' +
-            '<tr style="background:rgba(30,41,59,0.85);color:#94a3b8;font-size:11.5px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,0.08);white-space:nowrap;">' +
-              '<th style="padding:12px 14px;white-space:nowrap;">O‘quvchi</th>' +
-              '<th style="padding:12px 14px;white-space:nowrap;">Guruh</th>' +
-              '<th style="padding:12px 14px;white-space:nowrap;">Oylik Tarif</th>' +
-              '<th style="padding:12px 14px;white-space:nowrap;">To‘langan</th>' +
-              '<th style="padding:12px 14px;white-space:nowrap;">Qoldiq</th>' +
-              '<th style="padding:12px 14px;text-align:center;white-space:nowrap;">Holat</th>' +
-              '<th style="padding:12px 14px;white-space:nowrap;">Usul / Sana</th>' +
-              '<th style="padding:12px 14px;text-align:right;white-space:nowrap;">Amallar</th>' +
+            '<tr style="background:rgba(30,41,59,0.92);color:#94a3b8;font-size:10.5px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,0.08);white-space:nowrap;">' +
+              '<th style="padding:10px 8px;white-space:nowrap;">O‘quvchi</th>' +
+              '<th style="padding:10px 7px;white-space:nowrap;">Guruh</th>' +
+              '<th style="padding:10px 7px;white-space:nowrap;">Tarif</th>' +
+              '<th style="padding:10px 7px;white-space:nowrap;">To‘langan</th>' +
+              '<th style="padding:10px 7px;white-space:nowrap;">Qoldiq</th>' +
+              '<th style="padding:10px 7px;text-align:center;white-space:nowrap;">Holat</th>' +
+              '<th style="padding:10px 7px;white-space:nowrap;">Usul / Sana</th>' +
+              '<th class="ee-fin-sticky-th" style="padding:10px 10px;text-align:right;white-space:nowrap;">Amallar</th>' +
             '</tr>' +
           '</thead>' +
           '<tbody id="eeFinStudentTableBody">';
@@ -4590,41 +4716,41 @@
 
             var statusBadge = '';
             if (isPaid) {
-              statusBadge = '<span style="display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.5);padding:4px 12px;border-radius:10px;font-size:12px;font-weight:900;box-shadow:0 0 10px rgba(16,185,129,0.25);">✓ To‘langan</span>';
+              statusBadge = '<span style="display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.5);padding:4px 11px;border-radius:10px;font-size:11.5px;font-weight:900;box-shadow:0 0 10px rgba(16,185,129,0.25);">' + sIco('check') + ' To‘langan</span>';
             } else if (isYellowNeon) {
-              statusBadge = '<span style="display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:rgba(234,179,8,0.22);color:#facc15;border:1.5px solid #facc15;padding:4px 12px;border-radius:10px;font-size:12px;font-weight:900;box-shadow:0 0 15px rgba(250,204,21,0.4);"><span>⚠️</span> <span>2+ oy bermagan</span></span>';
+              statusBadge = '<span style="display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:rgba(234,179,8,0.22);color:#facc15;border:1.5px solid #facc15;padding:4px 11px;border-radius:10px;font-size:11.5px;font-weight:900;box-shadow:0 0 15px rgba(250,204,21,0.4);">' + sIco('warning') + ' <span>2+ oy bermagan</span></span>';
             } else if (isPartial) {
-              statusBadge = '<span style="display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.5);padding:4px 12px;border-radius:10px;font-size:12px;font-weight:900;">? Qisman</span>';
+              statusBadge = '<span style="display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.5);padding:4px 11px;border-radius:10px;font-size:11.5px;font-weight:900;">' + sIco('hourglass') + ' Qisman</span>';
             } else {
-              statusBadge = '<span style="display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:rgba(239,68,68,0.2);color:#f87171;border:1px solid rgba(239,68,68,0.5);padding:4px 12px;border-radius:10px;font-size:12px;font-weight:900;"><span>✗</span> <span>Bermagan</span></span>';
+              statusBadge = '<span style="display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;background:rgba(239,68,68,0.2);color:#f87171;border:1px solid rgba(239,68,68,0.5);padding:4px 11px;border-radius:10px;font-size:11.5px;font-weight:900;">' + sIco('close') + ' <span>Bermagan</span></span>';
             }
 
             var nameHtml = isPaid
               ? ('<span class="ea-st-paid-neon" style="color:#4ade80 !important;font-weight:900;text-shadow:0 0 10px rgba(74,222,128,0.95),0 0 20px rgba(74,222,128,0.7);">' + esc(s.name) + '</span>')
               : (isYellowNeon
-                ? ('<span class="ea-st-debt-yellow-neon" style="color:#facc15 !important;font-weight:900;text-shadow:0 0 10px rgba(250,204,21,0.95),0 0 20px rgba(234,179,8,0.75),0 0 30px rgba(202,138,4,0.5);letter-spacing:0.25px;">' + esc(s.name) + ' <span style="font-size:10px;background:rgba(234,179,8,0.25);border:1px solid #facc15;padding:1px 5px;border-radius:4px;color:#facc15;font-weight:900;margin-left:4px;">⚠️ 2 oy</span></span>')
+                ? ('<span class="ea-st-debt-yellow-neon" style="color:#facc15 !important;font-weight:900;text-shadow:0 0 10px rgba(250,204,21,0.95),0 0 20px rgba(234,179,8,0.75),0 0 30px rgba(202,138,4,0.5);letter-spacing:0.25px;">' + esc(s.name) + ' <span style="font-size:10px;background:rgba(234,179,8,0.25);border:1px solid #facc15;padding:1px 6px;border-radius:4px;color:#facc15;font-weight:900;margin-left:4px;display:inline-flex;align-items:center;gap:3px;">' + sIco('warning') + ' 2 oy</span></span>')
                 : ('<span style="font-weight:800;color:#f8fafc;white-space:nowrap;">' + esc(s.name) + '</span>'));
 
             h += '<tr class="ee-fin-st-row" data-status="' + rowStatus + '" style="border-bottom:1px solid rgba(255,255,255,0.06);background:' + (idx % 2 === 0 ? 'rgba(15,23,42,0.3)' : 'rgba(30,41,59,0.3)') + ';white-space:nowrap;">' +
-              '<td style="padding:12px 14px;white-space:nowrap;">' +
-                '<div style="display:flex;align-items:center;gap:10px;">' +
-                  '<span style="width:32px;height:32px;border-radius:50%;background:' + (isPaid ? 'linear-gradient(135deg,#10b981,#059669)' : (isYellowNeon ? 'linear-gradient(135deg,#eab308,#ca8a04)' : 'linear-gradient(135deg,#0284c7,#2563eb)')) + ';color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">' + esc((s.name || 'O').charAt(0).toUpperCase()) + '</span>' +
-                  '<div>' +
-                    '<div style="white-space:nowrap;">' + nameHtml + '</div>' +
-                    '<div style="font-size:11px;color:#94a3b8;white-space:nowrap;">' + esc(s.email || s.phone) + '</div>' +
+              '<td style="padding:9px 8px;white-space:nowrap;max-width:190px;">' +
+                '<div style="display:flex;align-items:center;gap:8px;">' +
+                  '<span style="width:30px;height:30px;border-radius:50%;background:' + (isPaid ? 'linear-gradient(135deg,#10b981,#059669)' : (isYellowNeon ? 'linear-gradient(135deg,#eab308,#ca8a04)' : 'linear-gradient(135deg,#0284c7,#2563eb)')) + ';color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:11.5px;flex-shrink:0;">' + esc((s.name || 'O').charAt(0).toUpperCase()) + '</span>' +
+                  '<div style="min-width:0;max-width:145px;">' +
+                    '<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + nameHtml + '</div>' +
+                    '<div style="font-size:10px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' + esc(s.email || s.phone) + '">' + esc(s.email || s.phone) + '</div>' +
                   '</div>' +
                 '</div>' +
               '</td>' +
-              '<td style="padding:12px 14px;white-space:nowrap;"><span style="background:rgba(56,189,248,0.12);color:#38bdf8;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap;">' + esc(s.className) + '</span></td>' +
-              '<td style="padding:12px 14px;font-weight:800;color:#e2e8f0;font-family:monospace;white-space:nowrap;">' + fmtUZS(fee) + '</td>' +
-              '<td style="padding:12px 14px;font-weight:900;color:#34d399;font-family:monospace;white-space:nowrap;">' + fmtUZS(paid) + '</td>' +
-              '<td style="padding:12px 14px;font-weight:900;color:' + (debt > 0 ? (isYellowNeon ? '#facc15' : '#ff4d4d') : '#94a3b8') + ';font-family:monospace;white-space:nowrap;">' + (debt > 0 ? fmtUZS(debt) : '—') + '</td>' +
-              '<td style="padding:12px 14px;text-align:center;white-space:nowrap;">' + statusBadge + '</td>' +
-              '<td style="padding:12px 14px;white-space:nowrap;"><div style="font-weight:700;color:#cbd5e1;white-space:nowrap;">' + esc(s.method) + '</div><div style="font-size:11px;color:#94a3b8;white-space:nowrap;">' + esc(s.date) + '</div></td>' +
-              '<td style="padding:12px 14px;text-align:right;white-space:nowrap;">' +
+              '<td style="padding:9px 7px;white-space:nowrap;"><span style="background:rgba(56,189,248,0.12);color:#38bdf8;padding:3px 7px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap;">' + esc(s.className) + '</span></td>' +
+              '<td style="padding:9px 7px;font-weight:800;color:#e2e8f0;font-family:monospace;font-size:12px;white-space:nowrap;">' + fmtUZS(fee) + '</td>' +
+              '<td style="padding:9px 7px;font-weight:900;color:#34d399;font-family:monospace;font-size:12px;white-space:nowrap;">' + fmtUZS(paid) + '</td>' +
+              '<td style="padding:9px 7px;font-weight:900;color:' + (debt > 0 ? (isYellowNeon ? '#facc15' : '#ff4d4d') : '#94a3b8') + ';font-family:monospace;font-size:12px;white-space:nowrap;">' + (debt > 0 ? fmtUZS(debt) : '—') + '</td>' +
+              '<td style="padding:9px 7px;text-align:center;white-space:nowrap;">' + statusBadge + '</td>' +
+              '<td style="padding:9px 7px;white-space:nowrap;"><div style="font-weight:700;color:#cbd5e1;font-size:12px;white-space:nowrap;">' + esc(s.method) + '</div><div style="font-size:10px;color:#94a3b8;white-space:nowrap;">' + esc(s.date) + '</div></td>' +
+              '<td class="ee-fin-sticky-td" style="padding:9px 10px;text-align:right;white-space:nowrap;">' +
                 '<div style="display:inline-flex;gap:6px;white-space:nowrap;">' +
-                  (!isArchive ? '<button class="ee-fin-st-pay-btn" data-stid="' + esc(s.id) + '" data-stname="' + esc(s.name) + '" data-stfee="' + fee + '" data-stpaid="' + paid + '" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">💵 To‘lov</button>' : '') +
-                  (!isArchive ? '<button class="ee-fin-st-edit-fee-btn" data-stid="' + esc(s.id) + '" data-stname="' + esc(s.name) + '" data-stclassname="' + esc(s.className) + '" data-stfee="' + fee + '" title="Oylik tarifni o‘zgartirish" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:8px;padding:6px 12px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">✏️ Tarif</button>' : '<span style="color:#64748b;font-size:11px;">Arxiv</span>') +
+                  (!isArchive ? '<button class="ee-fin-st-pay-btn" data-stid="' + esc(s.id) + '" data-stname="' + esc(s.name) + '" data-stfee="' + fee + '" data-stpaid="' + paid + '" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:8px;padding:6px 11px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;">' + sIco('money') + ' To‘lov</button>' : '') +
+                  (!isArchive ? '<button class="ee-fin-st-edit-fee-btn" data-stid="' + esc(s.id) + '" data-stname="' + esc(s.name) + '" data-stclassname="' + esc(s.className) + '" data-stfee="' + fee + '" title="Oylik tarifni o‘zgartirish" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;">' + sIco('edit') + ' Tarif</button>' : '<span style="color:#64748b;font-size:11px;">Arxiv</span>') +
                 '</div>' +
               '</td>' +
             '</tr>';
@@ -4647,61 +4773,62 @@
       return (b.computedLiveSalary || 0) - (a.computedLiveSalary || 0);
     });
 
+    var tIco = window.ethIcon ? window.ethIcon : function() { return ''; };
     var h = '<div style="display:flex;flex-direction:column;gap:20px;">' +
 
       // 3 KPI HIGHLIGHT CARDS FOR TEACHER PAYROLL RULE
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">' +
         '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(168,85,247,0.35);border-radius:18px;padding:18px;backdrop-filter:blur(16px);">' +
-          '<div style="font-size:11px;font-weight:800;color:#c084fc;text-transform:uppercase;margin-bottom:6px;">👨‍🏫 Ustoz Maoshi Asosi</div>' +
+          '<div style="font-size:11px;font-weight:800;color:#c084fc;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px;">' + tIco('teacher') + ' Ustoz Maoshi Asosi</div>' +
           '<div style="font-size:15px;font-weight:900;color:#fff;line-height:1.4;">O‘quvchilar To‘lovining Belgilangan Foizi</div>' +
           '<div style="font-size:12px;color:#94a3b8;margin-top:6px;">Ustozga dars soatlari bo‘yicha emas, faqat o‘zining guruhidagi to‘lov qilgan o‘quvchilarining oylik pulidan foiz (masalan 50%) beriladi.</div>' +
         '</div>' +
 
         '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.35);border-radius:18px;padding:18px;backdrop-filter:blur(16px);">' +
-          '<div style="font-size:11px;font-weight:800;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;">⚡ Real-Vaqtda Hisoblash</div>' +
+          '<div style="font-size:11px;font-weight:800;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px;">' + tIco('bolt') + ' Real-Vaqtda Hisoblash</div>' +
           '<div style="font-size:15px;font-weight:900;color:#38bdf8;line-height:1.4;">Har Bir O‘quvchi To‘lagan Zahoti</div>' +
           '<div style="font-size:12px;color:#94a3b8;margin-top:6px;">O‘quvchi oylik to‘laganda uning foizi avtomatik ravishda shu o‘qituvchining maoshiga qo‘shilib boradi.</div>' +
         '</div>' +
 
         '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(16,185,129,0.35);border-radius:18px;padding:18px;backdrop-filter:blur(16px);">' +
-          '<div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;margin-bottom:6px;">💎 Markaz Sof Foydasi</div>' +
+          '<div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:6px;">' + tIco('gem') + ' Markaz Sof Foydasi</div>' +
           '<div style="font-size:15px;font-weight:900;color:#34d399;line-height:1.4;">O‘qituvchidan Ortgan Qoldiq Qism</div>' +
           '<div style="font-size:12px;color:#94a3b8;margin-top:6px;">O‘quvchilar pulidan o‘qituvchiga foiz berilgach, qolgan butun mablag‘ to‘g‘ridan-to‘g‘ri markazning sof foydasi bo‘ladi.</div>' +
         '</div>' +
       '</div>' +
 
       // TEACHERS TABLE
-      '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:24px;backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,0.4);">' +
+      '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:22px;backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,0.4);">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px;">' +
           '<div>' +
             '<h3 style="margin:0;font-size:18px;font-weight:900;color:#fff;">O‘qituvchilar Shtati va Ulush Maoshi (Payroll)</h3>' +
             '<p style="margin:4px 0 0;font-size:12.5px;color:#94a3b8;">Haqiqiy to‘lovlar asosida: har bir o‘quvchining to‘lagan pulidan ustoz ulushi ajratiladi va markaz kassa mablag‘idan yechiladi.</p>' +
           '</div>' +
           (!isArchive ? '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
-            '<button id="eeBtnAdvanceMonth" title="Keyingi oyga o‘tish (O‘tgan oy arxivga saqlanadi, to‘lanmagan o‘quvchilar sariq neon bo‘ladi)" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.18);border-radius:10px;padding:9px 15px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s;">⏭️ Keyingi Oyga O‘tish</button>' +
-            '<button id="eeBtnPayAllSalaries" title="Barcha o‘qituvchilarga oylik berish va joriy oyni yopish" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 20px rgba(16,185,129,0.45);transition:all 0.2s;">💰 Barchaga Oylik Berildi (Yopish)</button>' +
-          '</div>' : '<span style="background:rgba(56,189,248,0.15);color:#38bdf8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:800;">📜 O‘tgan Oygi Hisobot Arvivi</span>') +
+            '<button id="eeBtnAdvanceMonth" title="Keyingi oyga o‘tish (O‘tgan oy arxivga saqlanadi, to‘lanmagan o‘quvchilar sariq neon bo‘ladi)" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.18);border-radius:10px;padding:9px 15px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s;">' + tIco('skip') + ' Keyingi Oyga O‘tish</button>' +
+            '<button id="eeBtnPayAllSalaries" title="Barcha o‘qituvchilarga oylik berish va joriy oyni yopish" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 20px rgba(16,185,129,0.45);transition:all 0.2s;">' + tIco('coin') + ' Barchaga Oylik Berildi (Yopish)</button>' +
+          '</div>' : '<span style="background:rgba(56,189,248,0.15);color:#38bdf8;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">' + tIco('scroll') + ' O‘tgan Oygi Hisobot Arxivi</span>') +
         '</div>' +
 
         '<div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:14px 18px;margin-bottom:18px;display:flex;align-items:center;gap:14px;">' +
-          '<span style="font-size:26px;">💡</span>' +
+          (window.ethTile ? window.ethTile('bulb', 'sky') : '') +
           '<div style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">' +
             '<strong style="color:#38bdf8;font-size:13px;">Daromad Taqsimoti Qoidasi:</strong> Har bir o‘qituvchiga faqat o‘zining guruhlaridagi to‘lov qilgan o‘quvchilarining oylik to‘lovidan belgilangan foiz (standart <strong>50%</strong>) o‘tadi. O‘sha to‘lovlardan ustoz ulushi ajratilgach, <strong style="color:#34d399;">qolgan mablag‘ to‘g‘ridan-to‘g‘ri o‘quv markazning sof foydasi</strong> bo‘lib qoladi.' +
           '</div>' +
         '</div>' +
 
-        '<div style="overflow-x:auto;">' +
+        '<div class="ee-fin-table-scroll">' +
           '<table style="width:100%;border-collapse:collapse;text-align:left;">' +
             '<thead>' +
               '<tr style="border-bottom:1px solid rgba(255,255,255,0.1);font-size:11px;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;">' +
-                '<th style="padding:12px 14px;white-space:nowrap;">№</th>' +
-                '<th style="padding:12px 14px;white-space:nowrap;">O‘qituvchi</th>' +
-                '<th style="padding:12px 14px;white-space:nowrap;">Guruh Tushumi</th>' +
-                '<th style="padding:12px 14px;white-space:nowrap;">Ustoz Ulushi</th>' +
-                '<th style="padding:12px 14px;white-space:nowrap;">Hisoblangan Maosh</th>' +
-                '<th style="padding:12px 14px;white-space:nowrap;">Markazga Qolgan Sof Foyda</th>' +
-                '<th style="padding:12px 14px;white-space:nowrap;">Holat</th>' +
-                '<th style="padding:12px 14px;text-align:right;white-space:nowrap;">Amal</th>' +
+                '<th style="padding:12px 10px;white-space:nowrap;">№</th>' +
+                '<th style="padding:12px 10px;white-space:nowrap;">O‘qituvchi</th>' +
+                '<th style="padding:12px 10px;white-space:nowrap;">Guruh Tushumi</th>' +
+                '<th style="padding:12px 10px;white-space:nowrap;">Ustoz Ulushi</th>' +
+                '<th style="padding:12px 10px;white-space:nowrap;">Hisoblangan Maosh</th>' +
+                '<th style="padding:12px 10px;white-space:nowrap;">Markazga Qolgan Sof Foyda</th>' +
+                '<th style="padding:12px 10px;white-space:nowrap;">Holat</th>' +
+                '<th class="ee-fin-sticky-th" style="padding:12px 12px;text-align:right;white-space:nowrap;">Amal</th>' +
               '</tr>' +
             '</thead>' +
             '<tbody>' +
@@ -4718,27 +4845,27 @@
 
                 var statusBadge = '';
                 if (isPaid) {
-                  statusBadge = '<span style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:900;display:inline-flex;align-items:center;gap:5px;box-shadow:0 0 10px rgba(16,185,129,0.3);">● Oylik To‘langan</span>';
+                  statusBadge = '<span style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:20px;padding:4px 11px;font-size:11px;font-weight:900;display:inline-flex;align-items:center;gap:5px;box-shadow:0 0 10px rgba(16,185,129,0.3);">' + tIco('dotGreen') + ' Oylik To‘langan</span>';
                 } else if (unpaidCount > 1) {
-                  statusBadge = '<span style="background:rgba(239,68,68,0.25);color:#fca5a5;border:1.5px solid #ef4444;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:900;display:inline-flex;align-items:center;gap:5px;box-shadow:0 0 15px rgba(239,68,68,0.45);animation:eePulseRed 1.8s infinite;">⚠️ ' + unpaidCount + ' oylik berilmagan</span>';
+                  statusBadge = '<span style="background:rgba(239,68,68,0.25);color:#fca5a5;border:1.5px solid #ef4444;border-radius:20px;padding:4px 11px;font-size:11px;font-weight:900;display:inline-flex;align-items:center;gap:5px;box-shadow:0 0 15px rgba(239,68,68,0.45);animation:eePulseRed 1.8s infinite;">' + tIco('warning') + ' ' + unpaidCount + ' oylik berilmagan</span>';
                 } else {
-                  statusBadge = '<span style="background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:900;display:inline-flex;align-items:center;gap:5px;">⏳ Kutilmoqda</span>';
+                  statusBadge = '<span style="background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);border-radius:20px;padding:4px 11px;font-size:11px;font-weight:900;display:inline-flex;align-items:center;gap:5px;">' + tIco('hourglass') + ' Kutilmoqda</span>';
                 }
 
                 var payActionBtn = '';
                 if (isArchive) {
                   payActionBtn = isPaid
-                    ? '<span style="color:#34d399;font-weight:900;font-size:12px;">✓ Olingan</span>'
+                    ? '<span style="color:#34d399;font-weight:900;font-size:12px;display:inline-flex;align-items:center;gap:4px;">' + tIco('check') + ' Olingan</span>'
                     : '<span style="color:#94a3b8;font-weight:800;font-size:12px;">To‘lanmagan</span>';
                 } else {
                   payActionBtn = isPaid
-                    ? '<button class="ee-fin-toggle-paid-btn" data-tid="' + esc(t.id) + '" title="To‘lovni bekor qilish va mablag‘ni kassa sof foydasiga qaytarish" style="background:rgba(16,185,129,0.22);color:#34d399;border:1px solid #10b981;border-radius:8px;padding:6px 12px;font-size:11.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">✓ Oylik To‘landi (Bekor qilish)</button>'
-                    : '<button class="ee-fin-toggle-paid-btn" data-tid="' + esc(t.id) + '" title="Oylik to‘lash (Markaz kassa mablag‘idan yechiladi va sof foyda hisoblanadi)" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:11.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;box-shadow:0 3px 12px rgba(2,132,199,0.4);">💰 Oylik Berildi</button>';
+                    ? '<button class="ee-fin-toggle-paid-btn" data-tid="' + esc(t.id) + '" title="To‘lovni bekor qilish va mablag‘ni kassa sof foydasiga qaytarish" style="background:rgba(16,185,129,0.22);color:#34d399;border:1px solid #10b981;border-radius:8px;padding:6px 11px;font-size:11.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' + tIco('check') + ' To‘landi (Bekor)</button>'
+                    : '<button class="ee-fin-toggle-paid-btn" data-tid="' + esc(t.id) + '" title="Oylik to‘lash (Markaz kassa mablag‘idan yechiladi va sof foyda hisoblanadi)" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:8px;padding:6px 13px;font-size:11.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 3px 12px rgba(2,132,199,0.4);">' + tIco('coin') + ' Oylik Berildi</button>';
                 }
 
-                return '<tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:' + (idx % 2 === 0 ? 'rgba(15,23,42,0.3)' : 'rgba(30,41,59,0.3)') + ';white-space:nowrap;">' +
-                  '<td style="padding:12px 14px;color:#94a3b8;font-weight:800;font-size:11px;">' + (idx + 1) + '</td>' +
-                  '<td style="padding:12px 14px;white-space:nowrap;">' +
+                return '<tr class="ee-fin-st-row" style="border-bottom:1px solid rgba(255,255,255,0.06);background:' + (idx % 2 === 0 ? 'rgba(15,23,42,0.3)' : 'rgba(30,41,59,0.3)') + ';white-space:nowrap;">' +
+                  '<td style="padding:11px 10px;color:#94a3b8;font-weight:800;font-size:11px;">' + (idx + 1) + '</td>' +
+                  '<td style="padding:11px 10px;white-space:nowrap;">' +
                     '<div style="display:flex;align-items:center;gap:10px;">' +
                       '<span style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">' + esc((t.initials || t.name.charAt(0)).toUpperCase()) + '</span>' +
                       '<div>' +
@@ -4747,26 +4874,26 @@
                       '</div>' +
                     '</div>' +
                   '</td>' +
-                  '<td style="padding:12px 14px;font-family:monospace;font-weight:800;color:#38bdf8;font-size:13.5px;white-space:nowrap;">' +
+                  '<td style="padding:11px 10px;font-family:monospace;font-weight:800;color:#38bdf8;font-size:13.5px;white-space:nowrap;">' +
                     fmtUZS(collRevenue) +
                     '<div style="font-size:10.5px;color:#94a3b8;font-weight:600;font-family:sans-serif;">' + (t.livePaidStudents || 0) + ' ta to‘lagan o‘quvchi</div>' +
                   '</td>' +
-                  '<td style="padding:12px 14px;font-family:monospace;font-weight:900;color:#c084fc;font-size:13px;white-space:nowrap;">' +
+                  '<td style="padding:11px 10px;font-family:monospace;font-weight:900;color:#c084fc;font-size:13px;white-space:nowrap;">' +
                     '<span style="background:rgba(192,132,252,0.15);padding:3px 8px;border-radius:6px;border:1px solid rgba(192,132,252,0.3);">' + share + '%</span>' +
                   '</td>' +
-                  '<td style="padding:12px 14px;font-family:monospace;font-weight:900;color:#34d399;font-size:14px;white-space:nowrap;">' +
+                  '<td style="padding:11px 10px;font-family:monospace;font-weight:900;color:#34d399;font-size:14px;white-space:nowrap;">' +
                     fmtUZS(salary) +
                   '</td>' +
-                  '<td style="padding:12px 14px;font-family:monospace;font-weight:900;color:#4ade80;font-size:13.5px;white-space:nowrap;">' +
+                  '<td style="padding:11px 10px;font-family:monospace;font-weight:900;color:#4ade80;font-size:13.5px;white-space:nowrap;">' +
                     fmtUZS(centerRetained) +
                     '<div style="font-size:10.5px;color:#10b981;font-weight:700;font-family:sans-serif;">' + centerPercent + '% markaz ulushi</div>' +
                   '</td>' +
-                  '<td style="padding:12px 14px;white-space:nowrap;">' + statusBadge + '</td>' +
-                  '<td style="padding:12px 14px;text-align:right;white-space:nowrap;">' +
+                  '<td style="padding:11px 10px;white-space:nowrap;">' + statusBadge + '</td>' +
+                  '<td class="ee-fin-sticky-td" style="padding:11px 12px;text-align:right;white-space:nowrap;">' +
                     '<div style="display:inline-flex;gap:6px;align-items:center;">' +
                       payActionBtn +
-                      (!isArchive ? '<button class="ee-fin-edit-teacher-btn" data-tid="' + esc(t.id) + '" title="Tahrir" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;">⚙️</button>' : '') +
-                      (!isArchive ? '<button class="ee-fin-del-teacher-btn" data-tid="' + esc(t.id) + '" data-tname="' + esc(t.name) + '" title="O‘chirish" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;">🗑️</button>' : '') +
+                      (!isArchive ? '<button class="ee-fin-edit-teacher-btn" data-tid="' + esc(t.id) + '" title="Tahrir" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;">' + tIco('settings') + '</button>' : '') +
+                      (!isArchive ? '<button class="ee-fin-del-teacher-btn" data-tid="' + esc(t.id) + '" data-tname="' + esc(t.name) + '" title="O‘chirish" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;">' + tIco('trash') + '</button>' : '') +
                     '</div>' +
                   '</td>' +
                 '</tr>';
@@ -4780,27 +4907,36 @@
     return h;
   };
 
-  EE.renderFinanceExpensesTabHtml = function(expenses) {
+  EE.renderFinanceExpensesTabHtml = function(expenses, isArchive) {
     if (!Array.isArray(expenses)) expenses = [];
     var totalExp = expenses.reduce(function(acc, x) { return acc + (Number(x.amount) || 0); }, 0);
+    var eIco = window.ethIcon ? window.ethIcon : function() { return ''; };
+    var eTile = window.ethTile ? window.ethTile : function() { return ''; };
+    var catIconMap = { rent: 'bank', electricity: 'bolt', utilities: 'sparkles', internet: 'globe', equipment: 'laptop', marketing: 'bell', other: 'receipt' };
 
     var h = '<div style="background:rgba(15,23,42,0.92);border:1px solid rgba(255,255,255,0.1);border-radius:22px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,0.4);">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">' +
         '<div>' +
-          '<h3 style="margin:0;font-size:19px;font-weight:900;color:#fff;display:flex;align-items:center;gap:10px;">' +
-            '<span>💸 Markaz Xarajatlari Boshqaruvi</span>' +
+          '<h3 style="margin:0;font-size:19px;font-weight:900;color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<span style="display:inline-flex;align-items:center;gap:8px;">' + eIco('receipt') + ' Markaz Xarajatlari Boshqaruvi</span>' +
             '<span style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800;">Jami: ' + fmtUZS(totalExp) + '</span>' +
           '</h3>' +
           '<div style="font-size:12.5px;color:#94a3b8;margin-top:4px;">Tok, ijara, kommunal, internet va boshqa moddiy xarajatlar real vaqtda saqlanadi.</div>' +
         '</div>' +
-        '<button id="eeBtnAddExpenseInner" style="background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(239,68,68,0.4);display:inline-flex;align-items:center;gap:6px;">+ Yangi Xarajat Kiritish</button>' +
+        (!isArchive
+          ? '<button id="eeBtnAddExpenseInner" style="background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(239,68,68,0.4);display:inline-flex;align-items:center;gap:6px;">' + eIco('plus') + ' Yangi Xarajat Kiritish</button>'
+          : '<span style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);padding:6px 12px;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">' + eIco('lock') + ' Arxiv — o‘zgartirish mumkin emas</span>') +
       '</div>';
 
     if (expenses.length === 0) {
-      h += '<div style="background:rgba(15,23,42,0.6);border:1.5px dashed rgba(255,255,255,0.12);border-radius:18px;padding:40px 20px;text-align:center;color:#94a3b8;">' +
-        '<div style="font-size:36px;margin-bottom:10px;">🧾</div>' +
-        '<div style="font-size:15px;font-weight:800;color:#fff;">Hozircha xarajatlar kiritilmagan</div>' +
-        '<div style="font-size:12px;margin-top:4px;">Yuqoridagi "+ Yangi Xarajat Kiritish" tugmasini bosib birinchi xarajatni kiriting.</div>' +
+      h += '<div class="ee-exp-empty-box">' +
+        eTile('receipt', 'rose', 'lg') +
+        '<div style="font-size:16px;font-weight:900;color:#fff;">Hozircha xarajatlar kiritilmagan</div>' +
+        '<div style="font-size:12.5px;color:#94a3b8;max-width:420px;">' +
+          (isArchive
+            ? 'Ushbu arxiv oyida markaz xarajatlari qayd etilmagan.'
+            : 'Yuqoridagi "+ Yangi Xarajat Kiritish" tugmasini bosib birinchi operatsion xarajatni kiriting.') +
+        '</div>' +
       '</div>';
     } else {
       h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;">';
@@ -4808,24 +4944,26 @@
         var eDate = e.date || 'Bugun';
         var eTime = e.time || '17:00';
         var catName = e.category || 'Operatsion';
+        var catIconKey = catIconMap[e.category] || 'receipt';
         h += '<div style="background:linear-gradient(145deg,rgba(30,41,59,0.9),rgba(15,23,42,0.95));border:1.5px solid rgba(239,68,68,0.3);border-radius:16px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,0.5);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:all 0.2s;">' +
           '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
             '<div style="display:flex;align-items:center;gap:10px;">' +
-              '<span style="font-size:24px;width:42px;height:42px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;">' + (e.icon || '💸') + '</span>' +
+              eTile(catIconKey, 'rose') +
               '<div>' +
                 '<div style="font-size:14px;font-weight:900;color:#fff;line-height:1.2;">' + esc(e.title) + '</div>' +
                 '<div style="font-size:11px;color:#94a3b8;font-weight:700;margin-top:3px;text-transform:uppercase;letter-spacing:0.5px;">' + esc(catName) + '</div>' +
               '</div>' +
             '</div>' +
-            '<button class="ee-fin-del-exp-btn" data-eid="' + esc(e.id) + '" title="Xarajatni o‘chirish" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#f87171;border-radius:8px;padding:4px 8px;font-size:11px;cursor:pointer;font-weight:800;">🗑️</button>' +
+            (!isArchive ? '<button class="ee-fin-del-exp-btn" data-eid="' + esc(e.id) + '" title="Xarajatni o‘chirish" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;">' + eIco('trash') + '</button>' : '') +
           '</div>' +
           '<div style="display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:2px;">' +
             '<div>' +
               '<div style="font-size:10px;color:#94a3b8;font-weight:700;text-transform:uppercase;">Xarajat Summasi:</div>' +
               '<div style="font-size:18px;font-weight:900;color:#f87171;font-family:monospace;letter-spacing:-0.5px;">' + fmtUZS(e.amount) + '</div>' +
             '</div>' +
-            '<div style="text-align:right;font-size:11px;color:#cbd5e1;font-weight:700;font-family:monospace;background:rgba(0,0,0,0.3);padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);">' +
-              '📅 ' + esc(eDate) + '<br>⏰ ' + esc(eTime) +
+            '<div style="text-align:right;font-size:11px;color:#cbd5e1;font-weight:700;font-family:monospace;background:rgba(0,0,0,0.3);padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;gap:2px;align-items:flex-end;">' +
+              '<span style="display:inline-flex;align-items:center;gap:4px;">' + eIco('calendar') + ' ' + esc(eDate) + '</span>' +
+              '<span style="display:inline-flex;align-items:center;gap:4px;">' + eIco('timer') + ' ' + esc(eTime) + '</span>' +
             '</div>' +
           '</div>' +
         '</div>';
@@ -5059,35 +5197,33 @@
       };
     }
 
-    // Expense Add Button
+    // Expense Add Buttons (Hero + Inner Tab)
+    var curActiveMKey = (S.finance && S.finance.lastActiveMonthKey) || getActiveMonthKey();
+    var isViewingArchive = (selectedMonthKey && selectedMonthKey !== 'current' && selectedMonthKey !== curActiveMKey);
+
     var expBtn = container.querySelector('#eeBtnOpenExpModal');
-    if (expBtn) {
-      expBtn.onclick = function() {
-        var title = prompt("Xarajat nomi (masalan: Ijara, Tok, Internet):");
-        if (!title || !title.trim()) return;
-        var amount = parseInt(prompt("Summasi (so‘m):", "1000000"), 10);
-        if (!amount || amount <= 0) return;
+    var expInnerBtn = container.querySelector('#eeBtnAddExpenseInner');
+    [expBtn, expInnerBtn].forEach(function(btn) {
+      if (btn) {
+        btn.onclick = function() {
+          if (isViewingArchive) return;
+          EE.openAddExpenseModal(container, S, activeTab);
+        };
+      }
+    });
 
-        if (!S.finance.expenses) S.finance.expenses = [];
-        var now = new Date();
-        var curDateStr = now.toISOString().split('T')[0];
-        var curTimeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-
-        S.finance.expenses.unshift({
-          id: 'exp_' + Date.now(),
-          title: title.trim(),
-          amount: amount,
-          category: 'other',
-          icon: '💸',
-          date: curDateStr,
-          time: curTimeStr
-        });
-
+    container.querySelectorAll('.ee-fin-del-exp-btn').forEach(function(btn) {
+      btn.onclick = function() {
+        if (isViewingArchive) return;
+        var eid = btn.getAttribute('data-eid');
+        if (!eid || !S.finance || !Array.isArray(S.finance.expenses)) return;
+        if (!confirm("Ushbu xarajatni joriy oydan o‘chirmoqchimisiz?")) return;
+        S.finance.expenses = S.finance.expenses.filter(function(ex) { return ex && ex.id !== eid; });
         saveStore();
-        showToast("✅ Xarajat qo‘shildi va markaz sof foydasidan yechildi!");
-        EE.renderFinanceUnifiedView(container, activeTab);
+        showToast("Xarajat joriy oydan o‘chirildi");
+        EE.renderFinanceUnifiedView(container, 'expenses');
       };
-    }
+    });
 
     // Export to Excel
     var exportBtn = container.querySelector('#eeBtnExportFinExcel');
@@ -5181,22 +5317,25 @@
 
     var teacherOptionsHtml = '<option value="">-- Barcha Ustozlar (' + teachersList.length + ' ta) --</option>';
     teachersList.forEach(function(t) {
-      teacherOptionsHtml += '<option value="' + esc(t.id) + '">👨‍🏫 ' + esc(t.name) + ' (' + esc(t.subject || 'Ingliz tili') + ')</option>';
+      teacherOptionsHtml += '<option value="' + esc(t.id) + '">' + esc(t.name) + ' (' + esc(t.subject || 'Ingliz tili') + ')</option>';
     });
+
+    var pIco = window.ethIcon ? window.ethIcon : function() { return ''; };
+    var pTile = window.ethTile ? window.ethTile : function() { return ''; };
 
     m.innerHTML = '<div style="background:rgba(15,23,42,0.96);border:1px solid rgba(16,185,129,0.4);border-radius:24px;max-width:500px;width:100%;padding:26px 28px;color:#f8fafc;box-shadow:0 25px 60px rgba(0,0,0,0.7),0 0 40px rgba(16,185,129,0.2);">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:14px;">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' +
-          '<span style="font-size:22px;">💵</span>' +
+        '<div style="display:flex;align-items:center;gap:12px;">' +
+          pTile('money', 'emerald') +
           '<h3 style="margin:0;font-size:18px;font-weight:900;color:#fff;">O‘quvchi To‘lovini Qabul Qilish</h3>' +
         '</div>' +
-        '<button id="eeClosePayModal" style="background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;">✕</button>' +
+        '<button id="eeClosePayModal" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;display:inline-flex;">' + pIco('close') + '</button>' +
       '</div>' +
 
       '<div style="display:flex;flex-direction:column;gap:14px;">' +
         // 1. Ustozni tanlash
         '<div>' +
-          '<label style="display:block;font-size:11.5px;font-weight:800;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;">👨‍🏫 1. Qaysi Ustozning O‘quvchisi?</label>' +
+          '<label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;">' + pIco('teacher') + ' 1. Qaysi Ustozning O‘quvchisi?</label>' +
           '<select id="eePayTeacherSelect" style="width:100%;padding:11px 12px;background:#1e293b;border:1.5px solid rgba(56,189,248,0.4);border-radius:12px;color:#fff;font-weight:700;font-size:13.5px;outline:none;">' +
             teacherOptionsHtml +
           '</select>' +
@@ -5204,14 +5343,14 @@
 
         // 2. Qidiruv qatori
         '<div>' +
-          '<label style="display:block;font-size:11.5px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;">🔍 2. O‘quvchini Qidirish</label>' +
+          '<label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;">' + pIco('search') + ' 2. O‘quvchini Qidirish</label>' +
           '<input type="text" id="eePaySearchInput" placeholder="Ism yoki guruh bo‘yicha tezkor qidirish..." style="width:100%;padding:10px 14px;background:#0f172a;border:1px solid rgba(255,255,255,0.15);border-radius:10px;color:#fff;font-size:13px;outline:none;box-sizing:border-box;" />' +
         '</div>' +
 
         // 3. O'quvchini tanlash
         '<div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">' +
-            '<label style="font-size:11.5px;font-weight:800;color:#cbd5e1;text-transform:uppercase;">👤 3. O‘quvchini Tanlang:</label>' +
+            '<label style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#cbd5e1;text-transform:uppercase;">' + pIco('user') + ' 3. O‘quvchini Tanlang:</label>' +
             '<span id="eePayStCountBadge" style="font-size:11px;color:#38bdf8;font-weight:700;">' + studentList.length + ' ta o‘quvchi</span>' +
           '</div>' +
           '<select id="eePayStSelect" style="width:100%;padding:12px;background:#1e293b;border:1px solid rgba(56,189,248,0.3);border-radius:12px;color:#fff;font-weight:700;font-size:13.5px;outline:none;">' +
@@ -5238,7 +5377,7 @@
 
       '<div style="display:flex;gap:12px;margin-top:24px;">' +
         '<button id="eeCancelPayModal" style="flex:1;background:rgba(255,255,255,0.08);color:#94a3b8;border:none;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;">Bekor Qilish</button>' +
-        '<button id="eeSavePayModal" style="flex:1;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 15px rgba(16,185,129,0.4);">💾 To‘lovni Saqlash</button>' +
+        '<button id="eeSavePayModal" style="flex:1;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(16,185,129,0.4);">' + pIco('save') + ' To‘lovni Saqlash</button>' +
       '</div>' +
     '</div>';
 
@@ -5326,7 +5465,8 @@
         paid: amt,
         status: status,
         method: method,
-        date: new Date().toISOString().split('T')[0]
+        date: new Date().toISOString().split('T')[0],
+        updatedAt: Date.now()
       };
 
       if (!S.finance.studentFees) S.finance.studentFees = {};
@@ -5368,13 +5508,16 @@
     m.id = 'eeFinTeacherModalOverlay';
     m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.85);backdrop-filter:blur(24px);z-index:2147483645;display:flex;align-items:center;justify-content:center;padding:16px;';
 
+    var mIco = window.ethIcon ? window.ethIcon : function() { return ''; };
+    var mTile = window.ethTile ? window.ethTile : function() { return ''; };
+
     m.innerHTML = '<div style="background:rgba(15,23,42,0.96);border:1.5px solid rgba(56,189,248,0.4);border-radius:24px;max-width:500px;width:100%;padding:26px 28px;color:#f8fafc;box-shadow:0 25px 60px rgba(0,0,0,0.7),0 0 40px rgba(56,189,248,0.2);">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:14px;">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' +
-          '<span style="font-size:22px;">⚙️</span>' +
+        '<div style="display:flex;align-items:center;gap:12px;">' +
+          mTile('settings', 'sky') +
           '<h3 style="margin:0;font-size:18px;font-weight:900;color:#fff;">O‘qituvchi Maosh Ulushi va Parametrlari</h3>' +
         '</div>' +
-        '<button id="eeCloseTeacherModal" style="background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;">✕</button>' +
+        '<button id="eeCloseTeacherModal" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;display:inline-flex;">' + mIco('close') + '</button>' +
       '</div>' +
 
       '<div style="display:flex;flex-direction:column;gap:14px;">' +
@@ -5400,25 +5543,25 @@
             '<label style="display:block;font-size:11.5px;font-weight:800;color:#fbbf24;text-transform:uppercase;margin-bottom:6px;">Berilmagan Oylar Soni</label>' +
             '<select id="eeEditTUnpaidMonths" style="width:100%;padding:11px 12px;background:#1e293b;border:1px solid rgba(245,158,11,0.4);border-radius:12px;color:#fbbf24;font-weight:800;font-size:13px;outline:none;">' +
               '<option value="0"' + (unpaid === 0 ? ' selected' : '') + '>0 oy (Qarzdorlik yo‘q)</option>' +
-              '<option value="1"' + (unpaid === 1 ? ' selected' : '') + '>⚠️ 1 oylik berilmagan</option>' +
-              '<option value="2"' + (unpaid === 2 ? ' selected' : '') + '>⚠️ 2 oylik berilmagan</option>' +
-              '<option value="3"' + (unpaid === 3 ? ' selected' : '') + '>⚠️ 3 oylik berilmagan</option>' +
+              '<option value="1"' + (unpaid === 1 ? ' selected' : '') + '>1 oylik berilmagan</option>' +
+              '<option value="2"' + (unpaid === 2 ? ' selected' : '') + '>2 oylik berilmagan</option>' +
+              '<option value="3"' + (unpaid === 3 ? ' selected' : '') + '>3 oylik berilmagan</option>' +
             '</select>' +
           '</div>' +
           '<div>' +
             '<label style="display:block;font-size:11.5px;font-weight:800;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px;">Oylik Holati</label>' +
             '<select id="eeEditTPaidStatus" style="width:100%;padding:11px 12px;background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:12px;color:#fff;font-weight:800;font-size:13px;outline:none;">' +
-              '<option value="unpaid"' + (!isPaid ? ' selected' : '') + '>⏳ Hisoblanmoqda (Kutilmoqda)</option>' +
-              '<option value="paid"' + (isPaid ? ' selected' : '') + '>✓ Oylik To‘landi</option>' +
+              '<option value="unpaid"' + (!isPaid ? ' selected' : '') + '>Hisoblanmoqda (Kutilmoqda)</option>' +
+              '<option value="paid"' + (isPaid ? ' selected' : '') + '>Oylik To‘landi</option>' +
             '</select>' +
           '</div>' +
         '</div>' +
       '</div>' +
 
       '<div style="display:flex;gap:12px;margin-top:24px;">' +
-        '<button id="eeDeleteTeacherModalBtn" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.4);border-radius:12px;padding:12px 16px;font-weight:900;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">🗑️ O‘chirish</button>' +
+        '<button id="eeDeleteTeacherModalBtn" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.4);border-radius:12px;padding:12px 16px;font-weight:900;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' + mIco('trash') + ' O‘chirish</button>' +
         '<button id="eeCancelTeacherModal" style="flex:1;background:rgba(255,255,255,0.08);color:#94a3b8;border:none;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;">Bekor Qilish</button>' +
-        '<button id="eeSaveTeacherModal" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 15px rgba(2,132,199,0.4);">💾 Saqlash</button>' +
+        '<button id="eeSaveTeacherModal" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(2,132,199,0.4);">' + mIco('save') + ' Saqlash</button>' +
       '</div>' +
     '</div>';
 
@@ -5587,6 +5730,9 @@
     m.id = 'eeCyberNeonTariffOverlay';
     m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.85);backdrop-filter:blur(24px);z-index:2147483645;display:flex;align-items:center;justify-content:center;padding:16px;';
 
+    var tModalIco = window.ethIcon ? window.ethIcon : function() { return ''; };
+    var tModalTile = window.ethTile ? window.ethTile : function() { return ''; };
+
     m.innerHTML = '<div style="background:radial-gradient(circle at 10% 20%, rgba(56,189,248,0.2), transparent 45%), radial-gradient(circle at 90% 80%, rgba(16,185,129,0.18), transparent 45%), linear-gradient(135deg, rgba(15,23,42,0.98), rgba(30,41,59,0.94));border:1.5px solid rgba(56,189,248,0.55);box-shadow:0 0 45px rgba(56,189,248,0.35), 0 25px 70px rgba(0,0,0,0.85);border-radius:24px;max-width:480px;width:100%;padding:26px 28px;color:#f8fafc;position:relative;overflow:hidden;">' +
       // Glowing accent line
       '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0284c7,#38bdf8,#10b981,#34d399);box-shadow:0 0 14px rgba(56,189,248,0.8);"></div>' +
@@ -5594,17 +5740,17 @@
       // Header
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:14px;">' +
         '<div style="display:flex;align-items:center;gap:12px;">' +
-          '<div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0284c7,#10b981);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 22px rgba(56,189,248,0.45);flex-shrink:0;">⚡</div>' +
+          tModalTile('bolt', 'cyan', 'lg') +
           '<div>' +
             '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
               '<h3 style="margin:0;font-size:18px;font-weight:900;color:#fff;letter-spacing:-0.3px;">Oylik Tarifni Belgilash</h3>' +
-              '</div>' +
+            '</div>' +
             '<div style="font-size:12px;color:#94a3b8;margin-top:2px;">' +
               (targetStudent ? ('O‘quvchi: <b style="color:#38bdf8;">' + esc(targetStudent.name) + '</b>' + (targetStudent.className ? (' (' + esc(targetStudent.className) + ')') : '')) : 'Butun markaz o‘quvchilari uchun umumiy oylik tarif') +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<button id="eeCloseTariffModal" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#94a3b8;font-size:18px;cursor:pointer;border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;">✕</button>' +
+        '<button id="eeCloseTariffModal" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:#94a3b8;font-size:18px;cursor:pointer;border-radius:10px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;">' + tModalIco('close') + '</button>' +
       '</div>' +
 
       // Form body
@@ -5632,11 +5778,11 @@
         '<div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">' +
           (targetStudent ? (
             '<button id="eeSaveSingleTariffBtn" style="background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;border:none;border-radius:12px;padding:12px 18px;font-size:13.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 18px rgba(2,132,199,0.35);transition:all 0.2s;">' +
-              '<span>💾</span> Faqat "' + esc(targetStudent.name) + '" Uchun Saqlash' +
+              tModalIco('save') + ' Faqat "' + esc(targetStudent.name) + '" Uchun Saqlash' +
             '</button>'
           ) : '') +
           '<button id="eeSaveGlobalTariffBtn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:12px;padding:13px 18px;font-size:14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 25px rgba(16,185,129,0.45);transition:all 0.2s;">' +
-            '<span>⚡</span> Hamma Uchun Belgilash (Barcha O‘quvchilarga)' +
+            tModalIco('bolt') + ' Hamma Uchun Belgilash (Barcha O‘quvchilarga)' +
           '</button>' +
         '</div>' +
       '</div>' +
@@ -5738,13 +5884,16 @@
     m.id = 'eeFinExpModalOverlay';
     m.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.85);backdrop-filter:blur(24px);z-index:2147483645;display:flex;align-items:center;justify-content:center;padding:16px;';
 
+    var exIco = window.ethIcon ? window.ethIcon : function() { return ''; };
+    var exTile = window.ethTile ? window.ethTile : function() { return ''; };
+
     m.innerHTML = '<div style="background:rgba(15,23,42,0.96);border:1.5px solid rgba(239,68,68,0.4);border-radius:24px;max-width:480px;width:100%;padding:26px 28px;color:#f8fafc;box-shadow:0 25px 60px rgba(0,0,0,0.7),0 0 40px rgba(239,68,68,0.25);">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:14px;">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' +
-          '<span style="font-size:24px;">💸</span>' +
+        '<div style="display:flex;align-items:center;gap:12px;">' +
+          exTile('receipt', 'rose') +
           '<h3 style="margin:0;font-size:18px;font-weight:900;color:#fff;">Yangi Operatsion Xarajat Kiritish</h3>' +
         '</div>' +
-        '<button id="eeCloseExpModal" style="background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;">✕</button>' +
+        '<button id="eeCloseExpModal" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;display:inline-flex;">' + exIco('close') + '</button>' +
       '</div>' +
 
       '<div style="display:flex;flex-direction:column;gap:14px;">' +
@@ -5761,23 +5910,23 @@
         '<div>' +
           '<label style="display:block;font-size:11.5px;font-weight:800;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;">Kategoriya</label>' +
           '<select id="eeExpCatSelect" style="width:100%;padding:12px;background:#1e293b;border:1px solid rgba(255,255,255,0.12);border-radius:12px;color:#fff;font-weight:700;font-size:13.5px;outline:none;">' +
-            '<option value="rent">🏢 Bino Ijarasi</option>' +
-            '<option value="electricity">⚡ Elektr Energiyasi (Tok)</option>' +
-            '<option value="utilities">💧 Kommunal (Suv, isitish, chiqindi)</option>' +
-            '<option value="internet">🌐 Internet &amp; LMS Server</option>' +
-            '<option value="equipment">💻 Jihozlar va Tamir</option>' +
-            '<option value="marketing">📣 Marketing &amp; Reklama</option>' +
-            '<option value="other">🛠️ Xo‘jalik va Boshqalar</option>' +
+            '<option value="rent">Bino Ijarasi</option>' +
+            '<option value="electricity">Elektr Energiyasi (Tok)</option>' +
+            '<option value="utilities">Kommunal (Suv, isitish, chiqindi)</option>' +
+            '<option value="internet">Internet &amp; LMS Server</option>' +
+            '<option value="equipment">Jihozlar va Tamir</option>' +
+            '<option value="marketing">Marketing &amp; Reklama</option>' +
+            '<option value="other">Xo‘jalik va Boshqalar</option>' +
           '</select>' +
         '</div>' +
 
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
           '<div>' +
-            '<label style="display:block;font-size:11.5px;font-weight:800;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;">📅 Qachon? (Sana)</label>' +
+            '<label style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#38bdf8;text-transform:uppercase;margin-bottom:6px;">' + exIco('calendar') + ' Qachon? (Sana)</label>' +
             '<input type="date" id="eeExpDateInp" value="' + curDateStr + '" style="width:100%;padding:10px 12px;background:#1e293b;border:1px solid rgba(56,189,248,0.35);border-radius:12px;color:#fff;font-weight:700;font-size:13px;outline:none;box-sizing:border-box;" />' +
           '</div>' +
           '<div>' +
-            '<label style="display:block;font-size:11.5px;font-weight:800;color:#c084fc;text-transform:uppercase;margin-bottom:6px;">⏰ Qaysi soatda?</label>' +
+            '<label style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#c084fc;text-transform:uppercase;margin-bottom:6px;">' + exIco('timer') + ' Qaysi soatda?</label>' +
             '<input type="time" id="eeExpTimeInp" value="' + curTimeStr + '" style="width:100%;padding:10px 12px;background:#1e293b;border:1px solid rgba(168,85,247,0.35);border-radius:12px;color:#fff;font-weight:700;font-size:13px;outline:none;box-sizing:border-box;" />' +
           '</div>' +
         '</div>' +
@@ -5785,7 +5934,7 @@
 
       '<div style="display:flex;gap:12px;margin-top:24px;">' +
         '<button id="eeCancelExpModal" style="flex:1;background:rgba(255,255,255,0.08);color:#94a3b8;border:none;border-radius:12px;padding:12px;font-weight:800;cursor:pointer;">Bekor Qilish</button>' +
-        '<button id="eeSaveExpModal" style="flex:1;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 15px rgba(239,68,68,0.4);">💾 Xarajatni Saqlash</button>' +
+        '<button id="eeSaveExpModal" style="flex:1;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:900;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(239,68,68,0.4);">' + exIco('save') + ' Xarajatni Saqlash</button>' +
       '</div>' +
     '</div>';
 
@@ -5952,7 +6101,7 @@
           '</div>' +
           '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
             (isStaff ? '<button id="eeCreateClassBtn" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:12px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;">+ Yangi Guruh Yaratish</button>' : '') +
-            '<button id="eeJoinClassByCodeBtn" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);border-radius:12px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;">🔑 Kod bilan ulanish</button>' +
+            '<button id="eeJoinClassByCodeBtn" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);border-radius:12px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' + (window.ethIcon ? window.ethIcon('key') : '') + ' Kod bilan ulanish</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -5960,6 +6109,7 @@
     // Classes Grid
     h += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;">';
     classes.forEach(function(cls) {
+      var cIco = window.ethIcon ? window.ethIcon : function() { return ''; };
       var maxCap = cls.maxCapacity || 18;
       var realCount = (cls.students || []).filter(function(s) {
         return !s.isTester && !(s.name || '').startsWith('tester_');
@@ -5967,20 +6117,23 @@
       var isFull = (realCount >= maxCap);
       var pct = Math.min(100, Math.round((realCount / maxCap) * 100));
       var barColor = isFull ? 'linear-gradient(90deg,#ef4444,#dc2626)' : (pct > 75 ? 'linear-gradient(90deg,#f59e0b,#eab308)' : 'linear-gradient(90deg,#10b981,#06b6d4)');
+      var ltInfoCls = (window.EA && typeof window.EA.getGroupLevelTestInfo === 'function') ? window.EA.getGroupLevelTestInfo(cls) : null;
+      var isSoonCls = !!(ltInfoCls && ltInfoCls.isSoon);
 
-      h += '<div class="ee-class-card" style="background:rgba(15,23,42,0.88);border:1px solid ' + (isFull ? 'rgba(239,68,68,0.4)' : 'rgba(56,189,248,0.3)') + ';border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,0.45);backdrop-filter:blur(20px);position:relative;">' +
+      h += '<div class="ee-class-card' + (isSoonCls ? ' ea-level-test-soon-pulse' : '') + '" style="border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;">' +
         '<div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap;">' +
             '<span style="background:rgba(14,165,233,0.15);color:#38bdf8;font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:8px;border:1px solid rgba(14,165,233,0.35);font-family:monospace;letter-spacing:0.04em;">' + esc(cls.code || 'ETH-CLASS') + '</span>' +
-            '<button class="ee-quick-edit-cap-btn" data-cid="' + cls.id + '" title="Sig‘imni o‘zgartirish uchun bosing" style="background:' + (isFull ? 'rgba(239,68,68,0.18)' : 'rgba(16,185,129,0.18)') + ';color:' + (isFull ? '#f87171' : '#34d399') + ';font-size:12px;font-weight:900;padding:4px 12px;border-radius:8px;border:1px solid ' + (isFull ? 'rgba(239,68,68,0.4)' : 'rgba(16,185,129,0.4)') + ';cursor:pointer;display:inline-flex;align-items:center;gap:4px;">' +
+            (isSoonCls ? '<span class="ee-grp-exam-pill">' + cIco('bolt') + ' ' + (ltInfoCls.remainingDays === 0 ? 'Imtihon Bugun!' : ('Imtihonga ' + ltInfoCls.remainingDays + ' kun')) + '</span>' : '') +
+            '<button class="ee-quick-edit-cap-btn" data-cid="' + cls.id + '" title="Sig‘imni o‘zgartirish uchun bosing" style="background:' + (isFull ? 'rgba(239,68,68,0.18)' : 'rgba(16,185,129,0.18)') + ';color:' + (isFull ? '#f87171' : '#34d399') + ';font-size:12px;font-weight:900;padding:4px 11px;border-radius:8px;border:1px solid ' + (isFull ? 'rgba(239,68,68,0.4)' : 'rgba(16,185,129,0.4)') + ';cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' +
               '<span>' + realCount + ' / ' + maxCap + ' ta joy</span>' +
-              '<span style="font-size:10px;opacity:0.8;">✏️</span>' +
+              '<span style="display:inline-flex;opacity:0.85;">' + cIco('edit') + '</span>' +
             '</button>' +
           '</div>' +
-          '<h3 style="margin:0 0 6px;font-size:18px;font-weight:900;color:#f8fafc;letter-spacing:-0.2px;">' + esc(cls.name) + '</h3>' +
-          '<div style="display:flex;align-items:center;gap:12px;font-size:13px;color:#94a3b8;margin-bottom:6px;flex-wrap:wrap;">' +
-            '<span>👨‍🏫 ' + esc(cls.teacherName || cls.teacher || 'Ustoz') + '</span>' +
-            (cls.room ? '<span>🚪 ' + esc(cls.room) + '</span>' : '') +
+          '<h3 style="margin:0 0 8px;font-size:18.5px;font-weight:900;color:#f8fafc;letter-spacing:-0.02em;">' + esc(cls.name) + '</h3>' +
+          '<div style="display:flex;align-items:center;gap:12px;font-size:13px;color:#94a3b8;margin-bottom:8px;flex-wrap:wrap;">' +
+            '<span style="display:inline-flex;align-items:center;gap:5px;">' + cIco('teacher') + ' ' + esc(cls.teacherName || cls.teacher || 'Ustoz') + '</span>' +
+            (cls.room ? '<span style="display:inline-flex;align-items:center;gap:5px;">' + cIco('door') + ' ' + esc(cls.room) + '</span>' : '') +
           '</div>' +
           '<div class="ee-occupancy-track" style="width:100%;height:6px;background:rgba(255,255,255,0.08);border-radius:10px;overflow:hidden;margin-top:8px;">' +
             '<div class="ee-occupancy-fill" style="width:' + pct + '%;height:100%;background:' + barColor + ';border-radius:10px;transition:width 0.4s ease;"></div>' +
@@ -5989,9 +6142,9 @@
 
         '<div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">' +
-            '<button class="ee-open-attendance-btn" data-cid="' + cls.id + '" style="flex:1;min-width:130px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:10px;padding:9px;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,0.3);">📋 Davomat Jurnali</button>' +
-            (isStaff ? '<button class="ee-add-student-search-btn" data-cid="' + cls.id + '" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;">+ O‘quvchi</button>' : '') +
-            (isStaff ? '<button class="ee-edit-class-btn" data-cid="' + cls.id + '" title="Guruh va sig‘imni tahrirlash" style="background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.4);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;">✏️ Tahrir</button>' : '') +
+            '<button class="ee-open-attendance-btn" data-cid="' + cls.id + '" style="flex:1;min-width:130px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(16,185,129,0.3);">' + cIco('clipboard') + ' Davomat Jurnali</button>' +
+            (isStaff ? '<button class="ee-add-student-search-btn" data-cid="' + cls.id + '" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">' + cIco('plus') + ' O‘quvchi</button>' : '') +
+            (isStaff ? '<button class="ee-edit-class-btn" data-cid="' + cls.id + '" title="Guruh va sig‘imni tahrirlash" style="background:rgba(168,85,247,0.15);color:#c084fc;border:1px solid rgba(168,85,247,0.4);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' + cIco('edit') + ' Tahrir</button>' : '') +
           '</div>' +
         '</div>' +
       '</div>';

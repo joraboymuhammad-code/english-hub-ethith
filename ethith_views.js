@@ -14450,15 +14450,15 @@
 
     html += '<div class="eth-profile-hero">' +
       '<div class="eth-profile-avatar-wrap">' +
-        (isAdmin ? '<span class="av" style="background:#dc2626;color:#fff;font-size:36px;width:90px;height:90px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:3px solid #f87171;">A</span>' : window.ETHITH_RENDER_USER_AVATAR(user, 90, '', 'border-width:3px')) +
-        (!isStaff ? '<button type="button" class="eth-profile-change-av-btn" id="btnChangeAvatar" title="Rasmni o\'zgartirish">✏️</button>' : '') +
+        (isAdmin ? '<span class="av eth-staff-av-admin" style="font-size:36px !important;width:90px !important;height:90px !important;min-width:90px !important;min-height:90px !important;max-width:90px !important;flex:0 0 90px !important;">A</span>' : (isTeacher ? '<span class="av eth-staff-av-teacher" style="font-size:36px !important;width:90px !important;height:90px !important;min-width:90px !important;min-height:90px !important;max-width:90px !important;flex:0 0 90px !important;">U</span>' : window.ETHITH_RENDER_USER_AVATAR(user, 90, '', 'border-width:3px'))) +
+        (!isStaff ? '<button type="button" class="eth-profile-change-av-btn" id="btnChangeAvatar" title="Rasmni o\'zgartirish">' + (window.ethIcon ? window.ethIcon('edit') : '') + '</button>' : '') +
       '</div>' +
       '<div style="flex:1;min-width:0">' +
         '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">' +
           '<h1 style="font-size:24px;font-weight:900;color:var(--text);margin:0;display:inline-flex;align-items:center;gap:6px">' + userStyledNameHtml + '</h1>' +
           '<span style="padding:3px 10px;border-radius:12px;font-size:12px;font-weight:800;background:var(--soft);color:var(--pri)">' + (isAdmin ? 'Bosh Admin (Administrator)' : (isTeacher ? 'O\'qituvchi (Master)' : user.level || S.level || 'A1')) + '</span>' +
         '</div>' +
-        '<div style="font-size:13.5px;color:var(--muted);margin-bottom:12px">📧 ' + esc(user.email || 'Email kiritilmagan') + '</div>' +
+        '<div style="font-size:13.5px;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:6px;">' + (window.ethIcon ? window.ethIcon('mail') : '') + ' ' + esc(user.email || 'Email kiritilmagan') + '</div>' +
         '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
           (!isStaff ? '<button type="button" class="ap-btn pri" id="btnEditProfileInfo" style="padding:6px 14px;font-size:13px;display:inline-flex;align-items:center;gap:6px">' + ic('edit') + ' Profilni Tahrirlash</button>' : '') +
           (!isStaff ? '<button type="button" class="ap-btn gh" id="btnProfileOpenMarket" style="padding:6px 14px;font-size:13px">' + ic('sparkles') + ' Marketga o\'tish (Pack ochish)</button>' : '') +
@@ -14478,14 +14478,14 @@
           '</div>' +
         '</div>' +
         '<div class="eth-pstat-card">' +
-          '<div style="font-size:32px">👑</div>' +
+          (window.ethTile ? window.ethTile('crown', 'amber', 'lg') : '') +
           '<div>' +
             '<div class="eth-pstat-val" style="color:#f59e0b">#' + myRank + '</div>' +
             '<div class="eth-pstat-lbl">Leaderboard O\'rni</div>' +
           '</div>' +
         '</div>' +
         '<div class="eth-pstat-card">' +
-          '<div style="font-size:32px">⏱️</div>' +
+          (window.ethTile ? window.ethTile('timer', 'sky', 'lg') : '') +
           '<div>' +
             '<div class="eth-pstat-val">' + (user.dailyMinutes || 0) + ' min</div>' +
             '<div class="eth-pstat-lbl">Foydalanilgan Muddat</div>' +

@@ -293,72 +293,24 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
  */
 
 (function(window) {
-// ============================================================================
-// GLOBAL STRICT ZERO-FINANCE ENFORCEMENT ON SCRIPT LOAD
-// (Eradicates any leftover paid cache from previous sessions until admin starts live)
-// ============================================================================
-(function globalZeroFinanceEnforceImmediate() {
+// Preserves real payments, expenses & monthly finance archives safely across reloads
+(function protectImmutableFinanceState() {
   try {
-    var storageKeys = ['ethith_state', 'ETHITH_SHARED_STORE', 'ETHITH_ENTERPRISE_STORE_V4', 'ethith_attendance_store'];
-    storageKeys.forEach(function(k) {
-      try {
-        var str = localStorage.getItem(k);
-        if (str) {
-          var data = JSON.parse(str);
-          var clsArr = [];
-          if (Array.isArray(data.classes)) clsArr = data.classes;
-          else if (data.classes && typeof data.classes === 'object') clsArr = Object.values(data.classes);
-
-          clsArr.forEach(function(c) {
-            if (c && c.studentPayments) {
-              for (var sid in c.studentPayments) {
-                c.studentPayments[sid] = { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
-              }
-            }
-          });
-
-          if (data.finance) {
-            data.finance.totalRevenue = 0;
-            data.finance.totalCollected = 0;
-            data.finance.totalPaid = 0;
-            data.finance.totalExpenses = 0;
-            data.finance.netProfit = 0;
-            data.finance.studentFees = {};
-            data.finance.expenses = [];
+    var bakStr = localStorage.getItem('ethith_finance_immutable_backup_v1');
+    if (bakStr) {
+      var bak = JSON.parse(bakStr);
+      if (bak && bak.monthlyHistory && window.EthithApp && window.EthithApp.state) {
+        if (!window.EthithApp.state.finance) window.EthithApp.state.finance = {};
+        if (!window.EthithApp.state.finance.monthlyHistory) window.EthithApp.state.finance.monthlyHistory = {};
+        Object.keys(bak.monthlyHistory).forEach(function(mk) {
+          if (!window.EthithApp.state.finance.monthlyHistory[mk]) {
+            window.EthithApp.state.finance.monthlyHistory[mk] = bak.monthlyHistory[mk];
           }
-          localStorage.setItem(k, JSON.stringify(data));
-        }
-      } catch(e) {}
-    });
-
-    // Also reset in active memory objects
-    var memStores = [window.S, window.ETHITH_INITIAL_STORE, (window.EthithApp && window.EthithApp.state)];
-    memStores.forEach(function(st) {
-      if (!st) return;
-      var cArr = [];
-      if (Array.isArray(st.classes)) cArr = st.classes;
-      else if (st.classes && typeof st.classes === 'object') cArr = Object.values(st.classes);
-
-      cArr.forEach(function(c) {
-        if (c && c.studentPayments) {
-          for (var sid in c.studentPayments) {
-            c.studentPayments[sid] = { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
-          }
-        }
-      });
-
-      if (st.finance) {
-        st.finance.totalRevenue = 0;
-        st.finance.totalCollected = 0;
-        st.finance.totalPaid = 0;
-        st.finance.totalExpenses = 0;
-        st.finance.netProfit = 0;
-        st.finance.studentFees = {};
-        st.finance.expenses = [];
+        });
       }
-    });
+    }
   } catch(err) {
-    console.error('Zero finance enforce error:', err);
+    console.warn('Finance archive protection init note:', err);
   }
 })();
 
@@ -1812,7 +1764,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
               '</div>' +
               '<div style="text-align:right;">' +
                 '<div style="font-size:10px;color:#94a3b8;text-transform:uppercase;font-weight:700;">Ustoz Oyligi</div>' +
-                '<div style="font-size:15px;font-weight:900;color:#34d399;">💰 ' + computedSalary.toLocaleString() + ' so‘m</div>' +
+                '<div style="font-size:15px;font-weight:900;color:#34d399;display:inline-flex;align-items:center;gap:5px;justify-content:flex-end;">' + (window.ethIcon ? window.ethIcon('coin') : '') + ' ' + computedSalary.toLocaleString() + ' so‘m</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -1952,26 +1904,26 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.35);border-radius:12px;padding:6px 14px;display:flex;align-items:center;gap:8px;">' +
             '<span style="color:#94a3b8;font-size:12px;font-weight:700;">Ustoz Kodi:</span>' +
             '<b style="color:#38bdf8;font-family:monospace;font-size:13.5px;letter-spacing:1px;">' + esc(t.inviteCode || t.login || '—') + '</b>' +
-            '<button type="button" class="ea-copy-code-btn" data-code="' + esc(t.inviteCode || t.login || '') + '" title="Ustoz kodini nusxalash" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">📋 Nusxa olish</button>' +
+            '<button type="button" class="ea-copy-code-btn" data-code="' + esc(t.inviteCode || t.login || '') + '" title="Ustoz kodini nusxalash" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' + (window.ethIcon ? window.ethIcon('copy') : '') + ' Nusxa olish</button>' +
           '</div>' +
           
           (isAdminRole() ? (
             '<button class="ea-btn-add-group-for-t" data-tid="' + esc(t.id) + '" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 15px rgba(16,185,129,0.35);">' +
-              '➕ Shu Ustozga Yangi Guruh Qo‘shish' +
+              (window.ethIcon ? window.ethIcon('plus') : '') + ' Shu Ustozga Yangi Guruh Qo‘shish' +
             '</button>' +
-            '<button type="button" class="ea-btn-edit-current-teacher" data-tid="' + esc(t.id) + '" title="O‘qituvchi ma’lumotlarini tahrirlash" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">✏️ Tahrirlash</button>' +
-            '<button type="button" class="ea-btn-delete-current-teacher" data-tid="' + esc(t.id) + '" data-tname="' + esc(t.name) + '" title="O‘qituvchini tizimdan butunlay o‘chirish" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.35);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">🗑️ O‘qituvchini O‘chirish</button>'
+            '<button type="button" class="ea-btn-edit-current-teacher" data-tid="' + esc(t.id) + '" title="O‘qituvchi ma’lumotlarini tahrirlash" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' + (window.ethIcon ? window.ethIcon('edit') : '') + ' Tahrirlash</button>' +
+            '<button type="button" class="ea-btn-delete-current-teacher" data-tid="' + esc(t.id) + '" data-tname="' + esc(t.name) + '" title="O‘qituvchini tizimdan butunlay o‘chirish" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.35);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' + (window.ethIcon ? window.ethIcon('trash') : '') + ' O‘qituvchini O‘chirish</button>'
           ) : '') +
         '</div>' +
       '</div>';
 
     // GROUPS OF THIS TEACHER
     if (tClasses.length === 0) {
-      h += '<div style="background:rgba(15,23,42,0.8);border:1px dashed rgba(255,255,255,0.15);border-radius:20px;padding:48px 24px;text-align:center;color:#94a3b8;">' +
-        '<div style="font-size:42px;margin-bottom:12px;">🏫</div>' +
-        '<h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#fff;">Ushbu o‘qituvchiga hali guruh biriktirilmagan</h3>' +
+      h += '<div style="background:rgba(15,23,42,0.8);border:1px dashed rgba(255,255,255,0.15);border-radius:20px;padding:48px 24px;text-align:center;color:#94a3b8;display:flex;flex-direction:column;align-items:center;gap:10px;">' +
+        (window.ethTile ? window.ethTile('school', 'sky', 'lg') : '') +
+        '<h3 style="margin:0;font-size:18px;font-weight:800;color:#fff;">Ushbu o‘qituvchiga hali guruh biriktirilmagan</h3>' +
         (isAdminRole() ? (
-          '<p style="margin:0 0 20px;font-size:13px;color:#94a3b8;">Yuqoridagi <b>"+ Shu Ustozga Yangi Guruh Qo‘shish"</b> tugmasini bosib, yangi guruh oching!</p>' +
+          '<p style="margin:0 0 12px;font-size:13px;color:#94a3b8;">Yuqoridagi <b>"+ Shu Ustozga Yangi Guruh Qo‘shish"</b> tugmasini bosib, yangi guruh oching!</p>' +
           '<button class="ea-btn-add-group-for-t" data-tid="' + esc(t.id) + '" style="background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:800;cursor:pointer;">+ Birinchi Guruhni Qo‘shish</button>'
         ) : (
           '<p style="margin:0;font-size:13px;color:#94a3b8;">Administrator sizga yangi guruh biriktirishi bilan u shu zahoti ushbu sahifada va chatlaringizda avtomatik paydo bo‘ladi.</p>'
@@ -1979,12 +1931,13 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       '</div>';
     } else {
       h += '<div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:16px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:9px 16px;display:flex;align-items:center;gap:10px;">' +
-        '<span style="font-size:16px;">↕️</span>' +
+        (window.ethIcon ? window.ethIcon('arrowsH') : '') +
         '<span><b>Tartibni o‘zgartirish:</b> Istalgan guruh kartochkasini bosib turib suring (Drag &amp; Drop) — guruhlar tartibi avtomatik saqlanadi. Dastlab darajalar pastdan balandga qarab joylashtirilgan.</span>' +
       '</div>';
 
       h += '<div id="eaTeacherGroupsGrid" class="ea-teacher-groups-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;">';
       tClasses.forEach(function(cls) {
+        var ico = window.ethIcon ? window.ethIcon : function() { return ''; };
         var maxCap = cls.maxCapacity || 18;
         var realStCount = (cls.students || []).filter(function(s) {
           return !s.isTester && !(s.name || '').startsWith('tester_');
@@ -1992,10 +1945,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         var pct = Math.min(100, Math.round((realStCount / maxCap) * 100));
 
         // Group Duration & 90-Day Level Test Countdown
-        var lMonths = Number(cls.learningMonths) || 0;
-        var lDays = Number(cls.learningDays) || 0;
         var ltInfo = getGroupLevelTestInfo(cls);
-        var totalDaysElapsed = ltInfo.totalDaysElapsed;
         var remainingDays = ltInfo.remainingDays;
         var testsCompleted = ltInfo.testsCompleted;
         var isSoonLevelTest = ltInfo.isSoon;
@@ -2005,65 +1955,67 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           return cls.studentPayments && cls.studentPayments[stId] && cls.studentPayments[stId].status === 'paid';
         }).length;
 
-        var durationHtml = '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:8px 12px;margin-bottom:14px;font-size:12px;">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">' +
-            '<span style="color:#94a3b8;font-weight:700;">⏱️ O‘qish davri:</span>' +
-            '<span style="color:#38bdf8;font-weight:900;">' + (ltInfo.lMonths > 0 ? (ltInfo.lMonths + ' oy ') : '') + ltInfo.lDays + ' kun</span>' +
-            ((isAdmin || isTeacher) ? ('<button type="button" class="ea-btn-edit-duration" data-cid="' + esc(cls.id) + '" title="Guruh o‘qish muddatini belgilash" style="background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:800;cursor:pointer;">✏️ Muddat</button>') : '') +
+        var durationHtml = '<div class="ee-grp-duration-well">' +
+          '<div class="ee-grp-row">' +
+            '<span class="ee-grp-lbl">' + ico('timer') + ' O‘qish davri:</span>' +
+            '<div style="display:flex;align-items:center;gap:8px;">' +
+              '<span style="color:#38bdf8;font-weight:900;">' + (ltInfo.lMonths > 0 ? (ltInfo.lMonths + ' oy ') : '') + ltInfo.lDays + ' kun</span>' +
+              ((isAdmin || isTeacher) ? ('<button type="button" class="ea-btn-edit-duration" data-cid="' + esc(cls.id) + '" title="Guruh o‘qish muddatini belgilash" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.38);color:#38bdf8;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">' + ico('edit') + ' Muddat</button>') : '') +
+            '</div>' +
           '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#cbd5e1;margin-bottom:4px;">' +
+          '<div class="ee-grp-row" style="font-size:11.5px;color:#cbd5e1;">' +
             '<span>O‘tilgan testlar: <b style="color:#34d399;">' + testsCompleted + ' / 24 ta</b></span>' +
-            '<span>Imtihonga: <b style="color:' + (isSoonLevelTest ? '#facc15;font-size:12.5px;text-shadow:0 0 8px rgba(250,204,21,0.6);' : '#38bdf8;') + '">' + (remainingDays === 0 ? 'Bugun!' : (remainingDays + ' kun qoldi')) + '</b></span>' +
+            '<span>Imtihonga: <b style="color:' + (isSoonLevelTest ? '#facc15;font-size:12px;' : '#38bdf8;') + '">' + (remainingDays === 0 ? 'Bugun!' : (remainingDays + ' kun qoldi')) + '</b></span>' +
           '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:#cbd5e1;border-top:1px dashed rgba(255,255,255,0.08);padding-top:4px;">' +
-            '<span style="color:#94a3b8;">🎯 Level Test kuni:</span>' +
-            '<b style="color:' + (isSoonLevelTest ? '#facc15' : '#38bdf8') + ';">' + ltInfo.displayDate + '</b>' +
+          '<div class="ee-grp-row" style="font-size:11.5px;color:#cbd5e1;border-top:1px dashed rgba(255,255,255,0.08);padding-top:6px;">' +
+            '<span class="ee-grp-lbl">' + ico('target') + ' Level Test kuni:</span>' +
+            '<b style="color:' + (isSoonLevelTest ? '#fde047' : '#38bdf8') + ';font-family:monospace;">' + ltInfo.displayDate + '</b>' +
           '</div>' +
         '</div>';
 
         var cardClass = 'ee-class-card ea-draggable-class' + (isSoonLevelTest ? ' ea-level-test-soon-pulse' : '');
 
-        var topNeonExamBanner = isSoonLevelTest
-          ? ('<div style="background:linear-gradient(135deg,rgba(234,179,8,0.35),rgba(250,204,21,0.2));border:2px solid #facc15;color:#fef08a;font-weight:900;font-size:15px;padding:11px 16px;border-radius:14px;text-shadow:0 0 14px #facc15;box-shadow:0 0 25px rgba(250,204,21,0.6);display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;letter-spacing:0.5px;text-transform:uppercase;">' +
-              '<span style="font-size:22px;">⚡</span>' +
-              '<span>IMTIHONGA ' + (remainingDays === 0 ? 'BUGUN!' : (remainingDays + ' KUN QOLDI!')) + '</span>' +
-            '</div>')
-          : '';
+        var examStatusPill = isSoonLevelTest
+          ? ('<span class="ee-grp-exam-pill">' + ico('bolt') + ' <span>' + (remainingDays === 0 ? 'Imtihon Bugun!' : ('Imtihonga ' + remainingDays + ' kun qoldi!')) + '</span></span>')
+          : '<span style="font-size:11px;font-weight:800;color:#94a3b8;background:rgba(255,255,255,0.06);padding:3px 9px;border-radius:7px;">' + esc(cls.level || 'General') + '</span>';
 
-        h += '<div class="' + cardClass + '" draggable="true" data-cid="' + esc(cls.id) + '" data-tid="' + esc(t.id) + '" style="border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;cursor:grab;transition:all 0.25s;">' +
+        h += '<div class="' + cardClass + '" draggable="true" data-cid="' + esc(cls.id) + '" data-tid="' + esc(t.id) + '" style="border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;cursor:grab;">' +
           '<div>' +
-            topNeonExamBanner +
-            '<div style="display:flex;align-items:center;justify-content:space-between;background:rgba(56,189,248,0.08);border:1px dashed rgba(56,189,248,0.3);border-radius:10px;padding:5px 10px;margin-bottom:12px;user-select:none;">' +
-              '<div style="font-size:11.5px;font-weight:900;color:#38bdf8;display:flex;align-items:center;gap:6px;">' +
-                '<span style="font-size:14px;cursor:grab;">⋮⋮</span> Bosib surish (Drag &amp; Drop)' +
+            '<div class="ee-grp-top-strip">' +
+              '<div style="font-size:11px;font-weight:800;color:#7dd3fc;display:flex;align-items:center;gap:6px;">' +
+                '<span style="display:inline-flex;color:#38bdf8;cursor:grab;">' + ico('grip') + '</span> Tartibni surish' +
               '</div>' +
-              '<span style="font-size:11px;font-weight:800;color:#94a3b8;background:rgba(255,255,255,0.06);padding:2px 8px;border-radius:6px;">' + esc(cls.level || 'General') + '</span>' +
+              examStatusPill +
             '</div>' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap;">' +
               '<div style="display:flex;align-items:center;gap:6px;">' +
-                '<span style="background:rgba(56,189,248,0.18);color:#38bdf8;border:1px solid rgba(56,189,248,0.4);border-radius:8px;padding:3px 9px;font-size:11px;font-weight:900;font-family:monospace;">' + esc(cls.code || 'ETH-GROUP') + '</span>' +
-                '<button type="button" class="ea-copy-code-btn" data-code="' + esc(cls.code || '') + '" title="Guruh kodini nusxalash" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:6px;padding:2px 7px;font-size:10.5px;font-weight:800;cursor:pointer;">📋 Nusxa</button>' +
+                '<span style="background:rgba(56,189,248,0.16);color:#38bdf8;border:1px solid rgba(56,189,248,0.38);border-radius:8px;padding:3px 10px;font-size:11px;font-weight:900;font-family:monospace;">' + esc(cls.code || 'ETH-GROUP') + '</span>' +
+                '<button type="button" class="ea-copy-code-btn" data-code="' + esc(cls.code || '') + '" title="Guruh kodini nusxalash" style="background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">' + ico('copy') + ' Nusxa</button>' +
               '</div>' +
-              '<span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:800;">' + realStCount + ' ta (<b style="color:#4ade80;">' + paidInGroup + ' to‘lagan</b>)</span>' +
+              '<span style="background:rgba(16,185,129,0.14);color:#34d399;border:1px solid rgba(16,185,129,0.32);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;">' + realStCount + ' ta (<b style="color:#4ade80;">' + paidInGroup + ' to‘lagan</b>)</span>' +
             '</div>' +
-            '<h3 style="margin:0 0 6px;font-size:18px;font-weight:900;color:#fff;">' + esc(cls.name) + '</h3>' +
-            '<div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;">📍 Xona: <b style="color:#cbd5e1;">' + esc(cls.room || '302-xona') + '</b> | Tartib: <b style="color:#cbd5e1;">' + (cls.schedule === 'juft' ? 'Juft kunlari' : (cls.schedule === 'toq' ? 'Toq kunlari' : 'Har kungi dars')) + '</b></div>' +
+            '<h3 style="margin:0 0 6px;font-size:19px;font-weight:900;color:#fff;letter-spacing:-0.02em;">' + esc(cls.name) + '</h3>' +
+            '<div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+              '<span style="display:inline-flex;align-items:center;gap:5px;">' + ico('door') + ' Xona: <b style="color:#e2e8f0;">' + esc(cls.room || '302-xona') + '</b></span>' +
+              '<span style="opacity:0.4;">•</span>' +
+              '<span>Tartib: <b style="color:#e2e8f0;">' + (cls.schedule === 'juft' ? 'Juft kunlari' : (cls.schedule === 'toq' ? 'Toq kunlari' : 'Har kungi dars')) + '</b></span>' +
+            '</div>' +
             durationHtml +
 
             // Capacity Progress Bar
             '<div style="background:rgba(255,255,255,0.06);border-radius:999px;height:6px;overflow:hidden;margin-bottom:18px;">' +
-              '<div style="background:linear-gradient(90deg,#0284c7,#10b981);height:100%;width:' + pct + '%;"></div>' +
+              '<div style="background:linear-gradient(90deg,#0ea5e9,#10b981);height:100%;width:' + pct + '%;border-radius:999px;"></div>' +
             '</div>' +
           '</div>' +
 
           // Action Buttons
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button class="ea-open-journal-btn" data-cid="' + esc(cls.id) + '" style="flex:1;min-width:130px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(16,185,129,0.35);">' +
-              '📋 Davomat Jurnali &rarr;' +
+            '<button class="ea-open-journal-btn" data-cid="' + esc(cls.id) + '" style="flex:1;min-width:140px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;border-radius:11px;padding:10px 13px;font-size:12.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 14px rgba(16,185,129,0.35);">' +
+              ico('clipboard') + ' Davomat Jurnali ' + ico('arrowRight') +
             '</button>' +
-            '<button class="dash-add-student-btn" data-cid="' + esc(cls.id) + '" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer;">+ O‘quvchi</button>' +
-            '<button class="dash-edit-class-btn" data-cid="' + esc(cls.id) + '" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer;">✏️</button>' +
-            '<button class="dash-del-class-btn" data-cid="' + esc(cls.id) + '" data-cname="' + esc(cls.name) + '" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer;" title="Guruhni o‘chirish">🗑</button>' +
+            '<button class="dash-add-student-btn" data-cid="' + esc(cls.id) + '" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);border-radius:11px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">' + ico('plus') + ' O‘quvchi</button>' +
+            '<button class="dash-edit-class-btn" data-cid="' + esc(cls.id) + '" style="background:rgba(255,255,255,0.06);color:#cbd5e1;border:1px solid rgba(255,255,255,0.12);border-radius:11px;padding:10px 11px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" title="Tahrirlash">' + ico('edit') + '</button>' +
+            '<button class="dash-del-class-btn" data-cid="' + esc(cls.id) + '" data-cname="' + esc(cls.name) + '" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);border-radius:11px;padding:10px 11px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;" title="Guruhni o‘chirish">' + ico('trash') + '</button>' +
           '</div>' +
 
         '</div>';
@@ -3579,15 +3531,15 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         '<span>✏️ Tahrirlash (' + (cls.schedule === 'juft' ? 'Juft kunlari' : (cls.schedule === 'toq' ? 'Toq kunlari' : 'Har kungi dars')) + ')</span>' +
       '</button>';
       h += '<button type="button" id="eaAssignHomeworkBtn" style="background:linear-gradient(135deg, #8b5cf6, #6366f1);color:#ffffff;border:1px solid rgba(192,132,252,0.55);border-radius:12px;padding:9px 18px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 24px -4px rgba(139,92,246,0.5);transition:all 0.2s;">' +
-        '<span>📚 Uy vazifasi belgilash (Intermediate B1+)</span>' +
+        '<span style="display:inline-flex;align-items:center;gap:7px;">' + (window.ethIcon ? window.ethIcon('books') : '') + ' Uy vazifasi belgilash (Intermediate B1+)</span>' +
       '</button>';
     } else {
-      h += '<span class="qe-glass-pill" style="color:#cbd5e1;border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:800;">👁 O\'quvchi rejimi (Baholar vazifa bajarilgach avtomatik qo\'yiladi)</span>';
+      h += '<span class="qe-glass-pill" style="color:#cbd5e1;border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">' + (window.ethIcon ? window.ethIcon('eye') : '') + ' O\'quvchi rejimi (Baholar vazifa bajarilgach avtomatik qo\'yiladi)</span>';
     }
 
     var ltHeaderInfo = getGroupLevelTestInfo(cls);
-    h += '<div style="background:rgba(56,189,248,0.12);border:1.5px solid rgba(56,189,248,0.35);border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:800;color:#cbd5e1;display:inline-flex;align-items:center;gap:6px;">' +
-      '<span>🎯 Level Test Imtihon Kuni:</span>' +
+    h += '<div style="background:rgba(56,189,248,0.12);border:1.5px solid rgba(56,189,248,0.35);border-radius:12px;padding:8px 14px;font-size:12.5px;font-weight:800;color:#cbd5e1;display:inline-flex;align-items:center;gap:7px;">' +
+      '<span style="display:inline-flex;align-items:center;gap:6px;color:#38bdf8;">' + (window.ethIcon ? window.ethIcon('target') : '') + ' Level Test Imtihon Kuni:</span>' +
       '<b style="color:#38bdf8;">' + ltHeaderInfo.displayDate + '</b>' +
       '<span style="color:' + (ltHeaderInfo.isSoon ? '#facc15' : '#94a3b8') + ';">(' + (ltHeaderInfo.remainingDays === 0 ? 'Bugun!' : (ltHeaderInfo.remainingDays + ' kun qoldi')) + ')</span>' +
     '</div>';
@@ -3598,12 +3550,12 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     h += '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">';
     if (isTeacher) {
       h += '<button type="button" id="eaSendAbsentSmsBtn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#ffffff;border:1px solid rgba(251,146,60,0.55);border-radius:12px;padding:9px 18px;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 24px -2px rgba(245,158,11,0.45);transition:all 0.2s;" title="Darsga kelmagan o\'quvchilarning ota-onalariga avtomatik SMS xabar yuborish">' +
-        '<span style="font-size:16px;">📲</span>' +
+        (window.ethIcon ? window.ethIcon('sms') : '') +
         '<span>Ota-onalarga xabar yuborish</span>' +
       '</button>';
 
       h += '<button type="button" id="eaOpenLevelTestBtn" style="background:linear-gradient(135deg,#10b981,#059669);color:#ffffff;border:1px solid rgba(52,211,153,0.55);border-radius:12px;padding:9px 18px;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 24px -2px rgba(16,185,129,0.45);transition:all 0.2s;" title="3 Oylik Level Test imtihoni, baholar va yiqilganlarni avtomatik saralash">' +
-        '<span style="font-size:16px;">🟢</span>' +
+        (window.ethIcon ? window.ethIcon('target') : '') +
         '<span>Level Test Imtihoni</span>' +
       '</button>';
     }
@@ -9456,4 +9408,5 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     };
   };
 
+    EA.getGroupLevelTestInfo = getGroupLevelTestInfo;
 })(window);

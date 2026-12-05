@@ -1136,7 +1136,7 @@
         }
       }
       uiNeedsRefresh = true;
-      if (window.EA && typeof window.EA.render === 'function' && document.getElementById('apView')) {
+      if (window.EA && typeof window.EA.render === 'function' && document.getElementById('apView') && (window._ethithCurrentView === 'attendance' || window._ethithCurrentView === 'timetable')) {
         window.EA.render(document.getElementById('apView'));
       }
     }
@@ -1242,7 +1242,7 @@
       }
 
       uiNeedsRefresh = true;
-      if (window.EA && typeof window.EA.render === 'function' && document.getElementById('apView')) {
+      if (window.EA && typeof window.EA.render === 'function' && document.getElementById('apView') && (window._ethithCurrentView === 'attendance' || window._ethithCurrentView === 'timetable')) {
         window.EA.render(document.getElementById('apView'));
       }
     }
@@ -2957,6 +2957,25 @@
           }
         }
       }
+      if (rc.studentPayments && typeof rc.studentPayments === 'object') {
+        if (!localCls.studentPayments) localCls.studentPayments = {};
+        for (var spKey in rc.studentPayments) {
+          var rp = rc.studentPayments[spKey];
+          var lp = localCls.studentPayments[spKey];
+          if (!rp) continue;
+          if (!lp) {
+            localCls.studentPayments[spKey] = JSON.parse(JSON.stringify(rp));
+            changed = true;
+          } else {
+            var rPaidNum = Number(rp.paid) || 0;
+            var lPaidNum = Number(lp.paid) || 0;
+            if ((rp.updatedAt || 0) > (lp.updatedAt || 0) || (lPaidNum === 0 && rPaidNum > 0)) {
+              localCls.studentPayments[spKey] = JSON.parse(JSON.stringify(rp));
+              changed = true;
+            }
+          }
+        }
+      }
     });
 
     return changed;
@@ -3599,6 +3618,7 @@
           timetable: S.timetable || [],
           contests: S.contests || [],
           payments: S.payments || {},
+          finance: S.finance || { lastActiveMonthKey: '', monthlyHistory: {}, expenses: [], studentFees: {} },
           savedSpreadsheets: finalMergedSheets,
           deletedSpreadsheetIds: allDelSheets,
           updatedAt: Date.now()
@@ -3704,10 +3724,71 @@
     }
   }
 
+  // Immutable non-destructive union merge for Finance & Monthly Archives
+  function mergeFinanceState(S, remoteFin) {
+    if (!S) return false;
+    var fChanged = false;
+    if (!S.finance) S.finance = { studentFees: {}, expenses: [], lastActiveMonthKey: '', monthlyHistory: {} };
+    if (!S.finance.monthlyHistory) S.finance.monthlyHistory = {};
+    if (!S.finance.studentFees) S.finance.studentFees = {};
+    if (!Array.isArray(S.finance.expenses)) S.finance.expenses = [];
+
+    if (remoteFin && typeof remoteFin === 'object') {
+      if (remoteFin.monthlyHistory && typeof remoteFin.monthlyHistory === 'object') {
+        Object.keys(remoteFin.monthlyHistory).forEach(function(mk) {
+          var rArch = remoteFin.monthlyHistory[mk];
+          if (!rArch) return;
+          var lArch = S.finance.monthlyHistory[mk];
+          if (!lArch) {
+            S.finance.monthlyHistory[mk] = JSON.parse(JSON.stringify(rArch));
+            fChanged = true;
+          } else if (Number(lArch.grossRevenue || 0) === 0 && Number(rArch.grossRevenue || 0) > 0) {
+            S.finance.monthlyHistory[mk] = JSON.parse(JSON.stringify(rArch));
+            fChanged = true;
+          }
+        });
+      }
+      if (remoteFin.lastActiveMonthKey && (!S.finance.lastActiveMonthKey || remoteFin.lastActiveMonthKey > S.finance.lastActiveMonthKey)) {
+        S.finance.lastActiveMonthKey = remoteFin.lastActiveMonthKey;
+        fChanged = true;
+      }
+      if (remoteFin.studentFees && typeof remoteFin.studentFees === 'object') {
+        Object.keys(remoteFin.studentFees).forEach(function(sfk) {
+          var rsf = remoteFin.studentFees[sfk];
+          var lsf = S.finance.studentFees[sfk];
+          if (rsf && (!lsf || (Number(lsf.paid || 0) === 0 && Number(rsf.paid || 0) > 0))) {
+            S.finance.studentFees[sfk] = JSON.parse(JSON.stringify(rsf));
+            fChanged = true;
+          }
+        });
+      }
+      if (Array.isArray(remoteFin.expenses)) {
+        remoteFin.expenses.forEach(function(re) {
+          if (re && re.id && !S.finance.expenses.some(function(le) { return le && le.id === re.id; })) {
+            S.finance.expenses.push(re);
+            fChanged = true;
+          }
+        });
+      }
+    }
+    try {
+      var bakStr = localStorage.getItem('ethith_finance_immutable_backup_v1');
+      var bak = bakStr ? JSON.parse(bakStr) : {};
+      var mergedH = Object.assign({}, bak.monthlyHistory || {}, S.finance.monthlyHistory || {});
+      localStorage.setItem('ethith_finance_immutable_backup_v1', JSON.stringify({
+        lastActiveMonthKey: S.finance.lastActiveMonthKey || bak.lastActiveMonthKey || '',
+        monthlyHistory: mergedH,
+        updatedAt: Date.now()
+      }));
+    } catch(e) {}
+    return fChanged;
+  }
+
   // Initial Data Sync on App Start
   async function syncInitialData(S) {
     var remote = await fetchRemoteStore();
     if (remote) {
+      mergeFinanceState(S, remote.finance);
       syncSpreadsheetsWithRemote(remote);
       if (remote.deletedExamIds && Array.isArray(remote.deletedExamIds)) {
         if (!S.deletedExamIds) S.deletedExamIds = [];
@@ -4016,6 +4097,7 @@
       try { await pullWorkbookOverridesCloud(); } catch(wbPollErr) {}
       var remote = await fetchRemoteStore();
       if (remote) {
+        var cFin = mergeFinanceState(S, remote.finance);
         syncSpreadsheetsWithRemote(remote);
         if (remote.deletedExamIds && Array.isArray(remote.deletedExamIds)) {
           if (!S.deletedExamIds) S.deletedExamIds = [];
@@ -4140,7 +4222,7 @@
         var c2 = mergeExams(S.exams, remote.exams || [], S.deletedExamIds || []);
         var c3 = mergeAccounts(S.accounts || [], remote.accounts || []);
         var c4 = mergeP2PListings(S.p2pListings || [], remote.p2pListings || [], S.deletedListingIds || []);
-        if (c0 || c1 || c2 || c3 || c4 || cTeachers || wbChanged) {
+        if (c0 || c1 || c2 || c3 || c4 || cTeachers || cFin || wbChanged) {
           window.EthithApp.saveState();
           if (!window._ethithIsTestInProgress) {
             if (document.getElementById('tgMsgBox') && window._ethithRefreshCurrentClass) {

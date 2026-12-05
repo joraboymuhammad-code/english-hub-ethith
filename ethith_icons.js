@@ -104,7 +104,18 @@
     party: '<path d="M4.5 19.5l4.2-11.2 7 7-11.2 4.2z" fill="currentColor" fill-opacity="0.22"/><path d="M14.2 5.2l1.2-1.8M18.8 9.8l1.8-1.2M17.5 5.8l2-2"/>',
     music: '<path d="M9.5 17.5V6.2l10-2v11.3"/><circle cx="7" cy="17.5" r="2.6" fill="currentColor" fill-opacity="0.22"/><circle cx="17" cy="15.5" r="2.6" fill="currentColor" fill-opacity="0.22"/>',
     cloud: '<path d="M7.2 18.8h10.2a4.2 4.2 0 0 0 .8-8.3A5.8 5.8 0 0 0 6.8 9.2a4.4 4.4 0 0 0 .4 9.6z" fill="currentColor" fill-opacity="0.18"/>',
-    call: '<path d="M6.4 4.2h3.1l1.5 4-2 1.6a12 12 0 0 0 5.2 5.2l1.6-2 4 1.5v3.1a1.8 1.8 0 0 1-2 1.8C10.2 18.8 5.2 13.8 4.6 6.2a1.8 1.8 0 0 1 1.8-2z" fill="currentColor" fill-opacity="0.18"/>'
+    call: '<path d="M6.4 4.2h3.1l1.5 4-2 1.6a12 12 0 0 0 5.2 5.2l1.6-2 4 1.5v3.1a1.8 1.8 0 0 1-2 1.8C10.2 18.8 5.2 13.8 4.6 6.2a1.8 1.8 0 0 1 1.8-2z" fill="currentColor" fill-opacity="0.18"/>',
+    bank: '<path d="M3.2 9.4L12 4.2l8.8 5.2H3.2z" fill="currentColor" fill-opacity="0.22"/><path d="M5.5 10v7.8M9.8 10v7.8M14.2 10v7.8M18.5 10v7.8"/><path d="M2.8 18.2h18.4v2.2H2.8z" fill="currentColor" fill-opacity="0.16"/>',
+    receipt: '<path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4v-17z" fill="currentColor" fill-opacity="0.16"/><path d="M9 8.2h6M9 11.8h6M9 15.2h3.8"/>',
+    scroll: '<path d="M7.5 4.2h10.2a2.3 2.3 0 0 1 2.3 2.3v1.3h-3v9.7a2.5 2.5 0 0 1-2.5 2.5H6.5A2.5 2.5 0 0 1 4 17.5V6.7A2.5 2.5 0 0 1 6.5 4.2z" fill="currentColor" fill-opacity="0.16"/><path d="M8.5 9h5.2M8.5 12.4h5.2M8.5 15.8h3.4"/>',
+    copy: '<rect x="8.5" y="8" width="11.5" height="12.5" rx="2.4" fill="currentColor" fill-opacity="0.18"/><path d="M5.5 15.5A2 2 0 0 1 4 13.6V5.5A2 2 0 0 1 6 3.5h7.6a2 2 0 0 1 1.9 1.5"/>',
+    door: '<path d="M5.5 20.5V5.2A1.7 1.7 0 0 1 7.2 3.5h9.6a1.7 1.7 0 0 1 1.7 1.7v15.3" fill="currentColor" fill-opacity="0.16"/><path d="M3.5 20.5h17"/><circle cx="15" cy="12" r="1.1" fill="currentColor"/>',
+    grip: '<circle cx="9" cy="6.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="15" cy="6.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.35" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.35" fill="currentColor" stroke="none"/><circle cx="9" cy="17.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="15" cy="17.5" r="1.35" fill="currentColor" stroke="none"/>',
+    columnsPlus: '<rect x="3" y="4" width="10.5" height="16" rx="2.2" fill="currentColor" fill-opacity="0.16"/><path d="M8.2 4v16M3 9.5h10.5M3 14.8h10.5"/><path d="M18.2 9.2v5.6M15.4 12h5.6" stroke-width="2.1"/>',
+    rowsPlus: '<rect x="4" y="3" width="16" height="10.5" rx="2.2" fill="currentColor" fill-opacity="0.16"/><path d="M4 8.2h16M9.5 3v10.5M14.5 3v10.5"/><path d="M12 15.6v5.4M9.3 18.3h5.4" stroke-width="2.1"/>',
+    tableGrid: '<rect x="3.2" y="3.8" width="17.6" height="16.4" rx="2.8" fill="currentColor" fill-opacity="0.15"/><path d="M3.2 9.2h17.6M3.2 14.6h17.6M9.1 3.8v16.4M14.9 3.8v16.4"/>',
+    filePlus: '<path d="M5.2 3.8h8.8L18.8 8.6v11.6a1.8 1.8 0 0 1-1.8 1.8H7a1.8 1.8 0 0 1-1.8-1.8V3.8z" fill="currentColor" fill-opacity="0.16"/><path d="M14 3.8v4.8h4.8M12 12v5.2M9.4 14.6h5.2"/>',
+    excelDoc: '<rect x="4" y="3.2" width="16" height="17.6" rx="2.8" fill="currentColor" fill-opacity="0.18"/><path d="M11 3.2v17.6M11 8.8h9M11 13.8h9" stroke-opacity="0.7"/><path d="M6.4 9.5l2.8 5M9.2 9.5l-2.8 5" stroke-width="2.1"/>'
   };
 
   function ethIcon(name, extraClass) {
@@ -265,7 +276,23 @@
     '🎵': 'music',
     '🎶': 'music',
     '☁️': 'cloud',
-    '☁': 'cloud'
+    '☁': 'cloud',
+    '🏛️': 'bank',
+    '🏛': 'bank',
+    '🧾': 'receipt',
+    '📜': 'scroll',
+    '🚪': 'door',
+    '🧹': 'trash',
+    '❓': 'target',
+    '⏭️': 'skip',
+    '📆': 'calendar',
+    '🗓️': 'calendar',
+    '🗓': 'calendar',
+    '🛠️': 'settings',
+    '🛠': 'settings',
+    '📣': 'bell',
+    '💧': 'sparkles',
+    '🏢': 'bank'
   };
 
   // Build single compiled regex sorted longest-first (so ZWJ & FE0F sequences match whole)
@@ -292,7 +319,13 @@
     '#apView h1',
     '#apView h2',
     '#apView h3',
-    '.eth-modal-icon-tile'
+    '.eth-modal-icon-tile',
+    '.ee-finance-wrap',
+    '.ee-class-card',
+    '.ea-teacher-groups-wrap',
+    '.ea-journal-wrap',
+    '.ap-card',
+    'label'
   ].join(',');
 
   var SKIP_TAGS = { INPUT: 1, TEXTAREA: 1, SELECT: 1, OPTION: 1, SCRIPT: 1, STYLE: 1, SVG: 1, CANVAS: 1, CODE: 1, PRE: 1 };
@@ -359,7 +392,7 @@
       upgradeTextNodesInElement(nodes[i]);
     }
     // Also upgrade modal/header/card standalone icon squares (border-radius 8px..18px or large emoji badges)
-    var divs = target.querySelectorAll ? target.querySelectorAll('div[style*="border-radius:10px"], div[style*="border-radius:12px"], div[style*="border-radius:13px"], div[style*="border-radius:14px"], div[style*="border-radius:16px"], span[style*="font-size:20px"], span[style*="font-size:22px"], span[style*="font-size:24px"], div[style*="text-transform:uppercase"]') : [];
+    var divs = target.querySelectorAll ? target.querySelectorAll('div[style*="border-radius:10px"], div[style*="border-radius:12px"], div[style*="border-radius:13px"], div[style*="border-radius:14px"], div[style*="border-radius:16px"], span[style*="font-size:20px"], span[style*="font-size:22px"], span[style*="font-size:24px"], span[style*="font-size:26px"], div[style*="font-size:36px"], div[style*="font-size:42px"], div[style*="text-transform:uppercase"]') : [];
     for (var j = 0; j < divs.length; j++) {
       var d = divs[j];
       if (isInsideProtectedZone(d)) continue;
