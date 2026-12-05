@@ -179408,7 +179408,7 @@
     });
     var hasNonArticleLetter = singleLetterFillItems.some(function(it) {
       var c = Array.isArray(it.correct) ? (it.correct[0] || '') : String(it.correct || '');
-      return /^[b-hB-H]$/.test(c.trim());
+      return /^[b-eghB-EGH]$/.test(c.trim());
     });
     var autoMatchIds = {};
     if (singleLetterFillItems.length >= 3 && hasNonArticleLetter) {
