@@ -356,11 +356,18 @@
       "level": "CEFR Multi-Level",
       "maxCapacity": 18,
       "attendance": {
-        "records": {},
+        "records": {
+          "2026-12-02": {
+            "cls_ravshanov_doniyor_cefr_1_std_1": {
+              "status": "",
+              "score": ""
+            }
+          }
+        },
         "lessonTypes": {},
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1793213299615
+        "updatedAt": 1796448585462
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -638,7 +645,7 @@
       "learningLessons": 0,
       "baselineDate": "2026-11-06",
       "levelTestDate": "2027-02-04",
-      "durationUpdatedAt": 1795183624432,
+      "durationUpdatedAt": 1796448585461,
       "customStudentNamesTs": {}
     },
     {
@@ -34369,8 +34376,8 @@
       "login": "muhammedjoraboyev1",
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_root",
@@ -34384,12 +34391,11 @@
       "level": "C2",
       "dailyMinutes": 0,
       "updatedAt": 1792612388994,
-      "isLoggedOut": false,
+      "isLoggedOut": true,
       "hasLoggedIn": true,
-      "isOnline": true,
+      "isOnline": false,
       "login": "admin_12038f1aq8syash",
-      "loggedOutAt": 1795333637556,
-      "lastSeen": 1796448425065
+      "loggedOutAt": 1796448874431
     },
     {
       "id": "tg_98124765",
@@ -34421,8 +34427,8 @@
       "updatedAt": 1792606425762,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "sardorbek@ethith.uz",
@@ -34597,8 +34603,8 @@
       "level": "B1+",
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "std_13",
@@ -34762,8 +34768,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34786,8 +34792,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34807,8 +34813,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34828,8 +34834,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34852,8 +34858,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34876,8 +34882,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34898,8 +34904,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34920,8 +34926,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34944,8 +34950,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34965,8 +34971,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -34987,8 +34993,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -35009,8 +35015,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -35031,8 +35037,8 @@
       "updatedAt": 1793392014532,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -35055,8 +35061,8 @@
       "updatedAt": 1793392014533,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -35079,8 +35085,8 @@
       "updatedAt": 1793392014533,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -35103,8 +35109,8 @@
       "updatedAt": 1793392014533,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "admin_official_teacher",
@@ -35124,8 +35130,8 @@
       "updatedAt": 1793392014533,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "st_998901239988",
@@ -35168,13 +35174,13 @@
         "cls_urolov_azizbek_intermediate_practice",
         "cls_urolov_azizbek_upper_intermediate_standard"
       ],
-      "createdAt": 1793202631415,
+      "createdAt": 1796448877519,
       "updatedAt": 1793473052536,
       "level": "C2",
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "isOnline": false,
-      "lastSeen": 1794959879668
+      "isOnline": true,
+      "lastSeen": 1796449043290
     },
     {
       "id": "shamshodbekibrohimov@telegram.org",
@@ -155817,7 +155823,10 @@
       "livePaidStudents": 0,
       "liveCollectedRevenue": 0,
       "computedLiveSalary": 0,
-      "centerRetainedShare": 0
+      "centerRetainedShare": 0,
+      "isOnline": true,
+      "hasLoggedIn": true,
+      "isLoggedOut": false
     },
     {
       "id": "admin_official_teacher",
@@ -464149,11 +464158,11 @@
       "id": "sheet_admin_official_root_1793874221440_gr66kr",
       "name": "Yangi Jadval 1",
       "authorId": "admin_official_root",
-      "authorName": "Bosh Admin",
+      "authorName": "Azizbek Urolov",
       "authorRole": "admin",
       "createdAt": 1793874221440,
-      "updatedAt": "2026-12-05 10:25",
-      "updatedTs": 1796448302749,
+      "updatedAt": "2026-12-05 10:35",
+      "updatedTs": 1796448916385,
       "data": [
         {
           "name": "Sheet1",
@@ -507263,7 +507272,8 @@
           ],
           "config": {}
         }
-      ]
+      ],
+      "authorLogin": "azizbek77"
     },
     {
       "id": "sheet_admin_official_root_1793874232322",
@@ -507538,5 +507548,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796448425989
+  "updatedAt": 1796449044937
 }
