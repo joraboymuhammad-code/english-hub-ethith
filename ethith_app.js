@@ -1790,11 +1790,89 @@
     window.scrollTo(0, 0);
   };
 
+  // Deep-link Direct Test Opener (?openTest=a1_unit_1 | ?openTest=a1_progress_2 | etc.)
+  // Supports instant Guest Mode (no login required, never writes to platform) AND Logged-in Mode!
+  var _ethithDeepLinkHandled = false;
+  function checkDirectTestDeepLink() {
+    if (_ethithDeepLinkHandled) return false;
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch(e) { return false; }
+    var openTest = params.get('openTest');
+    if (!openTest) return false;
+
+    var m = String(openTest).trim().match(/^(a1|a2|b1_pre|b1|b2)_(unit|progress)_(\d+)$/i);
+    if (!m) return false;
+
+    var lvl = m[1].toLowerCase();
+    var kind = m[2].toLowerCase();
+    var num = parseInt(m[3], 10) || 1;
+    var code = (kind === 'progress' ? 'progress_test_' : 'unit_test_') + num;
+
+    var wb = window.ETHITH_WORKBOOK_B1 || window.WB;
+    var apView = document.getElementById('apView');
+    if (!wb || typeof wb.renderLesson !== 'function' || !apView) return false;
+
+    _ethithDeepLinkHandled = true;
+    var isLoggedIn = !!(S.user || initTelegramOrSavedUser());
+    window._ethithGuestMode = !isLoggedIn;
+
+    var landing = document.getElementById('landing');
+    var ap = document.getElementById('app');
+    if (landing) landing.style.display = 'none';
+    if (ap) {
+      ap.style.display = 'block';
+      ap.setAttribute('data-theme', S.theme || 'dark');
+    }
+    if (typeof window._ethithRefreshTopNav === 'function') {
+      try { window._ethithRefreshTopNav(); } catch(e) {}
+    }
+
+    // Show clean zero-emoji Guest Mode banner at the top if not logged in
+    var oldGuestBar = document.getElementById('ethGuestTestBanner');
+    if (oldGuestBar) oldGuestBar.remove();
+    if (!isLoggedIn) {
+      var bar = document.createElement('div');
+      bar.id = 'ethGuestTestBanner';
+      bar.style.cssText = 'position:sticky;top:0;z-index:9990;background:linear-gradient(135deg,#0f172a,#1e293b);border-bottom:1.5px solid rgba(56,189,248,0.45);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#f8fafc;font-family:inherit;box-shadow:0 8px 24px rgba(0,0,0,0.35);';
+      bar.innerHTML =
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+          '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.45);color:#fde047;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' +
+            ' Mehmon rejimi' +
+          '</span>' +
+          '<span style="font-size:12.5px;color:#cbd5e1;font-weight:600;">Testni bemalol yechishingiz mumkin. Natijalar tarixingizga yozilishi uchun tizimga kiring.</span>' +
+        '</div>' +
+        '<button type="button" id="ethGuestBarLoginBtn" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:10px;padding:7px 16px;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>' +
+          ' Kirish' +
+        '</button>';
+      if (ap && ap.parentNode) ap.insertBefore(bar, ap.firstChild);
+      else document.body.insertBefore(bar, document.body.firstChild);
+      var lBtn = document.getElementById('ethGuestBarLoginBtn');
+      if (lBtn) {
+        lBtn.onclick = function() {
+          window._ethithGuestMode = false;
+          showAuthModal();
+        };
+      }
+    }
+
+    wb.renderLesson(apView, num, code, lvl);
+    return true;
+  }
+
   var _ethithAutoEnteredDone = false;
   function autoEnterIfLoggedIn() {
+    if (checkDirectTestDeepLink()) {
+      _ethithAutoEnteredDone = true;
+      return true;
+    }
     if (_ethithAutoEnteredDone) return true;
     if (initTelegramOrSavedUser()) {
       _ethithAutoEnteredDone = true;
+      window._ethithGuestMode = false;
+      var gBar = document.getElementById('ethGuestTestBanner');
+      if (gBar) gBar.remove();
       var landing = document.getElementById('landing');
       var ap = document.getElementById('app');
       if (landing) landing.style.display = 'none';

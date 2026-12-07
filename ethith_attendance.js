@@ -6438,8 +6438,13 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     '</nav>';
 
     // TAB 1: DAILY OVERVIEW
-    h += '<div id="qe-tab-overview" style="display:' + (EA.qeTab === 'overview' ? 'flex' : 'none') + ';flex-direction:column;gap:22px;">' +
-      '<div class="qe-kpi-grid">' +
+    h += '<div id="qe-tab-overview" style="display:' + (EA.qeTab === 'overview' ? 'flex' : 'none') + ';flex-direction:column;gap:22px;">';
+    // Last 5 Completed Tests & Interactive Lessons History (with exact Date & Time)
+    if (typeof window.ethithRenderLast5TestsCardHtml === 'function') {
+      var rawStudentForHist = students[activeIdx] || { id: st.stId, name: st.name };
+      h += window.ethithRenderLast5TestsCardHtml(rawStudentForHist, true);
+    }
+    h += '<div class="qe-kpi-grid">' +
         '<div class="qe-glass-panel qe-glass-interactive" style="border-radius:24px;padding:20px;">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;">' +
             '<span style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:#94a3b8;">Kunlik Dars O\'zlashtirish</span>' +

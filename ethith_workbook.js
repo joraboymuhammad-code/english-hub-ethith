@@ -517,18 +517,10 @@
       },
       {
         "code": "7.4",
-        "title": "7.4 Speaking and writing",
-        "desc": "Simple requests & social media post",
+        "title": "7.4 Speaking, writing & reading",
+        "desc": "Simple requests, social media post & Last Chance reading",
         "pages": [
-          1058
-        ],
-        "active": true
-      },
-      {
-        "code": "7.5",
-        "title": "7.5 Reading for pleasure",
-        "desc": "Last Chance short story",
-        "pages": [
+          1058,
           1059
         ],
         "active": true
@@ -177423,8 +177415,90 @@
     return s;
   }
 
+  // Zero-Emoji Inline SVG Helper for Beginner A1 Interactive Book & Catalog
+  WB._a1Svg = function(name, size) {
+    var s = size || 15;
+    var p = {
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+      chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      unlock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+      link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+      arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+      play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+      bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'
+    };
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:middle;">' + (p[name] || p.book) + '</svg>';
+  };
+
+  WB._getBaseAppUrl = function() {
+    try {
+      if (window.location && window.location.origin && window.location.origin.indexOf('http') === 0) {
+        var dir = window.location.pathname.replace(/\/[^\/]*$/, '/');
+        return window.location.origin + dir;
+      }
+    } catch(e) {}
+    return 'https://joraboymuhammad-code.github.io/english-hub-ethith/';
+  };
+
+  WB.copyShareableUrl = function(url, label) {
+    var msg = label || 'Silka nusxalandi! O‘quvchilarga yuborishingiz mumkin.';
+    var notify = function() {
+      if (window.EthithApp && window.EthithApp.showToast) window.EthithApp.showToast(msg, 'success');
+      else if (window.toast) window.toast(msg);
+      else alert(msg + '\n' + url);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(notify).catch(function() { prompt('Silkani nusxalang:', url); });
+    } else {
+      prompt('Silkani nusxalang:', url);
+    }
+  };
+
+  WB.copyBeginnerLessonLink = function(unitNum, lessonCode) {
+    var base = WB._getBaseAppUrl();
+    var codeStr = String(lessonCode || (unitNum + '.1')).trim();
+    var url = '';
+    if (codeStr.indexOf('unit_test_') === 0 || codeStr.indexOf('progress_test_') === 0) {
+      var isProg = codeStr.indexOf('progress_test_') === 0;
+      var num = parseInt(codeStr.replace(/[^0-9]/g, ''), 10) || unitNum || 1;
+      url = base + 'index.html?openTest=a1_' + (isProg ? 'progress_' : 'unit_') + num;
+      WB.copyShareableUrl(url, 'Test silkasi nusxalandi!');
+    } else {
+      var mapped = (codeStr === '7.5') ? '7.4' : codeStr;
+      url = base + 'books/beginner/unit-' + (parseInt(unitNum, 10) || 1) + '.html?lesson=' + encodeURIComponent(mapped);
+      WB.copyShareableUrl(url, 'Mavzu silkasi nusxalandi!');
+    }
+  };
+
+  WB._lessonCodeRank = function(code, fallbackUnit) {
+    var s = String(code || '').trim();
+    var m = s.match(/(\d+)\.(\d+)/);
+    if (m) return parseInt(m[1], 10) * 100 + parseInt(m[2], 10);
+    if (s.indexOf('unit_test_') !== -1) {
+      var un = parseInt(s.replace(/[^0-9]/g, ''), 10) || parseInt(fallbackUnit, 10) || 1;
+      return un * 100 + 90;
+    }
+    if (s.indexOf('progress_test_') !== -1) {
+      var pn = parseInt(s.replace(/[^0-9]/g, ''), 10) || 1;
+      var pu = pn === 1 ? 3 : pn === 2 ? 6 : pn === 3 ? 9 : 10;
+      return pu * 100 + 95;
+    }
+    var uOnly = parseInt(fallbackUnit, 10);
+    return isNaN(uOnly) ? 0 : uOnly * 100 + 1;
+  };
+
   // Homework Lock and One-Time Submission Checker for Student
   WB.getStudentHomeworkLockState = function(unitNum, lessonCode, bookLevel) {
+    if (window._ethithGuestMode) {
+      return { isStudent: false, hasActiveHw: false, isLocked: false, isCompleted: false, isAssigned: false };
+    }
     var S = window.S || {};
     var curUser = S.user || {};
     var isStudent = curUser && curUser.role === 'student';
@@ -177485,6 +177559,19 @@
 
     // If NO homework has been assigned by teacher for this book, EVERYTHING is strictly locked for students!
     if (activeHws.length === 0) {
+      // Allow optional A1 localStorage unlock threshold if set
+      if (curBookLvl === 'a1') {
+        try {
+          var lsMax = localStorage.getItem('ethith_a1_homework_max_lesson');
+          if (lsMax) {
+            var lsRank = WB._lessonCodeRank(lsMax);
+            var curRankOnly = WB._lessonCodeRank(lessonCode, unitNum);
+            if (lsRank > 0 && curRankOnly > 0 && curRankOnly <= lsRank) {
+              return { isStudent: true, hasActiveHw: true, isLocked: false, isCompleted: false, isAssigned: (String(lessonCode) === lsMax), isPreviousOpen: (String(lessonCode) !== lsMax), assignedTitle: lsMax, assignedUnit: parseInt(lsMax, 10) || 1, maxAssignedCode: lsMax };
+            }
+          }
+        } catch(e) {}
+      }
       return {
         isStudent: true,
         hasActiveHw: false,
@@ -177505,6 +177592,67 @@
       var lvlMatches = (!curBookLvl || !aLvl || aLvl === curBookLvl);
       return lvlMatches && (aUnit === thisUnit || isNaN(thisUnit)) && (aCode === thisLessonCode);
     });
+
+    // Beginner A1 Progressive Unlock Rule:
+    // Everything BEFORE & UP TO the highest assigned homework is OPEN; everything AFTER is LOCKED!
+    if (curBookLvl === 'a1') {
+      var maxHwObj = activeHws[0];
+      var maxRank = 0;
+      activeHws.forEach(function(x) {
+        var r = WB._lessonCodeRank(x.hw.lessonCode, x.hw.unit);
+        if (r > maxRank) { maxRank = r; maxHwObj = x; }
+      });
+      var thisRank = WB._lessonCodeRank(thisLessonCode, thisUnit);
+
+      if (thisRank > 0 && maxRank > 0) {
+        if (thisRank > maxRank) {
+          return {
+            isStudent: true,
+            hasActiveHw: true,
+            isLocked: true,
+            isCompleted: false,
+            isAssigned: false,
+            assignedTitle: maxHwObj.hw.lessonTitle || maxHwObj.hw.lessonCode,
+            assignedUnit: maxHwObj.hw.unit || parseInt(maxHwObj.hw.lessonCode, 10) || 1,
+            maxAssignedCode: maxHwObj.hw.lessonCode,
+            allAssigned: activeHws,
+            message: "Ushbu mavzu qulflangan! Ustozingiz belgilagan uy vazifasidan (" + maxHwObj.hw.lessonCode + ") keyingi mavzular hali ochilmagan. Oldingi barcha mavzular ochiq."
+          };
+        }
+
+        // Check completion status for this lesson (never locks past lessons in A1, just marks completed badge!)
+        var a1Done = false;
+        var a1Aliases = [
+          curUser.id, curUser.login,
+          curUser.id ? 'std_' + curUser.id.replace(/^std_/, '') : null,
+          curUser.id ? curUser.id.replace(/^std_/, '') : null,
+          curUser.login ? 'std_' + curUser.login.replace(/^std_/, '') : null,
+          curUser.login ? curUser.login.replace(/^std_/, '') : null,
+          curUser.email, curUser.phone
+        ].filter(Boolean);
+        for (var a1i = 0; a1i < a1Aliases.length; a1i++) {
+          if (localStorage.getItem('ethith_hw_completed_' + a1Aliases[a1i] + '_' + thisLessonCode)) {
+            a1Done = true;
+            break;
+          }
+        }
+        if (!a1Done && curUser.workbookProgress && curUser.workbookProgress['beginner_u' + thisUnit + '_' + thisLessonCode]) {
+          a1Done = true;
+        }
+        return {
+          isStudent: true,
+          hasActiveHw: true,
+          isLocked: false,
+          isCompleted: a1Done,
+          isAssigned: !!matchObj,
+          isPreviousOpen: !matchObj,
+          assignedTitle: (matchObj ? matchObj.hw.lessonTitle : maxHwObj.hw.lessonTitle) || maxHwObj.hw.lessonCode,
+          assignedUnit: (matchObj ? matchObj.hw.unit : maxHwObj.hw.unit) || parseInt(maxHwObj.hw.lessonCode, 10) || 1,
+          maxAssignedCode: maxHwObj.hw.lessonCode,
+          allAssigned: activeHws
+        };
+      }
+    }
 
     if (!matchObj) {
       var assignedTitles = activeHws.map(function(x) { return 'Unit ' + (x.hw.unit || '') + ' (' + (x.hw.lessonCode || '') + ')'; }).join(', ');
@@ -177595,6 +177743,23 @@
   WB.renderCatalogHomeworkBannerHtml = function(bookLevel) {
     var lock = WB.getStudentHomeworkLockState(1, '1.1', bookLevel);
     if (!lock.hasActiveHw) return '';
+    if (bookLevel === 'a1') {
+      return '<div style="background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(5,150,105,0.22));border:1.5px solid #10b981;padding:16px 22px;border-radius:18px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 10px 25px rgba(16,185,129,0.18);">' +
+        '<div style="display:flex;align-items:center;gap:12px;">' +
+          '<div style="width:40px;height:40px;border-radius:12px;background:rgba(16,185,129,0.22);border:1px solid rgba(52,211,153,0.45);color:#34d399;display:inline-flex;align-items:center;justify-content:center;">' + WB._a1Svg('bookmark', 20) + '</div>' +
+          '<div>' +
+            '<div style="font-weight:900;font-size:13.5px;color:#34d399;text-transform:uppercase;letter-spacing:0.04em;">Ustozingiz belgilagan uy vazifasi</div>' +
+            '<div style="font-size:14px;color:#ecfdf5;font-weight:800;margin-top:2px;">Unit ' + lock.assignedUnit + ' — ' + lock.assignedTitle + '</div>' +
+            '<div style="font-size:12px;color:#cbd5e1;margin-top:2px;">Ushbu mavzudan oldingi barcha mavzular ochiq, undan keyingi mavzular qulflangan.</div>' +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          (lock.isCompleted ?
+            '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.22);border:1.5px solid #10b981;color:#34d399;font-weight:900;font-size:12.5px;padding:6px 14px;border-radius:12px;">' + WB._a1Svg('checkCircle', 14) + ' Topshirilgan</span>' :
+            '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.2);border:1.5px solid #f59e0b;color:#fde047;font-weight:900;font-size:12.5px;padding:6px 14px;border-radius:12px;">' + WB._a1Svg('clock', 14) + ' Topshirish kutilmoqda</span>') +
+        '</div>' +
+      '</div>';
+    }
     return '<div style="background:linear-gradient(135deg,rgba(234,179,8,0.18),rgba(202,138,4,0.28));border:1.5px solid #eab308;padding:16px 22px;border-radius:18px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 10px 25px rgba(234,179,8,0.25);">' +
       '<div style="display:flex;align-items:center;gap:12px;">' +
         '<div style="font-size:28px;">📌</div>' +
@@ -177629,6 +177794,76 @@
       primaryColor = '#059669';
       gradient = 'linear-gradient(135deg, #059669, #10b981)';
       shadowColor = 'rgba(16,185,129,0.35)';
+
+      // Dedicated Zero-Emoji Beginner A1 Interactive Row with Direct Shareable Link Button
+      var copyBtnHtml = '<button type="button" title="Mavzu silkasini nusxalash" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.copyBeginnerLessonLink(' + unitNum + ', \'' + les.code + '\');" ' +
+        'style="flex:none;background:rgba(255,255,255,0.07);color:#cbd5e1;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' +
+        WB._a1Svg('link', 13) + ' Silka</button>';
+
+      if (lock.isStudent) {
+        if (lock.isLocked) {
+          return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
+            'onclick="if(window.EthithApp&&window.EthithApp.showToast){window.EthithApp.showToast(\'Ushbu mavzu qulflangan! Ustozingiz belgilagan uy vazifasidan keyingi mavzular hali ochilmagan.\',\'warning\');}else{alert(\'Ushbu mavzu qulflangan!\');}" ' +
+            'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.12);opacity:0.5;cursor:not-allowed;">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
+              '<div style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:2px;">' + WB._a1Svg('lock', 12) + ' Keyingi mavzu (Qulflangan)</div>' +
+            '</div>' +
+            '<span style="flex:none;background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;">' + WB._a1Svg('lock', 13) + ' Qulflangan</span>' +
+          '</div>';
+        }
+        if (lock.isAssigned && lock.isCompleted) {
+          return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
+            'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+            'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(16,185,129,0.12);border:1.5px solid #10b981;cursor:pointer;">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="font-size:13.5px;font-weight:800;color:#34d399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
+              '<div style="font-size:11.5px;color:#a7f3d0;font-weight:700;display:flex;align-items:center;gap:5px;margin-top:2px;">' + WB._a1Svg('checkCircle', 12) + ' Topshirilgan · Takrorlash uchun ochiq</div>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:6px;flex:none;">' +
+              '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' + WB._a1Svg('check', 13) + ' Ochish</button>' +
+            '</div>' +
+          '</div>';
+        }
+        if (lock.isAssigned) {
+          return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
+            'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+            'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:12px;background:rgba(245,158,11,0.16);border:2px solid #f59e0b;cursor:pointer;box-shadow:0 0 20px rgba(245,158,11,0.28);">' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="font-size:13.5px;font-weight:900;color:#fde047;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + ' <span style="font-size:10.5px;background:#f59e0b;color:#000;padding:2px 6px;border-radius:6px;">VAZIFA</span></div>' +
+              '<div style="font-size:11.5px;color:#fef08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + les.desc + '</div>' +
+            '</div>' +
+            '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+              'style="flex:none;background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;border-radius:10px;padding:8px 16px;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">Boshlash ' + WB._a1Svg('arrowRight', 13) + '</button>' +
+          '</div>';
+        }
+        // Previous open lesson (before assigned homework)
+        return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
+          'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+          'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(16,185,129,0.06);border:1.5px solid rgba(16,185,129,0.28);cursor:pointer;">' +
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="font-size:13.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
+            '<div style="font-size:11px;color:#34d399;display:flex;align-items:center;gap:5px;margin-top:2px;">' + WB._a1Svg(lock.isCompleted ? 'checkCircle' : 'unlock', 12) + (lock.isCompleted ? ' Ishlangan · Ochiq' : ' Ochiq · Bemalol ishlash mumkin') + '</div>' +
+          '</div>' +
+          '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+            'style="flex:none;background:' + gradient + ';color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">Boshlash ' + WB._a1Svg('arrowRight', 13) + '</button>' +
+        '</div>';
+      }
+
+      // Teacher / Admin row for Beginner A1 (with Copy Link + Start buttons)
+      return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
+        'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+        'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);cursor:pointer;transition:all 0.2s;">' +
+        '<div style="min-width:0;flex:1;">' +
+          '<div style="font-size:13.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
+          '<div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.desc + '</div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:6px;flex:none;">' +
+          copyBtnHtml +
+          '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+            'style="flex:none;background:' + gradient + ';color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 14px ' + shadowColor + ';">Ochish ' + WB._a1Svg('arrowRight', 13) + '</button>' +
+        '</div>' +
+      '</div>';
     } else if (bookLevel === 'a2') {
       openFnName = 'openLessonA2';
       primaryColor = '#0284c7';
@@ -178033,7 +178268,7 @@
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">' +
         '<div>' +
           '<div style="display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;padding:4px 12px;border-radius:16px;font-size:11.5px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">' +
-            (isProgress ? '📈 PROGRESS TESTLAR MARKAZI' : '📝 UNIT TESTLAR MARKAZI') + ' (' + levelLabel + ')' +
+            (isA1 ? (WB._a1Svg(isProgress ? 'chart' : 'fileText', 13) + ' ' + (isProgress ? 'PROGRESS TESTLAR MARKAZI' : 'UNIT TESTLAR MARKAZI')) : (isProgress ? '📈 PROGRESS TESTLAR MARKAZI' : '📝 UNIT TESTLAR MARKAZI')) + ' (' + levelLabel + ')' +
           '</div>' +
           '<h3 style="margin:0 0 6px;font-size:22px;font-weight:900;color:#fff;">' +
             (isProgress ? ('Oxford Navigate ' + levelLabel + ' Progress Imtihonlari') : ('Oxford Navigate ' + levelLabel + ' Oraliq Unit Testlari')) +
@@ -178082,7 +178317,7 @@
               ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● ' + matching.length + ' ta test mavjud</span>') :
               hasPdfPages ?
                 ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● PDF tayyor (' + pgs.length + ' bet)</span>') :
-                ('<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.05);color:#64748b;">🔒 Hozircha bo‘sh</span>')
+                (isA1 ? ('<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.05);color:#64748b;display:inline-flex;align-items:center;gap:4px;">' + WB._a1Svg('lock', 12) + ' Hozircha bo‘sh</span>') : '<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.05);color:#64748b;">🔒 Hozircha bo‘sh</span>')
             ) +
           '</div>' +
           '<h4 style="margin:0 0 8px;font-size:18px;font-weight:900;color:#fff;">' + slotTitle + '</h4>' +
@@ -178096,13 +178331,19 @@
         '</div>' +
 
         (function() {
+          var testKeyParam = bookLevel + '_' + (isProgress ? 'progress_' : 'unit_') + slotNum;
           var bHtml = '<div style="display:flex;flex-direction:column;gap:8px;">' +
-            '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="width:100%;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 15px rgba(2,132,199,0.4);">' +
-              '🚀 Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')' +
-            '</button>';
+            '<div style="display:flex;gap:8px;">' +
+              '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 15px rgba(2,132,199,0.4);">' +
+                (isA1 ? (WB._a1Svg('play', 14) + ' Testni Ishlash (' + (pgs.length ? pgs.length + ' bet' : 'PDF') + ')') : ('🚀 Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')')) +
+              '</button>' +
+              '<button type="button" class="eth-cur-copy-link-btn" data-testkey="' + testKeyParam + '" title="To‘g‘ridan-to‘g‘ri test silkasini nusxalash" style="flex:none;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' +
+                WB._a1Svg('link', 14) + ' Silka' +
+              '</button>' +
+            '</div>';
           if (isStaff) {
             bHtml += '<button type="button" class="eth-cur-assign-hw-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" data-title="' + esc(slotTitle) + ' (PDF)" style="width:100%;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(139,92,246,0.35);">' +
-              '🎯 Uyga vazifa qilib berish' +
+              (isA1 ? (WB._a1Svg('target', 14) + ' Uyga vazifa qilib berish') : '🎯 Uyga vazifa qilib berish') +
             '</button>';
           }
           bHtml += '</div>';
@@ -178298,6 +178539,17 @@
         var num = parseInt(btn.getAttribute('data-num'), 10) || 1;
         var apView = document.getElementById('apView') || container;
         WB.renderLesson(apView, num, code, lvl);
+      };
+    });
+
+    // COPY DIRECT TEST LINK BUTTON (Share exact test link to Telegram/students)
+    container.querySelectorAll('.eth-cur-copy-link-btn').forEach(function(btn) {
+      btn.onclick = function(e) {
+        e.stopPropagation();
+        var tKey = btn.getAttribute('data-testkey') || '';
+        if (!tKey) return;
+        var link = WB._getBaseAppUrl() + 'index.html?openTest=' + encodeURIComponent(tKey);
+        WB.copyShareableUrl(link, 'Test silkasi nusxalandi! O‘quvchilarga yuborishingiz mumkin.');
       };
     });
 
@@ -178699,7 +178951,11 @@
 
   WB.renderUnitsCatalogB2 = renderUnitsCatalogB2;
 
-  // Beginner (A1) Units Catalog View
+  WB.closeInteractiveBook = function() {
+    WB.goBackToCatalog('a1');
+  };
+
+  // Beginner (A1) Units Catalog View (Zero-Emoji SVG Edition)
   WB._activeTab_a1 = WB._activeTab_a1 || 'mavzular';
 
   function renderUnitsCatalogA1(container) {
@@ -178711,11 +178967,11 @@
       '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px;background:linear-gradient(135deg,rgba(16,185,129,0.14), rgba(6,78,59,0.25));border:1px solid rgba(16,185,129,0.35);padding:22px 26px;border-radius:20px;backdrop-filter:blur(10px);box-shadow:0 12px 35px rgba(0,0,0,0.4);">' +
         '<div>' +
           '<div style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#059669, #10b981);color:#fff;font-size:11px;font-weight:900;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">' +
-            '📗 Oxford Navigate A1' +
+            WB._a1Svg('book', 13) + ' Oxford Navigate A1 · Interaktiv Kitob' +
           '</div>' +
-          '<h1 style="font-size:26px;font-weight:900;margin:0 0 6px;color:#ffffff">Beginner (A1) Darslik Dasturi</h1>' +
+          '<h1 style="font-size:26px;font-weight:900;margin:0 0 6px;color:#ffffff">Beginner (A1) Interaktiv Darslik</h1>' +
           '<p style="font-size:14px;color:#cbd5e1;margin:0;max-width:680px;line-height:1.5;">' +
-            'Rasmiy mavzular, interaktiv workbook mashqlari, unit testlar va progress testlar tizimi.' +
+            'Har bir unit alohida interaktiv HTML darslik: 4 rangli marker, drag-and-drop, chizib ulash, to‘g‘ridan-to‘g‘ri silka, unit va progress testlar.' +
           '</p>' +
         '</div>' +
         '<div style="display:flex;gap:10px;align-items:center;">' +
@@ -178724,8 +178980,8 @@
             '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Jami Unitlar</div>' +
           '</div>' +
           '<div style="background:rgba(15,23,42,0.7);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:10px 18px;text-align:center;">' +
-            '<div style="font-size:20px;font-weight:900;color:#10b981;">105</div>' +
-            '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Kitob Sahifalari</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#10b981;">140</div>' +
+            '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Interaktiv Mashq</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -178735,17 +178991,17 @@
 
     // 3 Section Tabs: Mavzular | Unit Testlar | Progress Testlar
     h += '<div class="eth-wb-tabs-bar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:24px;background:rgba(15,23,42,0.65);padding:6px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);">' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="mavzular" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="mavzular" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'mavzular' ? 'background:linear-gradient(135deg,#059669, #10b981);color:#fff;box-shadow:0 4px 15px rgba(16,185,129,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📚 Mavzular (' + units.length + ' Unit)' +
+        WB._a1Svg('layers', 15) + ' Mavzular (' + units.length + ' Unit)' +
       '</button>' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="unit_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="unit_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'unit_tests' ? 'background:linear-gradient(135deg,#059669, #10b981);color:#fff;box-shadow:0 4px 15px rgba(16,185,129,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📝 Unit Testlar' +
+        WB._a1Svg('fileText', 15) + ' Unit Testlar' +
       '</button>' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="progress_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="progress_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'progress_tests' ? 'background:linear-gradient(135deg,#059669, #10b981);color:#fff;box-shadow:0 4px 15px rgba(16,185,129,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📈 Progress Testlar' +
+        WB._a1Svg('chart', 15) + ' Progress Testlar' +
       '</button>' +
     '</div>';
 
@@ -178760,15 +179016,15 @@
               '<span style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:#10b981;background:rgba(16,185,129,0.14);padding:3px 10px;border-radius:8px;">' +
                 'UNIT ' + u.unit +
               '</span>' +
-              '<span style="font-size:11px;font-weight:800;color:#94a3b8;display:inline-flex;align-items:center;gap:4px;">' +
-                '📖 ' + (u.lessons ? u.lessons.length : 0) + ' mavzu' +
+              '<span style="font-size:11px;font-weight:800;color:#94a3b8;display:inline-flex;align-items:center;gap:5px;">' +
+                WB._a1Svg('book', 13) + ' ' + (u.lessons ? u.lessons.length : 0) + ' bo‘lim' +
               '</span>' +
             '</div>' +
             '<h3 style="margin:0 0 6px;font-size:17px;font-weight:900;color:var(--text);line-height:1.35;">' + u.title + '</h3>' +
             '<p style="margin:0 0 14px;font-size:12px;color:var(--muted);line-height:1.45;">' + (u.subtitle || '') + '</p>' +
           '</div>' +
           '<div>' +
-            '<div style="font-size:11.5px;font-weight:800;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Darslik Mashqlari:</div>' +
+            '<div style="font-size:11.5px;font-weight:800;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Interaktiv Mavzular:</div>' +
             '<div style="display:flex;flex-direction:column;gap:6px;">';
 
         if (u.lessons && u.lessons.length > 0) {
@@ -179173,6 +179429,24 @@
       pages: pages,
       bookLevel: bookLevel
     };
+
+    // Launch Full Interactive HTML Book for Beginner (A1) Lessons (Units 1-10)
+    var isInteractiveA1Lesson = isA1 && !lessonData.isTest && !lessonData.isCurriculumTest &&
+      String(lessonCode).indexOf('unit_test_') === -1 &&
+      String(lessonCode).indexOf('progress_test_') === -1 &&
+      String(lessonCode).indexOf('cur_test_') === -1;
+
+    if (isInteractiveA1Lesson && unitNum >= 1 && unitNum <= 10) {
+      var mappedLesson = (String(lessonCode) === '7.5') ? '7.4' : String(lessonCode || (unitNum + '.1'));
+      var bookUrl = 'books/beginner/unit-' + unitNum + '.html?lesson=' + encodeURIComponent(mappedLesson) + '&embedded=1';
+      container.innerHTML =
+        '<div class="eth-interactive-book-shell" style="width:100%;max-width:1280px;margin:0 auto;padding:6px 8px 24px;">' +
+          '<iframe id="ethBeginnerBookFrame" src="' + bookUrl + '" ' +
+            'style="width:100%;height:calc(100vh - 82px);min-height:680px;border:none;border-radius:18px;display:block;background:#f1f5fb;box-shadow:0 16px 40px rgba(0,0,0,0.35);" ' +
+            'allow="clipboard-write"></iframe>' +
+        '</div>';
+      return;
+    }
 
     var h = '<div class="eth-wb-viewer' + (isEditor ? ' eth-wb-editor-active' : '') + '" style="max-width:1050px;margin:0 auto;padding:12px 16px 80px;">' +
       // Header & Navigation Strip
@@ -181443,8 +181717,9 @@
           }
 
           var autoDailyGrade = pct >= 86 ? 5 : (pct >= 71 ? 4 : (pct >= 55 ? 3 : 2));
+          var isGuestSession = !!(window._ethithGuestMode || !(window.S && window.S.user));
           var attEngine = window.EthithAttendance || window.EA;
-          if (attEngine && typeof attEngine.recordStudentHomeworkCompletion === 'function') {
+          if (!isGuestSession && attEngine && typeof attEngine.recordStudentHomeworkCompletion === 'function') {
             try {
               attEngine.recordStudentHomeworkCompletion({
                 unit: unitNum,
@@ -181463,27 +181738,72 @@
 
           var S = window.S || {};
           var curUser = S.user || {};
-          var isStudent = curUser && curUser.role === 'student';
-          try {
-            var saveAliases = [
-              curUser.id,
-              curUser.login,
-              curUser.id ? 'std_' + curUser.id.replace(/^std_/, '') : null,
-              curUser.id ? curUser.id.replace(/^std_/, '') : null,
-              curUser.login ? 'std_' + curUser.login.replace(/^std_/, '') : null,
-              curUser.login ? curUser.login.replace(/^std_/, '') : null,
-              curUser.email,
-              curUser.phone
-            ].filter(Boolean);
-
-            saveAliases.forEach(function(al) {
-              var compKey = 'ethith_hw_completed_' + al + '_' + lessonCode;
-              localStorage.setItem(compKey, JSON.stringify({ done: true, grade: autoDailyGrade, pct: pct, timestamp: Date.now() }));
-              if (window._ethithActiveHwContext && window._ethithActiveHwContext.dateKey) {
-                var compKeyDate = 'ethith_hw_completed_' + al + '_' + window._ethithActiveHwContext.dateKey + '_' + lessonCode;
-                localStorage.setItem(compKeyDate, JSON.stringify({ done: true, grade: autoDailyGrade, pct: pct, timestamp: Date.now() }));
+          var isStudent = !isGuestSession && curUser && curUser.role === 'student';
+          if (!isGuestSession && curUser && (curUser.id || curUser.login || curUser.email)) {
+            try {
+              var nowDt = new Date();
+              var p2 = function(n) { return String(n).padStart(2, '0'); };
+              var histEntry = {
+                id: 'wb_' + Date.now(),
+                level: bookLevel || 'a1',
+                unit: unitNum,
+                lessonCode: lessonCode,
+                title: (lessonData && lessonData.title ? lessonData.title : ('Unit ' + unitNum + ' · ' + lessonCode)),
+                correct: correctCount,
+                total: totalQuestions,
+                pct: pct,
+                date: p2(nowDt.getDate()) + '.' + p2(nowDt.getMonth() + 1) + '.' + nowDt.getFullYear(),
+                time: p2(nowDt.getHours()) + ':' + p2(nowDt.getMinutes()),
+                timestamp: Date.now()
+              };
+              var uidKey = String(curUser.id || curUser.login || curUser.email || '').trim();
+              if (uidKey) {
+                var lsHistKey = 'ethith_student_test_history_v1_' + uidKey;
+                var hArr = [];
+                try { hArr = JSON.parse(localStorage.getItem(lsHistKey) || '[]'); } catch(eH) {}
+                if (!Array.isArray(hArr)) hArr = [];
+                hArr.unshift(histEntry);
+                localStorage.setItem(lsHistKey, JSON.stringify(hArr.slice(0, 20)));
               }
-            });
+              if (!Array.isArray(curUser.recentTestHistory)) curUser.recentTestHistory = [];
+              curUser.recentTestHistory.unshift(histEntry);
+              curUser.recentTestHistory = curUser.recentTestHistory.slice(0, 20);
+              if (Array.isArray(S.accounts)) {
+                var matchedAcc = S.accounts.find(function(a) {
+                  return a && ((a.id && a.id === curUser.id) || (a.login && a.login === curUser.login) || (a.email && a.email === curUser.email));
+                });
+                if (matchedAcc) {
+                  if (!Array.isArray(matchedAcc.recentTestHistory)) matchedAcc.recentTestHistory = [];
+                  matchedAcc.recentTestHistory.unshift(histEntry);
+                  matchedAcc.recentTestHistory = matchedAcc.recentTestHistory.slice(0, 20);
+                }
+              }
+              if (window.EthithApp && typeof window.EthithApp.saveState === 'function') window.EthithApp.saveState();
+              if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') window.EthithSync.pushRemoteStore();
+            } catch(histErr) {}
+          }
+          try {
+            if (!isGuestSession) {
+              var saveAliases = [
+                curUser.id,
+                curUser.login,
+                curUser.id ? 'std_' + curUser.id.replace(/^std_/, '') : null,
+                curUser.id ? curUser.id.replace(/^std_/, '') : null,
+                curUser.login ? 'std_' + curUser.login.replace(/^std_/, '') : null,
+                curUser.login ? curUser.login.replace(/^std_/, '') : null,
+                curUser.email,
+                curUser.phone
+              ].filter(Boolean);
+
+              saveAliases.forEach(function(al) {
+                var compKey = 'ethith_hw_completed_' + al + '_' + lessonCode;
+                localStorage.setItem(compKey, JSON.stringify({ done: true, grade: autoDailyGrade, pct: pct, timestamp: Date.now() }));
+                if (window._ethithActiveHwContext && window._ethithActiveHwContext.dateKey) {
+                  var compKeyDate = 'ethith_hw_completed_' + al + '_' + window._ethithActiveHwContext.dateKey + '_' + lessonCode;
+                  localStorage.setItem(compKeyDate, JSON.stringify({ done: true, grade: autoDailyGrade, pct: pct, timestamp: Date.now() }));
+                }
+              });
+            }
           } catch(e) {}
 
           WB.showResultModal(correctCount, totalQuestions, pct, coinsToAdd, autoDailyGrade, isStudent);
@@ -181684,6 +182004,7 @@
   WB.renderLesson1_1 = function(container) {
     renderLesson(container, 1, '1.1', 'b1');
   };
+  window.WB = WB;
 
 })(window);
 

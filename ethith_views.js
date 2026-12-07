@@ -14499,6 +14499,11 @@
       '</div>';
     }
 
+    // Student Analytics: Last 5 Completed Tests & Interactive Lessons (Exact Date & Time)
+    if (!isStaff && typeof window.ethithRenderLast5TestsCardHtml === 'function') {
+      html += window.ethithRenderLast5TestsCardHtml(user, false);
+    }
+
     // VIP STATUS SHOWCASE SECTION (Active Glowing Names, Titles, and Victory Sounds with Countdown)
     if (!isStaff) {
       var activeCosmetics = user.activeCosmetics || {};
@@ -15170,6 +15175,128 @@
     formatMarkdown: formatAIMarkdown,
     startExamRunner: startExamRunner,
     runPlacementTest: runPlacementTest
+  };
+
+  // Global Zero-Emoji Student Last-5 Completed Tests Analytics Card Helper
+  window.ethithRenderLast5TestsCardHtml = function(targetStudent, darkGlassMode) {
+    var S2 = window.S || {};
+    var accList = Array.isArray(S2.accounts) ? S2.accounts : [];
+    var rawTarget = targetStudent || S2.user || {};
+    var matchedAcc = accList.find(function(a) {
+      if (!a) return false;
+      return (rawTarget.id && a.id && a.id === rawTarget.id) ||
+             (rawTarget.login && a.login && String(a.login).toLowerCase() === String(rawTarget.login).toLowerCase()) ||
+             (rawTarget.email && a.email && String(a.email).toLowerCase() === String(rawTarget.email).toLowerCase());
+    });
+
+    var merged = [];
+    var pushArr = function(arr) {
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function(item) {
+        if (!item || !item.title) return;
+        merged.push(item);
+      });
+    };
+    pushArr(rawTarget.recentTestHistory);
+    if (matchedAcc) pushArr(matchedAcc.recentTestHistory);
+    if (S2.user && ((rawTarget.id && S2.user.id === rawTarget.id) || (rawTarget.login && S2.user.login === rawTarget.login))) {
+      pushArr(S2.user.recentTestHistory);
+    }
+
+    var aliases = [
+      rawTarget.id, rawTarget.login, rawTarget.email,
+      matchedAcc && matchedAcc.id, matchedAcc && matchedAcc.login, matchedAcc && matchedAcc.email
+    ].filter(Boolean);
+    var seenAliases = {};
+    aliases.forEach(function(al) {
+      var keyStr = String(al).trim();
+      if (!keyStr || seenAliases[keyStr]) return;
+      seenAliases[keyStr] = true;
+      try {
+        var lsArr = JSON.parse(localStorage.getItem('ethith_student_test_history_v1_' + keyStr) || '[]');
+        pushArr(lsArr);
+      } catch(e) {}
+    });
+
+    var dedupMap = {};
+    var uniqueList = [];
+    merged.forEach(function(item) {
+      var dk = item.id || ((item.title || '') + '_' + (item.timestamp || (item.date || '') + (item.time || '')));
+      if (!dedupMap[dk]) {
+        dedupMap[dk] = true;
+        uniqueList.push(item);
+      }
+    });
+    uniqueList.sort(function(a, b) { return (b.timestamp || 0) - (a.timestamp || 0); });
+    var last5 = uniqueList.slice(0, 5);
+
+    var svgIcon = function(kind, sz) {
+      var s = sz || 15;
+      var p = {
+        chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+        calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+        clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+        check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'
+      };
+      return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:middle;">' + (p[kind] || p.chart) + '</svg>';
+    };
+
+    var cardWrapStyle = darkGlassMode
+      ? 'background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.32);border-radius:24px;padding:22px 24px;backdrop-filter:blur(16px);'
+      : 'background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:24px;';
+
+    var out = '<div class="eth-last5-history-card" style="' + cardWrapStyle + '">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">' +
+        '<div style="display:flex;align-items:center;gap:10px;">' +
+          '<div style="width:38px;height:38px;border-radius:12px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.38);color:#34d399;display:inline-flex;align-items:center;justify-content:center;">' + svgIcon('chart', 19) + '</div>' +
+          '<div>' +
+            '<h3 style="margin:0;font-size:16.5px;font-weight:900;color:' + (darkGlassMode ? '#ffffff' : 'var(--text)') + ';">Oxirgi 5 ta yechilgan test va dars tarixi</h3>' +
+            '<div style="font-size:12px;color:' + (darkGlassMode ? '#94a3b8' : 'var(--muted)') + ';margin-top:2px;">Har bir yechilgan test sanasi va aniq soati bilan qayd etiladi</div>' +
+          '</div>' +
+        '</div>' +
+        '<span style="font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:999px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);color:#34d399;">' + last5.length + ' / 5 ta oxirgi natija</span>' +
+      '</div>';
+
+    if (last5.length === 0) {
+      out += '<div style="padding:20px;border-radius:14px;border:1px dashed ' + (darkGlassMode ? 'rgba(255,255,255,0.14)' : 'var(--line)') + ';text-align:center;color:' + (darkGlassMode ? '#94a3b8' : 'var(--muted)') + ';font-size:13px;">' +
+        'Hozircha yechilgan test yoki interaktiv dars tarixi mavjud emas. Login qilib test yechilgach oxirgi 5 ta natija aniq sana va soati bilan shu yerda ko‘rinadi.' +
+      '</div>';
+    } else {
+      out += '<div style="display:flex;flex-direction:column;gap:10px;">';
+      last5.forEach(function(item, idx) {
+        var pctVal = typeof item.pct === 'number' ? item.pct : 0;
+        var badgeBg = pctVal >= 80 ? 'rgba(16,185,129,0.16)' : (pctVal >= 50 ? 'rgba(245,158,11,0.16)' : 'rgba(239,68,68,0.16)');
+        var badgeColor = pctVal >= 80 ? '#34d399' : (pctVal >= 50 ? '#fbbf24' : '#f87171');
+        var badgeBorder = pctVal >= 80 ? 'rgba(16,185,129,0.38)' : (pctVal >= 50 ? 'rgba(245,158,11,0.38)' : 'rgba(239,68,68,0.38)');
+        var rowBg = darkGlassMode ? 'rgba(255,255,255,0.04)' : 'var(--soft)';
+        var rowBorder = darkGlassMode ? 'rgba(255,255,255,0.09)' : 'var(--line)';
+        var dStr = item.date || '';
+        var tStr = item.time || '';
+        if ((!dStr || !tStr) && item.timestamp) {
+          var dt = new Date(item.timestamp);
+          var p2 = function(n) { return String(n).padStart(2, '0'); };
+          dStr = p2(dt.getDate()) + '.' + p2(dt.getMonth() + 1) + '.' + dt.getFullYear();
+          tStr = p2(dt.getHours()) + ':' + p2(dt.getMinutes());
+        }
+        out += '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:14px;background:' + rowBg + ';border:1px solid ' + rowBorder + ';">' +
+          '<div style="display:flex;align-items:center;gap:12px;min-width:200px;flex:1;">' +
+            '<div style="width:28px;height:28px;border-radius:9px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.32);color:#38bdf8;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' + (idx + 1) + '</div>' +
+            '<div style="min-width:0;">' +
+              '<div style="font-size:13.5px;font-weight:800;color:' + (darkGlassMode ? '#f8fafc' : 'var(--text)') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(item.title) + '</div>' +
+              '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:4px;font-size:12px;color:' + (darkGlassMode ? '#94a3b8' : 'var(--muted)') + ';font-weight:600;">' +
+                '<span style="display:inline-flex;align-items:center;gap:4px;">' + svgIcon('calendar', 12) + ' ' + esc(dStr) + '</span>' +
+                '<span style="display:inline-flex;align-items:center;gap:4px;color:#38bdf8;font-weight:800;">' + svgIcon('clock', 12) + ' ' + esc(tStr) + '</span>' +
+                (item.total ? '<span style="display:inline-flex;align-items:center;gap:4px;">' + svgIcon('check', 12) + ' ' + (item.correct || 0) + ' / ' + item.total + ' to‘g‘ri</span>' : '') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-size:13px;font-weight:900;padding:5px 12px;border-radius:10px;background:' + badgeBg + ';color:' + badgeColor + ';border:1px solid ' + badgeBorder + ';">' + pctVal + '%</div>' +
+        '</div>';
+      });
+      out += '</div>';
+    }
+    out += '</div>';
+    return out;
   };
 
   window.startExamRunner = startExamRunner;
