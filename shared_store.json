@@ -25639,7 +25639,7 @@
       "teacherName": "Azizbek Urolov",
       "teacherEmail": "azizbek.urolov@ethith.uz",
       "room": "304-xona",
-      "maxCapacity": 24,
+      "maxCapacity": 20,
       "schedule": "toq",
       "attendance": {
         "records": {
@@ -25715,7 +25715,8 @@
         "std_gulsevar_485_anorqulova": "Gulsevar Anorqulova",
         "std_asadbek_247_xolboyev": "Asadbek Xolboyev",
         "std_kazakov_769_husniddin": "Kazakov Husniddin",
-        "std_zebo_198_abduganiyeva": "Zebo Abdug'aniyeva"
+        "std_zebo_198_abduganiyeva": "Zebo Abdug'aniyeva",
+        "std_yangiboyev_948_miraziz": "Yangiboyev Miraziz"
       },
       "customStudentPhones": {
         "std_orazaliyev_261_amirshox": "564654654",
@@ -25736,9 +25737,28 @@
         "std_gulsevar_485_anorqulova": "941973993",
         "std_asadbek_247_xolboyev": "941973993",
         "std_kazakov_769_husniddin": "941973993",
-        "std_zebo_198_abduganiyeva": "941973993"
+        "std_zebo_198_abduganiyeva": "941973993",
+        "std_yangiboyev_948_miraziz": "941973993"
       },
       "students": [
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "firstName": "Yangiboyev",
+          "lastName": "Miraziz",
+          "email": "yangiboyev_948_miraziz@student.ethith",
+          "role": "student",
+          "phone": "941973993",
+          "parentPhone": "941973993",
+          "login": "yangiboyev_948_miraziz",
+          "password": "yangiboyev948mir",
+          "joinedAt": "2026-09-02",
+          "isTester": false,
+          "manuallyEnrolled": true,
+          "isOnline": false,
+          "coins": 150,
+          "updatedAt": 1796623878100
+        },
         {
           "id": "std_zebo_198_abduganiyeva",
           "name": "Zebo Abdug'aniyeva",
@@ -26448,6 +26468,13 @@
           "status": "unpaid",
           "method": "—",
           "date": "To‘lanmagan"
+        },
+        "std_yangiboyev_948_miraziz": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
         }
       },
       "learningMonths": 2,
@@ -26489,8 +26516,10 @@
         "std_gulsevar_485_anorqulova": 1793606286867,
         "std_asadbek_247_xolboyev": 1793606286867,
         "std_kazakov_769_husniddin": 1793606286867,
-        "std_zebo_198_abduganiyeva": 1793606286867
-      }
+        "std_zebo_198_abduganiyeva": 1793606286867,
+        "std_yangiboyev_948_miraziz": 1796623878100
+      },
+      "updatedAt": 1796623878100
     },
     {
       "id": "cls_urolov_azizbek_practice",
@@ -28248,7 +28277,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "std_13",
@@ -28405,7 +28434,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28429,7 +28458,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28450,7 +28479,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28471,7 +28500,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28495,7 +28524,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28519,7 +28548,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28541,7 +28570,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28563,7 +28592,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28588,7 +28617,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28612,7 +28641,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28633,7 +28662,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28655,7 +28684,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28677,7 +28706,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28699,7 +28728,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28723,7 +28752,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28747,7 +28776,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28771,7 +28800,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28792,7 +28821,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "usmonqulovaetiborxon@gmail.com",
@@ -28839,7 +28868,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "admin_official_teacher",
@@ -28851,7 +28880,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796623776763
+      "lastSeen": 1796623884585
     },
     {
       "id": "st_998950079621",
@@ -29693,6 +29722,18 @@
       "phone": "941973993",
       "parentPhone": "941973993",
       "classId": "cls_urolov_azizbek_standard",
+      "isOnline": false,
+      "lastLogin": null
+    },
+    {
+      "id": "std_yangiboyev_948_miraziz",
+      "name": "Yangiboyev Miraziz",
+      "role": "student",
+      "login": "yangiboyev_948_miraziz",
+      "password": "yangiboyev948mir",
+      "phone": "941973993",
+      "parentPhone": "941973993",
+      "classId": "cls_urolov_azizbek_intermediate",
       "isOnline": false,
       "lastLogin": null
     }
@@ -440444,6 +440485,13 @@
         "status": "unpaid",
         "method": "—",
         "date": "To‘lanmagan"
+      },
+      "std_yangiboyev_948_miraziz": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
       }
     },
     "totalRevenue": 0,
@@ -502418,5 +502466,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796623778550
+  "updatedAt": 1796623885161
 }
