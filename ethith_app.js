@@ -413,14 +413,22 @@
         localStorage.setItem('ethith_file_explorer', JSON.stringify(S.fileExplorer));
       }
       try {
-        localStorage.setItem('ethith_v2_state', JSON.stringify(S));
+        // Always strip bulky built-in curriculum tests & workbook copies so ethith_v2_state never hits 5MB QuotaExceededError
+        var leanS = {};
+        Object.keys(S).forEach(function(k) {
+          if (k === 'customCurriculumTests' || k === 'allCurriculumTests' || k === 'workbookOverrides' || k === 'workbookOverridesTs') return;
+          leanS[k] = S[k];
+        });
+        localStorage.setItem('ethith_v2_state', JSON.stringify(leanS));
       } catch(qErr) {
-        // Quota safety: if localStorage limit is reached, omit bulky workbook overrides copy (they are safely stored per page)
         try {
-          var leanS = Object.assign({}, S);
-          delete leanS.workbookOverrides;
-          delete leanS.workbookOverridesTs;
-          localStorage.setItem('ethith_v2_state', JSON.stringify(leanS));
+          var ultraLean = Object.assign({}, S);
+          delete ultraLean.customCurriculumTests;
+          delete ultraLean.allCurriculumTests;
+          delete ultraLean.workbookOverrides;
+          delete ultraLean.workbookOverridesTs;
+          delete ultraLean.aiConversations;
+          localStorage.setItem('ethith_v2_state', JSON.stringify(ultraLean));
         } catch(eLean) {}
       }
       // Notify other tabs via BroadcastChannel if available
@@ -472,11 +480,29 @@
             S.exams = updated.exams || S.exams;
             S.quizzes = updated.quizzes || S.quizzes;
             if (Array.isArray(updated.accounts)) S.accounts = updated.accounts;
+            if (Array.isArray(updated.teachers) && updated.teachers.length > 0) S.teachers = updated.teachers;
+            if (updated.finance) S.finance = updated.finance;
+            if (Array.isArray(updated.timetable)) S.timetable = updated.timetable;
+            if (Array.isArray(updated.contests)) S.contests = updated.contests;
+            if (Array.isArray(updated.deletedClassIds)) {
+              S.deletedClassIds = Array.from(new Set((S.deletedClassIds || []).concat(updated.deletedClassIds)));
+              S.classes = (S.classes || []).filter(function(c) { return c && S.deletedClassIds.indexOf(c.id) === -1; });
+            }
             if (updated.user && S.user && (updated.user.email === S.user.email || updated.user.id === S.user.id)) {
               if (Array.isArray(updated.user.gifts)) S.user.gifts = updated.user.gifts;
             }
             if (window._ethithCurrentView === 'classes' && S.activeClassId) {
               renderClassChat();
+            }
+            if ((window._ethithCurrentView === 'finance' || window._ethithCurrentView === 'billing' || window._ethithCurrentView === 'staff') && !window._ethithIsTestInProgress) {
+              var finWrap = document.querySelector('.ee-fin-wrap');
+              if (finWrap && finWrap.parentElement && window.EthithEnterprise && typeof window.EthithEnterprise.renderFinanceUnifiedView === 'function') {
+                window.EthithEnterprise.renderFinanceUnifiedView(finWrap.parentElement, window.EthithEnterprise._activeFinTab || 'overview', window.EthithEnterprise._selectedMonthKey || 'current');
+              }
+            }
+            if ((window._ethithCurrentView === 'attendance' || window._ethithCurrentView === 'timetable') && window.EA && typeof window.EA.render === 'function' && !window._ethithIsTestInProgress) {
+              var apv = document.getElementById('apView');
+              if (apv) { try { window.EA.render(apv, true); } catch(e) {} }
             }
             if (window._ethithRefreshGifts && window._ethithCurrentView === 'quiz' && !window._ethithIsTestInProgress) {
               window._ethithRefreshGifts();
@@ -1983,8 +2009,12 @@
     var v = document.getElementById('apView');
     if (!v) return;
     var curV = window._ethithCurrentView || 'dash';
-    if (curV === 'attendance' && window.EA && typeof window.EA.render === 'function') {
+    if ((curV === 'attendance' || curV === 'timetable') && window.EA && typeof window.EA.render === 'function') {
       try { window.EA.render(v, true); } catch(e) {}
+    } else if ((curV === 'finance' || curV === 'billing' || curV === 'staff') && window.EthithEnterprise && typeof window.EthithEnterprise.renderFinanceUnifiedView === 'function') {
+      try { window.EthithEnterprise.renderFinanceUnifiedView(v, window.EthithEnterprise._activeFinTab || (curV === 'staff' ? 'teachers' : 'overview'), window.EthithEnterprise._selectedMonthKey || 'current'); } catch(e) {}
+    } else if (curV === 'contests' && window.EthithEnterprise && typeof window.EthithEnterprise.renderContestsView === 'function') {
+      try { window.EthithEnterprise.renderContestsView(v); } catch(e) {}
     }
   };
 

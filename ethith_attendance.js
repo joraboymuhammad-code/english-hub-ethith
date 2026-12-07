@@ -257,9 +257,6 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       window.EthithApp.saveState();
     }
 
-    if (window.EthithSync && typeof window.EthithSync.pushStoreUpdate === 'function') {
-      window.EthithSync.pushStoreUpdate();
-    }
     if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
       window.EthithSync.pushRemoteStore();
     }
@@ -651,16 +648,29 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       });
     }
 
-    // Overlay user-saved teacher settings from localStorage
+    // Overlay user-saved teacher settings & custom Drag-and-Drop classOrder from localStorage
     try {
       var tSettings = JSON.parse(localStorage.getItem('ethith_teacher_settings') || '{}');
+      var tOrders = JSON.parse(localStorage.getItem('ethith_teacher_orders_v1') || '{}');
       S.teachers.forEach(function(t) {
-        if (t && tSettings[t.id]) {
-          if (tSettings[t.id].salarySharePercent !== undefined) {
-            t.salarySharePercent = Number(tSettings[t.id].salarySharePercent);
+        if (!t) return;
+        if (tSettings[t.id]) {
+          var tsSet = Number(tSettings[t.id].updatedAt) || 0;
+          if (!t.updatedAt || tsSet >= Number(t.updatedAt)) {
+            if (tSettings[t.id].salarySharePercent !== undefined) t.salarySharePercent = Number(tSettings[t.id].salarySharePercent);
+            if (tSettings[t.id].studentMonthlyFee !== undefined) t.studentMonthlyFee = Number(tSettings[t.id].studentMonthlyFee);
+            if (tSettings[t.id].paidThisMonth !== undefined) t.paidThisMonth = !!tSettings[t.id].paidThisMonth;
+            if (tSettings[t.id].unpaidMonths !== undefined) t.unpaidMonths = Number(tSettings[t.id].unpaidMonths) || 0;
+            if (tSettings[t.id].name) t.name = tSettings[t.id].name;
+            if (tSettings[t.id].subject) t.subject = tSettings[t.id].subject;
           }
-          if (tSettings[t.id].studentMonthlyFee !== undefined) {
-            t.studentMonthlyFee = Number(tSettings[t.id].studentMonthlyFee);
+        }
+        if (tOrders[t.id] && Array.isArray(tOrders[t.id].order)) {
+          var ordTs = Number(tOrders[t.id].ts) || 0;
+          if (ordTs >= (Number(t.classOrderUpdatedAt) || 0)) {
+            t.classOrder = tOrders[t.id].order.slice();
+            t.assignedClasses = tOrders[t.id].order.slice();
+            t.classOrderUpdatedAt = ordTs;
           }
         }
       });
@@ -804,9 +814,19 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     var sClasses = S.classes || [];
     if (!Array.isArray(sClasses)) sClasses = [];
 
-    // Filter out legacy mock classes with teacher "Ustoz" or "cls_ethith_main"
+    var deletedClassIds = (S.deletedClassIds || []).slice();
+    try {
+      var lsDelCls = JSON.parse(localStorage.getItem('ethith_deleted_class_ids') || '[]');
+      if (Array.isArray(lsDelCls)) {
+        lsDelCls.forEach(function(id) { if (deletedClassIds.indexOf(id) === -1) deletedClassIds.push(id); });
+      }
+    } catch(e) {}
+    S.deletedClassIds = deletedClassIds;
+
+    // Filter out legacy mock classes and deleted classes
     sClasses = sClasses.filter(function(c) {
       if (!c) return false;
+      if (deletedClassIds.indexOf(c.id) !== -1) return false;
       var tn = (c.teacher || c.teacherName || '').toLowerCase().trim();
       var tid = (c.teacherId || '').toLowerCase().trim();
       if (c.id === 'cls_ethith_main' || c.id === 'cls_upper_intermediate' || tid === 'admin_official_teacher' || tid === 't_zizi' || tn === 'ustoz' || tn === 'zizi ustoz') {
@@ -822,7 +842,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
 
     if (window.ETHITH_INITIAL_STORE && Array.isArray(window.ETHITH_INITIAL_STORE.classes)) {
       window.ETHITH_INITIAL_STORE.classes.forEach(function(initC) {
-        if (!initC) return;
+        if (!initC || deletedClassIds.indexOf(initC.id) !== -1) return;
         var tn = (initC.teacher || initC.teacherName || '').toLowerCase().trim();
         var tid = (initC.teacherId || '').toLowerCase().trim();
         if (initC.id === 'cls_ethith_main' || initC.id === 'cls_upper_intermediate' || tid === 'admin_official_teacher' || tid === 't_zizi' || tn === 'ustoz' || tn === 'zizi ustoz') return;
@@ -845,11 +865,15 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           } catch(e) {}
           sClasses.push(copy);
         } else {
-          existing.maxCapacity = 18;
-          if (initC.code && !existing.code) existing.code = initC.code;
-          if (initC.name) existing.name = initC.name;
-          if (initC.level) existing.level = initC.level;
-          if (initC.teacherName) existing.teacherName = initC.teacherName;
+          // NEVER overwrite user-edited name, room, capacity, level, schedule, or teacher with ETHITH_INITIAL_STORE defaults!
+          if (!existing.maxCapacity && initC.maxCapacity) existing.maxCapacity = initC.maxCapacity;
+          if (!existing.code && initC.code) existing.code = initC.code;
+          if (!existing.name && initC.name) existing.name = initC.name;
+          if (!existing.level && initC.level) existing.level = initC.level;
+          if (!existing.room && initC.room) existing.room = initC.room;
+          if (!existing.teacherName && initC.teacherName) existing.teacherName = initC.teacherName;
+          if (!existing.teacherId && initC.teacherId) existing.teacherId = initC.teacherId;
+          if (!existing.teacher && initC.teacher) existing.teacher = initC.teacher;
           try {
             var durStr = localStorage.getItem('ethith_class_duration_' + existing.id);
             if (durStr) {
@@ -873,11 +897,25 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           if (initC.studentPayments) {
             existing.studentPayments = Object.assign({}, initC.studentPayments, existing.studentPayments || {});
           }
-          if (initC.teacherId) existing.teacherId = initC.teacherId;
-          if (initC.teacher) existing.teacher = initC.teacher;
         }
       });
     }
+
+    // Overlay compact user-saved class metadata overrides (survives even tight localStorage)
+    try {
+      var clsOvMap = JSON.parse(localStorage.getItem('ethith_class_overrides_v1') || '{}');
+      var ovKeys = ['name', 'room', 'maxCapacity', 'schedule', 'time', 'scheduleTime', 'level', 'subject', 'studentMonthlyFee', 'teacherId', 'teacherName', 'teacher', 'learningMonths', 'learningDays', 'learningLessons', 'baselineDate', 'levelTestDate', 'durationUpdatedAt'];
+      sClasses.forEach(function(cls) {
+        if (!cls || !cls.id || !clsOvMap[cls.id]) return;
+        var ov = clsOvMap[cls.id];
+        if ((Number(ov.updatedAt) || 0) >= (Number(cls.updatedAt) || 0)) {
+          ovKeys.forEach(function(k) {
+            if (ov[k] !== undefined) cls[k] = ov[k];
+          });
+          cls.updatedAt = Number(ov.updatedAt) || cls.updatedAt;
+        }
+      });
+    } catch(e) {}
 
 
   var DEFAULT_REAL_STUDENT_NAMES = []; // Purged: strictly pure tester slots
@@ -1261,8 +1299,13 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
 
   function broadcastStudentExpulsion(clsId, stId, email, phone, name) {
     try {
-      if (window.EthithSync && typeof window.EthithSync.publish === 'function') {
-        window.EthithSync.publish('student_expelled', { classId: clsId, studentId: stId, email: email, phone: phone, name: name });
+      if (window.EthithSync) {
+        if (typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({ type: 'STUDENT_EXPELLED', classId: clsId, studentId: stId, email: email, phone: phone, name: name, ts: Date.now() });
+        }
+        if (typeof window.EthithSync.pushRemoteStore === 'function') {
+          window.EthithSync.pushRemoteStore();
+        }
       }
     } catch(e) {}
   }
@@ -2236,20 +2279,51 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         var moved = ids.splice(fromIdx, 1)[0];
         ids.splice(toIdx, 0, moved);
 
+        var ordTs = Date.now();
         tObj.assignedClasses = ids.slice();
         tObj.classOrder = ids.slice();
+        tObj.classOrderUpdatedAt = ordTs;
 
-        var S = window.S || (window.EthithApp && window.EthithApp.state) || {};
-        var storeT = (S.teachers || []).find(function(it) { return it.id === tObj.id; });
-        if (storeT) {
-          storeT.assignedClasses = ids.slice();
-          storeT.classOrder = ids.slice();
-        }
+        var allTeacherArrs = [
+          window.S && window.S.teachers,
+          window.EthithApp && window.EthithApp.state && window.EthithApp.state.teachers,
+          window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.teachers,
+          window.EthithEnterprise && window.EthithEnterprise.getStore && window.EthithEnterprise.getStore().teachers
+        ];
+        allTeacherArrs.forEach(function(arr) {
+          if (!Array.isArray(arr)) return;
+          var stT = arr.find(function(it) { return it && it.id === tObj.id; });
+          if (stT) {
+            stT.assignedClasses = ids.slice();
+            stT.classOrder = ids.slice();
+            stT.classOrderUpdatedAt = ordTs;
+          }
+        });
+
+        try {
+          var ordMap = JSON.parse(localStorage.getItem('ethith_teacher_orders_v1') || '{}');
+          ordMap[tObj.id] = { order: ids.slice(), ts: ordTs };
+          localStorage.setItem('ethith_teacher_orders_v1', JSON.stringify(ordMap));
+        } catch(e) {}
 
         if (window.EthithEnterprise && window.EthithEnterprise.saveStore) {
           window.EthithEnterprise.saveStore();
         } else if (window.EthithApp && window.EthithApp.saveState) {
           window.EthithApp.saveState();
+        }
+
+        if (window.EthithSync) {
+          if (typeof window.EthithSync.publishLive === 'function') {
+            window.EthithSync.publishLive({
+              type: 'CLASS_ORDER_UPDATED',
+              teacherId: tObj.id,
+              classOrder: ids.slice(),
+              ts: ordTs
+            });
+          }
+          if (typeof window.EthithSync.pushRemoteStore === 'function') {
+            window.EthithSync.pushRemoteStore();
+          }
         }
 
         EA.render(container);
@@ -2531,12 +2605,14 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       }
 
       var calculatedSalary = Math.round((totalStudents * newFee) * (newPct / 100));
+      var editTTs = Date.now();
 
       teacher.name = newName;
       teacher.subject = newSubject;
       teacher.salarySharePercent = newPct;
       teacher.studentMonthlyFee = newFee;
       teacher.monthlySalary = calculatedSalary;
+      teacher.updatedAt = editTTs;
       if (newLogin) teacher.login = newLogin;
       if (newPassword) teacher.password = newPassword;
       if (newCard) teacher.card = newCard;
@@ -2550,6 +2626,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         storeT.salarySharePercent = newPct;
         storeT.studentMonthlyFee = newFee;
         storeT.monthlySalary = calculatedSalary;
+        storeT.updatedAt = editTTs;
         if (newLogin) storeT.login = newLogin;
         if (newPassword) storeT.password = newPassword;
         if (newCard) storeT.card = newCard;
@@ -2565,6 +2642,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         tSettingsMap[teacher.id].name = newName;
         tSettingsMap[teacher.id].subject = newSubject;
         tSettingsMap[teacher.id].monthlySalary = calculatedSalary;
+        tSettingsMap[teacher.id].updatedAt = editTTs;
         localStorage.setItem('ethith_teacher_settings', JSON.stringify(tSettingsMap));
       } catch(e) {}
 
@@ -2610,8 +2688,28 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         window.EthithApp.saveState();
       }
 
-      if (window.EthithSync && window.EthithSync.broadcastState) {
-        window.EthithSync.broadcastState('teacher_updated');
+      if (window.EthithSync) {
+        if (typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({
+            type: 'TEACHER_PAYROLL_UPDATED',
+            teacherId: teacher.id,
+            updates: {
+              name: newName,
+              subject: newSubject,
+              salarySharePercent: newPct,
+              studentMonthlyFee: newFee,
+              monthlySalary: calculatedSalary,
+              login: newLogin || teacher.login,
+              password: newPassword || teacher.password,
+              card: newCard || teacher.card,
+              phone: newPhone || teacher.phone
+            },
+            ts: editTTs
+          });
+        }
+        if (typeof window.EthithSync.pushRemoteStore === 'function') {
+          window.EthithSync.pushRemoteStore();
+        }
       }
 
       if (window.EthithApp && window.EthithApp.toast) {
@@ -3061,26 +3159,53 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         }
       }
 
-      if (S.classes && Array.isArray(S.classes)) {
-        S.classes = S.classes.filter(function(c) { return c.id !== classId; });
-      }
+      if (!Array.isArray(S.deletedClassIds)) S.deletedClassIds = [];
+      if (S.deletedClassIds.indexOf(classId) === -1) S.deletedClassIds.push(classId);
+      try {
+        var lsDelCls = JSON.parse(localStorage.getItem('ethith_deleted_class_ids') || '[]');
+        if (!Array.isArray(lsDelCls)) lsDelCls = [];
+        if (lsDelCls.indexOf(classId) === -1) lsDelCls.push(classId);
+        localStorage.setItem('ethith_deleted_class_ids', JSON.stringify(lsDelCls));
+      } catch(e) {}
+
+      var allDelClassStores = [
+        S,
+        window.S,
+        window.EthithApp && window.EthithApp.state,
+        window.ETHITH_INITIAL_STORE,
+        window.EthithEnterprise && window.EthithEnterprise.getStore && window.EthithEnterprise.getStore()
+      ];
+      allDelClassStores.forEach(function(st) {
+        if (!st) return;
+        if (!Array.isArray(st.deletedClassIds)) st.deletedClassIds = [];
+        if (st.deletedClassIds.indexOf(classId) === -1) st.deletedClassIds.push(classId);
+        if (Array.isArray(st.classes)) {
+          st.classes = st.classes.filter(function(c) { return c && c.id !== classId; });
+        }
+      });
 
       var teachers = getStoreTeachers();
       teachers.forEach(function(tch) {
         if (tch.assignedClasses && Array.isArray(tch.assignedClasses)) {
           tch.assignedClasses = tch.assignedClasses.filter(function(cid) { return cid !== classId; });
         }
+        if (tch.classOrder && Array.isArray(tch.classOrder)) {
+          tch.classOrder = tch.classOrder.filter(function(cid) { return cid !== classId; });
+        }
       });
 
+      if (window.EthithEnterprise && typeof window.EthithEnterprise.saveStore === 'function') window.EthithEnterprise.saveStore();
       if (window.EthithApp && typeof window.EthithApp.saveState === 'function') window.EthithApp.saveState();
-      if (typeof window.saveState === 'function') window.saveState();
-      if (typeof window.pushRemoteStore === 'function') window.pushRemoteStore();
-      if (window.EthithSync && typeof window.EthithSync.pushStoreUpdate === 'function') window.EthithSync.pushStoreUpdate();
-
-      if (window.EthithSync && typeof window.EthithSync.publish === 'function') {
-        try {
-          window.EthithSync.publish('CLASS_DELETED', { classId: classId, className: className });
-        } catch(e) {}
+      if (window.EthithSync) {
+        if (typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({ type: 'CLASS_DELETED', classId: classId, className: className, ts: Date.now() });
+        }
+        if (typeof window.EthithSync.broadcastLocal === 'function') {
+          window.EthithSync.broadcastLocal(S.classes || [], S.exams || []);
+        }
+        if (typeof window.EthithSync.pushRemoteStore === 'function') {
+          window.EthithSync.pushRemoteStore();
+        }
       }
 
       close();
@@ -3180,12 +3305,13 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         maxCapacity: cap,
         students: [],
         customStudentNames: {},
-        attendance: { records: {}, lessonTypes: {}, holidays: {}, homeworks: {} }
+        attendance: { records: {}, lessonTypes: {}, holidays: {}, homeworks: {} },
+        updatedAt: Date.now()
       };
 
       S.classes.push(newCls);
+      if (window.EthithEnterprise && typeof window.EthithEnterprise.saveStore === 'function') window.EthithEnterprise.saveStore();
       if (window.EthithApp && typeof window.EthithApp.saveState === 'function') window.EthithApp.saveState();
-      if (window.EthithSync && typeof window.EthithSync.pushStoreUpdate === 'function') window.EthithSync.pushStoreUpdate();
 
       // INSTANT BROADCAST TO THE TEACHER (0ms delivery via MQTT & BroadcastChannel)
       if (window.EthithSync) {
@@ -3196,6 +3322,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           class: newCls
         });
         window.EthithSync.broadcastLocal(S.classes, S.exams);
+        if (typeof window.EthithSync.pushRemoteStore === 'function') window.EthithSync.pushRemoteStore();
       }
 
       close();
@@ -4771,8 +4898,11 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     // Save and broadcast
     saveStateDirect();
     try {
-      if (window.EthithSync && typeof window.EthithSync.pushStoreUpdate === 'function') {
-        window.EthithSync.pushStoreUpdate('classes');
+      if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
+        window.EthithSync.pushRemoteStore();
+      }
+      if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+        window.EthithSync.publishLive({ type: 'ATTENDANCE_UPDATE', classId: cls.id, attendance: cls.attendance });
       }
     } catch(e) {}
 
@@ -7063,7 +7193,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
 
     overlay.querySelector('#eaDeleteGroupFromModalBtn').onclick = function() {
       close();
-      EA.deleteClass(cls.id, cls.name, container);
+      EA.openDeleteClassModal(cls.id, cls.name, teacher, container);
     };
 
     overlay.querySelector('#eaSaveFullEditBtn').onclick = function() {
@@ -7080,23 +7210,40 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
 
       if (!nName) { alert("Iltimos, guruh nomini kiriting!"); return; }
 
-      cls.name = nName;
-      cls.room = nRoom;
-      cls.maxCapacity = nCap;
-      cls.schedule = nSched;
-      cls.time = nTime;
-      cls.scheduleTime = nTime;
-      cls.level = nLevel;
-      cls.subject = nLevel;
-      cls.studentMonthlyFee = nFee;
-      cls.teacherName = nTeacher;
-      cls.teacher = nTeacher;
-      cls.learningMonths = nMonths;
-      cls.learningDays = nDays;
+      var editDurTs = Date.now();
+      var matchedT = getStoreTeachers().find(function(t) {
+        return t && t.name && t.name.trim().toLowerCase() === nTeacher.toLowerCase();
+      });
+
+      var groupUpdates = {
+        name: nName,
+        room: nRoom,
+        maxCapacity: nCap,
+        schedule: nSched,
+        time: nTime,
+        scheduleTime: nTime,
+        level: nLevel,
+        subject: nLevel,
+        studentMonthlyFee: nFee,
+        teacherName: nTeacher,
+        teacher: nTeacher,
+        teacherId: matchedT ? matchedT.id : cls.teacherId,
+        learningMonths: nMonths,
+        learningDays: nDays,
+        durationUpdatedAt: editDurTs,
+        updatedAt: editDurTs
+      };
+
+      Object.assign(cls, groupUpdates);
+
+      // Save compact class metadata override to localStorage (100% persistent even if full state is large)
+      try {
+        var ovMap = JSON.parse(localStorage.getItem('ethith_class_overrides_v1') || '{}');
+        ovMap[cls.id] = Object.assign({}, ovMap[cls.id] || {}, groupUpdates);
+        localStorage.setItem('ethith_class_overrides_v1', JSON.stringify(ovMap));
+      } catch(e) {}
 
       // Save duration & schedule to localStorage with fresh timestamp
-      var editDurTs = Date.now();
-      cls.durationUpdatedAt = editDurTs;
       try {
         var prevDur = {};
         var rawPrev = localStorage.getItem('ethith_class_duration_' + cls.id);
@@ -7111,23 +7258,18 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         })));
       } catch(e) {}
 
-      // Sync across all store locations
-      var S = window.S || (window.EthithApp && window.EthithApp.state) || {};
-      if (Array.isArray(S.classes)) {
-        var sCls = S.classes.find(function(c) { return c.id === cls.id; });
-        if (sCls) Object.assign(sCls, cls);
-      }
-      if (window.ETHITH_INITIAL_STORE && Array.isArray(window.ETHITH_INITIAL_STORE.classes)) {
-        var initCls = window.ETHITH_INITIAL_STORE.classes.find(function(c) { return c.id === cls.id; });
-        if (initCls) Object.assign(initCls, cls);
-      }
-      if (window.EthithEnterprise && typeof window.EthithEnterprise.getStore === 'function') {
-        var eeSt = window.EthithEnterprise.getStore();
-        if (eeSt && Array.isArray(eeSt.classes)) {
-          var eeCls = eeSt.classes.find(function(c) { return c.id === cls.id; });
-          if (eeCls) Object.assign(eeCls, cls);
-        }
-      }
+      // Sync across ALL in-memory stores
+      var allStoresArr = [
+        window.S && window.S.classes,
+        window.EthithApp && window.EthithApp.state && window.EthithApp.state.classes,
+        window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.classes,
+        window.EthithEnterprise && typeof window.EthithEnterprise.getStore === 'function' && window.EthithEnterprise.getStore().classes
+      ];
+      allStoresArr.forEach(function(arr) {
+        if (!Array.isArray(arr)) return;
+        var foundCls = arr.find(function(c) { return c && c.id === cls.id; });
+        if (foundCls) Object.assign(foundCls, groupUpdates);
+      });
 
       if (typeof persistAttendance === 'function') persistAttendance(cls);
       if (window.EthithEnterprise && window.EthithEnterprise.saveStore) {
@@ -7136,14 +7278,30 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         window.EthithApp.saveState();
       }
 
+      // Broadcast 0ms real-time update to ALL connected accounts + push to cloud server
+      if (window.EthithSync) {
+        if (typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({
+            type: 'CLASS_UPDATED',
+            classId: cls.id,
+            classCode: cls.code,
+            updates: groupUpdates,
+            ts: editDurTs
+          });
+        }
+        if (typeof window.EthithSync.pushRemoteStore === 'function') {
+          window.EthithSync.pushRemoteStore();
+        }
+      }
+
       if (window.EthithApp && typeof window.EthithApp.toast === 'function') {
-        window.EthithApp.toast("✓ " + nName + " guruhi ma'lumotlari muvaffaqiyatli saqlandi!");
+        window.EthithApp.toast("✓ " + nName + " guruhi ma'lumotlari saqlandi va barchaga sinxronlandi!");
       }
 
       close();
       var c = document.getElementById('apView') || container;
-      if (c && teacher) {
-        EA.renderTeacherGroupsView(c, teacher);
+      if (c && teacher && teacher.id) {
+        EA.renderTeacherGroups(c, teacher.id);
       } else if (c) {
         EA.render(c);
       }
@@ -7709,8 +7867,6 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       };
       if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
         window.EthithSync.publishLive(payload);
-      } else if (window.EthithSync && typeof window.EthithSync.publishMqtt === 'function') {
-        window.EthithSync.publishMqtt('ethith/v3/global', payload);
       }
     });
 
@@ -7724,8 +7880,6 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     }
     if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
       window.EthithSync.pushRemoteStore();
-    } else if (window.EthithSync && typeof window.EthithSync.pushStore === 'function') {
-      window.EthithSync.pushStore();
     }
 
     return {

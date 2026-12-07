@@ -2187,9 +2187,7 @@
       if (typeof window.EthithSync.broadcastLocal === 'function') {
         window.EthithSync.broadcastLocal(S.classes, S.exams);
       }
-      if (typeof window.EthithSync.pushStoreUpdate === 'function') {
-        window.EthithSync.pushStoreUpdate();
-      } else if (typeof window.EthithSync.pushRemoteStore === 'function') {
+      if (typeof window.EthithSync.pushRemoteStore === 'function') {
         window.EthithSync.pushRemoteStore(S.classes, S.exams);
       }
     }

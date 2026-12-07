@@ -98,6 +98,8 @@ function persistCompactActiveFinance(st) {
 
   var EE = {};
   window.EthithEnterprise = EE;
+  EE.persistCompactActiveFinance = persistCompactActiveFinance;
+  EE.persistImmutableFinanceBackup = persistImmutableFinanceBackup;
 
   // Local Cache & Store Pointer
   var _store = null;
@@ -292,7 +294,12 @@ function persistCompactActiveFinance(st) {
             appState.finance.lastActiveMonthKey = actFin.lastActiveMonthKey;
           }
           if (Array.isArray(actFin.expenses) && (!Array.isArray(appState.finance.expenses) || appState.finance.expenses.length === 0)) {
-            appState.finance.expenses = actFin.expenses;
+            var _delExpMap = {};
+            try {
+              var _delExpArr = JSON.parse(localStorage.getItem('ethith_deleted_expense_ids') || '[]');
+              if (Array.isArray(_delExpArr)) _delExpArr.forEach(function(id) { _delExpMap[id] = true; });
+            } catch(e) {}
+            appState.finance.expenses = actFin.expenses.filter(function(ex) { return ex && ex.id && !_delExpMap[ex.id]; });
           }
           if (actFin.studentFees && typeof actFin.studentFees === 'object') {
             if (!appState.finance.studentFees) appState.finance.studentFees = {};
@@ -386,6 +393,14 @@ function persistCompactActiveFinance(st) {
       if (window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.customCurriculumTests) {
         appState.customCurriculumTests = Object.assign({}, window.ETHITH_INITIAL_STORE.customCurriculumTests, appState.customCurriculumTests);
       }
+      if (window.ETHITH_BUILTIN_CURRICULUM_TESTS) {
+        appState.customCurriculumTests = Object.assign({}, window.ETHITH_BUILTIN_CURRICULUM_TESTS, appState.customCurriculumTests);
+      }
+    } else if (window.ETHITH_BUILTIN_CURRICULUM_TESTS && !appState._builtinCurMerged) {
+      Object.keys(window.ETHITH_BUILTIN_CURRICULUM_TESTS).forEach(function(bk) {
+        if (!appState.customCurriculumTests[bk]) appState.customCurriculumTests[bk] = window.ETHITH_BUILTIN_CURRICULUM_TESTS[bk];
+      });
+      appState._builtinCurMerged = true;
     }
     if (!appState.allCurriculumTests) {
       appState.allCurriculumTests = [];
@@ -393,6 +408,16 @@ function persistCompactActiveFinance(st) {
         var localAllC = localStorage.getItem('ethith_all_curriculum_tests');
         if (localAllC) appState.allCurriculumTests = JSON.parse(localAllC);
       } catch(e) {}
+      if (Array.isArray(window.ETHITH_BUILTIN_CURRICULUM_LIST) && appState.allCurriculumTests.length === 0) {
+        appState.allCurriculumTests = window.ETHITH_BUILTIN_CURRICULUM_LIST.slice();
+      }
+    } else if (Array.isArray(window.ETHITH_BUILTIN_CURRICULUM_LIST) && appState.allCurriculumTests.length < window.ETHITH_BUILTIN_CURRICULUM_LIST.length && !appState._builtinListMerged) {
+      var existAllMap = {};
+      appState.allCurriculumTests.forEach(function(x) { if (x && x.id) existAllMap[x.id] = true; });
+      window.ETHITH_BUILTIN_CURRICULUM_LIST.forEach(function(bt) {
+        if (bt && bt.id && !existAllMap[bt.id]) appState.allCurriculumTests.push(bt);
+      });
+      appState._builtinListMerged = true;
     }
     return appState;
   }
@@ -439,6 +464,74 @@ function persistCompactActiveFinance(st) {
     });
   }
 
+  // Boot-time IndexedDB restoration for finance backup (protects against any localStorage eviction)
+  (function restoreFinanceFromIdbOnBoot() {
+    setTimeout(function() {
+      idbGet('financeArchiveBackup', function(bak) {
+        if (!bak || typeof bak !== 'object') return;
+        var st = getStore();
+        if (!st) return;
+        if (!st.finance) st.finance = { studentFees: {}, expenses: [], lastActiveMonthKey: '', monthlyHistory: {} };
+        var changed = false;
+        if (bak.lastActiveMonthKey && (!st.finance.lastActiveMonthKey || bak.lastActiveMonthKey > st.finance.lastActiveMonthKey)) {
+          st.finance.lastActiveMonthKey = bak.lastActiveMonthKey;
+          changed = true;
+        }
+        if (bak.monthlyHistory && typeof bak.monthlyHistory === 'object') {
+          if (!st.finance.monthlyHistory) st.finance.monthlyHistory = {};
+          Object.keys(bak.monthlyHistory).forEach(function(mk) {
+            if (!st.finance.monthlyHistory[mk]) {
+              st.finance.monthlyHistory[mk] = bak.monthlyHistory[mk];
+              changed = true;
+            }
+          });
+        }
+        var delExpMap = {};
+        try {
+          var delArr = JSON.parse(localStorage.getItem('ethith_deleted_expense_ids') || '[]');
+          if (Array.isArray(delArr)) delArr.forEach(function(id) { delExpMap[id] = true; });
+        } catch(e) {}
+        if (Array.isArray(bak.expenses) && bak.expenses.length > 0 && (!Array.isArray(st.finance.expenses) || st.finance.expenses.length === 0)) {
+          st.finance.expenses = bak.expenses.filter(function(ex) { return ex && ex.id && !delExpMap[ex.id]; });
+          changed = true;
+        }
+        if (bak.studentFees && typeof bak.studentFees === 'object') {
+          if (!st.finance.studentFees) st.finance.studentFees = {};
+          Object.keys(bak.studentFees).forEach(function(sid) {
+            var bp = bak.studentFees[sid];
+            var cur = st.finance.studentFees[sid];
+            if (bp && (!cur || (bp.updatedAt || 0) > (cur.updatedAt || 0) || (Number(cur.paid || 0) === 0 && Number(bp.paid || 0) > 0))) {
+              st.finance.studentFees[sid] = bp;
+              changed = true;
+            }
+          });
+        }
+        if (bak.classPayments && Array.isArray(st.classes)) {
+          st.classes.forEach(function(c) {
+            if (!c || !c.id || !bak.classPayments[c.id]) return;
+            if (!c.studentPayments) c.studentPayments = {};
+            var cp = bak.classPayments[c.id];
+            Object.keys(cp).forEach(function(sid) {
+              var bp = cp[sid];
+              var cur = c.studentPayments[sid];
+              if (bp && (!cur || (bp.updatedAt || 0) > (cur.updatedAt || 0) || (Number(cur.paid || 0) === 0 && Number(bp.paid || 0) > 0))) {
+                c.studentPayments[sid] = bp;
+                changed = true;
+              }
+            });
+          });
+        }
+        if (changed) {
+          persistCompactActiveFinance(st);
+          var finWrap = document.querySelector('.ee-fin-wrap');
+          if (finWrap && finWrap.parentElement && typeof EE.renderFinanceUnifiedView === 'function') {
+            EE.renderFinanceUnifiedView(finWrap.parentElement, EE._activeFinTab || 'overview', EE._selectedMonthKey || 'current');
+          }
+        }
+      });
+    }, 350);
+  })();
+
   // Real-time Cross-Tab BroadcastChannel listener (0.1ms sync)
   try {
     if (typeof BroadcastChannel !== 'undefined') {
@@ -453,6 +546,11 @@ function persistCompactActiveFinance(st) {
             if (st.allCurriculumTests) S.allCurriculumTests = st.allCurriculumTests;
             if (st.fileExplorer) S.fileExplorer = st.fileExplorer;
             if (st.quizzes) S.quizzes = st.quizzes;
+            if (st.finance) S.finance = st.finance;
+            if (Array.isArray(st.classes) && st.classes.length > 0) S.classes = st.classes;
+            if (Array.isArray(st.teachers) && st.teachers.length > 0) S.teachers = st.teachers;
+            if (Array.isArray(st.timetable)) S.timetable = st.timetable;
+            if (Array.isArray(st.contests)) S.contests = st.contests;
           }
           if (ev.data.test) {
             var t = ev.data.test;
@@ -473,6 +571,10 @@ function persistCompactActiveFinance(st) {
           if (expContainer && window.EE && typeof window.EE.renderExplorerView === 'function') {
             window.EE.renderExplorerView(expContainer);
           }
+          var finWrap = document.querySelector('.ee-fin-wrap');
+          if (finWrap && finWrap.parentElement && typeof EE.renderFinanceUnifiedView === 'function') {
+            EE.renderFinanceUnifiedView(finWrap.parentElement, EE._activeFinTab || 'overview', EE._selectedMonthKey || 'current');
+          }
         }
       };
     }
@@ -484,25 +586,61 @@ function persistCompactActiveFinance(st) {
       persistImmutableFinanceBackup(st.finance);
     }
     persistCompactActiveFinance(st);
+
+    // Strip bulky built-in curriculum tests before localStorage write to prevent 5MB QuotaExceededError
+    var leanStore = {};
     try {
-      localStorage.setItem('ethith_enterprise_store', JSON.stringify(st));
-      if (st.fileExplorer) localStorage.setItem('ethith_file_explorer', JSON.stringify(st.fileExplorer));
-      if (st.customCurriculumTests) localStorage.setItem('ethith_custom_curriculum_tests', JSON.stringify(st.customCurriculumTests));
-      if (st.allCurriculumTests) localStorage.setItem('ethith_all_curriculum_tests', JSON.stringify(st.allCurriculumTests));
+      Object.keys(st).forEach(function(k) {
+        if (k === 'customCurriculumTests' || k === 'allCurriculumTests' || k === 'workbookOverrides' || k === 'workbookOverridesTs') return;
+        leanStore[k] = st[k];
+      });
+    } catch(e) { leanStore = st; }
+
+    try {
+      localStorage.setItem('ethith_enterprise_store', JSON.stringify(leanStore));
     } catch(e) {
-      console.warn('LocalStorage quota limit reached, saving to IndexedDB with unlimited capacity');
+      console.warn('ethith_enterprise_store quota fallback:', e);
     }
+    try {
+      if (st.fileExplorer) {
+        var compactFe = {
+          folders: Array.isArray(st.fileExplorer.folders) ? st.fileExplorer.folders : [],
+          tests: Array.isArray(st.fileExplorer.tests) ? st.fileExplorer.tests.filter(function(ct) {
+            return ct && (!ct.isCurriculum || ct.isUserModified === true);
+          }) : []
+        };
+        localStorage.setItem('ethith_file_explorer', JSON.stringify(compactFe));
+      }
+    } catch(e) {}
+    try {
+      if (st.customCurriculumTests) {
+        var userCustomTests = {};
+        Object.keys(st.customCurriculumTests).forEach(function(tk) {
+          var ct = st.customCurriculumTests[tk];
+          if (ct && (!ct.isCurriculum || ct.isUserModified === true)) {
+            userCustomTests[tk] = ct;
+          }
+        });
+        localStorage.setItem('ethith_custom_curriculum_tests', JSON.stringify(userCustomTests));
+      }
+    } catch(e) {}
 
     // Permanent IndexedDB backup (unlimited quota)
     idbSet('customCurriculumTests', st.customCurriculumTests);
     idbSet('allCurriculumTests', st.allCurriculumTests);
     idbSet('fileExplorer', st.fileExplorer);
     if (st.finance) {
+      var idbClassPays = {};
+      (st.classes || []).forEach(function(c) {
+        if (c && c.id && c.studentPayments) idbClassPays[c.id] = c.studentPayments;
+      });
       idbSet('financeArchiveBackup', {
         lastActiveMonthKey: st.finance.lastActiveMonthKey || '',
         monthlyHistory: st.finance.monthlyHistory || {},
         expenses: st.finance.expenses || [],
-        studentFees: st.finance.studentFees || {}
+        studentFees: st.finance.studentFees || {},
+        classPayments: idbClassPays,
+        updatedAt: Date.now()
       });
     }
 
@@ -511,6 +649,8 @@ function persistCompactActiveFinance(st) {
       if (st.finance) window.EthithApp.state.finance = st.finance;
       if (st.teachers) window.EthithApp.state.teachers = st.teachers;
       if (st.classes) window.EthithApp.state.classes = st.classes;
+      if (st.timetable) window.EthithApp.state.timetable = st.timetable;
+      if (st.contests) window.EthithApp.state.contests = st.contests;
       if (st.fileExplorer) window.EthithApp.state.fileExplorer = st.fileExplorer;
       if (st.customCurriculumTests) window.EthithApp.state.customCurriculumTests = st.customCurriculumTests;
       if (typeof window.EthithApp.saveState === 'function') {
@@ -521,7 +661,7 @@ function persistCompactActiveFinance(st) {
     try {
       if (typeof BroadcastChannel !== 'undefined') {
         if (!window._eeChannel) window._eeChannel = new BroadcastChannel('ethith_cloud_channel');
-        window._eeChannel.postMessage({ type: 'ENTERPRISE_SYNC', state: st });
+        window._eeChannel.postMessage({ type: 'ENTERPRISE_SYNC', state: leanStore });
       }
     } catch(e) {}
     // 3. Asynchronous non-blocking background GitHub persistence via token
@@ -697,6 +837,7 @@ function persistCompactActiveFinance(st) {
       };
     }
 
+    var resetNow = Date.now();
     // 2. Reset active student payments & expenses for new month (archive snapshot is safely locked above)
     (S.classes || []).forEach(function(cls) {
       if (!cls.studentPayments) cls.studentPayments = {};
@@ -714,12 +855,15 @@ function persistCompactActiveFinance(st) {
           paid: 0,
           status: 'unpaid',
           method: '—',
-          date: 'To‘lanmagan'
+          date: 'To‘lanmagan',
+          updatedAt: resetNow
         };
       });
     });
 
     S.finance.expenses = [];
+    S.finance.deletedExpenseIds = [];
+    try { localStorage.setItem('ethith_deleted_expense_ids', '[]'); } catch(e) {}
 
     if (S.finance.studentFees) {
       Object.keys(S.finance.studentFees).forEach(function(sid) {
@@ -727,6 +871,7 @@ function persistCompactActiveFinance(st) {
         S.finance.studentFees[sid].status = 'unpaid';
         S.finance.studentFees[sid].date = 'To‘lanmagan';
         S.finance.studentFees[sid].method = '—';
+        S.finance.studentFees[sid].updatedAt = resetNow;
       });
     }
 
@@ -741,15 +886,27 @@ function persistCompactActiveFinance(st) {
         t.unpaidMonths = 0;
       }
       t.paidThisMonth = false;
+      t.updatedAt = resetNow;
       if (!tMap[t.id]) tMap[t.id] = {};
       tMap[t.id].paidThisMonth = false;
       tMap[t.id].unpaidMonths = t.unpaidMonths;
+      tMap[t.id].updatedAt = resetNow;
     });
     try { localStorage.setItem('ethith_teacher_settings', JSON.stringify(tMap)); } catch(e) {}
 
     // 4. Update lastActiveMonthKey
     S.finance.lastActiveMonthKey = targetMonthKey;
     saveStore();
+    if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+      var advClassPays = {};
+      (S.classes || []).forEach(function(c) { if (c && c.id && c.studentPayments) advClassPays[c.id] = c.studentPayments; });
+      window.EthithSync.publishLive({
+        type: 'MONTH_ADVANCED',
+        finance: S.finance,
+        classPayments: advClassPays,
+        teachers: (S.teachers || []).map(function(t) { return { id: t.id, paidThisMonth: t.paidThisMonth, unpaidMonths: t.unpaidMonths, updatedAt: t.updatedAt }; })
+      });
+    }
     console.log('✓ Advanced to month: ' + targetMonthKey + ' (Old: ' + oldMonthKey + ')');
   };
 
@@ -1169,10 +1326,15 @@ function persistCompactActiveFinance(st) {
     var searchInp = container.querySelector('#eeExplorerSearch');
     if (searchInp) {
       searchInp.oninput = function() {
+        var selStart = searchInp.selectionStart;
+        var selEnd = searchInp.selectionEnd;
         explorerSearchQuery = searchInp.value;
         EE.renderExplorerView(container);
         var curInp = container.querySelector('#eeExplorerSearch');
-        if (curInp) { curInp.focus(); curInp.selectionStart = curInp.selectionEnd = curInp.value.length; }
+        if (curInp) {
+          curInp.focus();
+          try { curInp.setSelectionRange(selStart, selEnd); } catch(e) {}
+        }
       };
     }
 
@@ -3975,6 +4137,7 @@ function persistCompactActiveFinance(st) {
     var curUser = getCurrentUser();
 
     if (!activeTab) activeTab = 'overview';
+    EE._activeFinTab = activeTab;
     if (!selectedMonthKey) selectedMonthKey = EE._selectedMonthKey || 'current';
     EE._selectedMonthKey = selectedMonthKey;
 
@@ -4030,8 +4193,10 @@ function persistCompactActiveFinance(st) {
         (cls.students || []).forEach(function(st) {
           var stId = st.id || st.email;
           if (!stId) return;
-          addedArchStIds[stId] = true;
           var feeInfo = archPays[stId] || { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
+          var isFakeTester = st.isTester === true || String(st.name || '').toLowerCase().indexOf('tester_') === 0;
+          if (isFakeTester && Number(feeInfo.paid || 0) <= 0) return;
+          addedArchStIds[stId] = true;
           studentList.push({
             id: stId,
             name: feeInfo.studentName || st.name || ("O'quvchi " + (studentList.length + 1)),
@@ -4109,6 +4274,9 @@ function persistCompactActiveFinance(st) {
           var feeInfo = (cls.studentPayments && cls.studentPayments[stId]) ||
                         S.finance.studentFees[stId] ||
                         { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
+          // Exclude placeholder tester_1..tester_20 slots unless an actual payment was recorded
+          var isFakeTester = st.isTester === true || String(st.name || '').toLowerCase().indexOf('tester_') === 0;
+          if (isFakeTester && Number(feeInfo.paid || 0) <= 0) return;
           studentList.push({
             id: stId,
             name: st.name || ("O'quvchi " + (studentList.length + 1)),
@@ -4604,7 +4772,7 @@ function persistCompactActiveFinance(st) {
         '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#10b981,#34d399);"></div>' +
         '<div style="font-size:11px;font-weight:800;color:#34d399;text-transform:uppercase;letter-spacing:0.04em;display:flex;align-items:center;gap:6px;">' + oIco('bank') + ' Jami Tushum</div>' +
         '<div style="font-size:24px;font-weight:900;color:#fff;margin:8px 0 4px;letter-spacing:-0.5px;">' + fmtShortUZS(totalRevenue) + '</div>' +
-        '<div style="font-size:11.5px;color:#94a3b8;">' + (data.studentList ? data.studentList.length : 0) + ' ta o‘quvchidan tushgan</div>' +
+        '<div style="font-size:11.5px;color:#94a3b8;">' + (data.studentList ? data.studentList.filter(function(s) { return Number(s.paid || 0) > 0; }).length : 0) + ' / ' + (data.studentList ? data.studentList.length : 0) + ' ta o‘quvchi to‘lagan</div>' +
       '</div>' +
 
       // KPI 2: Paid Teacher Salaries (Deducted from center funds)
@@ -5090,16 +5258,25 @@ function persistCompactActiveFinance(st) {
         var tMap = {};
         try { tMap = JSON.parse(localStorage.getItem('ethith_teacher_settings') || '{}'); } catch(e) {}
 
+        var payAllNow = Date.now();
         teachers.forEach(function(t) {
           t.paidThisMonth = true;
           t.unpaidMonths = 0;
+          t.updatedAt = payAllNow;
           if (!tMap[t.id]) tMap[t.id] = {};
           tMap[t.id].paidThisMonth = true;
           tMap[t.id].unpaidMonths = 0;
+          tMap[t.id].updatedAt = payAllNow;
         });
         try { localStorage.setItem('ethith_teacher_settings', JSON.stringify(tMap)); } catch(e) {}
 
         saveStore();
+        if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({
+            type: 'FINANCE_UPDATED',
+            teachers: teachers.map(function(t) { return { id: t.id, paidThisMonth: true, unpaidMonths: 0, updatedAt: payAllNow }; })
+          });
+        }
         showToast("✅ Barcha o‘qituvchilarga oyliklar to‘landi! Summa kassa mablag‘idan yechildi va markaz sof foydasi hisoblandi.");
         EE.renderFinanceUnifiedView(container, 'teachers');
       };
@@ -5144,13 +5321,23 @@ function persistCompactActiveFinance(st) {
         var t = (S.teachers || []).find(function(x) { return x.id === tid; });
         if (t) {
           t.paidThisMonth = !t.paidThisMonth;
+          t.updatedAt = Date.now();
           var tMap = {};
           try { tMap = JSON.parse(localStorage.getItem('ethith_teacher_settings') || '{}'); } catch(e) {}
           if (!tMap[t.id]) tMap[t.id] = {};
           tMap[t.id].paidThisMonth = t.paidThisMonth;
+          tMap[t.id].updatedAt = t.updatedAt;
           try { localStorage.setItem('ethith_teacher_settings', JSON.stringify(tMap)); } catch(e) {}
 
           saveStore();
+          if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+            window.EthithSync.publishLive({
+              type: 'TEACHER_PAYROLL_UPDATED',
+              teacherId: t.id,
+              paidThisMonth: t.paidThisMonth,
+              updatedAt: t.updatedAt
+            });
+          }
           if (t.paidThisMonth) {
             showToast("✅ " + t.name + " ga " + fmtUZS(t.computedLiveSalary) + " oylik to‘landi! Bu summa markaz mablag‘idan chiqim qilinib, sof foydadan ayirildi.");
           } else {
@@ -5219,7 +5406,18 @@ function persistCompactActiveFinance(st) {
         if (!eid || !S.finance || !Array.isArray(S.finance.expenses)) return;
         if (!confirm("Ushbu xarajatni joriy oydan o‘chirmoqchimisiz?")) return;
         S.finance.expenses = S.finance.expenses.filter(function(ex) { return ex && ex.id !== eid; });
+        if (!Array.isArray(S.finance.deletedExpenseIds)) S.finance.deletedExpenseIds = [];
+        if (S.finance.deletedExpenseIds.indexOf(eid) === -1) S.finance.deletedExpenseIds.push(eid);
+        try {
+          var delArr = JSON.parse(localStorage.getItem('ethith_deleted_expense_ids') || '[]');
+          if (!Array.isArray(delArr)) delArr = [];
+          if (delArr.indexOf(eid) === -1) delArr.push(eid);
+          localStorage.setItem('ethith_deleted_expense_ids', JSON.stringify(delArr));
+        } catch(e) {}
         saveStore();
+        if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({ type: 'EXPENSE_DELETED', expenseId: eid });
+        }
         showToast("Xarajat joriy oydan o‘chirildi");
         EE.renderFinanceUnifiedView(container, 'expenses');
       };
@@ -5473,14 +5671,24 @@ function persistCompactActiveFinance(st) {
       S.finance.studentFees[sId] = upd;
 
       // Update in classes studentPayments
+      var matchedClassId = (st && st.classId) || '';
       (S.classes || []).forEach(function(c) {
         if (!c.studentPayments) c.studentPayments = {};
         if ((c.students || []).some(function(x) { return x.id === sId || x.email === sId; })) {
           c.studentPayments[sId] = upd;
+          if (!matchedClassId) matchedClassId = c.id;
         }
       });
 
       saveStore();
+      if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+        window.EthithSync.publishLive({
+          type: 'PAYMENT_UPDATE',
+          classId: matchedClassId,
+          stId: sId,
+          payment: upd
+        });
+      }
       showToast((st ? st.name : 'O‘quvchi') + " to‘lovi (" + fmtUZS(amt) + ") muvaffaqiyatli qabul qilindi!");
       close();
       EE.renderFinanceUnifiedView(container, activeTab || 'overview');
@@ -5594,6 +5802,7 @@ function persistCompactActiveFinance(st) {
       t.salarySharePercent = nShare;
       t.unpaidMonths = nUnpaid;
       t.paidThisMonth = (statusVal === 'paid');
+      t.updatedAt = Date.now();
 
       // Save to permanent teacher settings map in localStorage
       try {
@@ -5602,12 +5811,25 @@ function persistCompactActiveFinance(st) {
           salarySharePercent: t.salarySharePercent,
           studentMonthlyFee: t.studentMonthlyFee,
           unpaidMonths: t.unpaidMonths,
-          paidThisMonth: t.paidThisMonth
+          paidThisMonth: t.paidThisMonth,
+          updatedAt: t.updatedAt
         };
         localStorage.setItem('ethith_teacher_settings', JSON.stringify(tMap));
       } catch(e) {}
 
       saveStore();
+      if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+        window.EthithSync.publishLive({
+          type: 'TEACHER_PAYROLL_UPDATED',
+          teacherId: t.id,
+          name: t.name,
+          studentMonthlyFee: t.studentMonthlyFee,
+          salarySharePercent: t.salarySharePercent,
+          unpaidMonths: t.unpaidMonths,
+          paidThisMonth: t.paidThisMonth,
+          updatedAt: t.updatedAt
+        });
+      }
       showToast("✓ " + t.name + " maosh ulushi (" + nShare + "%) va parametrlari saqlandi!");
       close();
       EE.renderFinanceUnifiedView(container, 'teachers');
@@ -5620,7 +5842,7 @@ function persistCompactActiveFinance(st) {
     if (!tid) return;
     var tObj = (S.teachers || []).find(function(x) { return x.id === tid; });
     var nameToDisplay = tName || (tObj ? tObj.name : 'O‘qituvchi');
-    if (!confirm("Haqiqatan ham \"" + nameToDisplay + "\" o‘qituvchisini tizimdan butunlay o‘chirmoqchimisiz?\n\n• O‘qituvchi va uning tizim profili o‘chiriladi\n• Guruhlar saqlanadi va o‘qituvchisiz (bo‘sh) holatga o‘tkaziladi\n• Adashib o‘chirilsa Ctrl+Z orqali darhol qaytarish mumkin")) {
+    if (!confirm("Haqiqatan ham \"" + nameToDisplay + "\" o‘qituvchisini tizimdan butunlay o‘chirmoqchimisiz?\n\n• O‘qituvchi va uning tizim profili o‘chiriladi\n• Guruhlar saqlanadi va o‘qituvchisiz (bo‘sh) holatga o‘tkaziladi")) {
       return;
     }
 
@@ -5707,7 +5929,7 @@ function persistCompactActiveFinance(st) {
       }
     }
 
-    showToast("🗑️ " + nameToDisplay + " tizimdan butunlay o‘chirildi! (Bekor qilish: Ctrl+Z)");
+    showToast("🗑️ " + nameToDisplay + " tizimdan butunlay o‘chirildi!");
     if (window._ethithRefreshTeachersList) {
       window._ethithRefreshTeachersList();
     } else {
@@ -5814,17 +6036,30 @@ function persistCompactActiveFinance(st) {
         if (!val || val <= 0) { alert("Iltimos, haqiqiy summa kiriting!"); return; }
 
         if (!S.finance.studentFees) S.finance.studentFees = {};
-        if (!S.finance.studentFees[targetStudent.id]) S.finance.studentFees[targetStudent.id] = {};
+        if (!S.finance.studentFees[targetStudent.id]) S.finance.studentFees[targetStudent.id] = { paid: 0, status: 'unpaid' };
+        var tNow = Date.now();
         S.finance.studentFees[targetStudent.id].fee = val;
+        S.finance.studentFees[targetStudent.id].updatedAt = tNow;
 
+        var singleClsId = '';
         (S.classes || []).forEach(function(cls) {
           if (!cls.studentPayments) cls.studentPayments = {};
           if (cls.studentPayments[targetStudent.id]) {
             cls.studentPayments[targetStudent.id].fee = val;
+            cls.studentPayments[targetStudent.id].updatedAt = tNow;
+            singleClsId = cls.id;
           }
         });
 
         saveStore();
+        if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({
+            type: 'PAYMENT_UPDATE',
+            classId: singleClsId,
+            stId: targetStudent.id,
+            payment: S.finance.studentFees[targetStudent.id]
+          });
+        }
         close();
         showToast(targetStudent.name + " uchun oylik tarif " + fmtUZS(val) + " qilib belgilandi!");
         EE.renderFinanceUnifiedView(container, 'students');
@@ -5837,6 +6072,7 @@ function persistCompactActiveFinance(st) {
 
       if (!S.finance.studentFees) S.finance.studentFees = {};
       S.finance.defaultFee = val;
+      var gNow = Date.now();
       var count = 0;
 
       (S.classes || []).forEach(function(cls) {
@@ -5846,21 +6082,32 @@ function persistCompactActiveFinance(st) {
           if (sid) {
             count++;
             if (!cls.studentPayments[sid]) {
-              cls.studentPayments[sid] = { fee: val, paid: 0, status: 'unpaid' };
+              cls.studentPayments[sid] = { fee: val, paid: 0, status: 'unpaid', updatedAt: gNow };
             } else {
               cls.studentPayments[sid].fee = val;
+              cls.studentPayments[sid].updatedAt = gNow;
             }
 
             if (!S.finance.studentFees[sid]) {
-              S.finance.studentFees[sid] = { fee: val, paid: 0, status: 'unpaid' };
+              S.finance.studentFees[sid] = { fee: val, paid: 0, status: 'unpaid', updatedAt: gNow };
             } else {
               S.finance.studentFees[sid].fee = val;
+              S.finance.studentFees[sid].updatedAt = gNow;
             }
           }
         });
       });
 
       saveStore();
+      if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+        var gClassPays = {};
+        (S.classes || []).forEach(function(c) { if (c && c.id && c.studentPayments) gClassPays[c.id] = c.studentPayments; });
+        window.EthithSync.publishLive({
+          type: 'TARIFF_UPDATED',
+          finance: S.finance,
+          classPayments: gClassPays
+        });
+      }
       close();
       showToast("⚡ Barcha (" + count + " ta) o‘quvchilar uchun oylik tarif " + fmtUZS(val) + " qilib belgilandi!");
       EE.renderFinanceUnifiedView(container, 'students');
@@ -5954,7 +6201,7 @@ function persistCompactActiveFinance(st) {
 
       var icons = { rent: '🏢', electricity: '⚡', utilities: '💧', internet: '🌐', equipment: '💻', marketing: '📣', other: '🛠️' };
 
-      S.finance.expenses.unshift({
+      var newExpObj = {
         id: 'e_' + Date.now(),
         category: cat,
         title: title,
@@ -5963,9 +6210,16 @@ function persistCompactActiveFinance(st) {
         date: dVal,
         time: tVal,
         createdAt: Date.now()
-      });
+      };
+      S.finance.expenses.unshift(newExpObj);
 
       saveStore();
+      if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+        window.EthithSync.publishLive({
+          type: 'EXPENSE_ADDED',
+          expense: newExpObj
+        });
+      }
       showToast("Xarajat (" + fmtUZS(amt) + ") muvaffaqiyatli saqlandi!");
       close();
       EE.renderFinanceUnifiedView(container, activeTab || 'expenses');
@@ -6058,16 +6312,52 @@ function persistCompactActiveFinance(st) {
           classId: (S.classes[0] ? S.classes[0].id : 'cls_1')
         });
         saveStore();
+        if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({ type: 'TIMETABLE_UPDATED', timetable: S.timetable });
+        }
         showToast("Yangi dars jadvalga qo‘shildi!");
         EE.renderTimetableView(container);
       };
     }
+
+    container.querySelectorAll('.ee-edit-slot-btn').forEach(function(b) {
+      b.onclick = function() {
+        var sid = b.getAttribute('data-slotid');
+        var slot = (S.timetable || []).find(function(x) { return x.id === sid; });
+        if (!slot) return;
+        var nTime = prompt("Dars vaqti:", slot.time || "08:00 - 09:30");
+        if (nTime === null) return;
+        var nDays = prompt("Dars kunlari:", slot.days || "Du-Chor-Jum");
+        if (nDays === null) return;
+        var nTeacher = prompt("O‘qituvchi ismi:", slot.teacherName || "Ustoz");
+        if (nTeacher === null) return;
+        var nClsName = prompt("Guruh nomi:", slot.className || "General English");
+        if (nClsName === null) return;
+        var nRoom = prompt("Xona:", slot.room || "Room 101");
+        if (nRoom === null) return;
+
+        slot.time = nTime.trim() || slot.time;
+        slot.days = nDays.trim() || slot.days;
+        slot.teacherName = nTeacher.trim() || slot.teacherName;
+        slot.className = nClsName.trim() || slot.className;
+        slot.room = nRoom.trim() || slot.room;
+        saveStore();
+        if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({ type: 'TIMETABLE_UPDATED', timetable: S.timetable });
+        }
+        showToast("Dars jadvali muvaffaqiyatli tahrirlandi!");
+        EE.renderTimetableView(container);
+      };
+    });
 
     container.querySelectorAll('.ee-del-slot-btn').forEach(function(b) {
       b.onclick = function() {
         var sid = b.getAttribute('data-slotid');
         S.timetable = S.timetable.filter(function(x) { return x.id !== sid; });
         saveStore();
+        if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({ type: 'TIMETABLE_UPDATED', timetable: S.timetable });
+        }
         showToast("Dars jadvaldan olib tashlandi");
         EE.renderTimetableView(container);
       };
@@ -6365,8 +6655,64 @@ function persistCompactActiveFinance(st) {
       cls.teacherName = nTeacher || 'Ustoz';
       cls.teacher = nTeacher || 'Ustoz';
       cls.room = nRoom || '302-xona';
+      cls.updatedAt = Date.now();
+
+      // Match teacherId if edited teacher matches an existing teacher
+      var matchedT = (S.teachers || []).find(function(t) { return t && t.name && t.name.trim().toLowerCase() === (nTeacher || '').toLowerCase(); });
+      if (matchedT) cls.teacherId = matchedT.id;
+
+      // Sync updated metadata across all in-memory stores
+      var _metaStores = [
+        (window.EthithApp && window.EthithApp.state && window.EthithApp.state.classes),
+        (window.S && window.S.classes),
+        (window.EthithAttendance && window.EthithAttendance.classes),
+        (window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.classes)
+      ];
+      _metaStores.forEach(function(arr) {
+        if (!Array.isArray(arr)) return;
+        var tgt = arr.find(function(x) { return x && x.id === cls.id; });
+        if (tgt && tgt !== cls) {
+          tgt.name = cls.name;
+          tgt.maxCapacity = cls.maxCapacity;
+          tgt.teacherName = cls.teacherName;
+          tgt.teacher = cls.teacher;
+          tgt.teacherId = cls.teacherId;
+          tgt.room = cls.room;
+          tgt.updatedAt = cls.updatedAt;
+        }
+      });
+
+      // Persist compact class metadata override for instant reload durability
+      try {
+        var ovMap = JSON.parse(localStorage.getItem('ethith_class_overrides_v1') || '{}');
+        ovMap[cls.id] = Object.assign(ovMap[cls.id] || {}, {
+          name: cls.name,
+          maxCapacity: cls.maxCapacity,
+          teacherName: cls.teacherName,
+          teacher: cls.teacher,
+          teacherId: cls.teacherId,
+          room: cls.room,
+          updatedAt: cls.updatedAt
+        });
+        localStorage.setItem('ethith_class_overrides_v1', JSON.stringify(ovMap));
+      } catch(e) {}
 
       saveStore();
+      if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+        window.EthithSync.publishLive({
+          type: 'CLASS_UPDATED',
+          classId: cls.id,
+          patch: {
+            name: cls.name,
+            maxCapacity: cls.maxCapacity,
+            teacherName: cls.teacherName,
+            teacher: cls.teacher,
+            teacherId: cls.teacherId,
+            room: cls.room,
+            updatedAt: cls.updatedAt
+          }
+        });
+      }
       showToast("Guruh ma‘lumotlari va sig‘imi (" + nCap + " ta) muvaffaqiyatli saqlandi!");
       close();
 
@@ -6838,8 +7184,8 @@ function persistCompactActiveFinance(st) {
       c.coinsDistributed = true;
       c.endDate = Date.now();
       saveStore();
-      if (window.EthithSync && typeof window.EthithSync.publishMqtt === 'function') {
-        window.EthithSync.publishMqtt('ethith/v3/global', {
+      if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+        window.EthithSync.publishLive({
           type: 'CONTEST_FINISHED',
           contestId: c.id,
           contestTitle: c.title,
@@ -6847,8 +7193,8 @@ function persistCompactActiveFinance(st) {
           timestamp: Date.now()
         });
       }
-      if (window.EthithSync && typeof window.EthithSync.pushStore === 'function') {
-        window.EthithSync.pushStore();
+      if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
+        window.EthithSync.pushRemoteStore();
       }
       showToast("🏁 Turnir yakunlandi (ishtirokchilar bo‘lmagan)!");
       return;
@@ -6938,8 +7284,8 @@ function persistCompactActiveFinance(st) {
     saveStore();
 
     // Broadcast instant real-time finish event via MQTT to all students
-    if (window.EthithSync && typeof window.EthithSync.publishMqtt === 'function') {
-      window.EthithSync.publishMqtt('ethith/v3/global', {
+    if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+      window.EthithSync.publishLive({
         type: 'CONTEST_FINISHED',
         contestId: c.id,
         contestTitle: c.title,
@@ -6948,8 +7294,8 @@ function persistCompactActiveFinance(st) {
         timestamp: Date.now()
       });
     }
-    if (window.EthithSync && typeof window.EthithSync.pushStore === 'function') {
-      window.EthithSync.pushStore();
+    if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
+      window.EthithSync.pushRemoteStore();
     }
 
     showToast("🎉 Turnir yakunlandi! Top-5 g‘olibga barcha sovrinlar (Coin, Avatar, Emoji, Sovg‘alar) to‘liq taqsimlandi!");
@@ -7074,8 +7420,8 @@ function persistCompactActiveFinance(st) {
 
       saveStore();
 
-      if (window.EthithSync && typeof window.EthithSync.publishMqtt === 'function') {
-        window.EthithSync.publishMqtt('ethith/v3/global', {
+      if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+        window.EthithSync.publishLive({
           type: 'CONTEST_PRIZES_UPDATED',
           contestId: c.id,
           prizeCoins: coinVal,
@@ -7083,8 +7429,8 @@ function persistCompactActiveFinance(st) {
           timestamp: Date.now()
         });
       }
-      if (window.EthithSync && typeof window.EthithSync.pushStore === 'function') {
-        window.EthithSync.pushStore();
+      if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
+        window.EthithSync.pushRemoteStore();
       }
 
       showToast("✓ Musobaqa sovrinlari (Coin, Avatar, Emoji, Sovg‘a) saqlandi!");
@@ -7172,16 +7518,16 @@ function persistCompactActiveFinance(st) {
           saveStore();
 
           // INSTANT REAL-TIME BROADCAST TO ALL STUDENTS AND TEACHERS WORLDWIDE
-          if (window.EthithSync && typeof window.EthithSync.publishMqtt === 'function') {
-            window.EthithSync.publishMqtt('ethith/v3/global', {
+          if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+            window.EthithSync.publishLive({
               type: 'NEW_CONTEST_ANNOUNCED',
               contest: newC,
               test: newTest,
               timestamp: Date.now()
             });
           }
-          if (window.EthithSync && typeof window.EthithSync.pushStore === 'function') {
-            window.EthithSync.pushStore();
+          if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
+            window.EthithSync.pushRemoteStore();
           }
 
           showToast("🎉 Yangi musobaqa va uning savollari muvaffaqiyatli saqlandi va hammaga e'lon qilindi!");
@@ -7434,7 +7780,18 @@ function persistCompactActiveFinance(st) {
         if (!confirm("Haqiqatan ham ushbu musobaqani o‘chirmoqchimisiz?")) return;
         var S_del = getStore();
         S_del.contests = (S_del.contests || []).filter(function(x) { return x.id !== cid; });
+        if (!Array.isArray(S_del.deletedContestIds)) S_del.deletedContestIds = [];
+        if (S_del.deletedContestIds.indexOf(cid) === -1) S_del.deletedContestIds.push(cid);
+        try {
+          var dcLs = JSON.parse(localStorage.getItem('ethith_deleted_contest_ids') || '[]');
+          if (!Array.isArray(dcLs)) dcLs = [];
+          if (dcLs.indexOf(cid) === -1) dcLs.push(cid);
+          localStorage.setItem('ethith_deleted_contest_ids', JSON.stringify(dcLs));
+        } catch(e) {}
         saveStore();
+        if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+          window.EthithSync.publishLive({ type: 'CONTEST_DELETED', contestId: cid });
+        }
         showToast("Musobaqa o‘chirildi!");
         EE.renderContestsView(container);
       };
@@ -7785,8 +8142,8 @@ function persistCompactActiveFinance(st) {
           results: cls.levelTestResults
         });
       }
-      if (window.EthithSync && typeof window.EthithSync.pushStoreUpdate === 'function') {
-        window.EthithSync.pushStoreUpdate();
+      if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
+        window.EthithSync.pushRemoteStore();
       }
     }
 

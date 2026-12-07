@@ -16,11 +16,6 @@
       window.EthithViews.renderClassesView(container);
     }
   };
-  EC.render = function(container) {
-    if (window.EthithViews && typeof window.EthithViews.renderClassesView === 'function') {
-      window.EthithViews.renderClassesView(container);
-    }
-  };
 
   // Handler for dynamic student group transfers
   EC.onClassTransfer = function(newClassId) {
@@ -237,26 +232,18 @@
       }
     }
 
-    // 2. Publish Centrifugo-style publication via Dual MQTT WebSocket Brokers
-    if (window.EthithSync && typeof window.EthithSync.publishMqtt === 'function') {
-      var centrifugoPacket = {
-        id: Date.now(),
-        method: 'publish',
-        params: {
-          channel: 'ethith:chat:' + roomId,
-          data: {
-            type: 'CHAT_MSG',
-            eventId: msgId,
-            roomId: roomId,
-            message: newMsg,
-            timestamp: Date.now()
-          }
-        }
-      };
-
-      // Broadcast directly on the room topic AND global topic
-      window.EthithSync.publishMqtt('ethith/v3/chat/' + roomId, centrifugoPacket);
-      window.EthithSync.publishMqtt('ethith/v3/global', centrifugoPacket);
+    // 2. Publish real-time chat message via Dual MQTT WebSocket Brokers
+    if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+      window.EthithSync.publishLive({
+        type: 'CHAT_MSG',
+        eventId: msgId,
+        roomId: roomId,
+        message: newMsg,
+        timestamp: Date.now()
+      });
+    }
+    if (roomId.indexOf('room_class_') === 0 && window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
+      window.EthithSync.pushRemoteStore();
     }
 
     // 3. Audio Chime
@@ -279,20 +266,13 @@
   EC.sendTyping = function(roomId) {
     var me = getMe();
     if (!roomId) return;
-    if (window.EthithSync && typeof window.EthithSync.publishMqtt === 'function') {
-      window.EthithSync.publishMqtt('ethith/v3/chat/' + roomId, {
-        id: Date.now(),
-        method: 'publish',
-        params: {
-          channel: 'ethith:chat:' + roomId,
-          data: {
-            type: 'CHAT_TYPING',
-            roomId: roomId,
-            userLogin: me.login,
-            userName: me.name,
-            timestamp: Date.now()
-          }
-        }
+    if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+      window.EthithSync.publishLive({
+        type: 'CHAT_TYPING',
+        roomId: roomId,
+        userLogin: me.login,
+        userName: me.name,
+        timestamp: Date.now()
       });
     }
   };
@@ -319,20 +299,13 @@
     EC.saveStoredRooms(rooms);
 
     // Broadcast reaction
-    if (window.EthithSync && typeof window.EthithSync.publishMqtt === 'function') {
-      window.EthithSync.publishMqtt('ethith/v3/chat/' + roomId, {
-        id: Date.now(),
-        method: 'publish',
-        params: {
-          channel: 'ethith:chat:' + roomId,
-          data: {
-            type: 'CHAT_REACTION',
-            roomId: roomId,
-            msgId: msgId,
-            reactions: msg.reactions,
-            timestamp: Date.now()
-          }
-        }
+    if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
+      window.EthithSync.publishLive({
+        type: 'CHAT_REACTION',
+        roomId: roomId,
+        msgId: msgId,
+        reactions: msg.reactions,
+        timestamp: Date.now()
       });
     }
 
