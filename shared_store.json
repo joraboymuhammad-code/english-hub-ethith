@@ -11301,10 +11301,11 @@
         },
         "std_odina_419_zoirova": {
           "fee": 300000,
-          "paid": 0,
-          "status": "unpaid",
-          "method": "—",
-          "date": "To‘lanmagan"
+          "paid": 300000,
+          "status": "paid",
+          "method": "Naqd",
+          "date": "2026-12-07",
+          "updatedAt": 1796647322426
         },
         "std_orozboyev_391_ollohberdi": {
           "fee": 300000,
@@ -13871,7 +13872,8 @@
       "deletedMsgIds": [],
       "messages": [],
       "deletedStudentIds": [],
-      "customStudentNamesTs": {}
+      "customStudentNamesTs": {},
+      "studentPayments": {}
     }
   ],
   "exams": [
@@ -14441,7 +14443,7 @@
       "isOnline": true,
       "login": "admin_12038f1aq8syash",
       "loggedOutAt": 1795333637556,
-      "lastSeen": 1796647286182
+      "lastSeen": 1796647330172
     },
     {
       "id": "tg_98124765",
@@ -136675,10 +136677,10 @@
       "monthlySalary": 0,
       "inviteCode": "AZIZBEK77",
       "unpaidMonths": 1,
-      "livePaidStudents": 0,
-      "liveCollectedRevenue": 0,
-      "computedLiveSalary": 0,
-      "centerRetainedShare": 0
+      "livePaidStudents": 1,
+      "liveCollectedRevenue": 300000,
+      "computedLiveSalary": 165000,
+      "centerRetainedShare": 135000
     }
   ],
   "fileExplorer": {
@@ -426806,6 +426808,14 @@
         "status": "unpaid",
         "method": "—",
         "date": "To‘lanmagan"
+      },
+      "std_odina_419_zoirova": {
+        "fee": 300000,
+        "paid": 300000,
+        "status": "paid",
+        "method": "Naqd",
+        "date": "2026-12-07",
+        "updatedAt": 1796647322426
       }
     },
     "expenses": [],
@@ -488805,5 +488815,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796647287668
+  "updatedAt": 1796647330670
 }
