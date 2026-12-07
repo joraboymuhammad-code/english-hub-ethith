@@ -25676,7 +25676,8 @@
         },
         "lessonTypes": {
           "2026-10-29": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-11-13": "Vazifa (B1+): U4 (4.1), U4 (4.2)"
         },
         "holidays": {},
         "homeworks": {
@@ -25692,9 +25693,43 @@
             ],
             "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
             "assignedAt": 0
-          }
+          },
+          "2026-11-13": [
+            {
+              "type": "workbook",
+              "dateKey": "2026-11-13",
+              "dateDisp": "13.11.2026",
+              "bookLevel": "B1+",
+              "unit": 4,
+              "lessonCode": "4.1",
+              "lessonTitle": "4.1 Living on water",
+              "pages": [
+                24,
+                25
+              ],
+              "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
+              "assignedAt": 1796624240974,
+              "teacherName": "Azizbek Urolov"
+            },
+            {
+              "type": "workbook",
+              "dateKey": "2026-11-13",
+              "dateDisp": "13.11.2026",
+              "bookLevel": "B1+",
+              "unit": 4,
+              "lessonCode": "4.2",
+              "lessonTitle": "4.2 Into the wilderness",
+              "pages": [
+                26,
+                27
+              ],
+              "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
+              "assignedAt": 1796624240974,
+              "teacherName": "Azizbek Urolov"
+            }
+          ]
         },
-        "updatedAt": 1796623540667
+        "updatedAt": 1796624240974
       },
       "customStudentNames": {
         "std_orazaliyev_261_amirshox": "O'razaliyev Amirshox",
@@ -25758,10 +25793,9 @@
           "isOnline": true,
           "coins": 150,
           "updatedAt": 1796623878100,
-          "hasLoggedIn": true,
           "isLoggedOut": false,
-          "lastLogin": "2026-12-07T06:15:24.746Z",
-          "lastSeen": 1796624145792
+          "hasLoggedIn": true,
+          "lastSeen": 1796624245868
         },
         {
           "id": "std_zebo_198_abduganiyeva",
@@ -26484,19 +26518,81 @@
       "learningMonths": 2,
       "learningDays": 14,
       "deletedMsgIds": [],
-      "messages": [],
+      "messages": [
+        {
+          "id": "msg_hw_1796624240974",
+          "sender": "Azizbek Urolov",
+          "senderRole": "teacher",
+          "text": "📢 [YANGI UYGA VAZIFA]\n📚 Oxford Workbook: Unit 4 (4.1), Unit 4 (4.2)\n📅 Sana: 13.11.2026\n📝 Izoh: Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
+          "timestamp": 1796624240974,
+          "isHomeworkNotice": true,
+          "homeworkData": {
+            "type": "workbook",
+            "dateKey": "2026-11-13",
+            "dateDisp": "13.11.2026",
+            "bookLevel": "B1+",
+            "unit": 4,
+            "lessonCode": "4.1",
+            "lessonTitle": "4.1 Living on water",
+            "pages": [
+              24,
+              25
+            ],
+            "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
+            "assignedAt": 1796624240974,
+            "teacherName": "Azizbek Urolov"
+          },
+          "homeworksData": [
+            {
+              "type": "workbook",
+              "dateKey": "2026-11-13",
+              "dateDisp": "13.11.2026",
+              "bookLevel": "B1+",
+              "unit": 4,
+              "lessonCode": "4.1",
+              "lessonTitle": "4.1 Living on water",
+              "pages": [
+                24,
+                25
+              ],
+              "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
+              "assignedAt": 1796624240974,
+              "teacherName": "Azizbek Urolov"
+            },
+            {
+              "type": "workbook",
+              "dateKey": "2026-11-13",
+              "dateDisp": "13.11.2026",
+              "bookLevel": "B1+",
+              "unit": 4,
+              "lessonCode": "4.2",
+              "lessonTitle": "4.2 Into the wilderness",
+              "pages": [
+                26,
+                27
+              ],
+              "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
+              "assignedAt": 1796624240974,
+              "teacherName": "Azizbek Urolov"
+            }
+          ]
+        }
+      ],
       "activeHomework": {
-        "dateKey": "2026-10-29",
-        "dateDisp": "29.10.2026",
-        "unit": 1,
-        "lessonCode": "1.1",
-        "lessonTitle": "1.1 Are you really my friend?",
+        "type": "workbook",
+        "dateKey": "2026-11-13",
+        "dateDisp": "13.11.2026",
+        "bookLevel": "B1+",
+        "unit": 4,
+        "lessonCode": "4.1",
+        "lessonTitle": "4.1 Living on water",
         "pages": [
-          4,
-          5
+          24,
+          25
         ],
         "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
-        "assignedAt": 0
+        "assignedAt": 1796624240974,
+        "teacherName": "Azizbek Urolov"
       },
       "deletedStudentIds": [],
       "learningLessons": 20,
@@ -26523,7 +26619,41 @@
         "std_zebo_198_abduganiyeva": 1793606286867,
         "std_yangiboyev_948_miraziz": 1796623878100
       },
-      "updatedAt": 1796623878100
+      "updatedAt": 1796623878100,
+      "activeHomeworks": [
+        {
+          "type": "workbook",
+          "dateKey": "2026-11-13",
+          "dateDisp": "13.11.2026",
+          "bookLevel": "B1+",
+          "unit": 4,
+          "lessonCode": "4.1",
+          "lessonTitle": "4.1 Living on water",
+          "pages": [
+            24,
+            25
+          ],
+          "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
+          "assignedAt": 1796624240974,
+          "teacherName": "Azizbek Urolov"
+        },
+        {
+          "type": "workbook",
+          "dateKey": "2026-11-13",
+          "dateDisp": "13.11.2026",
+          "bookLevel": "B1+",
+          "unit": 4,
+          "lessonCode": "4.2",
+          "lessonTitle": "4.2 Into the wilderness",
+          "pages": [
+            26,
+            27
+          ],
+          "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
+          "assignedAt": 1796624240974,
+          "teacherName": "Azizbek Urolov"
+        }
+      ]
     },
     {
       "id": "cls_urolov_azizbek_practice",
@@ -28281,7 +28411,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "std_13",
@@ -28417,7 +28547,7 @@
       "updatedAt": 1793185854362
     },
     {
-      "id": "admin_official_teacher",
+      "id": "t_urolov_azizbek",
       "name": "Azizbek Urolov",
       "email": "azizbek.urolov@ethith.uz",
       "login": "azizbek77",
@@ -28438,7 +28568,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28462,7 +28592,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28483,7 +28613,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28504,7 +28634,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28528,7 +28658,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28552,7 +28682,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28574,7 +28704,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28596,7 +28726,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28621,7 +28751,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28645,7 +28775,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28666,7 +28796,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28688,7 +28818,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28710,7 +28840,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28732,7 +28862,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28756,7 +28886,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28780,7 +28910,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28804,7 +28934,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28825,7 +28955,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "usmonqulovaetiborxon@gmail.com",
@@ -28872,7 +29002,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "admin_official_teacher",
@@ -28884,7 +29014,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624144175
+      "lastSeen": 1796624245373
     },
     {
       "id": "st_998950079621",
@@ -29718,6 +29848,18 @@
       "updatedAt": 1793601649392
     },
     {
+      "id": "std_bahora_901_nosurname",
+      "name": "Bahora No Surname",
+      "role": "student",
+      "login": "bahora_901_nosurname",
+      "password": "bahora901nos",
+      "phone": "941973993",
+      "parentPhone": "941973993",
+      "classId": "cls_urolov_azizbek_standard",
+      "isOnline": false,
+      "lastLogin": null
+    },
+    {
       "id": "std_yangiboyev_948_miraziz",
       "name": "Yangiboyev Miraziz",
       "role": "student",
@@ -29728,10 +29870,10 @@
       "classId": "cls_urolov_azizbek_intermediate",
       "isOnline": true,
       "lastLogin": null,
+      "updatedAt": 1796624146784,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "lastSeen": 1796624145792,
-      "updatedAt": 1796624146784
+      "lastSeen": 1796624245868
     }
   ],
   "p2pListings": [],
@@ -150369,19 +150511,37 @@
         "id": "f_root",
         "name": "Bosh Papka",
         "parentId": null,
-        "createdAt": 1793024168370
+        "createdAt": 1793186120200
       },
       {
         "id": "f_grammar",
         "name": "Grammar Mastery",
         "parentId": "f_root",
-        "createdAt": 1793024168370
+        "createdAt": 1793186120200
+      },
+      {
+        "id": "f_vocab",
+        "name": "Vocabulary Builder",
+        "parentId": "f_root",
+        "createdAt": 1793186120200
       },
       {
         "id": "f_ielts",
         "name": "IELTS Mock Tests",
         "parentId": "f_root",
-        "createdAt": 1793024168370
+        "createdAt": 1793186120200
+      },
+      {
+        "id": "f_1793028050497",
+        "name": "Yangi Papka",
+        "parentId": "f_root",
+        "createdAt": 1793028050497
+      },
+      {
+        "id": "f_1793030124872",
+        "name": "Yangi Papka",
+        "parentId": "f_1793028050497",
+        "createdAt": 1793030124872
       },
       {
         "id": "f_root_teacher_1793380078590",
@@ -150398,12 +150558,6 @@
         "ownerRole": "teacher",
         "ownerId": "teacher_1793431051291",
         "isSystem": true
-      },
-      {
-        "id": "f_vocab",
-        "name": "Vocabulary Builder",
-        "parentId": "f_root",
-        "createdAt": 1792940000000
       },
       {
         "id": "f_root_t_urolov_azizbek",
@@ -150532,30 +150686,18 @@
         "createdAt": 1793202631415
       },
       {
-        "id": "f_root_admin_official_teacher",
-        "name": "Ustoz (Shaxsiy Papka)",
-        "ownerId": "admin_official_teacher",
-        "parentId": null,
-        "createdAt": 1793468183930
-      },
-      {
-        "id": "f_1793028050497",
-        "name": "Yangi Papka",
-        "parentId": "f_root",
-        "createdAt": 1793028050497
-      },
-      {
-        "id": "f_1793030124872",
-        "name": "Yangi Papka",
-        "parentId": "f_1793028050497",
-        "createdAt": 1793030124872
-      },
-      {
         "id": "f_1793596846702",
         "name": "fvc",
         "parentId": "f_root_t_urolov_azizbek",
         "ownerId": "t_urolov_azizbek",
         "createdAt": 1793596846702
+      },
+      {
+        "id": "f_root_admin_official_teacher",
+        "name": "Azizbek Urolov (Shaxsiy Papka)",
+        "ownerId": "admin_official_teacher",
+        "parentId": null,
+        "createdAt": 1793600145400
       },
       {
         "id": "f_root_teacher_1793475825095",
@@ -150572,7 +150714,7 @@
         "title": "Unit 7: Modals of Deduction & Obligation",
         "folderId": "f_grammar",
         "authorName": "Ustoz",
-        "createdAt": 1793024168370,
+        "createdAt": 1793186120200,
         "maxAttempts": 1,
         "questions": [
           {
@@ -150632,7 +150774,7 @@
         "title": "Unit 8: Compound Adjectives & Participle Clauses",
         "folderId": "f_vocab",
         "authorName": "Zizi Ustoz",
-        "createdAt": 1793386368518,
+        "createdAt": 1793186120200,
         "maxAttempts": 1,
         "questions": [
           {
@@ -440082,6 +440224,420 @@
     }
   },
   "finance": {
+    "studentFees": {
+      "cls_urolov_azizbek_standard_std_1": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_2": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_3": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_4": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_5": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_6": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_7": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_8": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_9": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_10": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_11": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_12": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_13": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_14": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_15": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_16": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_17": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_18": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_ruxshona_493_amalikova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_abdulaziz_454_shodiyorov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_iroda_252_isroilova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_parizoda_786_xalikova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_sevinch_279_nosurname": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_lazizbek_393_nuriddinov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_jahongir_489_polatboyev": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_orzumurod_789_bekmurodov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_shuhrat_255_rahmatullayev": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_subhon_167_saidmurodov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_abdulaziz_982_habibullayev": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_ulugbek_746_gulomov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_marvarid_151_anvarova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_malohat_489_abdulhamidova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_dildora_362_norsurname": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_fariza_430_faxriddinova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_atham_184_xudoyberdiyev": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_fayozbek_997_abdukarimov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_diyorbek_862_raimqulov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_hadicha_393_nosurname": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_bahora_901_nosurname": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_1": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_2": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_3": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_4": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_5": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_6": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_7": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_8": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_9": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_10": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_11": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_12": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_13": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_14": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_15": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_16": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_17": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_18": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_yangiboyev_948_miraziz": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      }
+    },
+    "totalRevenue": 0,
+    "totalCollected": 0,
+    "totalPaid": 0,
+    "totalExpenses": 0,
+    "netProfit": 0,
+    "expenses": [],
     "monthlyHistory": {
       "2026-10": {
         "monthKey": "2026-10",
@@ -458509,415 +459065,6 @@
         "closedAt": "2026-12-05T05:24:17.019Z"
       }
     },
-    "studentFees": {
-      "cls_urolov_azizbek_standard_std_1": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_2": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_3": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_4": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_5": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_6": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_7": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_8": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_9": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_10": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_11": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_12": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_13": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_14": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_15": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_16": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_17": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_18": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_ruxshona_493_amalikova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_abdulaziz_454_shodiyorov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_iroda_252_isroilova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_parizoda_786_xalikova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_sevinch_279_nosurname": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_lazizbek_393_nuriddinov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_jahongir_489_polatboyev": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_orzumurod_789_bekmurodov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_shuhrat_255_rahmatullayev": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_subhon_167_saidmurodov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_abdulaziz_982_habibullayev": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_ulugbek_746_gulomov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_marvarid_151_anvarova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_malohat_489_abdulhamidova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_dildora_362_norsurname": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_fariza_430_faxriddinova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_atham_184_xudoyberdiyev": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_fayozbek_997_abdukarimov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_diyorbek_862_raimqulov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_hadicha_393_nosurname": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_bahora_901_nosurname": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_1": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_2": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_3": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_4": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_5": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_6": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_7": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_8": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_9": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_10": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_11": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_12": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_13": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_14": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_15": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_16": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_17": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_18": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_yangiboyev_948_miraziz": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      }
-    },
-    "expenses": [],
     "lastActiveMonthKey": "2026-12"
   },
   "savedSpreadsheets": [
@@ -502457,5 +502604,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796624146793
+  "updatedAt": 1796624245854
 }
