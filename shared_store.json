@@ -14570,7 +14570,7 @@
       "isOnline": true,
       "login": "admin_12038f1aq8syash",
       "loggedOutAt": 1795333637556,
-      "lastSeen": 1796647384511
+      "lastSeen": 1796647395512
     },
     {
       "id": "tg_98124765",
@@ -426945,7 +426945,18 @@
         "updatedAt": 1796647322426
       }
     },
-    "expenses": [],
+    "expenses": [
+      {
+        "id": "e_1796647387962",
+        "category": "rent",
+        "title": "sinflar uchun",
+        "amount": 300000,
+        "icon": "🏢",
+        "date": "2026-12-07",
+        "time": "17:42",
+        "createdAt": 1796647387962
+      }
+    ],
     "totalRevenue": 0,
     "totalCollected": 0,
     "totalPaid": 0,
@@ -488742,5 +488753,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796647385168
+  "updatedAt": 1796647397813
 }
