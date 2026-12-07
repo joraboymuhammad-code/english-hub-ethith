@@ -70,7 +70,7 @@
       .toLowerCase();
   }
 
-  var BOOK_ENGINE_VERSION = 'v2026.12.07.2110';
+  var BOOK_ENGINE_VERSION = 'v2026.12.07.2130';
 
   var UNIT_THEMES = {
     1: { grad: 'linear-gradient(135deg,#10b981,#059669)', hero: 'linear-gradient(125deg,#059669 0%,#10b981 48%,#0284c7 100%)' },
@@ -136,13 +136,15 @@
 
       var isEmbedded = false;
       try { isEmbedded = (new URLSearchParams(window.location.search).get('embedded') === '1') || (window.self !== window.top); } catch(e) {}
-      var bookLevel = String(unitData.level || 'a1').toLowerCase() === 'a2' ? 'a2' : 'a1';
+      var rawLvl = String(unitData.level || 'a1').toLowerCase();
+      var bookLevel = (rawLvl === 'b1_pre' || rawLvl === 'a2') ? rawLvl : 'a1';
       var isA2 = (bookLevel === 'a2');
-      var levelLabel = isA2 ? 'Elementary A2' : 'Beginner A1';
-      var levelKey = isA2 ? 'elementary' : 'beginner';
-      var levelLessonsList = isA2 ? ALL_A2_LESSONS : ALL_A1_LESSONS;
-      var maxUnitsCount = isA2 ? 12 : 10;
-      var maxProgressCount = isA2 ? 4 : 3;
+      var isB1Pre = (bookLevel === 'b1_pre');
+      var levelLabel = isB1Pre ? 'Pre-Intermediate B1' : (isA2 ? 'Elementary A2' : 'Beginner A1');
+      var levelKey = isB1Pre ? 'pre_intermediate' : (isA2 ? 'elementary' : 'beginner');
+      var levelLessonsList = (isA2 || isB1Pre) ? ALL_A2_LESSONS : ALL_A1_LESSONS;
+      var maxUnitsCount = (isA2 || isB1Pre) ? 12 : 10;
+      var maxProgressCount = (isA2 || isB1Pre) ? 4 : 3;
       var bookMode = unitData.mode || 'book'; // 'book' | 'unit_test' | 'progress_test'
       var isTestMode = (bookMode === 'unit_test' || bookMode === 'progress_test');
 
