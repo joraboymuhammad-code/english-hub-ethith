@@ -13768,7 +13768,7 @@
       "deletedStudentIds": [],
       "customStudentNamesTs": {},
       "learningLessons": 0,
-      "durationUpdatedAt": 1796647202803,
+      "durationUpdatedAt": 1796647212066,
       "activeHomework": {
         "dateKey": "2026-11-01",
         "dateDisp": "01.11.2026",
@@ -13781,11 +13781,7 @@
         ],
         "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
         "assignedAt": 0
-      },
-      "time": "14:00 - 16:00",
-      "scheduleTime": "14:00 - 16:00",
-      "subject": "Practice",
-      "studentMonthlyFee": 300000
+      }
     },
     {
       "id": "cls_1793728994224",
@@ -14445,7 +14441,7 @@
       "isOnline": true,
       "login": "admin_12038f1aq8syash",
       "loggedOutAt": 1795333637556,
-      "lastSeen": 1796647208044
+      "lastSeen": 1796647272969
     },
     {
       "id": "tg_98124765",
@@ -136170,7 +136166,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_qarshiboyev_humoyun",
@@ -136194,7 +136192,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_tovboyeva_marjona",
@@ -136220,7 +136220,9 @@
       "unpaidMonths": 1,
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
-      "phone": "+998 90 ..."
+      "phone": "+998 90 ...",
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_olimjonova_durdona",
@@ -136250,7 +136252,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_tagaev_eldor",
@@ -136280,7 +136284,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_yaxshilikova_kamola",
@@ -136306,7 +136312,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_sherqoziyeva_iroda",
@@ -136332,7 +136340,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_aborbekov_elyor",
@@ -136364,7 +136374,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_orinboyev_jaloliddin",
@@ -136394,7 +136406,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_jumanova_pokiza",
@@ -136418,7 +136432,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_hayrullayev_arslon",
@@ -136444,7 +136460,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_xudoyorova_sarvinoz",
@@ -136470,7 +136488,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_aliqulova_sevinch",
@@ -136497,7 +136517,9 @@
       "computedLiveSalary": 0,
       "monthlyBonus": 1000000,
       "monthlySalary": 0,
-      "unpaidMonths": 1
+      "unpaidMonths": 1,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_xojamqulova_diyora",
@@ -136527,7 +136549,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_bosimbekov_farrux",
@@ -136557,7 +136581,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_ahmadova_barno",
@@ -136589,7 +136615,9 @@
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
       "phone": "+998 90 ...",
-      "unpaidMonths": 1
+      "unpaidMonths": 1,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_shodiyor_matematika",
@@ -136613,7 +136641,9 @@
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
       "unpaidMonths": 1,
-      "monthlySalary": 0
+      "monthlySalary": 0,
+      "liveCollectedRevenue": 0,
+      "centerRetainedShare": 0
     },
     {
       "id": "t_urolov_azizbek",
@@ -136644,7 +136674,11 @@
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
       "inviteCode": "AZIZBEK77",
-      "unpaidMonths": 1
+      "unpaidMonths": 1,
+      "livePaidStudents": 0,
+      "liveCollectedRevenue": 0,
+      "computedLiveSalary": 0,
+      "centerRetainedShare": 0
     }
   ],
   "fileExplorer": {
@@ -445359,8 +445393,8 @@
       "authorName": "Bosh Admin",
       "authorRole": "admin",
       "createdAt": 1793874221440,
-      "updatedAt": "2026-12-05 11:27",
-      "updatedTs": 1796452029507,
+      "updatedAt": "2026-12-07 17:41",
+      "updatedTs": 1796647273297,
       "data": [
         {
           "name": "Sheet1",
@@ -488771,5 +488805,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796647208588
+  "updatedAt": 1796647273843
 }
