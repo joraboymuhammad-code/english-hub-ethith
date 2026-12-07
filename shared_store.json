@@ -12378,7 +12378,7 @@
     },
     {
       "id": "cls_urolov_azizbek_intermediate",
-      "name": "Upper intermedite",
+      "name": "Inter",
       "code": "ETH-AZIN03",
       "level": "Intermediate",
       "teacherId": "t_urolov_azizbek",
@@ -13403,11 +13403,7 @@
           "assignedAt": 1796624240974,
           "teacherName": "Azizbek Urolov"
         }
-      ],
-      "time": "14:00 - 16:00",
-      "scheduleTime": "14:00 - 16:00",
-      "subject": "Intermediate",
-      "studentMonthlyFee": 300000
+      ]
     },
     {
       "id": "cls_urolov_azizbek_practice",
@@ -13495,7 +13491,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796624515858
+        "updatedAt": 1796647202803
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -13513,8 +13509,8 @@
       ],
       "deletedMsgIds": [],
       "messages": [],
-      "learningMonths": 2,
-      "learningDays": 26,
+      "learningMonths": 0,
+      "learningDays": 0,
       "studentPayments": {
         "cls_urolov_azizbek_practice_tester_1": {
           "fee": 300000,
@@ -13772,7 +13768,7 @@
       "deletedStudentIds": [],
       "customStudentNamesTs": {},
       "learningLessons": 0,
-      "durationUpdatedAt": 1796450830651,
+      "durationUpdatedAt": 1796647202803,
       "activeHomework": {
         "dateKey": "2026-11-01",
         "dateDisp": "01.11.2026",
@@ -13785,7 +13781,11 @@
         ],
         "note": "Intermediate (B1+) Workbook 4–5 betlardagi mashqlarni bajarib 'Tekshirish' tugmasini bosing — kunlik baho avtomatik qo'yiladi.",
         "assignedAt": 0
-      }
+      },
+      "time": "14:00 - 16:00",
+      "scheduleTime": "14:00 - 16:00",
+      "subject": "Practice",
+      "studentMonthlyFee": 300000
     },
     {
       "id": "cls_1793728994224",
@@ -14445,7 +14445,7 @@
       "isOnline": true,
       "login": "admin_12038f1aq8syash",
       "loggedOutAt": 1795333637556,
-      "lastSeen": 1796647122112
+      "lastSeen": 1796647208044
     },
     {
       "id": "tg_98124765",
@@ -488771,5 +488771,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796647124646
+  "updatedAt": 1796647208588
 }
