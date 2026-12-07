@@ -177461,20 +177461,25 @@
     }
   };
 
-  WB.copyBeginnerLessonLink = function(unitNum, lessonCode) {
+  WB.copyInteractiveLessonLink = function(bookLevel, unitNum, lessonCode) {
     var base = WB._getBaseAppUrl();
+    var isA2 = (bookLevel === 'a2');
+    var folder = isA2 ? 'books/elementary/' : 'books/beginner/';
     var codeStr = String(lessonCode || (unitNum + '.1')).trim();
     var url = '';
     if (codeStr.indexOf('unit_test_') === 0 || codeStr.indexOf('progress_test_') === 0) {
       var isProg = codeStr.indexOf('progress_test_') === 0;
       var num = parseInt(codeStr.replace(/[^0-9]/g, ''), 10) || unitNum || 1;
-      url = base + 'books/beginner/' + (isProg ? 'progress-test-' : 'unit-test-') + num + '.html';
+      url = base + folder + (isProg ? 'progress-test-' : 'unit-test-') + num + '.html';
       WB.copyShareableUrl(url, 'Interaktiv test silkasi nusxalandi!');
     } else {
-      var mapped = (codeStr === '7.5') ? '7.4' : codeStr;
-      url = base + 'books/beginner/unit-' + (parseInt(unitNum, 10) || 1) + '.html?lesson=' + encodeURIComponent(mapped);
+      var mapped = (!isA2 && codeStr === '7.5') ? '7.4' : codeStr;
+      url = base + folder + 'unit-' + (parseInt(unitNum, 10) || 1) + '.html?lesson=' + encodeURIComponent(mapped);
       WB.copyShareableUrl(url, 'Mavzu silkasi nusxalandi!');
     }
+  };
+  WB.copyBeginnerLessonLink = function(unitNum, lessonCode) {
+    return WB.copyInteractiveLessonLink('a1', unitNum, lessonCode);
   };
 
   WB._lessonCodeRank = function(code, fallbackUnit) {
@@ -177789,14 +177794,15 @@
       primaryColor = '#ea580c';
       gradient = 'linear-gradient(135deg, #ea580c, #c2410c)';
       shadowColor = 'rgba(234,88,12,0.35)';
-    } else if (bookLevel === 'a1') {
-      openFnName = 'openLessonA1';
-      primaryColor = '#059669';
-      gradient = 'linear-gradient(135deg, #059669, #10b981)';
-      shadowColor = 'rgba(16,185,129,0.35)';
+    } else if (bookLevel === 'a1' || bookLevel === 'a2') {
+      var isA2Row = (bookLevel === 'a2');
+      openFnName = isA2Row ? 'openLessonA2' : 'openLessonA1';
+      primaryColor = isA2Row ? '#0284c7' : '#059669';
+      gradient = isA2Row ? 'linear-gradient(135deg, #0284c7, #0ea5e9)' : 'linear-gradient(135deg, #059669, #10b981)';
+      shadowColor = isA2Row ? 'rgba(2,132,199,0.35)' : 'rgba(16,185,129,0.35)';
 
-      // Dedicated Zero-Emoji Beginner A1 Interactive Row with Direct Shareable Link Button
-      var copyBtnHtml = '<button type="button" title="Mavzu silkasini nusxalash" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.copyBeginnerLessonLink(' + unitNum + ', \'' + les.code + '\');" ' +
+      // Dedicated Zero-Emoji Interactive Book Row (Beginner A1 & Elementary A2) with Direct Shareable Link Button
+      var copyBtnHtml = '<button type="button" title="Mavzu silkasini nusxalash" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.copyInteractiveLessonLink(\'' + bookLevel + '\', ' + unitNum + ', \'' + les.code + '\');" ' +
         'style="flex:none;background:rgba(255,255,255,0.07);color:#cbd5e1;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' +
         WB._a1Svg('link', 13) + ' Silka</button>';
 
@@ -177814,45 +177820,45 @@
         }
         if (lock.isAssigned && lock.isCompleted) {
           return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
-            'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+            'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
             'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(16,185,129,0.12);border:1.5px solid #10b981;cursor:pointer;">' +
             '<div style="min-width:0;flex:1;">' +
               '<div style="font-size:13.5px;font-weight:800;color:#34d399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
               '<div style="font-size:11.5px;color:#a7f3d0;font-weight:700;display:flex;align-items:center;gap:5px;margin-top:2px;">' + WB._a1Svg('checkCircle', 12) + ' Topshirilgan · Takrorlash uchun ochiq</div>' +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:6px;flex:none;">' +
-              '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' + WB._a1Svg('check', 13) + ' Ochish</button>' +
+              '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" style="background:' + gradient + ';color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' + WB._a1Svg('check', 13) + ' Ochish</button>' +
             '</div>' +
           '</div>';
         }
         if (lock.isAssigned) {
           return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
-            'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+            'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
             'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:12px;background:rgba(245,158,11,0.16);border:2px solid #f59e0b;cursor:pointer;box-shadow:0 0 20px rgba(245,158,11,0.28);">' +
             '<div style="min-width:0;flex:1;">' +
               '<div style="font-size:13.5px;font-weight:900;color:#fde047;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + ' <span style="font-size:10.5px;background:#f59e0b;color:#000;padding:2px 6px;border-radius:6px;">VAZIFA</span></div>' +
               '<div style="font-size:11.5px;color:#fef08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">' + les.desc + '</div>' +
             '</div>' +
-            '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+            '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
               'style="flex:none;background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;border-radius:10px;padding:8px 16px;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">Boshlash ' + WB._a1Svg('arrowRight', 13) + '</button>' +
           '</div>';
         }
         // Previous open lesson (before assigned homework)
         return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
-          'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+          'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
           'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(16,185,129,0.06);border:1.5px solid rgba(16,185,129,0.28);cursor:pointer;">' +
           '<div style="min-width:0;flex:1;">' +
             '<div style="font-size:13.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
             '<div style="font-size:11px;color:#34d399;display:flex;align-items:center;gap:5px;margin-top:2px;">' + WB._a1Svg(lock.isCompleted ? 'checkCircle' : 'unlock', 12) + (lock.isCompleted ? ' Ishlangan · Ochiq' : ' Ochiq · Bemalol ishlash mumkin') + '</div>' +
           '</div>' +
-          '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+          '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
             'style="flex:none;background:' + gradient + ';color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">Boshlash ' + WB._a1Svg('arrowRight', 13) + '</button>' +
         '</div>';
       }
 
-      // Teacher / Admin row for Beginner A1 (with Copy Link + Start buttons)
+      // Teacher / Admin row (with Copy Link + Start buttons)
       return '<div class="eth-wb-lesson-row" data-unit="' + unitNum + '" data-lesson="' + les.code + '" ' +
-        'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+        'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
         'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);cursor:pointer;transition:all 0.2s;">' +
         '<div style="min-width:0;flex:1;">' +
           '<div style="font-size:13.5px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
@@ -177860,15 +177866,10 @@
         '</div>' +
         '<div style="display:flex;align-items:center;gap:6px;flex:none;">' +
           copyBtnHtml +
-          '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.openLessonA1(' + unitNum + ', \'' + les.code + '\');" ' +
+          '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
             'style="flex:none;background:' + gradient + ';color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 14px ' + shadowColor + ';">Ochish ' + WB._a1Svg('arrowRight', 13) + '</button>' +
         '</div>' +
       '</div>';
-    } else if (bookLevel === 'a2') {
-      openFnName = 'openLessonA2';
-      primaryColor = '#0284c7';
-      gradient = 'linear-gradient(135deg, #0284c7, #0ea5e9)';
-      shadowColor = 'rgba(2,132,199,0.35)';
     } else if (bookLevel === 'b1_pre') {
       openFnName = 'openLessonB1Pre';
       primaryColor = '#7c3aed';
@@ -178247,6 +178248,8 @@
 
     var isProgress = (tabType === 'progress_tests');
     var isA1 = (bookLevel === 'a1');
+    var isA2 = (bookLevel === 'a2');
+    var isInteractive = (isA1 || isA2);
     var totalSlots = isProgress ? (isA1 ? 3 : 4) : (isA1 ? 10 : 12);
 
     var levelLabel = (bookLevel === 'b1') ? 'Intermediate B1+' :
@@ -178259,7 +178262,7 @@
     var pdfReadyCount = 0;
     for (var sc = 1; sc <= totalSlots; sc++) {
       var sp = curManifestTop[bookLevel + '_' + (isProgress ? 'progress_' : 'unit_') + sc] || [];
-      if (sp.length > 0) pdfReadyCount++;
+      if (sp.length > 0 || isInteractive) pdfReadyCount++;
     }
     var displayTotalTests = Math.max(allTests.length, pdfReadyCount);
 
@@ -178268,19 +178271,21 @@
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">' +
         '<div>' +
           '<div style="display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;padding:4px 12px;border-radius:16px;font-size:11.5px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">' +
-            (isA1 ? (WB._a1Svg(isProgress ? 'chart' : 'fileText', 13) + ' ' + (isProgress ? 'PROGRESS TESTLAR MARKAZI' : 'UNIT TESTLAR MARKAZI')) : (isProgress ? '📈 PROGRESS TESTLAR MARKAZI' : '📝 UNIT TESTLAR MARKAZI')) + ' (' + levelLabel + ')' +
+            (isInteractive ? (WB._a1Svg(isProgress ? 'chart' : 'fileText', 13) + ' ' + (isProgress ? 'PROGRESS TESTLAR MARKAZI' : 'UNIT TESTLAR MARKAZI')) : (isProgress ? '📈 PROGRESS TESTLAR MARKAZI' : '📝 UNIT TESTLAR MARKAZI')) + ' (' + levelLabel + ')' +
           '</div>' +
           '<h3 style="margin:0 0 6px;font-size:22px;font-weight:900;color:#fff;">' +
             (isProgress ? ('Oxford Navigate ' + levelLabel + ' Progress Imtihonlari') : ('Oxford Navigate ' + levelLabel + ' Oraliq Unit Testlari')) +
           '</h3>' +
           '<p style="margin:0;font-size:13.5px;color:#94a3b8;max-width:700px;line-height:1.5;">' +
-            'Har bir test ustiga bosing — alohida ochiq joy ochiladi va u yerda barcha o‘qituvchilar yuklagan test variantlari umumiy saqlanadi. ' +
-            (isStaff ? 'O‘qituvchilar o‘z PDF testlarini yuklashi va boshqa ustozlar testlarini sinab ko‘rishi mumkin.' : 'O‘quvchilar xohlagan ustozning testini tanlab yechishi mumkin.') +
+            (isInteractive
+              ? 'Rasmiy Oxford Navigate ' + levelLabel + ' interaktiv HTML testlari (Listening bundan mustasno). Har bir test uchun alohida ulashish silkasi mavjud, yakunda barcha xatolar va to‘g‘ri javoblar to‘liq ko‘rsatiladi.'
+              : ('Har bir test ustiga bosing — alohida ochiq joy ochiladi va u yerda barcha o‘qituvchilar yuklagan test variantlari umumiy saqlanadi. ' +
+                (isStaff ? 'O‘qituvchilar o‘z PDF testlarini yuklashi va boshqa ustozlar testlarini sinab ko‘rishi mumkin.' : 'O‘quvchilar xohlagan ustozning testini tanlab yechishi mumkin.'))) +
           '</p>' +
         '</div>' +
         '<div style="background:rgba(15,23,42,0.7);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:12px 20px;text-align:center;">' +
           '<div style="font-size:22px;font-weight:900;color:#38bdf8;">' + displayTotalTests + '</div>' +
-          '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Jami Yuklangan Testlar</div>' +
+          '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Jami Tayyor Testlar</div>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -178301,7 +178306,7 @@
       var testCode = (isProgress ? 'progress_test_' : 'unit_test_') + slotNum;
       var curManifest = (WB.testManifest && Object.keys(WB.testManifest).length > 0) ? WB.testManifest : (window.ETHITH_TEST_MANIFEST || {});
       var pgs = curManifest[bookLevel + '_' + (isProgress ? 'progress_' : 'unit_') + slotNum] || [];
-      var hasPdfPages = pgs.length > 0 || isA1;
+      var hasPdfPages = pgs.length > 0 || isInteractive;
       var hasTests = matching.length > 0 || hasPdfPages;
 
       var teacherNames = [];
@@ -178315,7 +178320,7 @@
         '<div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
             '<span style="font-size:11px;font-weight:900;padding:4px 10px;border-radius:8px;background:' + (hasTests ? 'rgba(56,189,248,0.18);color:#38bdf8;' : 'rgba(255,255,255,0.06);color:#94a3b8;') + 'text-transform:uppercase;">' + slotBadgeLabel + '</span>' +
-            (isA1 ?
+            (isInteractive ?
               ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;display:inline-flex;align-items:center;gap:5px;">' + WB._a1Svg('checkCircle', 12) + ' Interaktiv HTML tayyor</span>') :
               matching.length > 0 ?
                 ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● ' + matching.length + ' ta test mavjud</span>') :
@@ -178326,8 +178331,8 @@
           '</div>' +
           '<h4 style="margin:0 0 8px;font-size:18px;font-weight:900;color:#fff;">' + slotTitle + '</h4>' +
           '<p style="margin:0 0 16px;font-size:13px;color:#94a3b8;line-height:1.5;">' +
-            (isA1 ?
-              'Rasmiy Oxford Navigate Beginner (A1) interaktiv HTML testi (Listening bundan mustasno). Yakunda barcha xatolar va to‘g‘ri javoblar to‘liq ko‘rsatiladi.' :
+            (isInteractive ?
+              ('Rasmiy Oxford Navigate ' + levelLabel + ' interaktiv HTML testi (Listening bundan mustasno). Yakunda barcha xatolar va to‘g‘ri javoblar to‘liq ko‘rsatiladi.') :
               matching.length > 0 ?
                 ('Tuzuvchilar: <b style="color:#e2e8f0;">' + teacherNames.join(', ') + '</b>. Barcha variantlarni ko‘rish uchun bosing.') :
                 hasPdfPages ?
@@ -178340,14 +178345,14 @@
           var testKeyParam = bookLevel + '_' + (isProgress ? 'progress_' : 'unit_') + slotNum;
           var bHtml = '<div style="display:flex;flex-direction:column;gap:8px;">' +
             '<div style="display:flex;gap:8px;">' +
-              '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="flex:1;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 15px rgba(16,185,129,0.35);">' +
-                (isA1 ? (WB._a1Svg('play', 14) + ' Testni Ishlash (Interaktiv)') : ('🚀 Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')')) +
+              '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="flex:1;background:' + (isA2 ? 'linear-gradient(135deg,#0284c7,#0ea5e9)' : 'linear-gradient(135deg,#059669,#10b981)') + ';color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 15px ' + (isA2 ? 'rgba(2,132,199,0.35)' : 'rgba(16,185,129,0.35)') + ';">' +
+                (isInteractive ? (WB._a1Svg('play', 14) + ' Testni Ishlash (Interaktiv)') : ('🚀 Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')')) +
               '</button>' +
               '<button type="button" class="eth-cur-copy-link-btn" data-testkey="' + testKeyParam + '" title="To‘g‘ridan-to‘g‘ri test silkasini nusxalash" style="flex:none;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' +
                 WB._a1Svg('link', 14) + ' Silka' +
               '</button>' +
             '</div>';
-          if (isStaff && !isA1) {
+          if (isStaff && !isInteractive) {
             bHtml += '<button type="button" class="eth-cur-assign-hw-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" data-title="' + esc(slotTitle) + ' (PDF)" style="width:100%;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(139,92,246,0.35);">' +
               '🎯 Uyga vazifa qilib berish' +
             '</button>';
@@ -178554,9 +178559,9 @@
         e.stopPropagation();
         var tKey = btn.getAttribute('data-testkey') || '';
         if (!tKey) return;
-        var a1M = tKey.match(/^a1_(unit|progress)_(\d+)$/i);
-        var link = a1M
-          ? (WB._getBaseAppUrl() + 'books/beginner/' + (a1M[1].toLowerCase() === 'progress' ? 'progress-test-' : 'unit-test-') + a1M[2] + '.html')
+        var interM = tKey.match(/^(a1|a2)_(unit|progress)_(\d+)$/i);
+        var link = interM
+          ? (WB._getBaseAppUrl() + (interM[1].toLowerCase() === 'a2' ? 'books/elementary/' : 'books/beginner/') + (interM[2].toLowerCase() === 'progress' ? 'progress-test-' : 'unit-test-') + interM[3] + '.html')
           : (WB._getBaseAppUrl() + 'index.html?openTest=' + encodeURIComponent(tKey));
         WB.copyShareableUrl(link, 'Test silkasi nusxalandi! O‘quvchilarga yuborishingiz mumkin.');
       };
@@ -179097,7 +179102,7 @@
   WB.renderUnitsCatalogA1 = renderUnitsCatalogA1;
   
 
-  // Elementary (A2) Units Catalog View
+  // Elementary (A2) Units Catalog View (Zero-Emoji Interactive HTML Edition)
   WB._activeTab_a2 = WB._activeTab_a2 || 'mavzular';
 
   function renderUnitsCatalogA2(container) {
@@ -179109,21 +179114,21 @@
       '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px;background:linear-gradient(135deg,rgba(2,132,199,0.14), rgba(30,58,138,0.25));border:1px solid rgba(2,132,199,0.35);padding:22px 26px;border-radius:20px;backdrop-filter:blur(10px);box-shadow:0 12px 35px rgba(0,0,0,0.4);">' +
         '<div>' +
           '<div style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0284c7, #0ea5e9);color:#fff;font-size:11px;font-weight:900;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">' +
-            '📘 Oxford Navigate A2' +
+            WB._a1Svg('book', 13) + ' Oxford Navigate A2 · Interaktiv Kitob' +
           '</div>' +
-          '<h1 style="font-size:26px;font-weight:900;margin:0 0 6px;color:#ffffff">Elementary (A2) Darslik Dasturi</h1>' +
+          '<h1 style="font-size:26px;font-weight:900;margin:0 0 6px;color:#ffffff">Elementary (A2) Interaktiv Darslik</h1>' +
           '<p style="font-size:14px;color:#cbd5e1;margin:0;max-width:680px;line-height:1.5;">' +
-            'Rasmiy mavzular, interaktiv workbook mashqlari, unit testlar va progress testlar tizimi.' +
+            'Har bir unit alohida interaktiv HTML darslik: 4 rangli marker, drag-and-drop, chizib ulash, to‘g‘ridan-to‘g‘ri silka, 12 ta unit test va 4 ta progress test.' +
           '</p>' +
         '</div>' +
         '<div style="display:flex;gap:10px;align-items:center;">' +
           '<div style="background:rgba(15,23,42,0.7);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:10px 18px;text-align:center;">' +
-            '<div style="font-size:20px;font-weight:900;color:#0284c7;">' + units.length + '</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#38bdf8;">' + units.length + '</div>' +
             '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Jami Unitlar</div>' +
           '</div>' +
           '<div style="background:rgba(15,23,42,0.7);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:10px 18px;text-align:center;">' +
-            '<div style="font-size:20px;font-weight:900;color:#10b981;">113</div>' +
-            '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Kitob Sahifalari</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#10b981;">54</div>' +
+            '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Interaktiv Bo‘lim</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -179133,17 +179138,17 @@
 
     // 3 Section Tabs: Mavzular | Unit Testlar | Progress Testlar
     h += '<div class="eth-wb-tabs-bar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:24px;background:rgba(15,23,42,0.65);padding:6px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);">' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="mavzular" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="mavzular" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'mavzular' ? 'background:linear-gradient(135deg,#0284c7, #0ea5e9);color:#fff;box-shadow:0 4px 15px rgba(2,132,199,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📚 Mavzular (' + units.length + ' Unit)' +
+        WB._a1Svg('layers', 15) + ' Mavzular (' + units.length + ' Unit)' +
       '</button>' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="unit_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="unit_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'unit_tests' ? 'background:linear-gradient(135deg,#0284c7, #0ea5e9);color:#fff;box-shadow:0 4px 15px rgba(2,132,199,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📝 Unit Testlar' +
+        WB._a1Svg('fileText', 15) + ' Unit Testlar' +
       '</button>' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="progress_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="progress_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'progress_tests' ? 'background:linear-gradient(135deg,#0284c7, #0ea5e9);color:#fff;box-shadow:0 4px 15px rgba(2,132,199,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📈 Progress Testlar' +
+        WB._a1Svg('chart', 15) + ' Progress Testlar' +
       '</button>' +
     '</div>';
 
@@ -179158,15 +179163,15 @@
               '<span style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:#0284c7;background:rgba(2,132,199,0.14);padding:3px 10px;border-radius:8px;">' +
                 'UNIT ' + u.unit +
               '</span>' +
-              '<span style="font-size:11px;font-weight:800;color:#94a3b8;display:inline-flex;align-items:center;gap:4px;">' +
-                '📖 ' + (u.lessons ? u.lessons.length : 0) + ' mavzu' +
+              '<span style="font-size:11px;font-weight:800;color:#94a3b8;display:inline-flex;align-items:center;gap:5px;">' +
+                WB._a1Svg('book', 13) + ' ' + (u.lessons ? u.lessons.length : 0) + ' bo‘lim' +
               '</span>' +
             '</div>' +
             '<h3 style="margin:0 0 6px;font-size:17px;font-weight:900;color:var(--text);line-height:1.35;">' + u.title + '</h3>' +
             '<p style="margin:0 0 14px;font-size:12px;color:var(--muted);line-height:1.45;">' + (u.subtitle || '') + '</p>' +
           '</div>' +
           '<div>' +
-            '<div style="font-size:11.5px;font-weight:800;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Darslik Mashqlari:</div>' +
+            '<div style="font-size:11.5px;font-weight:800;color:#94a3b8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Interaktiv Mavzular:</div>' +
             '<div style="display:flex;flex-direction:column;gap:6px;">';
 
         if (u.lessons && u.lessons.length > 0) {
@@ -179448,24 +179453,28 @@
       bookLevel: bookLevel
     };
 
-    // Launch Full Interactive HTML Book, Unit Tests (1-10) & Progress Tests (1-3) for Beginner (A1)
-    if (isA1) {
+    // Launch Full Interactive HTML Book, Unit Tests & Progress Tests for Beginner (A1) and Elementary (A2)
+    if (isA1 || isA2) {
       var codeStr = String(lessonCode || (unitNum + '.1'));
-      var a1IframeUrl = null;
+      var verQ = '&v=' + encodeURIComponent(window.ETHITH_BUILD_VERSION || Date.now());
+      var folder = isA2 ? 'books/elementary/' : 'books/beginner/';
+      var maxU = isA2 ? 12 : 10;
+      var maxP = isA2 ? 4 : 3;
+      var interIframeUrl = null;
       if (codeStr.indexOf('progress_test_') !== -1) {
         var ptNum = parseInt(codeStr.replace(/[^0-9]/g, ''), 10) || 1;
-        if (ptNum >= 1 && ptNum <= 3) a1IframeUrl = 'books/beginner/progress-test-' + ptNum + '.html?embedded=1';
+        if (ptNum >= 1 && ptNum <= maxP) interIframeUrl = folder + 'progress-test-' + ptNum + '.html?embedded=1' + verQ;
       } else if (codeStr.indexOf('unit_test_') !== -1) {
         var utNum = parseInt(codeStr.replace(/[^0-9]/g, ''), 10) || unitNum || 1;
-        if (utNum >= 1 && utNum <= 10) a1IframeUrl = 'books/beginner/unit-test-' + utNum + '.html?embedded=1';
-      } else if (codeStr.indexOf('cur_test_') === -1 && unitNum >= 1 && unitNum <= 10) {
-        var mappedLesson = (codeStr === '7.5') ? '7.4' : codeStr;
-        a1IframeUrl = 'books/beginner/unit-' + unitNum + '.html?lesson=' + encodeURIComponent(mappedLesson) + '&embedded=1';
+        if (utNum >= 1 && utNum <= maxU) interIframeUrl = folder + 'unit-test-' + utNum + '.html?embedded=1' + verQ;
+      } else if (codeStr.indexOf('cur_test_') === -1 && unitNum >= 1 && unitNum <= maxU) {
+        var mappedLesson = (!isA2 && codeStr === '7.5') ? '7.4' : codeStr;
+        interIframeUrl = folder + 'unit-' + unitNum + '.html?lesson=' + encodeURIComponent(mappedLesson) + '&embedded=1' + verQ;
       }
-      if (a1IframeUrl) {
+      if (interIframeUrl) {
         container.innerHTML =
           '<div class="eth-interactive-book-shell" style="width:100%;max-width:1280px;margin:0 auto;padding:6px 8px 24px;">' +
-            '<iframe id="ethBeginnerBookFrame" src="' + a1IframeUrl + '" ' +
+            '<iframe id="ethInteractiveBookFrame" src="' + interIframeUrl + '" ' +
               'style="width:100%;height:calc(100vh - 82px);min-height:680px;border:none;border-radius:18px;display:block;background:#f1f5fb;box-shadow:0 16px 40px rgba(0,0,0,0.35);" ' +
               'allow="clipboard-write"></iframe>' +
           '</div>';

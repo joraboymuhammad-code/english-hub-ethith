@@ -1808,11 +1808,15 @@
     var num = parseInt(m[3], 10) || 1;
     var code = (kind === 'progress' ? 'progress_test_' : 'unit_test_') + num;
 
-    // For Beginner A1 tests, redirect cleanly to the standalone interactive HTML test page
-    if (lvl === 'a1') {
-      var targetFile = (kind === 'progress' && num >= 1 && num <= 3)
-        ? ('books/beginner/progress-test-' + num + '.html')
-        : (kind === 'unit' && num >= 1 && num <= 10 ? ('books/beginner/unit-test-' + num + '.html') : null);
+    // For Beginner A1 & Elementary A2 tests, redirect cleanly to the standalone interactive HTML test page
+    if (lvl === 'a1' || lvl === 'a2') {
+      var isA2Deep = (lvl === 'a2');
+      var folder = isA2Deep ? 'books/elementary/' : 'books/beginner/';
+      var maxU = isA2Deep ? 12 : 10;
+      var maxP = isA2Deep ? 4 : 3;
+      var targetFile = (kind === 'progress' && num >= 1 && num <= maxP)
+        ? (folder + 'progress-test-' + num + '.html')
+        : (kind === 'unit' && num >= 1 && num <= maxU ? (folder + 'unit-test-' + num + '.html') : null);
       if (targetFile) {
         _ethithDeepLinkHandled = true;
         window.location.replace(targetFile);
@@ -1952,12 +1956,12 @@
       }
 
       var u = new URL(window.location.href);
-      u.searchParams.set('_v', newVer || Date.now());
+      u.searchParams.set('v', newVer || Date.now());
       u.searchParams.set('_t', Date.now());
       window.location.replace(u.toString());
       setTimeout(function() {
         window.location.reload(true);
-      }, 500);
+      }, 600);
     }
 
     window.purgeCachesAndReload = purgeCachesAndReload;
@@ -2027,7 +2031,7 @@
 
               banner.innerHTML =
                 '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
-                  '<div style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">⚡</div>' +
+                  '<div style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div>' +
                   '<div style="min-width:0;">' +
                     '<div style="font-weight:900;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Yangi versiya chiqdi!</div>' +
                     '<div style="font-size:11px;opacity:0.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + displayVer + ' tayyor</div>' +
@@ -2035,7 +2039,7 @@
                 '</div>' +
                 '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">' +
                   '<button id="eeUpdateNowBtn" style="background:#ffffff;color:#0369a1;border:none;padding:7px 14px;border-radius:12px;font-weight:900;cursor:pointer;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,0.25);transition:transform 0.1s;">Yangilash</button>' +
-                  '<button id="eeDismissUpdateBtn" style="background:rgba(255,255,255,0.15);color:#ffffff;border:none;border-radius:10px;width:28px;height:28px;font-weight:900;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;padding:0;" title="Yopish">✕</button>' +
+                  '<button id="eeDismissUpdateBtn" style="background:rgba(255,255,255,0.15);color:#ffffff;border:none;border-radius:10px;width:28px;height:28px;font-weight:900;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;padding:0;" title="Yopish"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>' +
                 '</div>';
 
               document.body.appendChild(banner);
@@ -2046,11 +2050,10 @@
                   upBtn.disabled = true;
                   upBtn.innerText = 'Yuklanmoqda...';
                   upBtn.style.opacity = '0.7';
-                  sessionStorage.setItem('ethith_dismissed_ver', remoteVer);
-                  window.ETHITH_BUILD_VERSION = remoteVer;
+                  try { sessionStorage.removeItem('ethith_dismissed_ver'); } catch(e) {}
                   setTimeout(function() {
                     purgeCachesAndReload(remoteVer);
-                  }, 150);
+                  }, 120);
                 };
               }
 

@@ -70,6 +70,8 @@
       .toLowerCase();
   }
 
+  var BOOK_ENGINE_VERSION = 'v2026.12.07.2110';
+
   var UNIT_THEMES = {
     1: { grad: 'linear-gradient(135deg,#10b981,#059669)', hero: 'linear-gradient(125deg,#059669 0%,#10b981 48%,#0284c7 100%)' },
     2: { grad: 'linear-gradient(135deg,#0284c7,#2563eb)', hero: 'linear-gradient(125deg,#1d4ed8 0%,#0284c7 52%,#06b6d4 100%)' },
@@ -80,10 +82,12 @@
     7: { grad: 'linear-gradient(135deg,#4f46e5,#0ea5e9)', hero: 'linear-gradient(125deg,#4338ca 0%,#4f46e5 50%,#0ea5e9 100%)' },
     8: { grad: 'linear-gradient(135deg,#b45309,#d97706)', hero: 'linear-gradient(125deg,#92400e 0%,#b45309 50%,#ea580c 100%)' },
     9: { grad: 'linear-gradient(135deg,#059669,#0d9488)', hero: 'linear-gradient(125deg,#047857 0%,#059669 50%,#0891b2 100%)' },
-    10:{ grad: 'linear-gradient(135deg,#2563eb,#7c3aed)', hero: 'linear-gradient(125deg,#1e40af 0%,#2563eb 50%,#7c3aed 100%)' }
+    10:{ grad: 'linear-gradient(135deg,#2563eb,#7c3aed)', hero: 'linear-gradient(125deg,#1e40af 0%,#2563eb 50%,#7c3aed 100%)' },
+    11:{ grad: 'linear-gradient(135deg,#0891b2,#2563eb)', hero: 'linear-gradient(125deg,#0e7490 0%,#0891b2 50%,#3b82f6 100%)' },
+    12:{ grad: 'linear-gradient(135deg,#9333ea,#db2777)', hero: 'linear-gradient(125deg,#7e22ce 0%,#9333ea 50%,#e11d48 100%)' }
   };
 
-  // Ordered master list of all A1 Beginner lesson codes for lock progression
+  // Ordered master lists of all A1 Beginner & A2 Elementary lesson codes for lock progression
   var ALL_A1_LESSONS = [
     '1.1','1.2','1.3','1.4',
     '2.1','2.2','2.3','2.4',
@@ -97,8 +101,24 @@
     '10.1','10.2','10.3','10.4'
   ];
 
-  function getLessonRank(code) {
-    var idx = ALL_A1_LESSONS.indexOf(String(code || ''));
+  var ALL_A2_LESSONS = [
+    '1.1','1.2','1.3','1.4',
+    '2.1','2.2','2.3','2.4','2.5',
+    '3.1','3.2','3.3','3.4',
+    '4.1','4.2','4.3','4.4','4.5',
+    '5.1','5.2','5.3','5.4',
+    '6.1','6.2','6.3','6.4','6.5',
+    '7.1','7.2','7.3','7.4',
+    '8.1','8.2','8.3','8.4','8.5',
+    '9.1','9.2','9.3','9.4',
+    '10.1','10.2','10.3','10.4','10.5',
+    '11.1','11.2','11.3','11.4',
+    '12.1','12.2','12.3','12.4','12.5'
+  ];
+
+  function getLessonRank(code, list) {
+    var arr = list || ALL_A1_LESSONS;
+    var idx = arr.indexOf(String(code || ''));
     if (idx !== -1) return idx;
     var p = String(code || '1.1').split('.');
     return (parseInt(p[0], 10) || 1) * 10 + (parseInt(p[1], 10) || 1);
@@ -116,12 +136,29 @@
 
       var isEmbedded = false;
       try { isEmbedded = (new URLSearchParams(window.location.search).get('embedded') === '1') || (window.self !== window.top); } catch(e) {}
+      var bookLevel = String(unitData.level || 'a1').toLowerCase() === 'a2' ? 'a2' : 'a1';
+      var isA2 = (bookLevel === 'a2');
+      var levelLabel = isA2 ? 'Elementary A2' : 'Beginner A1';
+      var levelKey = isA2 ? 'elementary' : 'beginner';
+      var levelLessonsList = isA2 ? ALL_A2_LESSONS : ALL_A1_LESSONS;
+      var maxUnitsCount = isA2 ? 12 : 10;
+      var maxProgressCount = isA2 ? 4 : 3;
       var bookMode = unitData.mode || 'book'; // 'book' | 'unit_test' | 'progress_test'
       var isTestMode = (bookMode === 'unit_test' || bookMode === 'progress_test');
 
       // ==================== AUTH & GUEST MODE ====================
       var HISTORY_PREFIX = 'ethith_student_test_history_v1_';
-      var HW_LIMIT_KEY = 'ethith_a1_homework_max_lesson';
+      var HW_LIMIT_KEY = 'ethith_' + bookLevel + '_homework_max_lesson';
+
+      // Clean up any legacy persisted highlights from older builds so old highlights never stay stuck!
+      try {
+        var staleKeys = [];
+        for (var sk = 0; sk < localStorage.length; sk++) {
+          var kName = localStorage.key(sk);
+          if (kName && kName.indexOf('ethith_book_hl_') === 0) staleKeys.push(kName);
+        }
+        staleKeys.forEach(function(k) { localStorage.removeItem(k); });
+      } catch(e) {}
 
       function loadCurrentUser() {
         try {
@@ -174,10 +211,10 @@
             }
           }
         } catch(e) {}
-        // 2. Check explicit A1 homework lock setting (set by teacher)
+        // 2. Check explicit homework lock setting (set by teacher)
         try {
           var savedMax = localStorage.getItem(HW_LIMIT_KEY);
-          if (savedMax && ALL_A1_LESSONS.indexOf(savedMax) !== -1) return savedMax;
+          if (savedMax && levelLessonsList.indexOf(savedMax) !== -1) return savedMax;
         } catch(e) {}
         // Default: if opened standalone/guest without class homework, open current unit's lessons
         return null;
@@ -188,7 +225,7 @@
         if (isTeacherOrAdmin()) return false; // Teachers/Admin always have full access
         var maxHw = getAssignedHomeworkCode();
         if (!maxHw) return false; // No lock configured yet -> open
-        return getLessonRank(lessonCode) > getLessonRank(maxHw);
+        return getLessonRank(lessonCode, levelLessonsList) > getLessonRank(maxHw, levelLessonsList);
       }
 
       // ==================== HISTORY (LAST 5 COMPLETED TESTS WITH EXACT DATE & TIME) ====================
@@ -212,12 +249,12 @@
         var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
 
         var entryTitle = isTestMode
-          ? ('Beginner A1 · ' + (bookMode === 'progress_test' ? ('Progress Test ' + unitData.unit) : ('Unit Test ' + unitData.unit)) + (unitData.lessons.length > 1 ? (' · ' + lessonObj.title) : ''))
-          : ('Beginner A1 · ' + lessonObj.code + ' ' + lessonObj.title);
+          ? (levelLabel + ' · ' + (bookMode === 'progress_test' ? ('Progress Test ' + unitData.unit) : ('Unit Test ' + unitData.unit)) + (unitData.lessons.length > 1 ? (' · ' + lessonObj.title) : ''))
+          : (levelLabel + ' · ' + lessonObj.code + ' ' + lessonObj.title);
 
         var entry = {
           id: 'att_' + Date.now(),
-          level: 'beginner',
+          level: levelKey,
           mode: bookMode,
           unit: unitData.unit,
           lessonCode: lessonObj.code,
@@ -267,11 +304,15 @@
       var brandHeading = bookMode === 'progress_test'
         ? ('Progress Test ' + unitData.unit + ': ' + esc(unitData.title))
         : (bookMode === 'unit_test' ? ('Unit Test ' + unitData.unit + ': ' + esc(unitData.title)) : ('Unit ' + unitData.unit + ': ' + esc(unitData.title)));
+      var unitNums = [];
+      for (var un = 1; un <= maxUnitsCount; un++) unitNums.push(un);
+      var progNums = [];
+      for (var pn = 1; pn <= maxProgressCount; pn++) progNums.push(pn);
       var switcherOptions = bookMode === 'progress_test'
-        ? [1,2,3].map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Progress Test ' + n + '</option>'; }).join('')
+        ? progNums.map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Progress Test ' + n + '</option>'; }).join('')
         : (bookMode === 'unit_test'
-            ? [1,2,3,4,5,6,7,8,9,10].map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Unit Test ' + n + '</option>'; }).join('')
-            : [1,2,3,4,5,6,7,8,9,10].map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Unit ' + n + '</option>'; }).join(''));
+            ? unitNums.map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Unit Test ' + n + '</option>'; }).join('')
+            : unitNums.map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Unit ' + n + '</option>'; }).join(''));
 
       document.body.innerHTML =
         '<header class="topbar"><div class="topbar-inner">' +
@@ -280,7 +321,7 @@
             '<div class="unit-badge">' + badgeText + '</div>' +
             '<div>' +
               '<div class="brand-title">' + brandHeading + '</div>' +
-              '<div class="brand-sub"><span class="level-pill">Beginner A1</span><span id="topLessonTitle"></span></div>' +
+              '<div class="brand-sub"><span class="level-pill">' + esc(levelLabel) + '</span><span id="topLessonTitle"></span></div>' +
             '</div>' +
           '</div>' +
           '<div class="top-actions">' +
@@ -308,6 +349,7 @@
             '<button class="hl-btn blue"   data-hl="blue"   title="Ko‘k"></button>' +
             '<button class="hl-btn pink"   data-hl="pink"   title="Pushti"></button>' +
             '<button class="hl-btn eraser" data-hl="eraser">' + ico('eraser', 'sm') + ' O‘chirish</button>' +
+            '<button class="hl-btn eraser" id="btnClearAllHl" title="Sahifadagi barcha belgilarni tozalash">' + ico('refresh', 'sm') + ' Tozalash</button>' +
           '</div>' +
         '</div>' +
 
@@ -415,26 +457,23 @@
         updateHistoryBadge();
       }
 
-      // ==================== 4-COLOR HIGHLIGHTER ====================
+      // ==================== 4-COLOR HIGHLIGHTER (SESSION-ONLY, NO STALE STICKY HIGHLIGHTS) ====================
       var activeHlColor = 'off';
-      function getHlKey() { return 'ethith_book_hl_a1_' + curLesson().code; }
-      function loadHighlights() {
-        try { return JSON.parse(localStorage.getItem(getHlKey()) || '{}'); } catch(e) { return {}; }
-      }
+      var sessionHighlights = {};
       function hasInteractiveDescendant(el) {
         return !!(el && el.querySelector && el.querySelector('input,button,select,textarea,.drop-slot,.cross-word,.match-item'));
       }
       function persistHighlights() {
-        var map = loadHighlights();
+        var lCode = curLesson().code;
+        if (!sessionHighlights[lCode]) sessionHighlights[lCode] = {};
         document.querySelectorAll('[data-hlid]').forEach(function(el) {
           if (hasInteractiveDescendant(el)) return;
-          if (el.querySelector('.hl-mark')) map[el.dataset.hlid] = el.innerHTML;
-          else delete map[el.dataset.hlid];
+          if (el.querySelector('.hl-mark')) sessionHighlights[lCode][el.dataset.hlid] = el.innerHTML;
+          else delete sessionHighlights[lCode][el.dataset.hlid];
         });
-        try { localStorage.setItem(getHlKey(), JSON.stringify(map)); } catch(e) {}
       }
       function restoreHighlights() {
-        var map = loadHighlights();
+        var map = sessionHighlights[curLesson().code] || {};
         document.querySelectorAll('[data-hlid]').forEach(function(el) {
           if (hasInteractiveDescendant(el)) return;
           if (map[el.dataset.hlid] && map[el.dataset.hlid].indexOf('hl-mark') !== -1) {
@@ -443,10 +482,25 @@
         });
       }
 
-      document.querySelectorAll('.hl-btn').forEach(function(btn) {
+      var btnClearAllHl = document.getElementById('btnClearAllHl');
+      if (btnClearAllHl) {
+        btnClearAllHl.onclick = function() {
+          sessionHighlights[curLesson().code] = {};
+          document.querySelectorAll('.hl-mark').forEach(function(mark) {
+            var p = mark.parentNode;
+            if (!p) return;
+            while (mark.firstChild) p.insertBefore(mark.firstChild, mark);
+            p.removeChild(mark);
+            p.normalize();
+          });
+          showToast('Barcha marker belgilari tozalandi', 'refresh');
+        };
+      }
+
+      document.querySelectorAll('.hl-btn[data-hl]').forEach(function(btn) {
         btn.onclick = function() {
           activeHlColor = btn.dataset.hl;
-          document.querySelectorAll('.hl-btn').forEach(function(b) { b.classList.remove('active'); });
+          document.querySelectorAll('.hl-btn[data-hl]').forEach(function(b) { b.classList.remove('active'); });
           btn.classList.add('active');
           document.body.classList.toggle('hl-active', activeHlColor !== 'off' && activeHlColor !== 'eraser');
           document.body.classList.toggle('hl-mode-eraser', activeHlColor === 'eraser');
@@ -507,7 +561,7 @@
           var curMax = getAssignedHomeworkCode() || 'none';
           html += '<select class="hw-assign-select" id="hwAssignSelect" title="Uy vazifasi qulf chegarasini belgilash">' +
             '<option value="none"' + (curMax === 'none' ? ' selected' : '') + '>Qulf: Hammasi ochiq</option>' +
-            ALL_A1_LESSONS.map(function(c) {
+            levelLessonsList.map(function(c) {
               return '<option value="' + c + '"' + (curMax === c ? ' selected' : '') + '>Uy vazifasi: ' + c + ' gacha ochiq</option>';
             }).join('') +
           '</select>';
@@ -534,7 +588,7 @@
           hwSel.onchange = function() {
             if (hwSel.value === 'none') {
               try { localStorage.removeItem(HW_LIMIT_KEY); } catch(e) {}
-              showToast('Barcha A1 mavzular ochildi', 'unlock');
+              showToast('Barcha ' + levelLabel + ' mavzulari ochildi', 'unlock');
             } else {
               try { localStorage.setItem(HW_LIMIT_KEY, hwSel.value); } catch(e) {}
               showToast('Uy vazifasi ' + hwSel.value + ' etib belgilandi: ungacha ochiq, keyingilari qulflandi', 'lock');
@@ -857,8 +911,8 @@
         var isFin = !!state.finished[les.code];
         document.getElementById('topLessonTitle').textContent = isTestMode ? les.title : (les.code + ' ' + les.title);
         document.getElementById('heroPagesTag').textContent = isTestMode
-          ? ('Oxford Navigate · Beginner A1 · ' + (bookMode === 'progress_test' ? ('Progress Test ' + unitData.unit) : ('Unit Test ' + unitData.unit)))
-          : ('Oxford Navigate · Beginner A1 · Unit ' + unitData.unit + ' · Page ' + (les.pages || ''));
+          ? ('Oxford Navigate · ' + levelLabel + ' · ' + (bookMode === 'progress_test' ? ('Progress Test ' + unitData.unit) : ('Unit Test ' + unitData.unit)))
+          : ('Oxford Navigate · ' + levelLabel + ' · Unit ' + unitData.unit + ' · Page ' + (les.pages || ''));
         document.getElementById('heroLessonTitle').textContent = isTestMode ? les.title : (les.code + ' ' + les.title);
         document.getElementById('heroLessonDesc').textContent = les.desc || '';
         document.getElementById('heroProgressTag').textContent = state.step < exCount ? ('Mashq ' + (state.step + 1) + ' / ' + exCount) : 'Yakuniy Natija';
@@ -2023,7 +2077,7 @@
               return;
             }
             if (pWb && typeof pWb.goBackToCatalog === 'function') {
-              pWb.goBackToCatalog('a1');
+              pWb.goBackToCatalog(bookLevel);
               return;
             }
           } catch(e) {}
@@ -2155,6 +2209,39 @@
       historyOverlay.onclick = function(e) { if (e.target === historyOverlay) historyOverlay.classList.remove('open'); };
 
       window.addEventListener('resize', function() { if (typeof window._ebRedrawMatch === 'function') window._ebRedrawMatch(); });
+
+      // ==================== STANDALONE LIVE UPDATE CHECKER ====================
+      if (!isEmbedded && typeof fetch === 'function') {
+        var checkBookVer = function() {
+          try {
+            fetch('../../version.json?_t=' + Date.now(), { cache: 'no-store' })
+              .then(function(r) { return r.ok ? r.json() : null; })
+              .then(function(vData) {
+                if (!vData || !vData.version) return;
+                var remoteVer = String(vData.version).trim();
+                if (remoteVer === BOOK_ENGINE_VERSION) return;
+                if (document.getElementById('ebUpdateBanner')) return;
+                var b = document.createElement('div');
+                b.id = 'ebUpdateBanner';
+                b.style.cssText = 'position:fixed;bottom:86px;left:50%;transform:translateX(-50%);z-index:9999;background:linear-gradient(135deg,#0284c7,#1e40af);color:#fff;padding:11px 16px;border-radius:18px;box-shadow:0 16px 40px rgba(15,23,42,0.45);display:flex;align-items:center;gap:12px;max-width:440px;width:calc(100% - 28px);font-family:inherit;';
+                b.innerHTML =
+                  '<span style="width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,0.18);display:grid;place-items:center;flex-shrink:0;">' + ico('refresh', 'sm') + '</span>' +
+                  '<div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:13px;">Yangi versiya chiqdi!</div><div style="font-size:11.5px;opacity:0.86;">' + esc(remoteVer) + ' tayyor</div></div>' +
+                  '<button id="ebBtnUpdateNow" style="background:#fff;color:#0369a1;border:none;padding:7px 13px;border-radius:11px;font-weight:800;font-size:12px;cursor:pointer;font-family:inherit;">Yangilash</button>';
+                document.body.appendChild(b);
+                var ub = document.getElementById('ebBtnUpdateNow');
+                if (ub) ub.onclick = function() {
+                  var u = new URL(window.location.href);
+                  u.searchParams.set('_v', remoteVer);
+                  u.searchParams.set('_t', String(Date.now()));
+                  window.location.replace(u.toString());
+                };
+              }).catch(function() {});
+          } catch(e) {}
+        };
+        setTimeout(checkBookVer, 2500);
+        setInterval(checkBookVer, 20000);
+      }
 
       renderAll();
     }
