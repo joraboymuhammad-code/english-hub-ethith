@@ -106,6 +106,8 @@
 
       var isEmbedded = false;
       try { isEmbedded = (new URLSearchParams(window.location.search).get('embedded') === '1') || (window.self !== window.top); } catch(e) {}
+      var bookMode = unitData.mode || 'book'; // 'book' | 'unit_test' | 'progress_test'
+      var isTestMode = (bookMode === 'unit_test' || bookMode === 'progress_test');
 
       // ==================== AUTH & GUEST MODE ====================
       var HISTORY_PREFIX = 'ethith_student_test_history_v1_';
@@ -172,6 +174,7 @@
       }
 
       function isLessonLocked(lessonCode) {
+        if (isTestMode) return false; // Direct Unit Tests & Progress Tests are always open
         if (isTeacherOrAdmin()) return false; // Teachers/Admin always have full access
         var maxHw = getAssignedHomeworkCode();
         if (!maxHw) return false; // No lock configured yet -> open
@@ -198,12 +201,17 @@
         var timeStr = pad(now.getHours()) + ':' + pad(now.getMinutes());
         var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
 
+        var entryTitle = isTestMode
+          ? ('Beginner A1 · ' + (bookMode === 'progress_test' ? ('Progress Test ' + unitData.unit) : ('Unit Test ' + unitData.unit)) + (unitData.lessons.length > 1 ? (' · ' + lessonObj.title) : ''))
+          : ('Beginner A1 · ' + lessonObj.code + ' ' + lessonObj.title);
+
         var entry = {
           id: 'att_' + Date.now(),
           level: 'beginner',
+          mode: bookMode,
           unit: unitData.unit,
           lessonCode: lessonObj.code,
-          title: 'Beginner A1 · ' + lessonObj.code + ' ' + lessonObj.title,
+          title: entryTitle,
           correct: correct,
           total: total,
           pct: pct,
@@ -214,18 +222,13 @@
         arr.unshift(entry);
         try { localStorage.setItem(HISTORY_PREFIX + uid, JSON.stringify(arr.slice(0, 20))); } catch(e) {}
 
-        // Also sync directly to ETHITH main state + Attendance Journal if logged in!
+        // Sync ONLY to Student History (last 5 completed tests) — NEVER mark as graded homework in Attendance Journal!
         try {
           var parentS = (window.parent && window.parent !== window && window.parent.S) ? window.parent.S : null;
           if (parentS && parentS.user) {
             if (!Array.isArray(parentS.user.recentTestHistory)) parentS.user.recentTestHistory = [];
             parentS.user.recentTestHistory.unshift(entry);
             parentS.user.recentTestHistory = parentS.user.recentTestHistory.slice(0, 20);
-            if (!parentS.user.workbookProgress) parentS.user.workbookProgress = {};
-            parentS.user.workbookProgress['beginner_u' + unitData.unit + '_' + lessonObj.code] = {
-              scorePct: pct, correct: correct, total: total, date: dateStr, time: timeStr, timestamp: Date.now()
-            };
-            // Sync into S.accounts for teacher analytics
             if (Array.isArray(parentS.accounts)) {
               var acc = parentS.accounts.find(function(a) {
                 return a && ((a.id && a.id === parentS.user.id) || (a.login && a.login === parentS.user.login) || (a.email && a.email === parentS.user.email));
@@ -239,18 +242,6 @@
             if (window.parent.EthithApp && typeof window.parent.EthithApp.saveState === 'function') {
               window.parent.EthithApp.saveState();
             }
-            if (window.parent.EA && typeof window.parent.EA.recordStudentHomeworkCompletion === 'function') {
-              var grade5 = pct >= 85 ? 5 : (pct >= 70 ? 4 : (pct >= 50 ? 3 : 2));
-              window.parent.EA.recordStudentHomeworkCompletion({
-                unit: unitData.unit,
-                lessonCode: lessonObj.code,
-                bookLevel: 'a1',
-                pct: pct,
-                autoGrade: grade5,
-                correctCount: correct,
-                totalQuestions: total
-              });
-            }
             if (window.parent.EthithSync && typeof window.parent.EthithSync.pushRemoteStore === 'function') {
               window.parent.EthithSync.pushRemoteStore();
             }
@@ -262,22 +253,28 @@
       }
 
       // ==================== MOUNT SHELL ====================
+      var badgeText = bookMode === 'progress_test' ? ('P' + unitData.unit) : (bookMode === 'unit_test' ? ('T' + unitData.unit) : String(unitData.unit));
+      var brandHeading = bookMode === 'progress_test'
+        ? ('Progress Test ' + unitData.unit + ': ' + esc(unitData.title))
+        : (bookMode === 'unit_test' ? ('Unit Test ' + unitData.unit + ': ' + esc(unitData.title)) : ('Unit ' + unitData.unit + ': ' + esc(unitData.title)));
+      var switcherOptions = bookMode === 'progress_test'
+        ? [1,2,3].map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Progress Test ' + n + '</option>'; }).join('')
+        : (bookMode === 'unit_test'
+            ? [1,2,3,4,5,6,7,8,9,10].map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Unit Test ' + n + '</option>'; }).join('')
+            : [1,2,3,4,5,6,7,8,9,10].map(function(n) { return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Unit ' + n + '</option>'; }).join(''));
+
       document.body.innerHTML =
         '<header class="topbar"><div class="topbar-inner">' +
           '<div class="brand">' +
             (isEmbedded ? '<button class="btn-pill" id="btnBackToApp" style="padding:7px 11px;">' + ico('arrowLeft', 'sm') + ' Katalog</button>' : '<a class="btn-pill" href="../../index.html" style="padding:7px 11px;">' + ico('grid', 'sm') + ' ETHITH</a>') +
-            '<div class="unit-badge">' + unitData.unit + '</div>' +
+            '<div class="unit-badge">' + badgeText + '</div>' +
             '<div>' +
-              '<div class="brand-title">Unit ' + unitData.unit + ': ' + esc(unitData.title) + '</div>' +
+              '<div class="brand-title">' + brandHeading + '</div>' +
               '<div class="brand-sub"><span class="level-pill">Beginner A1</span><span id="topLessonTitle"></span></div>' +
             '</div>' +
           '</div>' +
           '<div class="top-actions">' +
-            '<select class="btn-pill" id="unitSwitcher" style="padding:7px 11px;" title="Boshqa Unitga o‘tish">' +
-              [1,2,3,4,5,6,7,8,9,10].map(function(n) {
-                return '<option value="' + n + '"' + (n === unitData.unit ? ' selected' : '') + '>Unit ' + n + '</option>';
-              }).join('') +
-            '</select>' +
+            '<select class="btn-pill" id="unitSwitcher" style="padding:7px 11px;" title="Boshqa bo‘limga o‘tish">' + switcherOptions + '</select>' +
             '<button class="btn-pill" id="btnCopyLink">' + ico('link', 'sm') + ' Silkani nusxalash</button>' +
             '<button class="btn-pill" id="btnHistory">' + ico('chart', 'sm') + ' Tarix (<span id="histCountBadge">0</span>)</button>' +
             '<button class="btn-pill" id="btnTheme" title="Tungi / Kunduzgi rejim">' + ico('moon', 'sm') + '</button>' +
@@ -319,7 +316,7 @@
 
         '<footer class="bottom-dock"><div class="bottom-dock-inner">' +
           '<button class="nav-btn btn-prev" id="btnPrev">' + ico('arrowLeft') + ' Oldingisi</button>' +
-          '<button class="nav-btn btn-check" id="btnCheck">' + ico('check') + ' Tekshirish</button>' +
+          '<div class="dock-progress-pill" id="dockProgressPill"></div>' +
           '<button class="nav-btn btn-next" id="btnNext">Keyingisi ' + ico('arrowRight') + '</button>' +
         '</div></footer>' +
 
@@ -328,7 +325,7 @@
             '<h3 class="modal-title">' + ico('login') + ' ETHITH Hisobga Kirish</h3>' +
             '<button class="btn-pill" id="btnCloseLogin" style="padding:6px 9px;">' + ico('close', 'sm') + '</button>' +
           '</div>' +
-          '<p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);line-height:1.5;">Mehmon rejimida barcha mashqlarni erkin yechishingiz mumkin, lekin natija tizimga yozilmaydi. Hisobingiz bilan kirganingizda har bir test natijasi aniq sana va soati bilan tarixingizga hamda ustoz jurnaliga saqlanadi.</p>' +
+          '<p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);line-height:1.5;">Mehmon rejimida barcha mashq va testlarni erkin yechishingiz mumkin, lekin natija tizimga yozilmaydi. Hisobingiz bilan kirganingizda oxirgi 5 ta yechilgan test tarixi aniq sana va soati bilan o‘quvchi tahlilida saqlanadi.</p>' +
           '<label style="font-size:11.5px;font-weight:800;color:var(--text-muted);">LOGIN YOKI ISM:</label>' +
           '<input type="text" class="modal-input" id="inpLoginUser" placeholder="Login yoki ismingizni kiriting" />' +
           '<label style="display:block;margin-top:12px;font-size:11.5px;font-weight:800;color:var(--text-muted);">PAROL:</label>' +
@@ -362,7 +359,9 @@
         lessonIdx: initLessonIdx,
         step: initExIdx,
         answers: {},      // keyed by lessonCode + '_' + exIdx
-        checked: {},      // keyed by lessonCode + '_' + exIdx
+        checked: {},      // ONLY set true after finishing on Natija screen
+        finished: {},     // keyed by lessonCode
+        reviewFilter: 'all', // 'all' | 'wrong' | 'correct'
         scores: {},       // keyed by lessonCode + '_' + exIdx
         savedLessons: {}, // keyed by lessonCode
         ican: {}
@@ -485,8 +484,8 @@
           html += '<button class="' + cls + '" data-lidx="' + idx + '" title="' + esc(ls.code + ' ' + ls.title) + '">' + iconHtml + ' ' + esc(ls.code) + '</button>';
         });
 
-        // Teacher Homework Lock Control
-        if (isTeacherOrAdmin()) {
+        // Teacher Homework Lock Control (only on Book units, not standalone tests)
+        if (!isTestMode && isTeacherOrAdmin()) {
           var curMax = getAssignedHomeworkCode() || 'none';
           html += '<select class="hw-assign-select" id="hwAssignSelect" title="Uy vazifasi qulf chegarasini belgilash">' +
             '<option value="none"' + (curMax === 'none' ? ' selected' : '') + '>Qulf: Hammasi ochiq</option>' +
@@ -628,13 +627,162 @@
         return { correct: c, total: t, pct: t > 0 ? Math.round((c / t) * 100) : 0 };
       }
 
+      function fmtAccepted(a) {
+        return Array.isArray(a) ? a[0] : String(a || '');
+      }
+
+      // Collect per-item mistake & answer breakdown across all 11 exercise types
+      function collectExerciseDetails(exIdx) {
+        var les = curLesson();
+        var ex = les.exercises[exIdx];
+        if (!ex) return [];
+        var ans = getExState(exIdx);
+        var rows = [];
+
+        if (ex.type === 'drag_photo' || ex.type === 'drag_fill') {
+          ex.items.forEach(function(it, i) {
+            if (it.example) return;
+            var v = ans[i];
+            var txt = (v && typeof v === 'object') ? (v.text || '') : (v || '');
+            var ok = matchAccepted(txt, it.ans);
+            rows.push({
+              num: it.num || (i + 1),
+              prompt: ((it.before || '') + ' ___ ' + (it.after || '')).trim(),
+              userAns: txt,
+              correctAns: fmtAccepted(it.ans),
+              isCorrect: ok,
+              isBlank: !String(txt || '').trim()
+            });
+          });
+        } else if (ex.type === 'match_lines') {
+          var pairs = ans.pairs || {};
+          var rightMap = {};
+          (ex.right || []).forEach(function(r) { rightMap[r.l] = r.l + ') ' + r.t; });
+          ex.left.forEach(function(l) {
+            if (l.example) return;
+            var uL = pairs[l.n] || '';
+            var cL = ex.key[l.n];
+            rows.push({
+              num: l.n,
+              prompt: l.t,
+              userAns: uL ? (rightMap[uL] || uL) : '',
+              correctAns: rightMap[cL] || cL,
+              isCorrect: uL === cL,
+              isBlank: !uL
+            });
+          });
+        } else if (ex.type === 'dialogue') {
+          Object.keys(ex.key).sort(function(a, b) { return Number(a) - Number(b); }).forEach(function(gk) {
+            var uTxt = ans[gk] || '';
+            var cAns = ex.key[gk];
+            rows.push({
+              num: gk,
+              prompt: 'Bo‘sh o‘rin #' + gk,
+              userAns: uTxt,
+              correctAns: fmtAccepted(cAns),
+              isCorrect: matchAccepted(uTxt, cAns),
+              isBlank: !String(uTxt || '').trim()
+            });
+          });
+        } else if (ex.type === 'quick_choice' || ex.type === 'fill_blank') {
+          ex.items.forEach(function(it, i) {
+            if (it.example) return;
+            if (Array.isArray(it.blanks)) {
+              it.blanks.forEach(function(bl, bi) {
+                if (bl.example) return;
+                var uTxt = ans[i + '_' + bi] || '';
+                rows.push({
+                  num: (i + 1) + (it.blanks.length > 1 ? ('.' + (bi + 1)) : ''),
+                  prompt: ((bl.before || '') + ' ___ ' + (bl.after || '')).trim() || ('Savol ' + (i + 1)),
+                  userAns: uTxt,
+                  correctAns: fmtAccepted(bl.ans),
+                  isCorrect: matchAccepted(uTxt, bl.ans),
+                  isBlank: !String(uTxt || '').trim()
+                });
+              });
+            } else {
+              var uVal = ans[i] || '';
+              var pTxt = it.q || it.text || (((it.before || '') + ' ___ ' + (it.after || '')).trim()) || ('Savol ' + (i + 1));
+              rows.push({
+                num: i + 1,
+                prompt: pTxt,
+                userAns: uVal,
+                correctAns: fmtAccepted(it.ans),
+                isCorrect: matchAccepted(uVal, it.ans),
+                isBlank: !String(uVal || '').trim()
+              });
+            }
+          });
+        } else if (ex.type === 'circle_opt' || ex.type === 'reading_qa') {
+          ex.items.forEach(function(it, i) {
+            if (it.example) return;
+            var uVal = ans[i] || '';
+            var ok = (ex.type === 'reading_qa' && it.input) ? matchAccepted(uVal, it.ans) : (uVal === it.ans);
+            var pTxt = it.q || (((it.before || '') + ' [' + (it.options || []).join(' / ') + '] ' + (it.after || '')).trim());
+            rows.push({
+              num: i + 1,
+              prompt: pTxt,
+              userAns: uVal,
+              correctAns: fmtAccepted(it.ans),
+              isCorrect: ok,
+              isBlank: !String(uVal || '').trim()
+            });
+          });
+        } else if (ex.type === 'cross_out') {
+          ex.items.forEach(function(it, i) {
+            if (it.example) return;
+            var uIdx = ans[i];
+            var uWord = (uIdx !== undefined && it.words[uIdx]) ? it.words[uIdx] : '';
+            var cWord = it.words[it.wrongIdx] || '';
+            rows.push({
+              num: i + 1,
+              prompt: it.words.join(' · '),
+              userAns: uWord,
+              correctAns: cWord,
+              isCorrect: uIdx === it.wrongIdx,
+              isBlank: uIdx === undefined
+            });
+          });
+        } else if (ex.type === 'word_order') {
+          ex.items.forEach(function(it, i) {
+            if (it.example) return;
+            var chosen = Array.isArray(ans[i]) ? ans[i].map(function(x) { return x.w; }).join(' ') : '';
+            rows.push({
+              num: i + 1,
+              prompt: it.words.join(' / '),
+              userAns: chosen,
+              correctAns: fmtAccepted(it.ans),
+              isCorrect: matchAccepted(chosen, it.ans),
+              isBlank: !chosen.trim()
+            });
+          });
+        } else if (ex.type === 'word_classify') {
+          ex.words.forEach(function(wObj, wi) {
+            if (wObj.example) return;
+            var uBi = ans[wi];
+            rows.push({
+              num: wi + 1,
+              prompt: wObj.word,
+              userAns: (uBi !== undefined && ex.buckets[uBi]) ? ex.buckets[uBi] : '',
+              correctAns: ex.buckets[wObj.bucket] || '',
+              isCorrect: uBi === wObj.bucket,
+              isBlank: uBi === undefined
+            });
+          });
+        }
+        return rows;
+      }
+
       // ==================== RENDER HEADER, STEPPER & STAGE ====================
       function renderHeroAndStepper() {
         var les = curLesson();
         var exCount = les.exercises.length;
-        document.getElementById('topLessonTitle').textContent = les.code + ' ' + les.title;
-        document.getElementById('heroPagesTag').textContent = 'Oxford Navigate · Beginner A1 · Unit ' + unitData.unit + ' · Page ' + (les.pages || '');
-        document.getElementById('heroLessonTitle').textContent = les.code + ' ' + les.title;
+        var isFin = !!state.finished[les.code];
+        document.getElementById('topLessonTitle').textContent = isTestMode ? les.title : (les.code + ' ' + les.title);
+        document.getElementById('heroPagesTag').textContent = isTestMode
+          ? ('Oxford Navigate · Beginner A1 · ' + (bookMode === 'progress_test' ? ('Progress Test ' + unitData.unit) : ('Unit Test ' + unitData.unit)))
+          : ('Oxford Navigate · Beginner A1 · Unit ' + unitData.unit + ' · Page ' + (les.pages || ''));
+        document.getElementById('heroLessonTitle').textContent = isTestMode ? les.title : (les.code + ' ' + les.title);
         document.getElementById('heroLessonDesc').textContent = les.desc || '';
         document.getElementById('heroProgressTag').textContent = state.step < exCount ? ('Mashq ' + (state.step + 1) + ' / ' + exCount) : 'Yakuniy Natija';
 
@@ -644,7 +792,7 @@
           var k = exKey(idx);
           var isAct = idx === state.step;
           var sc = state.scores[k];
-          var isDone = state.checked[k] && sc && sc.total > 0 && sc.correct === sc.total;
+          var isDone = isFin && state.checked[k] && sc && sc.total > 0 && sc.correct === sc.total;
           sHtml += '<button class="step-pill ' + (isAct ? 'active' : '') + ' ' + (isDone ? 'done' : '') + '" data-step="' + idx + '">' +
             '<span class="num">' + (isDone ? ico('check', 'sm') : (idx + 1)) + '</span>' +
             '<span>' + esc(ex.shortTitle || ('Mashq ' + (idx + 1))) + '</span>' +
@@ -655,26 +803,36 @@
         stepper.innerHTML = sHtml;
 
         stepper.querySelectorAll('.step-pill').forEach(function(b) {
-          b.onclick = function() { goToStep(Number(b.dataset.step)); };
+          b.onclick = function() {
+            var targetStep = Number(b.dataset.step);
+            if (targetStep === exCount && !state.finished[les.code]) {
+              showToast('Avval barcha mashqlarni bajarib, oxirgi mashqda Yakunlash tugmasini bosing', 'info');
+              return;
+            }
+            goToStep(targetStep);
+          };
         });
 
         document.getElementById('btnPrev').disabled = (state.step === 0);
-        var btnCheck = document.getElementById('btnCheck');
+        var dockPill = document.getElementById('dockProgressPill');
         var btnNext = document.getElementById('btnNext');
         if (state.step >= exCount) {
-          btnCheck.style.display = 'none';
+          if (dockPill) dockPill.innerHTML = ico('award', 'sm') + ' Yakuniy Natija va Xatolar Tahlili';
           btnNext.innerHTML = ico('refresh') + ' Qayta ishlash';
         } else {
-          btnCheck.style.display = 'inline-flex';
+          if (dockPill) dockPill.innerHTML = ico('layers', 'sm') + ' Mashq ' + (state.step + 1) + ' / ' + exCount;
           btnNext.innerHTML = (state.step === exCount - 1)
-            ? (ico('award') + ' Yakunlash')
+            ? (ico('award') + ' Yakunlash va natijani ko‘rish')
             : ('Keyingisi ' + ico('arrowRight'));
         }
       }
 
       function scoreBadgeHtml(exIdx) {
+        var les = curLesson();
         var k = exKey(exIdx);
-        if (!state.checked[k]) return '<div class="ex-score-badge">Tekshirilmagan</div>';
+        if (!state.finished[les.code] || !state.checked[k]) {
+          return '<div class="ex-score-badge">Mashq ' + (exIdx + 1) + ' / ' + les.exercises.length + '</div>';
+        }
         var r = state.scores[k] || gradeExercise(exIdx);
         var perf = r.total > 0 && r.correct === r.total;
         return '<div class="ex-score-badge ' + (perf ? 'perfect' : '') + '">' + (perf ? ico('checkCircle', 'sm') + ' ' : '') + r.correct + ' / ' + r.total + ' to‘g‘ri</div>';
@@ -1430,60 +1588,144 @@
         });
       }
 
-      // ==================== SUMMARY + I CAN ====================
+      // ==================== SUMMARY + FULL MISTAKE REVIEW ====================
       function renderSummary(stage) {
         var les = curLesson();
+        state.finished[les.code] = true;
         les.exercises.forEach(function(_, idx) { state.checked[exKey(idx)] = true; });
         var tot = getLessonTotals();
+
+        var totalBlank = 0;
+        var totalWrong = 0;
+        var allExDetails = les.exercises.map(function(ex, idx) {
+          var rows = collectExerciseDetails(idx);
+          rows.forEach(function(r) {
+            if (!r.isCorrect) {
+              if (r.isBlank) totalBlank++;
+              else totalWrong++;
+            }
+          });
+          return { ex: ex, idx: idx, rows: rows, score: state.scores[exKey(idx)] || { correct: 0, total: rows.length } };
+        });
+        var totalErrorsAndBlanks = totalWrong + totalBlank;
 
         if (!state.savedLessons[les.code] && currentUser) {
           recordTestCompletion(les, tot.correct, tot.total);
           state.savedLessons[les.code] = true;
-          showToast('Natija (' + tot.pct + '%) o‘quvchi tarixingizga saqlandi!', 'checkCircle');
+          showToast('Natija (' + tot.pct + '%) tarixingizga saqlandi!', 'checkCircle');
         }
 
         var nextLes = unitData.lessons[state.lessonIdx + 1];
         var nextLesBtn = '';
         if (nextLes && !isLessonLocked(nextLes.code)) {
-          nextLesBtn = '<button class="nav-btn btn-next" id="btnNextLesson" style="padding:10px 18px;font-size:13.5px;">Keyingi mavzu: ' + esc(nextLes.code) + ' ' + ico('arrowRight', 'sm') + '</button>';
+          nextLesBtn = '<button class="nav-btn btn-next" id="btnNextLesson" style="padding:10px 18px;font-size:13.5px;">Keyingi bo‘lim: ' + esc(nextLes.code) + ' ' + ico('arrowRight', 'sm') + '</button>';
         }
 
-        var icanItems = les.ican || ['Complete the vocabulary exercises in ' + les.code + '.', 'Use the grammar structures from ' + les.code + '.'];
-        var icanKey = les.code;
-        if (!state.ican[icanKey]) state.ican[icanKey] = {};
+        var flt = state.reviewFilter || 'all';
+        var reviewBlocksHtml = '';
+        var visibleCount = 0;
+
+        allExDetails.forEach(function(item) {
+          var filteredRows = item.rows.filter(function(r) {
+            if (flt === 'wrong') return !r.isCorrect;
+            if (flt === 'correct') return r.isCorrect;
+            return true;
+          });
+          if (filteredRows.length === 0) return;
+          visibleCount += filteredRows.length;
+          var perf = item.score.total > 0 && item.score.correct === item.score.total;
+          reviewBlocksHtml += '<div class="review-ex-block">' +
+            '<div class="review-ex-head">' +
+              '<div class="review-ex-title">Mashq ' + (item.idx + 1) + ': ' + esc(item.ex.title) + '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span class="rstat-chip ' + (perf ? 'ok' : 'err') + '" style="padding:3px 10px;font-size:12px;">' + item.score.correct + ' / ' + item.score.total + '</span>' +
+                '<button class="btn-pill" data-jump="' + item.idx + '" style="padding:5px 10px;font-size:11.5px;">' + ico('arrowRight', 'sm') + ' Mashqni ko‘rish</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="review-list">' +
+              filteredRows.map(function(r) {
+                var ansPart = '';
+                if (r.isCorrect) {
+                  ansPart = '<span class="rev-pill corr">' + ico('check', 'sm') + ' ' + esc(r.userAns) + '</span>';
+                } else {
+                  ansPart = (r.isBlank
+                    ? '<span class="rev-pill user-blank">Javob berilmagan</span>'
+                    : '<span class="rev-pill user-wrong">Sizning javobingiz: ' + esc(r.userAns) + '</span>') +
+                    '<span class="rev-pill corr">To‘g‘ri javob: ' + esc(r.correctAns) + '</span>';
+                }
+                return '<div class="review-row ' + (r.isCorrect ? 'is-ok' : 'is-wrong') + '">' +
+                  '<div class="review-q">' +
+                    '<span class="review-status-ico ' + (r.isCorrect ? 'ok' : 'err') + '">' + ico(r.isCorrect ? 'checkCircle' : 'xCircle', 'sm') + '</span>' +
+                    '<span><b>' + esc(String(r.num)) + '.</b> ' + esc(r.prompt) + '</span>' +
+                  '</div>' +
+                  '<div class="review-ans-group">' + ansPart + '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        });
+
+        if (visibleCount === 0) {
+          reviewBlocksHtml = '<div class="review-ex-block" style="text-align:center;padding:24px;color:var(--primary-dark);font-weight:800;">' +
+            (flt === 'wrong' ? 'Ajoyib! Birorta ham xato topilmadi — barcha javoblar 100% to‘g‘ri!' : 'Bu filtr bo‘yicha natija topilmadi.') +
+          '</div>';
+        }
+
+        var icanHtml = '';
+        if (!isTestMode) {
+          var icanItems = les.ican || ['Complete the vocabulary exercises in ' + les.code + '.', 'Use the grammar structures from ' + les.code + '.'];
+          var icanKey = les.code;
+          if (!state.ican[icanKey]) state.ican[icanKey] = {};
+          icanHtml = '<h3 style="margin:20px 0 8px;font-size:16.5px;color:var(--primary-dark);">I can ... (O‘z bilimingizni baholang)</h3>' +
+            '<table class="ican-table"><thead><tr><th>Ko‘nikma</th><th>Very well</th><th>Quite well</th><th>More practice</th></tr></thead><tbody>' +
+            icanItems.map(function(txt, ri) {
+              return '<tr><td style="font-weight:700;">' + esc(txt) + '</td>' + [0,1,2].map(function(ci) {
+                var sel = state.ican[icanKey][ri] === ci;
+                return '<td style="text-align:center;"><span class="ican-radio ' + (sel ? 'selected' : '') + '" data-icr="' + ri + '" data-icc="' + ci + '">' + (sel ? ico('check', 'sm') : '') + '</span></td>';
+              }).join('') + '</tr>';
+            }).join('') + '</tbody></table>';
+        }
 
         stage.innerHTML = '<div class="ex-card">' +
           '<div class="ex-header"><div>' +
-            '<span class="ex-cat cat-summary">' + ico('award', 'sm') + ' ' + esc(les.code) + ' Yakuni</span>' +
-            '<h2 class="ex-title">Barakalla! ' + esc(les.code + ' ' + les.title) + ' yakunlandi</h2>' +
-            '<p class="ex-hint">Har bir mashq bo‘yicha natijangiz va o‘z bilimingizni baholash (Oxford "I can ...").</p>' +
+            '<span class="ex-cat cat-summary">' + ico('award', 'sm') + ' Yakuniy Natija</span>' +
+            '<h2 class="ex-title">' + esc(isTestMode ? les.title : (les.code + ' ' + les.title)) + ' — Natija va Xatolar Tahlili</h2>' +
+            '<p class="ex-hint">Barcha savollar bo‘yicha natijangiz va xatolaringiz quyida to‘liq ko‘rsatilgan.</p>' +
           '</div>' + nextLesBtn + '</div>' +
           '<div class="summary-hero">' +
             '<div class="score-ring" style="--pct:' + tot.pct + ';"><div class="score-ring-inner"><span class="score-pct">' + tot.pct + '%</span><span class="score-sub">' + tot.correct + ' / ' + tot.total + '</span></div></div>' +
             '<div style="flex:1;min-width:220px;">' +
-              '<h3 style="margin:0 0 8px;font-size:20px;display:flex;align-items:center;gap:8px;">' + ico('sparkles') + ' ' + (tot.pct >= 85 ? 'Ajoyib natija!' : (tot.pct >= 60 ? 'Yaxshi harakat!' : 'Yana bir bor mashq qiling!')) + '</h3>' +
+              '<h3 style="margin:0 0 8px;font-size:20px;display:flex;align-items:center;gap:8px;">' + ico('sparkles') + ' ' + (tot.pct >= 85 ? 'Ajoyib natija!' : (tot.pct >= 60 ? 'Yaxshi harakat!' : 'Xatolarni ko‘rib chiqib, qayta urining!')) + '</h3>' +
+              '<div class="result-stats-row">' +
+                '<span class="rstat-chip ok">' + ico('checkCircle', 'sm') + ' To‘g‘ri: ' + tot.correct + '</span>' +
+                '<span class="rstat-chip err">' + ico('xCircle', 'sm') + ' Xato: ' + totalWrong + '</span>' +
+                '<span class="rstat-chip blank">' + ico('info', 'sm') + ' Bo‘sh: ' + totalBlank + '</span>' +
+              '</div>' +
+              '<div style="margin-top:12px;">' +
               (currentUser
-                ? '<div style="font-size:13.5px;color:var(--primary-dark);font-weight:700;display:flex;align-items:center;gap:6px;">' + ico('checkCircle', 'sm') + ' Natijangiz <b>' + esc(currentUser.name || currentUser.login) + '</b> tarixiga aniq sana va soati bilan yozildi.</div>'
+                ? '<div style="font-size:13px;color:var(--primary-dark);font-weight:700;display:flex;align-items:center;gap:6px;">' + ico('checkCircle', 'sm') + ' Natija <b>' + esc(currentUser.name || currentUser.login) + '</b> tarixiga aniq sana va soati bilan saqlandi (jurnalga uy vazifasi bahosi qo‘yilmaydi).</div>'
                 : '<div style="background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);padding:11px 14px;border-radius:14px;font-size:13px;font-weight:700;color:#b45309;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' + ico('user', 'sm') + ' <span>Siz <b>Mehmon rejimidasiz</b> — natija tizimga yozilmadi.</span> <button id="btnLoginFromSum" class="btn-login" style="padding:5px 12px;font-size:12px;">Kirish</button></div>') +
-              '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;">' + les.exercises.map(function(_, idx) {
-                var s = state.scores[exKey(idx)] || { correct: 0, total: 0 };
-                var perf = s.total > 0 && s.correct === s.total;
-                return '<button class="btn-pill" data-jump="' + idx + '" style="' + (perf ? 'border-color:#10b981;color:#059669;' : 'border-color:#f43f5e;color:#e11d48;') + '">Mashq ' + (idx + 1) + ': ' + s.correct + '/' + s.total + '</button>';
-              }).join('') + '</div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
-          '<h3 style="margin:6px 0 8px;font-size:16.5px;color:var(--primary-dark);">I can ... (O‘z bilimingizni baholang)</h3>' +
-          '<table class="ican-table"><thead><tr><th>Ko‘nikma</th><th>Very well</th><th>Quite well</th><th>More practice</th></tr></thead><tbody>' +
-          icanItems.map(function(txt, ri) {
-            return '<tr><td style="font-weight:700;">' + esc(txt) + '</td>' + [0,1,2].map(function(ci) {
-              var sel = state.ican[icanKey][ri] === ci;
-              return '<td style="text-align:center;"><span class="ican-radio ' + (sel ? 'selected' : '') + '" data-icr="' + ri + '" data-icc="' + ci + '">' + (sel ? ico('check', 'sm') : '') + '</span></td>';
-            }).join('') + '</tr>';
-          }).join('') + '</tbody></table></div>';
+          '<div class="review-toolbar">' +
+            '<h3 style="margin:0;font-size:17px;display:flex;align-items:center;gap:8px;">' + ico('chart') + ' Barcha savollar va xatolar tahlili</h3>' +
+            '<div class="review-filter-bar">' +
+              '<button class="rev-filter-btn ' + (flt === 'all' ? 'active' : '') + '" data-rflt="all">Barchasi (' + tot.total + ')</button>' +
+              '<button class="rev-filter-btn ' + (flt === 'wrong' ? 'active' : '') + '" data-rflt="wrong">Faqat xatolar (' + totalErrorsAndBlanks + ')</button>' +
+              '<button class="rev-filter-btn ' + (flt === 'correct' ? 'active' : '') + '" data-rflt="correct">To‘g‘ri (' + tot.correct + ')</button>' +
+            '</div>' +
+          '</div>' +
+          reviewBlocksHtml +
+          icanHtml +
+        '</div>';
 
         stage.querySelectorAll('[data-jump]').forEach(function(b) { b.onclick = function() { goToStep(Number(b.dataset.jump)); }; });
+        stage.querySelectorAll('[data-rflt]').forEach(function(b) {
+          b.onclick = function() { state.reviewFilter = b.dataset.rflt; renderSummary(stage); };
+        });
         stage.querySelectorAll('.ican-radio').forEach(function(r) {
-          r.onclick = function() { state.ican[icanKey][Number(r.dataset.icr)] = Number(r.dataset.icc); renderSummary(stage); };
+          r.onclick = function() { state.ican[les.code][Number(r.dataset.icr)] = Number(r.dataset.icc); renderSummary(stage); };
         });
         var lfs = document.getElementById('btnLoginFromSum');
         if (lfs) lfs.onclick = function() { document.getElementById('loginOverlay').classList.add('open'); };
@@ -1518,37 +1760,34 @@
       }
 
       document.getElementById('btnPrev').onclick = function() { if (state.step > 0) goToStep(state.step - 1); };
-      document.getElementById('btnCheck').onclick = function() {
-        var exIdx = state.step;
-        state.checked[exKey(exIdx)] = true;
-        var r = gradeExercise(exIdx);
-        renderHeroAndStepper();
-        renderStage();
-        if (r.total > 0 && r.correct === r.total) showToast('Mashq ' + (exIdx + 1) + ': ' + r.correct + ' / ' + r.total + ' — 100% to‘g‘ri!', 'checkCircle');
-        else showToast('Mashq ' + (exIdx + 1) + ': ' + r.correct + ' / ' + r.total + ' to‘g‘ri. Qizil joylarni tekshiring.');
-      };
       document.getElementById('btnNext').onclick = function() {
         var les = curLesson();
         if (state.step < les.exercises.length) {
+          if (state.step === les.exercises.length - 1) {
+            state.finished[les.code] = true;
+          }
           goToStep(state.step + 1);
         } else {
-          // Reset current lesson
+          // Reset current lesson / test cleanly
           les.exercises.forEach(function(_, i) {
             delete state.answers[exKey(i)];
             delete state.checked[exKey(i)];
             delete state.scores[exKey(i)];
           });
+          delete state.finished[les.code];
           delete state.savedLessons[les.code];
+          state.reviewFilter = 'all';
           goToStep(0);
-          showToast('Mavzu qayta boshlandi', 'refresh');
+          showToast(isTestMode ? 'Test qayta boshlandi' : 'Mavzu qayta boshlandi', 'refresh');
         }
       };
 
-      // Unit Switcher
+      // Unit / Test Switcher
       document.getElementById('unitSwitcher').onchange = function(e) {
         var n = e.target.value;
         var q = isEmbedded ? '?embedded=1' : '';
-        window.location.href = 'unit-' + n + '.html' + q;
+        var prefix = bookMode === 'progress_test' ? 'progress-test-' : (bookMode === 'unit_test' ? 'unit-test-' : 'unit-');
+        window.location.href = prefix + n + '.html' + q;
       };
 
       // Back to ETHITH catalog when embedded
@@ -1558,7 +1797,7 @@
           try {
             var pWb = window.parent && (window.parent.ETHITH_WORKBOOK_B1 || window.parent.WB);
             if (pWb && typeof pWb.closeInteractiveBook === 'function') {
-              pWb.closeInteractiveBook();
+              pWb.closeInteractiveBook(bookMode);
               return;
             }
             if (pWb && typeof pWb.goBackToCatalog === 'function') {

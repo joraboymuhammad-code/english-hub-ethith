@@ -1808,6 +1808,18 @@
     var num = parseInt(m[3], 10) || 1;
     var code = (kind === 'progress' ? 'progress_test_' : 'unit_test_') + num;
 
+    // For Beginner A1 tests, redirect cleanly to the standalone interactive HTML test page
+    if (lvl === 'a1') {
+      var targetFile = (kind === 'progress' && num >= 1 && num <= 3)
+        ? ('books/beginner/progress-test-' + num + '.html')
+        : (kind === 'unit' && num >= 1 && num <= 10 ? ('books/beginner/unit-test-' + num + '.html') : null);
+      if (targetFile) {
+        _ethithDeepLinkHandled = true;
+        window.location.replace(targetFile);
+        return true;
+      }
+    }
+
     var wb = window.ETHITH_WORKBOOK_B1 || window.WB;
     var apView = document.getElementById('apView');
     if (!wb || typeof wb.renderLesson !== 'function' || !apView) return false;

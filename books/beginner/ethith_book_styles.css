@@ -839,3 +839,173 @@ body.dark-mode .history-score { color: #34d399; }
   .chat-bubble { max-width: 92%; font-size: 15.5px; padding: 12px 14px; }
   .sentence-row { font-size: 16px; }
 }
+
+/* ===== FINAL RESULT MISTAKE & ANSWER REVIEW ===== */
+.dock-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.result-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.rstat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+}
+.rstat-chip.ok { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #059669; }
+.rstat-chip.err { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.35); color: #e11d48; }
+.rstat-chip.blank { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); color: #b45309; }
+body.dark-mode .rstat-chip.ok { color: #34d399; }
+body.dark-mode .rstat-chip.err { color: #fb7185; }
+body.dark-mode .rstat-chip.blank { color: #fbbf24; }
+
+.review-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 14px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--border);
+}
+.review-filter-bar {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rev-filter-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border-radius: 11px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.rev-filter-btn.active {
+  background: var(--unit-grad, linear-gradient(135deg, #059669, #10b981));
+  color: #fff;
+  border-color: transparent;
+}
+
+.review-ex-block {
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-soft);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.review-ex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.review-ex-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.review-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+}
+.review-row.is-wrong {
+  border-color: rgba(244, 63, 94, 0.35);
+  background: rgba(244, 63, 94, 0.04);
+}
+.review-row.is-ok {
+  border-color: rgba(16, 185, 129, 0.32);
+  background: rgba(16, 185, 129, 0.04);
+}
+.review-q {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1;
+  min-width: 200px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.45;
+}
+.review-status-ico {
+  margin-top: 2px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.review-status-ico.ok { color: #10b981; }
+.review-status-ico.err { color: #f43f5e; }
+.review-ans-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.rev-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.rev-pill.user-wrong {
+  background: rgba(244, 63, 94, 0.14);
+  color: #e11d48;
+  border: 1px solid rgba(244, 63, 94, 0.32);
+  text-decoration: line-through;
+}
+.rev-pill.user-blank {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.rev-pill.corr {
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+}
+body.dark-mode .rev-pill.user-wrong { color: #fda4af; }
+body.dark-mode .rev-pill.user-blank { color: #fde68a; }
+body.dark-mode .rev-pill.corr { color: #6ee7b7; }

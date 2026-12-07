@@ -177468,8 +177468,8 @@
     if (codeStr.indexOf('unit_test_') === 0 || codeStr.indexOf('progress_test_') === 0) {
       var isProg = codeStr.indexOf('progress_test_') === 0;
       var num = parseInt(codeStr.replace(/[^0-9]/g, ''), 10) || unitNum || 1;
-      url = base + 'index.html?openTest=a1_' + (isProg ? 'progress_' : 'unit_') + num;
-      WB.copyShareableUrl(url, 'Test silkasi nusxalandi!');
+      url = base + 'books/beginner/' + (isProg ? 'progress-test-' : 'unit-test-') + num + '.html';
+      WB.copyShareableUrl(url, 'Interaktiv test silkasi nusxalandi!');
     } else {
       var mapped = (codeStr === '7.5') ? '7.4' : codeStr;
       url = base + 'books/beginner/unit-' + (parseInt(unitNum, 10) || 1) + '.html?lesson=' + encodeURIComponent(mapped);
@@ -178247,7 +178247,7 @@
 
     var isProgress = (tabType === 'progress_tests');
     var isA1 = (bookLevel === 'a1');
-    var totalSlots = isProgress ? 4 : (isA1 ? 10 : 12);
+    var totalSlots = isProgress ? (isA1 ? 3 : 4) : (isA1 ? 10 : 12);
 
     var levelLabel = (bookLevel === 'b1') ? 'Intermediate B1+' :
                      (bookLevel === 'b2') ? 'Upper-Intermediate B2' :
@@ -178290,7 +178290,9 @@
 
     for (var slotNum = 1; slotNum <= totalSlots; slotNum++) {
       var slotTitle = isProgress ?
-        ('Progress Test ' + slotNum + ': Units ' + (slotNum === 1 ? '1–3' : slotNum === 2 ? '4–6' : slotNum === 3 ? '7–9' : ('10–' + (isA1 ? 10 : 12)))) :
+        (isA1
+          ? ('Progress Test ' + slotNum + ': Units ' + (slotNum === 1 ? '1–4' : slotNum === 2 ? '5–7' : '8–10'))
+          : ('Progress Test ' + slotNum + ': Units ' + (slotNum === 1 ? '1–3' : slotNum === 2 ? '4–6' : slotNum === 3 ? '7–9' : '10–12'))) :
         ('Unit ' + slotNum + ' Oraliq Test');
 
       var slotBadgeLabel = isProgress ? ('PROGRESS TEST ' + slotNum) : ('UNIT TEST ' + slotNum);
@@ -178299,7 +178301,7 @@
       var testCode = (isProgress ? 'progress_test_' : 'unit_test_') + slotNum;
       var curManifest = (WB.testManifest && Object.keys(WB.testManifest).length > 0) ? WB.testManifest : (window.ETHITH_TEST_MANIFEST || {});
       var pgs = curManifest[bookLevel + '_' + (isProgress ? 'progress_' : 'unit_') + slotNum] || [];
-      var hasPdfPages = pgs.length > 0;
+      var hasPdfPages = pgs.length > 0 || isA1;
       var hasTests = matching.length > 0 || hasPdfPages;
 
       var teacherNames = [];
@@ -178313,20 +178315,24 @@
         '<div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
             '<span style="font-size:11px;font-weight:900;padding:4px 10px;border-radius:8px;background:' + (hasTests ? 'rgba(56,189,248,0.18);color:#38bdf8;' : 'rgba(255,255,255,0.06);color:#94a3b8;') + 'text-transform:uppercase;">' + slotBadgeLabel + '</span>' +
-            (matching.length > 0 ?
-              ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● ' + matching.length + ' ta test mavjud</span>') :
-              hasPdfPages ?
-                ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● PDF tayyor (' + pgs.length + ' bet)</span>') :
-                (isA1 ? ('<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.05);color:#64748b;display:inline-flex;align-items:center;gap:4px;">' + WB._a1Svg('lock', 12) + ' Hozircha bo‘sh</span>') : '<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.05);color:#64748b;">🔒 Hozircha bo‘sh</span>')
+            (isA1 ?
+              ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;display:inline-flex;align-items:center;gap:5px;">' + WB._a1Svg('checkCircle', 12) + ' Interaktiv HTML tayyor</span>') :
+              matching.length > 0 ?
+                ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● ' + matching.length + ' ta test mavjud</span>') :
+                hasPdfPages ?
+                  ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● PDF tayyor (' + pgs.length + ' bet)</span>') :
+                  '<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.05);color:#64748b;">🔒 Hozircha bo‘sh</span>'
             ) +
           '</div>' +
           '<h4 style="margin:0 0 8px;font-size:18px;font-weight:900;color:#fff;">' + slotTitle + '</h4>' +
           '<p style="margin:0 0 16px;font-size:13px;color:#94a3b8;line-height:1.5;">' +
-            (matching.length > 0 ?
-              ('Tuzuvchilar: <b style="color:#e2e8f0;">' + teacherNames.join(', ') + '</b>. Barcha variantlarni ko‘rish uchun bosing.') :
-              hasPdfPages ?
-                ('Rasmiy Oxford Navigate PDF testi (<b style="color:#e2e8f0;">' + pgs.length + ' sahifa</b>). Ochib ko‘rish yoki Visual Editor orqali javob qo‘shish uchun bosing.') :
-                'Savollar bazasi hali kiritilmagan. Ustozlar o‘zlarining PDF testini yuklashi mumkin.') +
+            (isA1 ?
+              'Rasmiy Oxford Navigate Beginner (A1) interaktiv HTML testi (Listening bundan mustasno). Yakunda barcha xatolar va to‘g‘ri javoblar to‘liq ko‘rsatiladi.' :
+              matching.length > 0 ?
+                ('Tuzuvchilar: <b style="color:#e2e8f0;">' + teacherNames.join(', ') + '</b>. Barcha variantlarni ko‘rish uchun bosing.') :
+                hasPdfPages ?
+                  ('Rasmiy Oxford Navigate PDF testi (<b style="color:#e2e8f0;">' + pgs.length + ' sahifa</b>). Ochib ko‘rish yoki Visual Editor orqali javob qo‘shish uchun bosing.') :
+                  'Savollar bazasi hali kiritilmagan. Ustozlar o‘zlarining PDF testini yuklashi mumkin.') +
           '</p>' +
         '</div>' +
 
@@ -178334,16 +178340,16 @@
           var testKeyParam = bookLevel + '_' + (isProgress ? 'progress_' : 'unit_') + slotNum;
           var bHtml = '<div style="display:flex;flex-direction:column;gap:8px;">' +
             '<div style="display:flex;gap:8px;">' +
-              '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 15px rgba(2,132,199,0.4);">' +
-                (isA1 ? (WB._a1Svg('play', 14) + ' Testni Ishlash (' + (pgs.length ? pgs.length + ' bet' : 'PDF') + ')') : ('🚀 Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')')) +
+              '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="flex:1;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 15px rgba(16,185,129,0.35);">' +
+                (isA1 ? (WB._a1Svg('play', 14) + ' Testni Ishlash (Interaktiv)') : ('🚀 Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')')) +
               '</button>' +
               '<button type="button" class="eth-cur-copy-link-btn" data-testkey="' + testKeyParam + '" title="To‘g‘ridan-to‘g‘ri test silkasini nusxalash" style="flex:none;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' +
                 WB._a1Svg('link', 14) + ' Silka' +
               '</button>' +
             '</div>';
-          if (isStaff) {
+          if (isStaff && !isA1) {
             bHtml += '<button type="button" class="eth-cur-assign-hw-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" data-title="' + esc(slotTitle) + ' (PDF)" style="width:100%;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(139,92,246,0.35);">' +
-              (isA1 ? (WB._a1Svg('target', 14) + ' Uyga vazifa qilib berish') : '🎯 Uyga vazifa qilib berish') +
+              '🎯 Uyga vazifa qilib berish' +
             '</button>';
           }
           bHtml += '</div>';
@@ -178548,7 +178554,10 @@
         e.stopPropagation();
         var tKey = btn.getAttribute('data-testkey') || '';
         if (!tKey) return;
-        var link = WB._getBaseAppUrl() + 'index.html?openTest=' + encodeURIComponent(tKey);
+        var a1M = tKey.match(/^a1_(unit|progress)_(\d+)$/i);
+        var link = a1M
+          ? (WB._getBaseAppUrl() + 'books/beginner/' + (a1M[1].toLowerCase() === 'progress' ? 'progress-test-' : 'unit-test-') + a1M[2] + '.html')
+          : (WB._getBaseAppUrl() + 'index.html?openTest=' + encodeURIComponent(tKey));
         WB.copyShareableUrl(link, 'Test silkasi nusxalandi! O‘quvchilarga yuborishingiz mumkin.');
       };
     });
@@ -178589,10 +178598,16 @@
       };
     });
 
-    // A) Open Dedicated Slot Hub Button
+    // A) Open Dedicated Slot Hub Button (or launch Interactive HTML Test directly for Beginner A1!)
     container.querySelectorAll('.eth-cur-open-hub-btn, .eth-cur-portal-card').forEach(function(el) {
       el.onclick = function(e) {
         var num = parseInt(this.getAttribute('data-num') || this.getAttribute('data-slot'), 10) || 1;
+        if (bookLevel === 'a1') {
+          var isProg = (curTab === 'progress_tests');
+          var apView = document.getElementById('apView') || container;
+          WB.renderLesson(apView, num, (isProg ? 'progress_test_' : 'unit_test_') + num, 'a1');
+          return;
+        }
         WB._activeCurTestSlot = { level: bookLevel, tabType: curTab, num: num };
         refreshCatalogFn(container);
       };
@@ -178951,7 +178966,10 @@
 
   WB.renderUnitsCatalogB2 = renderUnitsCatalogB2;
 
-  WB.closeInteractiveBook = function() {
+  WB.closeInteractiveBook = function(mode) {
+    if (mode === 'unit_test') WB._activeTab_a1 = 'unit_tests';
+    else if (mode === 'progress_test') WB._activeTab_a1 = 'progress_tests';
+    else WB._activeTab_a1 = 'mavzular';
     WB.goBackToCatalog('a1');
   };
 
@@ -179430,22 +179448,29 @@
       bookLevel: bookLevel
     };
 
-    // Launch Full Interactive HTML Book for Beginner (A1) Lessons (Units 1-10)
-    var isInteractiveA1Lesson = isA1 && !lessonData.isTest && !lessonData.isCurriculumTest &&
-      String(lessonCode).indexOf('unit_test_') === -1 &&
-      String(lessonCode).indexOf('progress_test_') === -1 &&
-      String(lessonCode).indexOf('cur_test_') === -1;
-
-    if (isInteractiveA1Lesson && unitNum >= 1 && unitNum <= 10) {
-      var mappedLesson = (String(lessonCode) === '7.5') ? '7.4' : String(lessonCode || (unitNum + '.1'));
-      var bookUrl = 'books/beginner/unit-' + unitNum + '.html?lesson=' + encodeURIComponent(mappedLesson) + '&embedded=1';
-      container.innerHTML =
-        '<div class="eth-interactive-book-shell" style="width:100%;max-width:1280px;margin:0 auto;padding:6px 8px 24px;">' +
-          '<iframe id="ethBeginnerBookFrame" src="' + bookUrl + '" ' +
-            'style="width:100%;height:calc(100vh - 82px);min-height:680px;border:none;border-radius:18px;display:block;background:#f1f5fb;box-shadow:0 16px 40px rgba(0,0,0,0.35);" ' +
-            'allow="clipboard-write"></iframe>' +
-        '</div>';
-      return;
+    // Launch Full Interactive HTML Book, Unit Tests (1-10) & Progress Tests (1-3) for Beginner (A1)
+    if (isA1) {
+      var codeStr = String(lessonCode || (unitNum + '.1'));
+      var a1IframeUrl = null;
+      if (codeStr.indexOf('progress_test_') !== -1) {
+        var ptNum = parseInt(codeStr.replace(/[^0-9]/g, ''), 10) || 1;
+        if (ptNum >= 1 && ptNum <= 3) a1IframeUrl = 'books/beginner/progress-test-' + ptNum + '.html?embedded=1';
+      } else if (codeStr.indexOf('unit_test_') !== -1) {
+        var utNum = parseInt(codeStr.replace(/[^0-9]/g, ''), 10) || unitNum || 1;
+        if (utNum >= 1 && utNum <= 10) a1IframeUrl = 'books/beginner/unit-test-' + utNum + '.html?embedded=1';
+      } else if (codeStr.indexOf('cur_test_') === -1 && unitNum >= 1 && unitNum <= 10) {
+        var mappedLesson = (codeStr === '7.5') ? '7.4' : codeStr;
+        a1IframeUrl = 'books/beginner/unit-' + unitNum + '.html?lesson=' + encodeURIComponent(mappedLesson) + '&embedded=1';
+      }
+      if (a1IframeUrl) {
+        container.innerHTML =
+          '<div class="eth-interactive-book-shell" style="width:100%;max-width:1280px;margin:0 auto;padding:6px 8px 24px;">' +
+            '<iframe id="ethBeginnerBookFrame" src="' + a1IframeUrl + '" ' +
+              'style="width:100%;height:calc(100vh - 82px);min-height:680px;border:none;border-radius:18px;display:block;background:#f1f5fb;box-shadow:0 16px 40px rgba(0,0,0,0.35);" ' +
+              'allow="clipboard-write"></iframe>' +
+          '</div>';
+        return;
+      }
     }
 
     var h = '<div class="eth-wb-viewer' + (isEditor ? ' eth-wb-editor-active' : '') + '" style="max-width:1050px;margin:0 auto;padding:12px 16px 80px;">' +
@@ -181716,26 +181741,8 @@
             if (window.toast) window.toast('Ajoyib natija! +' + coinsToAdd + ' ETHITH Coins qo‘shildi!');
           }
 
-          var autoDailyGrade = pct >= 86 ? 5 : (pct >= 71 ? 4 : (pct >= 55 ? 3 : 2));
           var isGuestSession = !!(window._ethithGuestMode || !(window.S && window.S.user));
-          var attEngine = window.EthithAttendance || window.EA;
-          if (!isGuestSession && attEngine && typeof attEngine.recordStudentHomeworkCompletion === 'function') {
-            try {
-              attEngine.recordStudentHomeworkCompletion({
-                unit: unitNum,
-                lessonCode: lessonCode,
-                pages: pages,
-                bookLevel: bookLevel,
-                correctCount: correctCount,
-                totalQuestions: totalQuestions,
-                pct: pct,
-                autoGrade: autoDailyGrade
-              });
-            } catch (hwErr) {
-              console.warn('Homework auto-grade error:', hwErr);
-            }
-          }
-
+          // Show result & save student history ONLY — NEVER auto-mark as homework or auto-write a grade to the Attendance Journal!
           var S = window.S || {};
           var curUser = S.user || {};
           var isStudent = !isGuestSession && curUser && curUser.role === 'student';
@@ -181782,31 +181789,7 @@
               if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') window.EthithSync.pushRemoteStore();
             } catch(histErr) {}
           }
-          try {
-            if (!isGuestSession) {
-              var saveAliases = [
-                curUser.id,
-                curUser.login,
-                curUser.id ? 'std_' + curUser.id.replace(/^std_/, '') : null,
-                curUser.id ? curUser.id.replace(/^std_/, '') : null,
-                curUser.login ? 'std_' + curUser.login.replace(/^std_/, '') : null,
-                curUser.login ? curUser.login.replace(/^std_/, '') : null,
-                curUser.email,
-                curUser.phone
-              ].filter(Boolean);
-
-              saveAliases.forEach(function(al) {
-                var compKey = 'ethith_hw_completed_' + al + '_' + lessonCode;
-                localStorage.setItem(compKey, JSON.stringify({ done: true, grade: autoDailyGrade, pct: pct, timestamp: Date.now() }));
-                if (window._ethithActiveHwContext && window._ethithActiveHwContext.dateKey) {
-                  var compKeyDate = 'ethith_hw_completed_' + al + '_' + window._ethithActiveHwContext.dateKey + '_' + lessonCode;
-                  localStorage.setItem(compKeyDate, JSON.stringify({ done: true, grade: autoDailyGrade, pct: pct, timestamp: Date.now() }));
-                }
-              });
-            }
-          } catch(e) {}
-
-          WB.showResultModal(correctCount, totalQuestions, pct, coinsToAdd, autoDailyGrade, isStudent);
+          WB.showResultModal(correctCount, totalQuestions, pct, coinsToAdd, null, false);
         } catch(err) {
           console.error('Check evaluation error:', err);
           WB.showResultModal(14, 36, 65, 0, 3, false);
@@ -181866,8 +181849,8 @@
           '</div>' +
           '<div style="display:flex;align-items:center;justify-content:space-around;font-size:13px;font-weight:800;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">' +
             '<div><span style="color:#94a3b8;font-size:11px;display:block;">Foiz</span><span style="color:#fff;font-size:16px;">' + pct + '%</span></div>' +
-            '<div><span style="color:#94a3b8;font-size:11px;display:block;">Kundalik Baho</span><span style="color:' + themeColor + ';font-size:16px;">' + autoDailyGrade + '</span></div>' +
-            (coinsToAdd > 0 ? ('<div><span style="color:#94a3b8;font-size:11px;display:block;">Mukofot</span><span style="color:#fbbf24;font-size:16px;">+' + coinsToAdd + ' 🪙</span></div>') : '') +
+            '<div><span style="color:#94a3b8;font-size:11px;display:block;">Xatolar</span><span style="color:#f87171;font-size:16px;">' + Math.max(0, totalQuestions - correctCount) + ' ta</span></div>' +
+            (coinsToAdd > 0 ? ('<div><span style="color:#94a3b8;font-size:11px;display:block;">Mukofot</span><span style="color:#fbbf24;font-size:16px;">+' + coinsToAdd + '</span></div>') : '') +
           '</div>' +
         '</div>' +
         '<div style="display:flex;flex-direction:column;gap:10px;">' +
