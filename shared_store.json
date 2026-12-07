@@ -315,6 +315,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -336,7 +346,7 @@
       "schedule": "toq",
       "room": "303-xona",
       "level": "CEFR Multi-Level",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -350,14 +360,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450166578
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515684
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450166578
+        "updatedAt": 1796624515684
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -953,6 +976,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -974,7 +1007,7 @@
       "schedule": "juft",
       "room": "304-xona",
       "level": "CEFR Multi-Level",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -988,14 +1021,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450166819
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515690
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450166819
+        "updatedAt": 1796624515690
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -1450,6 +1496,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -1471,7 +1527,7 @@
       "schedule": "toq",
       "room": "305-xona",
       "level": "CEFR Multi-Level",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-10-29": {
@@ -1497,11 +1553,24 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450167037
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515694
+            }
           }
         },
         "lessonTypes": {
           "2026-10-29": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -1519,7 +1588,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450167037
+        "updatedAt": 1796624515694
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -1987,6 +2056,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -2008,7 +2087,7 @@
       "schedule": "juft",
       "room": "306-xona",
       "level": "CEFR Multi-Level",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -2022,14 +2101,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450167310
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515697
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450167311
+        "updatedAt": 1796624515697
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -2484,6 +2576,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -2505,7 +2607,7 @@
       "schedule": "toq",
       "room": "305-xona",
       "level": "Practice English",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -2519,14 +2621,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450167577
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515701
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450167577
+        "updatedAt": 1796624515701
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -2981,6 +3096,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -3002,7 +3127,7 @@
       "schedule": "toq",
       "room": "307-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -3016,14 +3141,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450167890
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515705
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450167890
+        "updatedAt": 1796624515705
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -3478,6 +3616,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -3499,7 +3647,7 @@
       "schedule": "toq",
       "room": "309-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-10-28": {
@@ -3525,11 +3673,24 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450168169
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515708
+            }
           }
         },
         "lessonTypes": {
           "2026-10-28": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -3547,7 +3708,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450168169
+        "updatedAt": 1796624515708
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -4015,6 +4176,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -4036,7 +4207,7 @@
       "schedule": "juft",
       "room": "310-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -4050,14 +4221,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450168384
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515711
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450168384
+        "updatedAt": 1796624515711
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -4512,6 +4696,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -4533,7 +4727,7 @@
       "schedule": "toq",
       "room": "311-xona",
       "level": "Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-10-28": {
@@ -4559,11 +4753,24 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450168615
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515714
+            }
           }
         },
         "lessonTypes": {
           "2026-10-28": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -4581,7 +4788,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450168615
+        "updatedAt": 1796624515714
       },
       "customStudentNames": {
         "cls_olimjonova_durdona_intermediate_1_tester_10": "Malika Karimova"
@@ -5053,6 +5260,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -5074,7 +5291,7 @@
       "schedule": "juft",
       "room": "312-xona",
       "level": "Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -5088,14 +5305,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450168861
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515718
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450168861
+        "updatedAt": 1796624515718
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -5550,6 +5780,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -5571,7 +5811,7 @@
       "schedule": "toq",
       "room": "311-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -5585,14 +5825,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450169111
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515721
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450169111
+        "updatedAt": 1796624515721
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -6047,6 +6300,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -6068,7 +6331,7 @@
       "schedule": "juft",
       "room": "312-xona",
       "level": "Elementary",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -6082,14 +6345,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450169323
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515725
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450169323
+        "updatedAt": 1796624515725
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -6544,6 +6820,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -6565,7 +6851,7 @@
       "schedule": "toq",
       "room": "313-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -6579,14 +6865,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450169533
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515728
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450169533
+        "updatedAt": 1796624515728
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -7041,6 +7340,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -7062,7 +7371,7 @@
       "schedule": "juft",
       "room": "314-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -7076,14 +7385,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450169787
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515731
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450169788
+        "updatedAt": 1796624515731
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -7538,6 +7860,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -7559,7 +7891,7 @@
       "schedule": "toq",
       "room": "313-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -7573,14 +7905,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450170021
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515735
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450170021
+        "updatedAt": 1796624515735
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -8035,6 +8380,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -8056,7 +8411,7 @@
       "schedule": "juft",
       "room": "314-xona",
       "level": "Elementary",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -8070,14 +8425,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450170245
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515738
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450170245
+        "updatedAt": 1796624515738
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -8532,6 +8900,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -8553,7 +8931,7 @@
       "schedule": "toq",
       "room": "315-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -8567,14 +8945,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450170486
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515742
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450170486
+        "updatedAt": 1796624515742
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -9029,6 +9420,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -9050,7 +9451,7 @@
       "schedule": "juft",
       "room": "301-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -9064,14 +9465,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450170721
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515745
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450170721
+        "updatedAt": 1796624515745
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -9526,6 +9940,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -9547,7 +9971,7 @@
       "schedule": "toq",
       "room": "302-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -9561,14 +9985,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450170974
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515748
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450170974
+        "updatedAt": 1796624515748
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -10023,6 +10460,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -10044,7 +10491,7 @@
       "schedule": "juft",
       "room": "303-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -10058,14 +10505,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450171227
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515752
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450171227
+        "updatedAt": 1796624515752
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -10520,6 +10980,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -10541,7 +11011,7 @@
       "schedule": "toq",
       "room": "304-xona",
       "level": "Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -10555,14 +11025,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450171472
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515755
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450171472
+        "updatedAt": 1796624515755
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -11017,6 +11500,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -11038,7 +11531,7 @@
       "schedule": "juft",
       "room": "305-xona",
       "level": "Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -11052,14 +11545,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450171716
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515759
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450171716
+        "updatedAt": 1796624515759
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -11514,6 +12020,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -11535,7 +12051,7 @@
       "schedule": "toq",
       "room": "306-xona",
       "level": "Upper-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -11549,14 +12065,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450171975
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515762
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450171975
+        "updatedAt": 1796624515762
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -12011,6 +12540,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -12032,7 +12571,7 @@
       "schedule": "toq",
       "room": "304-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -12046,14 +12585,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450172200
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515765
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450172200
+        "updatedAt": 1796624515765
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -12508,6 +13060,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -12529,7 +13091,7 @@
       "schedule": "juft",
       "room": "305-xona",
       "level": "Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -12543,14 +13105,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450172445
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515769
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450172445
+        "updatedAt": 1796624515769
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -13005,6 +13580,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -13026,7 +13611,7 @@
       "schedule": "toq",
       "room": "306-xona",
       "level": "Standard English",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -13040,14 +13625,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450172685
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515772
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450172685
+        "updatedAt": 1796624515772
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -13502,6 +14100,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -13523,7 +14131,7 @@
       "schedule": "juft",
       "room": "307-xona",
       "level": "Standard English",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -13537,14 +14145,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450172929
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515775
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450172929
+        "updatedAt": 1796624515775
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -13999,6 +14620,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -14020,7 +14651,7 @@
       "schedule": "toq",
       "room": "306-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -14034,14 +14665,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450173163
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515779
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450173163
+        "updatedAt": 1796624515779
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -14496,6 +15140,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -14517,7 +15171,7 @@
       "schedule": "toq",
       "room": "308-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -14531,14 +15185,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450173408
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515782
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450173408
+        "updatedAt": 1796624515782
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -14993,6 +15660,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -15014,7 +15691,7 @@
       "schedule": "juft",
       "room": "309-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -15028,14 +15705,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450173644
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515786
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450173644
+        "updatedAt": 1796624515786
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -15490,6 +16180,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -15511,7 +16211,7 @@
       "schedule": "toq",
       "room": "310-xona",
       "level": "Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-10-28": {
@@ -15537,11 +16237,24 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450173873
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515789
+            }
           }
         },
         "lessonTypes": {
           "2026-10-28": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -15559,7 +16272,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450173873
+        "updatedAt": 1796624515789
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -16027,6 +16740,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -16048,7 +16771,7 @@
       "schedule": "juft",
       "room": "311-xona",
       "level": "Standard English",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -16062,14 +16785,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450174112
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515792
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450174112
+        "updatedAt": 1796624515792
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -16524,6 +17260,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -16545,7 +17291,7 @@
       "schedule": "toq",
       "room": "312-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -16559,14 +17305,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450174364
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515797
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450174364
+        "updatedAt": 1796624515797
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -17021,6 +17780,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -17042,7 +17811,7 @@
       "schedule": "juft",
       "room": "313-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -17056,14 +17825,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450174608
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515800
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450174608
+        "updatedAt": 1796624515800
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -17518,6 +18300,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -17539,7 +18331,7 @@
       "schedule": "toq",
       "room": "314-xona",
       "level": "Beginner",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -17553,14 +18345,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450174846
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515804
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450174846
+        "updatedAt": 1796624515804
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -18015,6 +18820,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -18036,7 +18851,7 @@
       "schedule": "juft",
       "room": "315-xona",
       "level": "Elementary",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -18050,14 +18865,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450175140
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515807
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450175140
+        "updatedAt": 1796624515807
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -18512,6 +19340,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -18533,7 +19371,7 @@
       "schedule": "toq",
       "room": "301-xona",
       "level": "Elementary",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -18547,14 +19385,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450175402
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515811
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450175402
+        "updatedAt": 1796624515811
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -19009,6 +19860,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -19030,7 +19891,7 @@
       "schedule": "juft",
       "room": "302-xona",
       "level": "Elementary",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -19044,14 +19905,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450175648
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515814
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450175648
+        "updatedAt": 1796624515814
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -19506,6 +20380,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -19527,7 +20411,7 @@
       "schedule": "toq",
       "room": "301-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-10-29": {
@@ -19553,11 +20437,24 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450175905
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515817
+            }
           }
         },
         "lessonTypes": {
           "2026-10-29": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -19575,7 +20472,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450175905
+        "updatedAt": 1796624515817
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -20043,6 +20940,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -20064,7 +20971,7 @@
       "schedule": "juft",
       "room": "302-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -20078,14 +20985,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450176161
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515821
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450176161
+        "updatedAt": 1796624515821
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -20540,6 +21460,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -20561,7 +21491,7 @@
       "schedule": "toq",
       "room": "303-xona",
       "level": "Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -20575,14 +21505,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450176400
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515824
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450176400
+        "updatedAt": 1796624515824
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -21037,6 +21980,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -21058,7 +22011,7 @@
       "schedule": "juft",
       "room": "304-xona",
       "level": "Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -21072,14 +22025,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450176643
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515827
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450176643
+        "updatedAt": 1796624515827
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -21534,6 +22500,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -21555,7 +22531,7 @@
       "schedule": "toq",
       "room": "303-xona",
       "level": "Elementary",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -21569,14 +22545,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450176878
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515831
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450176878
+        "updatedAt": 1796624515831
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -22031,6 +23020,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -22052,7 +23051,7 @@
       "schedule": "juft",
       "room": "304-xona",
       "level": "Elementary",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -22066,14 +23065,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450177114
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515834
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450177114
+        "updatedAt": 1796624515834
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -22528,6 +23540,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -22549,7 +23571,7 @@
       "schedule": "toq",
       "room": "305-xona",
       "level": "Elementary",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -22563,14 +23585,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450177356
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515837
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450177356
+        "updatedAt": 1796624515837
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -23025,6 +24060,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -23046,7 +24091,7 @@
       "schedule": "juft",
       "room": "306-xona",
       "level": "Pre-Intermediate",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -23060,14 +24105,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450177594
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515840
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450177594
+        "updatedAt": 1796624515840
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -23522,6 +24580,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "messages": [
@@ -23543,7 +24611,7 @@
       "schedule": "toq",
       "room": "305-xona",
       "level": "Matematika",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "attendance": {
         "records": {
           "2026-12-05": {
@@ -23557,14 +24625,27 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450177819
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515844
+            }
           }
         },
         "lessonTypes": {
-          "2026-12-05": "Vazifa: progress_test_1"
+          "2026-12-05": "Vazifa: progress_test_1",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {},
-        "updatedAt": 1796450177819
+        "updatedAt": 1796624515844
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -23714,7 +24795,7 @@
       "teacherName": "Azizbek Urolov",
       "teacherEmail": "azizbek.urolov@ethith.uz",
       "room": "302-xona",
-      "maxCapacity": 23,
+      "maxCapacity": 24,
       "schedule": "toq",
       "attendance": {
         "records": {
@@ -23751,11 +24832,24 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450178057
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515848
+            }
           }
         },
         "lessonTypes": {
           "2026-10-30": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -23773,7 +24867,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450178057
+        "updatedAt": 1796624515848
       },
       "customStudentNames": {
         "std_nurlan_856_tangatov": "Nurlan Tangatov",
@@ -24240,6 +25334,16 @@
           "isOnline": false,
           "coins": 150,
           "updatedAt": 1793627425284
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "studentPayments": {
@@ -24750,7 +25854,7 @@
       "teacherName": "Azizbek Urolov",
       "teacherEmail": "azizbek.urolov@ethith.uz",
       "room": "303-xona",
-      "maxCapacity": 21,
+      "maxCapacity": 22,
       "schedule": "juft",
       "attendance": {
         "records": {
@@ -24777,11 +25881,24 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450178293
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515851
+            }
           }
         },
         "lessonTypes": {
           "2026-11-02": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -24799,7 +25916,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450178293
+        "updatedAt": 1796624515851
       },
       "customStudentNames": {
         "std_ruxshona_493_amalikova": "Ruxshona Amalikova",
@@ -25204,6 +26321,16 @@
           "manuallyEnrolled": true,
           "isOnline": false,
           "coins": 150
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "studentPayments": {
@@ -25672,6 +26799,30 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450178536
             }
+          },
+          "2026-11-13": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515855
+            }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515855
+            }
           }
         },
         "lessonTypes": {
@@ -25729,7 +26880,7 @@
             }
           ]
         },
-        "updatedAt": 1796624240974
+        "updatedAt": 1796624515855
       },
       "customStudentNames": {
         "std_orazaliyev_261_amirshox": "O'razaliyev Amirshox",
@@ -25795,7 +26946,8 @@
           "updatedAt": 1796623878100,
           "isLoggedOut": false,
           "hasLoggedIn": true,
-          "lastSeen": 1796624245868
+          "lastSeen": 1796624516728,
+          "dailyMinutes": 6
         },
         {
           "id": "std_zebo_198_abduganiyeva",
@@ -26596,7 +27748,7 @@
       },
       "deletedStudentIds": [],
       "learningLessons": 20,
-      "durationUpdatedAt": 1796623576015,
+      "durationUpdatedAt": 1796624241006,
       "customStudentNamesTs": {
         "std_orazaliyev_261_amirshox": 1793606286867,
         "std_mahfuza_179_bosimova": 1793606286867,
@@ -26665,7 +27817,7 @@
       "teacherName": "Azizbek Urolov",
       "teacherEmail": "azizbek.urolov@ethith.uz",
       "room": "305-xona",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "schedule": "juft",
       "attendance": {
         "records": {
@@ -26692,12 +27844,25 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450178776
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515858
+            }
           }
         },
         "lessonTypes": {
           "2026-11-02": "Vazifa: 1.1",
           "2026-11-01": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -26728,7 +27893,7 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450178776
+        "updatedAt": 1796624515858
       },
       "customStudentNames": {},
       "customStudentPhones": {},
@@ -27038,6 +28203,16 @@
           "isOnline": false,
           "lastLogin": null,
           "updatedAt": 1793794747826
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "studentPayments": {
@@ -27325,7 +28500,7 @@
       "teacherName": "Biriktirilmagan",
       "room": "302-xona",
       "schedule": "har_kuni",
-      "maxCapacity": 18,
+      "maxCapacity": 19,
       "students": [
         {
           "id": "cls_1793728994224_std_1",
@@ -27650,6 +28825,16 @@
           "lastLogin": null,
           "updatedAt": 1793794747826,
           "unpaidMonths": 0
+        },
+        {
+          "id": "std_yangiboyev_948_miraziz",
+          "name": "Yangiboyev Miraziz",
+          "email": "",
+          "joinedAt": "2026-12-07",
+          "isLoggedOut": false,
+          "hasLoggedIn": true,
+          "isOnline": true,
+          "lastSeen": 1796624516728
         }
       ],
       "customStudentNames": {},
@@ -27678,11 +28863,24 @@
               "hwTotal": 25,
               "hwCompletedAt": 1796450179009
             }
+          },
+          "2026-12-07": {
+            "std_yangiboyev_948_miraziz": {
+              "status": "K",
+              "score": "2",
+              "hwDone": true,
+              "hwPct": 20,
+              "hwLesson": "4.1",
+              "hwCorrect": 7,
+              "hwTotal": 35,
+              "hwCompletedAt": 1796624515861
+            }
           }
         },
         "lessonTypes": {
           "2026-11-03": "Vazifa: 1.1",
-          "2026-12-05": "Vazifa: progress_test_2"
+          "2026-12-05": "Vazifa: progress_test_2",
+          "2026-12-07": "Vazifa: 4.1"
         },
         "holidays": {},
         "homeworks": {
@@ -27700,12 +28898,13 @@
             "assignedAt": 0
           }
         },
-        "updatedAt": 1796450179009
+        "updatedAt": 1796624515861
       },
       "deletedMsgIds": [],
       "messages": [],
       "deletedStudentIds": [],
-      "customStudentNamesTs": {}
+      "customStudentNamesTs": {},
+      "customStudentPhones": {}
     }
   ],
   "exams": [
@@ -28411,7 +29610,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "std_13",
@@ -28547,7 +29746,7 @@
       "updatedAt": 1793185854362
     },
     {
-      "id": "t_urolov_azizbek",
+      "id": "admin_official_teacher",
       "name": "Azizbek Urolov",
       "email": "azizbek.urolov@ethith.uz",
       "login": "azizbek77",
@@ -28568,7 +29767,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28592,7 +29791,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28613,7 +29812,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28634,7 +29833,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28658,7 +29857,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28682,7 +29881,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28704,7 +29903,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28726,7 +29925,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28751,7 +29950,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28775,7 +29974,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28796,7 +29995,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28818,7 +30017,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28840,7 +30039,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28862,7 +30061,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28886,7 +30085,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28910,7 +30109,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28934,7 +30133,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -28955,7 +30154,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "usmonqulovaetiborxon@gmail.com",
@@ -29002,7 +30201,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "admin_official_teacher",
@@ -29014,7 +30213,7 @@
       "isLoggedOut": false,
       "hasLoggedIn": true,
       "isOnline": true,
-      "lastSeen": 1796624245373
+      "lastSeen": 1796624513779
     },
     {
       "id": "st_998950079621",
@@ -29848,18 +31047,6 @@
       "updatedAt": 1793601649392
     },
     {
-      "id": "std_bahora_901_nosurname",
-      "name": "Bahora No Surname",
-      "role": "student",
-      "login": "bahora_901_nosurname",
-      "password": "bahora901nos",
-      "phone": "941973993",
-      "parentPhone": "941973993",
-      "classId": "cls_urolov_azizbek_standard",
-      "isOnline": false,
-      "lastLogin": null
-    },
-    {
       "id": "std_yangiboyev_948_miraziz",
       "name": "Yangiboyev Miraziz",
       "role": "student",
@@ -29873,7 +31060,7 @@
       "updatedAt": 1796624146784,
       "isLoggedOut": false,
       "hasLoggedIn": true,
-      "lastSeen": 1796624245868
+      "lastSeen": 1796624516728
     }
   ],
   "p2pListings": [],
@@ -150007,15 +151194,14 @@
         "cls_ravshanov_doniyor_cefr_3",
         "cls_ravshanov_doniyor_cefr_4"
       ],
+      "inviteCode": "RAVSHANOV24",
       "login": "doniyor24",
       "password": "doniyor2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "RAVSHANOV24",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_qarshiboyev_humoyun",
@@ -150032,15 +151218,14 @@
       "classOrder": [
         "cls_qarshiboyev_humoyun_practice"
       ],
+      "inviteCode": "QARSHIBOYEV15",
       "login": "humoyun15",
       "password": "humoyun2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "QARSHIBOYEV15",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_tovboyeva_marjona",
@@ -150057,15 +151242,16 @@
       "classOrder": [
         "cls_tovboyeva_marjona_beginner"
       ],
+      "inviteCode": "MARJONA88",
       "login": "marjona88",
       "password": "marjona2026",
       "salarySharePercent": 50,
+      "livePaidStudents": 0,
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
-      "inviteCode": "MARJONA88",
-      "unpaidMonths": 0,
-      "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "phone": "+998 90 ..."
     },
     {
       "id": "t_olimjonova_durdona",
@@ -150088,15 +151274,14 @@
         "cls_olimjonova_durdona_intermediate_1",
         "cls_olimjonova_durdona_intermediate_2"
       ],
+      "inviteCode": "DURDONA12",
       "login": "durdona12",
       "password": "durdona2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "DURDONA12",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_tagaev_eldor",
@@ -150119,15 +151304,14 @@
         "cls_tagaev_eldor_pre_intermediate_1",
         "cls_tagaev_eldor_pre_intermediate_2"
       ],
+      "inviteCode": "ELDOR33",
       "login": "eldor33",
       "password": "eldor2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "ELDOR33",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_yaxshilikova_kamola",
@@ -150146,15 +151330,14 @@
         "cls_yaxshilikova_kamola_beginner",
         "cls_yaxshilikova_kamola_elementary"
       ],
+      "inviteCode": "KAMOLA45",
       "login": "kamola45",
       "password": "kamola2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "KAMOLA45",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_sherqoziyeva_iroda",
@@ -150173,15 +151356,14 @@
         "cls_sherqoziyeva_iroda_beginner_1",
         "cls_sherqoziyeva_iroda_beginner_2"
       ],
+      "inviteCode": "IRODA19",
       "login": "iroda19",
       "password": "iroda2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "IRODA19",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_aborbekov_elyor",
@@ -150206,15 +151388,14 @@
         "cls_aborbekov_elyor_intermediate_2",
         "cls_aborbekov_elyor_upper_intermediate"
       ],
+      "inviteCode": "ELYOR70",
       "login": "elyor70",
       "password": "elyor2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "ELYOR70",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_orinboyev_jaloliddin",
@@ -150237,15 +151418,14 @@
         "cls_orinboyev_jaloliddin_standard_1",
         "cls_orinboyev_jaloliddin_standard_2"
       ],
+      "inviteCode": "JALOLIDDIN99",
       "login": "jaloliddin99",
       "password": "jaloliddin2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "JALOLIDDIN99",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_jumanova_pokiza",
@@ -150262,15 +151442,14 @@
       "classOrder": [
         "cls_jumanova_pokiza_beginner"
       ],
+      "inviteCode": "POKIZA07",
       "login": "pokiza07",
       "password": "pokiza2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "POKIZA07",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_hayrullayev_arslon",
@@ -150289,15 +151468,14 @@
         "cls_hayrullayev_arslon_beginner_1",
         "cls_hayrullayev_arslon_beginner_2"
       ],
+      "inviteCode": "ARSLON64",
       "login": "arslon64",
       "password": "arslon2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "ARSLON64",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_xudoyorova_sarvinoz",
@@ -150316,15 +151494,14 @@
         "cls_xudoyorova_sarvinoz_intermediate",
         "cls_xudoyorova_sarvinoz_standard"
       ],
+      "inviteCode": "SARVINOZ82",
       "login": "sarvinoz82",
       "password": "sarvinoz2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "SARVINOZ82",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_aliqulova_sevinch",
@@ -150343,15 +151520,15 @@
         "cls_aliqulova_sevinch_beginner_1",
         "cls_aliqulova_sevinch_beginner_2"
       ],
+      "inviteCode": "SEVINCH55",
       "login": "sevinch55",
       "password": "sevinch2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "SEVINCH55",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "monthlyBonus": 1000000,
+      "monthlySalary": 0,
+      "unpaidMonths": 0
     },
     {
       "id": "t_xojamqulova_diyora",
@@ -150374,15 +151551,14 @@
         "cls_xojamqulova_diyora_elementary_2",
         "cls_xojamqulova_diyora_elementary_3"
       ],
+      "inviteCode": "DIYORA21",
       "login": "diyora21",
       "password": "diyora2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "DIYORA21",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_bosimbekov_farrux",
@@ -150405,15 +151581,14 @@
         "cls_bosimbekov_farrux_intermediate_1",
         "cls_bosimbekov_farrux_intermediate_2"
       ],
+      "inviteCode": "FARRUX93",
       "login": "farrux93",
       "password": "farrux2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "FARRUX93",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_ahmadova_barno",
@@ -150436,15 +151611,16 @@
         "cls_ahmadova_barno_elementary_3",
         "cls_ahmadova_barno_pre_intermediate"
       ],
+      "inviteCode": "BARNO36",
       "login": "barno36",
       "password": "barno2026",
       "salarySharePercent": 50,
+      "livePaidStudents": 0,
+      "computedLiveSalary": 0,
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
-      "inviteCode": "BARNO36",
-      "unpaidMonths": 0,
-      "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "phone": "+998 90 ...",
+      "unpaidMonths": 0
     },
     {
       "id": "t_shodiyor_matematika",
@@ -150461,15 +151637,14 @@
       "classOrder": [
         "cls_shodiyor_matematika_matematika"
       ],
+      "inviteCode": "SHODIYOR50",
       "login": "shodiyor50",
       "password": "shodiyor2026",
       "salarySharePercent": 50,
-      "studentMonthlyFee": 300000,
-      "monthlySalary": 0,
-      "inviteCode": "SHODIYOR50",
-      "unpaidMonths": 0,
       "livePaidStudents": 0,
-      "computedLiveSalary": 0
+      "computedLiveSalary": 0,
+      "unpaidMonths": 0,
+      "monthlySalary": 0
     },
     {
       "id": "t_urolov_azizbek",
@@ -150496,7 +151671,7 @@
       ],
       "login": "azizbek77",
       "password": "azizbek2026",
-      "salarySharePercent": 50,
+      "salarySharePercent": 55,
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
       "inviteCode": "AZIZBEK77",
@@ -150511,37 +151686,19 @@
         "id": "f_root",
         "name": "Bosh Papka",
         "parentId": null,
-        "createdAt": 1793186120200
+        "createdAt": 1793024168370
       },
       {
         "id": "f_grammar",
         "name": "Grammar Mastery",
         "parentId": "f_root",
-        "createdAt": 1793186120200
-      },
-      {
-        "id": "f_vocab",
-        "name": "Vocabulary Builder",
-        "parentId": "f_root",
-        "createdAt": 1793186120200
+        "createdAt": 1793024168370
       },
       {
         "id": "f_ielts",
         "name": "IELTS Mock Tests",
         "parentId": "f_root",
-        "createdAt": 1793186120200
-      },
-      {
-        "id": "f_1793028050497",
-        "name": "Yangi Papka",
-        "parentId": "f_root",
-        "createdAt": 1793028050497
-      },
-      {
-        "id": "f_1793030124872",
-        "name": "Yangi Papka",
-        "parentId": "f_1793028050497",
-        "createdAt": 1793030124872
+        "createdAt": 1793024168370
       },
       {
         "id": "f_root_teacher_1793380078590",
@@ -150558,6 +151715,12 @@
         "ownerRole": "teacher",
         "ownerId": "teacher_1793431051291",
         "isSystem": true
+      },
+      {
+        "id": "f_vocab",
+        "name": "Vocabulary Builder",
+        "parentId": "f_root",
+        "createdAt": 1792940000000
       },
       {
         "id": "f_root_t_urolov_azizbek",
@@ -150686,18 +151849,30 @@
         "createdAt": 1793202631415
       },
       {
+        "id": "f_root_admin_official_teacher",
+        "name": "Ustoz (Shaxsiy Papka)",
+        "ownerId": "admin_official_teacher",
+        "parentId": null,
+        "createdAt": 1793468183930
+      },
+      {
+        "id": "f_1793028050497",
+        "name": "Yangi Papka",
+        "parentId": "f_root",
+        "createdAt": 1793028050497
+      },
+      {
+        "id": "f_1793030124872",
+        "name": "Yangi Papka",
+        "parentId": "f_1793028050497",
+        "createdAt": 1793030124872
+      },
+      {
         "id": "f_1793596846702",
         "name": "fvc",
         "parentId": "f_root_t_urolov_azizbek",
         "ownerId": "t_urolov_azizbek",
         "createdAt": 1793596846702
-      },
-      {
-        "id": "f_root_admin_official_teacher",
-        "name": "Azizbek Urolov (Shaxsiy Papka)",
-        "ownerId": "admin_official_teacher",
-        "parentId": null,
-        "createdAt": 1793600145400
       },
       {
         "id": "f_root_teacher_1793475825095",
@@ -150714,7 +151889,7 @@
         "title": "Unit 7: Modals of Deduction & Obligation",
         "folderId": "f_grammar",
         "authorName": "Ustoz",
-        "createdAt": 1793186120200,
+        "createdAt": 1793024168370,
         "maxAttempts": 1,
         "questions": [
           {
@@ -150774,7 +151949,7 @@
         "title": "Unit 8: Compound Adjectives & Participle Clauses",
         "folderId": "f_vocab",
         "authorName": "Zizi Ustoz",
-        "createdAt": 1793186120200,
+        "createdAt": 1793386368518,
         "maxAttempts": 1,
         "questions": [
           {
@@ -440224,420 +441399,6 @@
     }
   },
   "finance": {
-    "studentFees": {
-      "cls_urolov_azizbek_standard_std_1": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_2": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_3": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_4": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_5": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_6": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_7": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_8": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_9": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_10": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_11": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_12": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_13": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_14": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_15": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_16": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_17": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_standard_std_18": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_ruxshona_493_amalikova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_abdulaziz_454_shodiyorov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_iroda_252_isroilova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_parizoda_786_xalikova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_sevinch_279_nosurname": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_lazizbek_393_nuriddinov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_jahongir_489_polatboyev": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_orzumurod_789_bekmurodov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_shuhrat_255_rahmatullayev": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_subhon_167_saidmurodov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_abdulaziz_982_habibullayev": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_ulugbek_746_gulomov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_marvarid_151_anvarova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_malohat_489_abdulhamidova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_dildora_362_norsurname": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_fariza_430_faxriddinova": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_atham_184_xudoyberdiyev": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_fayozbek_997_abdukarimov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_diyorbek_862_raimqulov": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_hadicha_393_nosurname": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_bahora_901_nosurname": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_1": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_2": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_3": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_4": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_5": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_6": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_7": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_8": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_9": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_10": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_11": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_12": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_13": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_14": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_15": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_16": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_17": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "cls_urolov_azizbek_practice_std_18": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      },
-      "std_yangiboyev_948_miraziz": {
-        "fee": 300000,
-        "paid": 0,
-        "status": "unpaid",
-        "method": "—",
-        "date": "To‘lanmagan"
-      }
-    },
-    "totalRevenue": 0,
-    "totalCollected": 0,
-    "totalPaid": 0,
-    "totalExpenses": 0,
-    "netProfit": 0,
-    "expenses": [],
     "monthlyHistory": {
       "2026-10": {
         "monthKey": "2026-10",
@@ -459065,6 +459826,415 @@
         "closedAt": "2026-12-05T05:24:17.019Z"
       }
     },
+    "studentFees": {
+      "cls_urolov_azizbek_standard_std_1": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_2": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_3": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_4": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_5": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_6": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_7": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_8": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_9": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_10": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_11": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_12": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_13": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_14": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_15": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_16": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_17": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_standard_std_18": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_ruxshona_493_amalikova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_abdulaziz_454_shodiyorov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_iroda_252_isroilova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_parizoda_786_xalikova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_sevinch_279_nosurname": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_lazizbek_393_nuriddinov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_jahongir_489_polatboyev": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_orzumurod_789_bekmurodov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_shuhrat_255_rahmatullayev": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_subhon_167_saidmurodov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_abdulaziz_982_habibullayev": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_ulugbek_746_gulomov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_marvarid_151_anvarova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_malohat_489_abdulhamidova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_dildora_362_norsurname": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_fariza_430_faxriddinova": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_atham_184_xudoyberdiyev": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_fayozbek_997_abdukarimov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_diyorbek_862_raimqulov": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_hadicha_393_nosurname": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_bahora_901_nosurname": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_1": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_2": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_3": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_4": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_5": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_6": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_7": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_8": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_9": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_10": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_11": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_12": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_13": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_14": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_15": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_16": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_17": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "cls_urolov_azizbek_practice_std_18": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      },
+      "std_yangiboyev_948_miraziz": {
+        "fee": 300000,
+        "paid": 0,
+        "status": "unpaid",
+        "method": "—",
+        "date": "To‘lanmagan"
+      }
+    },
+    "expenses": [],
     "lastActiveMonthKey": "2026-12"
   },
   "savedSpreadsheets": [
@@ -502604,5 +503774,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796624245854
+  "updatedAt": 1796624518987
 }
