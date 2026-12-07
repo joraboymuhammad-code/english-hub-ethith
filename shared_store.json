@@ -10413,7 +10413,7 @@
       "teacherName": "Azizbek Urolov",
       "teacherEmail": "azizbek.urolov@ethith.uz",
       "room": "302-xona",
-      "maxCapacity": 24,
+      "maxCapacity": 23,
       "schedule": "juft",
       "attendance": {
         "records": {
@@ -11475,7 +11475,7 @@
       "teacherName": "Azizbek Urolov",
       "teacherEmail": "azizbek.urolov@ethith.uz",
       "room": "303-xona",
-      "maxCapacity": 22,
+      "maxCapacity": 18,
       "schedule": "juft",
       "attendance": {
         "records": {
@@ -12387,7 +12387,7 @@
       "teacherName": "Azizbek Urolov",
       "teacherEmail": "azizbek.urolov@ethith.uz",
       "room": "304-xona",
-      "maxCapacity": 20,
+      "maxCapacity": 18,
       "schedule": "toq",
       "attendance": {
         "records": {
@@ -13873,7 +13873,134 @@
       "messages": [],
       "deletedStudentIds": [],
       "customStudentNamesTs": {},
-      "studentPayments": {}
+      "studentPayments": {
+        "cls_1793728994224_std_1": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_2": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_3": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_4": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_5": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_6": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_7": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_8": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_9": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_10": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_11": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_12": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_13": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_14": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_15": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_16": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_17": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        },
+        "cls_1793728994224_std_18": {
+          "fee": 300000,
+          "paid": 0,
+          "status": "unpaid",
+          "method": "—",
+          "date": "To‘lanmagan"
+        }
+      }
     }
   ],
   "exams": [
@@ -14443,7 +14570,7 @@
       "isOnline": true,
       "login": "admin_12038f1aq8syash",
       "loggedOutAt": 1795333637556,
-      "lastSeen": 1796647330172
+      "lastSeen": 1796647371314
     },
     {
       "id": "tg_98124765",
@@ -136167,7 +136294,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136193,7 +136320,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136219,7 +136346,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
       "phone": "+998 90 ...",
@@ -136253,7 +136380,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136285,7 +136412,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136313,7 +136440,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136341,7 +136468,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136375,7 +136502,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136407,7 +136534,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136433,7 +136560,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136461,7 +136588,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136489,7 +136616,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136519,7 +136646,7 @@
       "computedLiveSalary": 0,
       "monthlyBonus": 1000000,
       "monthlySalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
     },
@@ -136550,7 +136677,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136582,7 +136709,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136617,7 +136744,7 @@
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
       "phone": "+998 90 ...",
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
     },
@@ -136642,7 +136769,7 @@
       "salarySharePercent": 50,
       "livePaidStudents": 0,
       "computedLiveSalary": 0,
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "monthlySalary": 0,
       "liveCollectedRevenue": 0,
       "centerRetainedShare": 0
@@ -136676,7 +136803,7 @@
       "studentMonthlyFee": 300000,
       "monthlySalary": 0,
       "inviteCode": "AZIZBEK77",
-      "unpaidMonths": 1,
+      "unpaidMonths": 2,
       "livePaidStudents": 1,
       "liveCollectedRevenue": 300000,
       "computedLiveSalary": 165000,
@@ -444880,206 +445007,6 @@
             "classId": "cls_1793728994224",
             "className": "asdasdasdasd",
             "studentName": "tester_18"
-          },
-          "cls_1792041880052_std_1": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_1"
-          },
-          "cls_1792041880052_std_2": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_2"
-          },
-          "cls_1792041880052_std_3": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_3"
-          },
-          "cls_1792041880052_std_4": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_4"
-          },
-          "cls_1792041880052_std_5": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_5"
-          },
-          "cls_1792041880052_std_6": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_6"
-          },
-          "cls_1792041880052_std_7": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_7"
-          },
-          "cls_1792041880052_std_8": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_8"
-          },
-          "cls_1792041880052_std_9": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_9"
-          },
-          "cls_1792041880052_std_10": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_10"
-          },
-          "cls_1792041880052_std_11": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_11"
-          },
-          "cls_1792041880052_std_12": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_12"
-          },
-          "cls_1792041880052_std_13": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_13"
-          },
-          "cls_1792041880052_std_14": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_14"
-          },
-          "cls_1792041880052_std_15": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_15"
-          },
-          "cls_1792041880052_std_16": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_16"
-          },
-          "cls_1792041880052_std_17": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_17"
-          },
-          "cls_1792041880052_std_18": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1792041880052",
-            "className": "Bizani gurux",
-            "studentName": "tester_18"
-          },
-          "std_mix_416_selix": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1793380468126",
-            "className": "zsczxc",
-            "studentName": "Mix Selix"
-          },
-          "std_mixswdasd_804_selixasdasd": {
-            "fee": 300000,
-            "paid": 0,
-            "status": "unpaid",
-            "method": "—",
-            "date": "To‘lanmagan",
-            "classId": "cls_1793380468126",
-            "className": "zsczxc",
-            "studentName": "Mixswdasd Selixasdasd"
           }
         },
         "teacherSalaries": {
@@ -445090,7 +445017,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_qarshiboyev_humoyun": {
             "name": "Qarshiboyev Humoyun",
@@ -445099,7 +445026,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_tovboyeva_marjona": {
             "name": "Marjona Tovboyeva",
@@ -445108,7 +445035,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_olimjonova_durdona": {
             "name": "Durdona Olimjonova",
@@ -445117,7 +445044,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_tagaev_eldor": {
             "name": "Eldor Tagaev",
@@ -445126,7 +445053,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_yaxshilikova_kamola": {
             "name": "Kamola Yaxshilikova",
@@ -445135,7 +445062,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_sherqoziyeva_iroda": {
             "name": "Iroda Sherqoziyeva",
@@ -445144,7 +445071,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_aborbekov_elyor": {
             "name": "Elyor Aborbekov",
@@ -445153,7 +445080,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_orinboyev_jaloliddin": {
             "name": "Jaloliddin O’rinboyev",
@@ -445162,7 +445089,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_jumanova_pokiza": {
             "name": "Pokiza Jumanova",
@@ -445171,7 +445098,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_hayrullayev_arslon": {
             "name": "Arslon Hayrullayev",
@@ -445180,7 +445107,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_xudoyorova_sarvinoz": {
             "name": "Sarvinoz Xudoyorova",
@@ -445189,7 +445116,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_aliqulova_sevinch": {
             "name": "Sevinch Aliqulova",
@@ -445198,7 +445125,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_xojamqulova_diyora": {
             "name": "Diyora Xo’jamqulova",
@@ -445207,7 +445134,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_bosimbekov_farrux": {
             "name": "Farrux Bosimbekov",
@@ -445216,7 +445143,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_ahmadova_barno": {
             "name": "Barno Ahmadova",
@@ -445225,7 +445152,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_shodiyor_matematika": {
             "name": "Shodiyor (matematika)",
@@ -445234,7 +445161,7 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           },
           "t_urolov_azizbek": {
             "name": "Azizbek Urolov",
@@ -445243,12 +445170,12 @@
             "amount": 0,
             "collectedRevenue": 0,
             "centerRetainedShare": 0,
-            "unpaidMonths": 0
+            "unpaidMonths": 1
           }
         },
         "expenses": [],
         "immutable": true,
-        "closedAt": "2026-12-05T05:24:17.019Z"
+        "closedAt": "2026-12-07T12:42:45.560Z"
       }
     },
     "lastActiveMonthKey": "2026-12"
@@ -445403,8 +445330,8 @@
       "authorName": "Bosh Admin",
       "authorRole": "admin",
       "createdAt": 1793874221440,
-      "updatedAt": "2026-12-07 17:41",
-      "updatedTs": 1796647273297,
+      "updatedAt": "2026-12-07 17:42",
+      "updatedTs": 1796647369864,
       "data": [
         {
           "name": "Sheet1",
@@ -488815,5 +488742,5 @@
     "sheet_admin_official_root_1793874213170_c6baof",
     "sheet_admin_official_root_1793874217569"
   ],
-  "updatedAt": 1796647330670
+  "updatedAt": 1796647371660
 }
