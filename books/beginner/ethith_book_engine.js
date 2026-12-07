@@ -29,6 +29,7 @@
     eraser: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
     checkCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    xCircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
     arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
     arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
@@ -56,6 +57,15 @@
       .trim()
       .replace(/[’`‘´]/g, "'")
       .replace(/[.,!?;:]+$/g, '')
+      .replace(/\s+/g, ' ')
+      .toLowerCase();
+  }
+
+  function normOrder(s) {
+    return String(s || '')
+      .trim()
+      .replace(/[’`‘´]/g, "'")
+      .replace(/[.,!?;:]/g, '')
       .replace(/\s+/g, ' ')
       .toLowerCase();
   }
@@ -411,17 +421,25 @@
       function loadHighlights() {
         try { return JSON.parse(localStorage.getItem(getHlKey()) || '{}'); } catch(e) { return {}; }
       }
+      function hasInteractiveDescendant(el) {
+        return !!(el && el.querySelector && el.querySelector('input,button,select,textarea,.drop-slot,.cross-word,.match-item'));
+      }
       function persistHighlights() {
         var map = loadHighlights();
         document.querySelectorAll('[data-hlid]').forEach(function(el) {
-          map[el.dataset.hlid] = el.innerHTML;
+          if (hasInteractiveDescendant(el)) return;
+          if (el.querySelector('.hl-mark')) map[el.dataset.hlid] = el.innerHTML;
+          else delete map[el.dataset.hlid];
         });
         try { localStorage.setItem(getHlKey(), JSON.stringify(map)); } catch(e) {}
       }
       function restoreHighlights() {
         var map = loadHighlights();
         document.querySelectorAll('[data-hlid]').forEach(function(el) {
-          if (map[el.dataset.hlid]) el.innerHTML = map[el.dataset.hlid];
+          if (hasInteractiveDescendant(el)) return;
+          if (map[el.dataset.hlid] && map[el.dataset.hlid].indexOf('hl-mark') !== -1) {
+            el.innerHTML = map[el.dataset.hlid];
+          }
         });
       }
 
@@ -540,6 +558,13 @@
         return list.some(function(a) { return norm(a) === u; });
       }
 
+      function matchAcceptedOrder(userVal, accepted) {
+        var u = normOrder(userVal);
+        if (!u) return false;
+        var list = Array.isArray(accepted) ? accepted : [accepted];
+        return list.some(function(a) { return normOrder(a) === u; });
+      }
+
       function gradeExercise(exIdx) {
         var les = curLesson();
         var ex = les.exercises[exIdx];
@@ -585,10 +610,11 @@
           ex.items.forEach(function(it, i) {
             if (it.example) return;
             total++;
-            if (ex.type === 'reading_qa' && it.input) {
+            if (ex.type === 'reading_qa') {
               if (matchAccepted(ans[i], it.ans)) correct++;
             } else {
-              if (ans[i] === it.ans) correct++;
+              var isInline = (it.before !== undefined || it.after !== undefined);
+              if (isInline ? (ans[i] === it.ans) : (ans[i] === it.ans)) correct++;
             }
           });
         } else if (ex.type === 'cross_out') {
@@ -602,7 +628,7 @@
             if (it.example) return;
             total++;
             var chosen = Array.isArray(ans[i]) ? ans[i].map(function(x) { return x.w; }).join(' ') : '';
-            if (matchAccepted(chosen, it.ans)) correct++;
+            if (matchAcceptedOrder(chosen, it.ans)) correct++;
           });
         } else if (ex.type === 'word_classify') {
           ex.words.forEach(function(wObj, wi) {
@@ -657,14 +683,18 @@
         } else if (ex.type === 'match_lines') {
           var pairs = ans.pairs || {};
           var rightMap = {};
-          (ex.right || []).forEach(function(r) { rightMap[r.l] = r.l + ') ' + r.t; });
+          (ex.right || []).forEach(function(r) {
+            var rTxt = r.text !== undefined ? r.text : (r.t || '');
+            rightMap[r.l] = r.l + ') ' + rTxt;
+          });
           ex.left.forEach(function(l) {
             if (l.example) return;
             var uL = pairs[l.n] || '';
             var cL = ex.key[l.n];
+            var lTxt = l.text !== undefined ? l.text : (l.t || '');
             rows.push({
               num: l.n,
-              prompt: l.t,
+              prompt: lTxt,
               userAns: uL ? (rightMap[uL] || uL) : '',
               correctAns: rightMap[cL] || cL,
               isCorrect: uL === cL,
@@ -672,12 +702,39 @@
             });
           });
         } else if (ex.type === 'dialogue') {
+          var gapPrompts = {};
+          (ex.lines || []).forEach(function(ln) {
+            var spk = ln.speaker ? (ln.speaker + ': ') : '';
+            if (typeof ln.text === 'string') {
+              var cleanLine = ln.text.replace(/\{\{ex:([^}]+)\}\}/g, '$1');
+              var matches = ln.text.match(/\{\{([^}]+)\}\}/g) || [];
+              matches.forEach(function(m) {
+                var tok = m.slice(2, -2);
+                if (tok.indexOf('ex:') !== 0) {
+                  gapPrompts[tok] = spk + cleanLine.replace(/\{\{([^}]+)\}\}/g, function(_, t2) { return t2 === tok ? '___' : '(' + t2 + ')'; });
+                }
+              });
+            } else if (Array.isArray(ln.parts)) {
+              ln.parts.forEach(function(p) {
+                if (p && typeof p === 'object' && p.gap) {
+                  var tok = String(p.gap);
+                  var built = ln.parts.map(function(p2) {
+                    if (typeof p2 === 'string') return p2;
+                    if (p2 && p2.example) return p2.example;
+                    if (p2 && p2.gap) return String(p2.gap) === tok ? '___' : '(' + p2.gap + ')';
+                    return '';
+                  }).join('');
+                  gapPrompts[tok] = spk + built;
+                }
+              });
+            }
+          });
           Object.keys(ex.key).sort(function(a, b) { return Number(a) - Number(b); }).forEach(function(gk) {
             var uTxt = ans[gk] || '';
             var cAns = ex.key[gk];
             rows.push({
               num: gk,
-              prompt: 'Bo‘sh o‘rin #' + gk,
+              prompt: gapPrompts[gk] || ('Bo‘sh o‘rin #' + gk),
               userAns: uTxt,
               correctAns: fmtAccepted(cAns),
               isCorrect: matchAccepted(uTxt, cAns),
@@ -691,9 +748,10 @@
               it.blanks.forEach(function(bl, bi) {
                 if (bl.example) return;
                 var uTxt = ans[i + '_' + bi] || '';
+                var blPrompt = ((bl.speaker ? (bl.speaker + ': ') : '') + (bl.before || '') + ' ___ ' + (bl.after || '')).trim();
                 rows.push({
                   num: (i + 1) + (it.blanks.length > 1 ? ('.' + (bi + 1)) : ''),
-                  prompt: ((bl.before || '') + ' ___ ' + (bl.after || '')).trim() || ('Savol ' + (i + 1)),
+                  prompt: blPrompt || ('Savol ' + (i + 1)),
                   userAns: uTxt,
                   correctAns: fmtAccepted(bl.ans),
                   isCorrect: matchAccepted(uTxt, bl.ans),
@@ -702,7 +760,7 @@
               });
             } else {
               var uVal = ans[i] || '';
-              var pTxt = it.q || it.text || (((it.before || '') + ' ___ ' + (it.after || '')).trim()) || ('Savol ' + (i + 1));
+              var pTxt = it.q || it.text || (((it.prompt ? (it.prompt + ' — ') : '') + (it.before || '') + ' ___ ' + (it.after || '')).trim()) || ('Savol ' + (i + 1));
               rows.push({
                 num: i + 1,
                 prompt: pTxt,
@@ -714,16 +772,32 @@
             }
           });
         } else if (ex.type === 'circle_opt' || ex.type === 'reading_qa') {
+          var letters = ['a', 'b', 'c', 'd', 'e'];
           ex.items.forEach(function(it, i) {
             if (it.example) return;
             var uVal = ans[i] || '';
-            var ok = (ex.type === 'reading_qa' && it.input) ? matchAccepted(uVal, it.ans) : (uVal === it.ans);
-            var pTxt = it.q || (((it.before || '') + ' [' + (it.options || []).join(' / ') + '] ' + (it.after || '')).trim());
+            var isReading = (ex.type === 'reading_qa');
+            var isInlineCircle = (!isReading && (it.before !== undefined || it.after !== undefined));
+            var ok = isReading ? matchAccepted(uVal, it.ans) : (uVal === it.ans);
+            var pTxt = '';
+            var uDisp = uVal;
+            var cDisp = fmtAccepted(it.ans);
+            if (isReading) {
+              pTxt = it.q || ('Savol ' + (i + 1));
+            } else if (isInlineCircle) {
+              pTxt = ((it.before || '') + ' [ ' + (it.options || []).join(' / ') + ' ] ' + (it.after || '')).trim();
+            } else {
+              pTxt = it.stem || ('Savol ' + (i + 1));
+              var uIdx = letters.indexOf(uVal);
+              var cIdx = letters.indexOf(it.ans);
+              if (uIdx >= 0 && it.options && it.options[uIdx] !== undefined) uDisp = uVal + ') ' + it.options[uIdx];
+              if (cIdx >= 0 && it.options && it.options[cIdx] !== undefined) cDisp = it.ans + ') ' + it.options[cIdx];
+            }
             rows.push({
               num: i + 1,
               prompt: pTxt,
-              userAns: uVal,
-              correctAns: fmtAccepted(it.ans),
+              userAns: uDisp,
+              correctAns: cDisp,
               isCorrect: ok,
               isBlank: !String(uVal || '').trim()
             });
@@ -731,12 +805,15 @@
         } else if (ex.type === 'cross_out') {
           ex.items.forEach(function(it, i) {
             if (it.example) return;
+            var wordsArr = it.pair || it.words || [];
+            var prefix = it.before || it.label || '';
+            var suffix = it.after || '';
             var uIdx = ans[i];
-            var uWord = (uIdx !== undefined && it.words[uIdx]) ? it.words[uIdx] : '';
-            var cWord = it.words[it.wrongIdx] || '';
+            var uWord = (uIdx !== undefined && wordsArr[uIdx] !== undefined) ? wordsArr[uIdx] : '';
+            var cWord = wordsArr[it.wrongIdx] !== undefined ? wordsArr[it.wrongIdx] : '';
             rows.push({
               num: i + 1,
-              prompt: it.words.join(' · '),
+              prompt: (prefix ? prefix + ' ' : '') + wordsArr.join(' / ') + (suffix ? ' ' + suffix : ''),
               userAns: uWord,
               correctAns: cWord,
               isCorrect: uIdx === it.wrongIdx,
@@ -752,7 +829,7 @@
               prompt: it.words.join(' / '),
               userAns: chosen,
               correctAns: fmtAccepted(it.ans),
-              isCorrect: matchAccepted(chosen, it.ans),
+              isCorrect: matchAcceptedOrder(chosen, it.ans),
               isBlank: !chosen.trim()
             });
           });
@@ -1058,8 +1135,9 @@
             var col = LINE_COLORS[idx % LINE_COLORS.length];
             var cls = 'match-item left-item' + (item.example ? ' example-lock' : '') + (ans._pick === item.n ? ' active-pick' : '');
             if (isChk && !item.example) cls += (paired === ex.key[item.n]) ? ' correct' : ' wrong';
+            var lTxt = item.text !== undefined ? item.text : (item.t || '');
             return '<div class="' + cls + '" data-left="' + item.n + '">' +
-              '<span style="display:flex;align-items:center;gap:9px;"><span class="match-tag">' + esc(item.n) + '</span><span class="highlightable" data-hlid="' + exKey(exIdx) + '_l' + item.n + '">' + esc(item.text) + '</span></span>' +
+              '<span style="display:flex;align-items:center;gap:9px;"><span class="match-tag">' + esc(item.n) + '</span><span class="highlightable" data-hlid="' + exKey(exIdx) + '_l' + item.n + '">' + esc(lTxt) + '</span></span>' +
               '<span class="match-dot" data-ldot="' + item.n + '" style="' + (paired ? 'border-color:' + col + ';background:' + col : '') + '"></span></div>';
           }).join('') + '</div><div></div><div class="match-col">' +
           ex.right.map(function(item) {
@@ -1067,8 +1145,9 @@
             var ownerIdx = ex.left.findIndex(function(x) { return String(x.n) === String(ownerN); });
             var col = ownerIdx >= 0 ? LINE_COLORS[ownerIdx % LINE_COLORS.length] : '';
             var cls = 'match-item right-item' + (item.example ? ' example-lock' : '');
+            var rTxt = item.text !== undefined ? item.text : (item.t || '');
             return '<div class="' + cls + '" data-right="' + item.l + '">' +
-              '<span style="display:flex;align-items:center;gap:9px;flex:1;"><span class="match-tag" style="color:var(--purple);">' + esc(item.l) + '</span><span class="highlightable" data-hlid="' + exKey(exIdx) + '_r' + item.l + '">' + esc(item.text) + '</span></span>' +
+              '<span style="display:flex;align-items:center;gap:9px;flex:1;"><span class="match-tag" style="color:var(--purple);">' + esc(item.l) + '</span><span class="highlightable" data-hlid="' + exKey(exIdx) + '_r' + item.l + '">' + esc(rTxt) + '</span></span>' +
               '<span class="match-dot" data-rdot="' + item.l + '" style="' + (ownerN ? 'border-color:' + col + ';background:' + col : '') + '"></span></div>';
           }).join('') + '</div></div></div>';
 
@@ -1104,25 +1183,6 @@
         window._ebRedrawMatch = drawLines;
 
         var dragLeft = null, dragStart = null;
-        board.querySelectorAll('.left-item:not(.example-lock)').forEach(function(el) {
-          var n = el.dataset.left;
-          el.addEventListener('pointerdown', function() {
-            if (activeHlColor !== 'off') return;
-            dragLeft = n;
-            var dot = el.querySelector('.match-dot'), dr = dot.getBoundingClientRect(), br = board.getBoundingClientRect();
-            dragStart = { x1: dr.left + dr.width / 2 - br.left, y1: dr.top + dr.height / 2 - br.top };
-          });
-          el.onclick = function() {
-            if (activeHlColor !== 'off') return;
-            ans._pick = (ans._pick === n) ? null : n;
-            renderMatchLines(stage, ex, exIdx);
-          };
-        });
-        board.addEventListener('pointermove', function(e) {
-          if (!dragLeft || !dragStart) return;
-          var br = board.getBoundingClientRect();
-          drawLines({ x1: dragStart.x1, y1: dragStart.y1, x2: e.clientX - br.left, y2: e.clientY - br.top });
-        });
         var onUp = function(e) {
           if (!dragLeft) return;
           var t = document.elementFromPoint(e.clientX, e.clientY);
@@ -1143,7 +1203,26 @@
           dragLeft = null; dragStart = null;
           drawLines();
         };
-        window.addEventListener('pointerup', onUp, { once: true });
+        board.querySelectorAll('.left-item:not(.example-lock)').forEach(function(el) {
+          var n = el.dataset.left;
+          el.addEventListener('pointerdown', function() {
+            if (activeHlColor !== 'off') return;
+            dragLeft = n;
+            var dot = el.querySelector('.match-dot'), dr = dot.getBoundingClientRect(), br = board.getBoundingClientRect();
+            dragStart = { x1: dr.left + dr.width / 2 - br.left, y1: dr.top + dr.height / 2 - br.top };
+            window.addEventListener('pointerup', onUp, { once: true });
+          });
+          el.onclick = function() {
+            if (activeHlColor !== 'off') return;
+            ans._pick = (ans._pick === n) ? null : n;
+            renderMatchLines(stage, ex, exIdx);
+          };
+        });
+        board.addEventListener('pointermove', function(e) {
+          if (!dragLeft || !dragStart) return;
+          var br = board.getBoundingClientRect();
+          drawLines({ x1: dragStart.x1, y1: dragStart.y1, x2: e.clientX - br.left, y2: e.clientY - br.top });
+        });
 
         board.querySelectorAll('.right-item:not(.example-lock)').forEach(function(el) {
           var rl = el.dataset.right;
@@ -1196,45 +1275,85 @@
             }).join('') + '</div>';
         }
 
+        function buildDialogueGapHtml(token) {
+          var tok = String(token);
+          var val = ans[tok] || '';
+          var cls = 'inline-gap-input';
+          var corr = '';
+          if (isChk) {
+            var ok = matchAccepted(val, ex.key[tok]);
+            cls += ok ? ' correct' : ' wrong';
+            if (!ok) {
+              var exp = Array.isArray(ex.key[tok]) ? ex.key[tok][0] : ex.key[tok];
+              corr = '<span class="ans-correction">' + esc(exp) + '</span>';
+            }
+          }
+          return '<sup style="font-size:11px;font-weight:800;color:var(--accent);margin-right:2px;">' + esc(tok) + '</sup><input type="text" class="' + cls + '" data-dg="' + esc(tok) + '" value="' + esc(val) + '" placeholder="..." />' + corr;
+        }
+
         var bubblesHtml = ex.lines.map(function(ln, li) {
-          var side = (ln.side === 'b' || li % 2 === 1) ? 'speaker-b' : 'speaker-a';
+          var side = (ln.side === 'b' || (ln.side !== 'a' && li % 2 === 1)) ? 'speaker-b' : 'speaker-a';
           var avCls = side === 'speaker-a' ? 'av-a' : 'av-b';
-          var bodyHtml = esc(ln.text).replace(/\{\{([^}]+)\}\}/g, function(_, token) {
-            if (token.indexOf('ex:') === 0) {
-              return '<span class="drop-slot example" style="min-width:74px;min-height:32px;font-size:20px;">' + esc(token.slice(3)) + '</span>';
-            }
-            var val = ans[token] || '';
-            var cls = 'inline-gap-input';
-            var corr = '';
-            if (isChk) {
-              var ok = matchAccepted(val, ex.key[token]);
-              cls += ok ? ' correct' : ' wrong';
-              if (!ok) {
-                var exp = Array.isArray(ex.key[token]) ? ex.key[token][0] : ex.key[token];
-                corr = '<span class="ans-correction">' + esc(exp) + '</span>';
+          var bodyHtml = '';
+          if (typeof ln.text === 'string' && ln.text.length) {
+            bodyHtml = esc(ln.text).replace(/\{\{([^}]+)\}\}/g, function(_, token) {
+              if (token.indexOf('ex:') === 0) {
+                return '<span class="drop-slot example" style="min-width:74px;min-height:32px;font-size:20px;">' + esc(token.slice(3)) + '</span>';
               }
-            }
-            return '<sup style="font-size:11px;font-weight:800;color:var(--accent);">' + esc(token) + '</sup><input type="text" class="' + cls + '" data-dg="' + esc(token) + '" value="' + esc(val) + '" placeholder="..." />' + corr;
-          });
+              return buildDialogueGapHtml(token);
+            });
+          } else if (Array.isArray(ln.parts)) {
+            bodyHtml = ln.parts.map(function(part) {
+              if (typeof part === 'string') return esc(part);
+              if (part && part.example) {
+                return '<span class="drop-slot example" style="min-width:74px;min-height:32px;font-size:20px;">' + esc(part.example) + '</span>';
+              }
+              if (part && part.gap !== undefined) {
+                return buildDialogueGapHtml(part.gap);
+              }
+              return '';
+            }).join('');
+          }
           return '<div class="bubble-row ' + side + '">' +
             '<div class="speaker-avatar ' + avCls + '">' + esc((ln.speaker || 'A').charAt(0).toUpperCase()) + '</div>' +
-            '<div class="chat-bubble highlightable" data-hlid="' + exKey(exIdx) + '_dl' + li + '">' +
-              '<span class="speaker-name">' + esc(ln.speaker) + '</span>' + bodyHtml +
+            '<div class="chat-bubble">' +
+              '<span class="speaker-name">' + esc(ln.speaker || '') + '</span>' + bodyHtml +
             '</div></div>';
         }).join('');
 
         stage.innerHTML = '<div class="ex-card">' + exHeaderHtml(ex, exIdx) + bankHtml + '<div class="chat-dialogue">' + bubblesHtml + '</div></div>';
 
-        stage.querySelectorAll('.drag-chip:not(.used)').forEach(function(ch) {
-          ch.addEventListener('dragstart', function(e) { e.dataTransfer.setData('text/plain', ch.dataset.wtxt); });
+        function syncDialogueBankUsed() {
+          var uMap = {};
+          if (Array.isArray(ex.bank)) {
+            ex.bank.forEach(function(w) { if (typeof w === 'object' && w.example) uMap[norm(w.text)] = true; });
+          }
+          Object.keys(ex.key).forEach(function(gk) { if (ans[gk]) uMap[norm(ans[gk])] = true; });
+          stage.querySelectorAll('.drag-chip[data-wtxt]').forEach(function(ch) {
+            var isU = !!uMap[norm(ch.dataset.wtxt)];
+            ch.classList.toggle('used', isU);
+            ch.setAttribute('draggable', String(!isU));
+          });
+        }
+
+        stage.querySelectorAll('.drag-chip[data-wtxt]').forEach(function(ch) {
+          ch.addEventListener('dragstart', function(e) {
+            if (ch.classList.contains('used')) { e.preventDefault(); return; }
+            e.dataTransfer.setData('text/plain', ch.dataset.wtxt);
+          });
           ch.onclick = function() {
+            if (ch.classList.contains('used')) return;
             ans._selW = (ans._selW === ch.dataset.wtxt) ? null : ch.dataset.wtxt;
             renderDialogue(stage, ex, exIdx);
           };
         });
         stage.querySelectorAll('input[data-dg]').forEach(function(inp) {
           var gk = inp.dataset.dg;
-          inp.oninput = function() { ans[gk] = inp.value; state.checked[exKey(exIdx)] = false; };
+          inp.oninput = function() {
+            ans[gk] = inp.value;
+            state.checked[exKey(exIdx)] = false;
+            syncDialogueBankUsed();
+          };
           inp.onclick = function() {
             if (ans._selW) { ans[gk] = ans._selW; ans._selW = null; state.checked[exKey(exIdx)] = false; renderDialogue(stage, ex, exIdx); }
           };
@@ -1248,16 +1367,46 @@
         });
       }
 
-      // 5. QUICK_CHOICE (Fill-in + quick tap toggle pills)
+      // 5. QUICK_CHOICE (Supports BOTH inline fill+pills AND full question + option cards)
       function renderQuickChoice(stage, ex, exIdx) {
         var ans = getExState(exIdx);
         var isChk = !!state.checked[exKey(exIdx)];
         var tipHtml = ex.tip ? '<div class="grammar-tip">' + ico('info', 'sm') + ' <span>' + ex.tip + '</span></div>' : '';
+        var letters = ['a', 'b', 'c', 'd', 'e'];
 
         stage.innerHTML = '<div class="ex-card">' + exHeaderHtml(ex, exIdx) + tipHtml +
           '<div class="sentence-list">' + ex.items.map(function(it, i) {
+            var opts = it.options || ex.options || [];
+
+            // Question-card mode: { q, options, ans } (Unit Tests & Progress Tests)
+            if (it.q && !it.before && !it.after) {
+              var valQ = ans[i] || '';
+              var corrQ = (isChk && !it.example && !matchAccepted(valQ, it.ans))
+                ? '<span class="ans-correction" style="margin-left:auto;">To‘g‘ri: ' + esc(Array.isArray(it.ans) ? it.ans[0] : it.ans) + '</span>'
+                : '';
+              return '<div class="qc-question-card">' +
+                '<div class="qc-question-head">' +
+                  '<span class="row-num">' + (i + 1) + '</span>' +
+                  '<span class="highlightable" data-hlid="' + exKey(exIdx) + '_qcq' + i + '">' + esc(it.q) + '</span>' +
+                  corrQ +
+                '</div>' +
+                '<div class="qc-options-stack">' + opts.map(function(op, oi) {
+                  var picked = norm(valQ) === norm(op);
+                  var oCls = 'qc-opt-btn' + (picked ? ' picked' : '');
+                  if (isChk) {
+                    if (matchAccepted(op, it.ans)) oCls += ' correct';
+                    else if (picked) oCls += ' wrong';
+                  }
+                  return '<button type="button" class="' + oCls + '" data-qci="' + i + '" data-val="' + esc(op) + '">' +
+                    '<span class="qc-opt-letter">' + (letters[oi] || (oi + 1)) + '</span>' +
+                    '<span>' + esc(op) + '</span>' +
+                  '</button>';
+                }).join('') + '</div></div>';
+            }
+
+            // Inline sentence + quick toggle pills mode: { before, after, ans }
             if (it.example) {
-              return '<div class="sentence-row"><div class="row-left highlightable" data-hlid="' + exKey(exIdx) + '_qc' + i + '">' +
+              return '<div class="sentence-row"><div class="row-left">' +
                 '<span class="row-num">' + (i + 1) + '</span>' +
                 '<span>' + esc(it.before || '') + ' <span class="drop-slot example" style="min-width:56px;min-height:32px;font-size:21px;">' + esc(it.example) + '</span> ' + esc(it.after || '') + '</span>' +
               '</div><span style="font-size:12px;font-weight:800;color:var(--primary-dark);">Namuna</span></div>';
@@ -1270,24 +1419,34 @@
               cls += ok ? ' correct' : ' wrong';
               if (!ok) corr = '<span class="ans-correction">' + esc(Array.isArray(it.ans) ? it.ans[0] : it.ans) + '</span>';
             }
-            var opts = it.options || ex.options || [];
-            return '<div class="sentence-row"><div class="row-left highlightable" data-hlid="' + exKey(exIdx) + '_qc' + i + '">' +
+            return '<div class="sentence-row"><div class="row-left">' +
               '<span class="row-num">' + (i + 1) + '</span>' +
               '<span>' + esc(it.before || '') + ' <input type="text" class="' + cls + '" style="width:' + (it.width || 96) + 'px;" data-qc="' + i + '" value="' + esc(val) + '" placeholder="..." /> ' + esc(it.after || '') + corr + '</span>' +
             '</div><div class="quick-toggle">' + opts.map(function(op) {
-              return '<button class="qt-btn ' + (norm(val) === norm(op) ? 'picked' : '') + '" data-qci="' + i + '" data-val="' + esc(op) + '">' + esc(op) + '</button>';
+              return '<button type="button" class="qt-btn ' + (norm(val) === norm(op) ? 'picked' : '') + '" data-qci="' + i + '" data-val="' + esc(op) + '">' + esc(op) + '</button>';
             }).join('') + '</div></div>';
           }).join('') + '</div></div>';
 
         stage.querySelectorAll('input[data-qc]').forEach(function(inp) {
-          inp.oninput = function() { ans[Number(inp.dataset.qc)] = inp.value; state.checked[exKey(exIdx)] = false; };
+          var idx = Number(inp.dataset.qc);
+          inp.oninput = function() {
+            ans[idx] = inp.value;
+            state.checked[exKey(exIdx)] = false;
+            stage.querySelectorAll('button[data-qci="' + idx + '"]').forEach(function(b) {
+              b.classList.toggle('picked', norm(inp.value) === norm(b.dataset.val));
+            });
+          };
         });
         stage.querySelectorAll('button[data-qci]').forEach(function(b) {
-          b.onclick = function() { ans[Number(b.dataset.qci)] = b.dataset.val; state.checked[exKey(exIdx)] = false; renderQuickChoice(stage, ex, exIdx); };
+          b.onclick = function() {
+            ans[Number(b.dataset.qci)] = b.dataset.val;
+            state.checked[exKey(exIdx)] = false;
+            renderQuickChoice(stage, ex, exIdx);
+          };
         });
       }
 
-      // 6. FILL_BLANK (Flexible writing / mini conversations / sentences)
+      // 6. FILL_BLANK (Flexible writing / mini conversations / multi-blank sentences)
       function renderFillBlank(stage, ex, exIdx) {
         var ans = getExState(exIdx);
         var isChk = !!state.checked[exKey(exIdx)];
@@ -1297,11 +1456,36 @@
         var gridCls = ex.layout === 'grid' ? 'conv-grid' : 'sentence-list';
         var itemsHtml = ex.items.map(function(it, i) {
           if (Array.isArray(it.blanks)) {
+            var isConvCard = !!(it.head || ex.layout === 'grid' || it.blanks.some(function(b) { return !!b.speaker; }));
+            if (!isConvCard) {
+              // Continuous single sentence with multiple inline blanks (e.g., Unit Test 3 Ex 6)
+              var inlineParts = it.blanks.map(function(bl, bi) {
+                var key = i + '_' + bi;
+                if (bl.example) {
+                  return esc(bl.before || '') + ' <span class="drop-slot example" style="min-width:60px;min-height:30px;font-size:20px;">' + esc(bl.example) + '</span> ' + esc(bl.after || '');
+                }
+                var val = ans[key] || '';
+                var cls = 'inline-gap-input' + (bl.wide ? ' wide' : '');
+                var corr = '';
+                if (isChk) {
+                  var ok = matchAccepted(val, bl.ans);
+                  cls += ok ? ' correct' : ' wrong';
+                  if (!ok) corr = '<span class="ans-correction">' + esc(Array.isArray(bl.ans) ? bl.ans[0] : bl.ans) + '</span>';
+                }
+                var wStyle = bl.width ? ('width:' + bl.width + 'px;') : ((String(bl.ans || '').length <= 3) ? 'width:76px;min-width:68px;' : '');
+                return esc(bl.before || '') + ' <input type="text" class="' + cls + '" style="' + wStyle + '" data-fb="' + key + '" value="' + esc(val) + '" placeholder="..." /> ' + esc(bl.after || '') + corr;
+              }).join(' ');
+              return '<div class="sentence-row"><div class="row-left">' +
+                '<span class="row-num">' + (i + 1) + '</span>' +
+                '<span>' + inlineParts + '</span>' +
+              '</div></div>';
+            }
+
             var lineHtml = it.blanks.map(function(bl, bi) {
               var key = i + '_' + bi;
               var spk = bl.speaker ? '<span class="conv-speaker">' + esc(bl.speaker) + ':</span> ' : '';
               if (bl.example) {
-                return '<div class="conv-line highlightable" data-hlid="' + exKey(exIdx) + '_fb' + key + '">' + spk + esc(bl.before || '') + ' <span class="drop-slot example" style="min-width:60px;min-height:30px;font-size:20px;">' + esc(bl.example) + '</span> ' + esc(bl.after || '') + '</div>';
+                return '<div class="conv-line">' + spk + esc(bl.before || '') + ' <span class="drop-slot example" style="min-width:60px;min-height:30px;font-size:20px;">' + esc(bl.example) + '</span> ' + esc(bl.after || '') + '</div>';
               }
               var val = ans[key] || '';
               var cls = 'inline-gap-input' + (bl.wide ? ' wide' : '');
@@ -1311,14 +1495,14 @@
                 cls += ok ? ' correct' : ' wrong';
                 if (!ok) corr = '<span class="ans-correction">' + esc(Array.isArray(bl.ans) ? bl.ans[0] : bl.ans) + '</span>';
               }
-              return '<div class="conv-line highlightable" data-hlid="' + exKey(exIdx) + '_fb' + key + '">' + spk + esc(bl.before || '') + ' <input type="text" class="' + cls + '" style="' + (bl.width ? 'width:' + bl.width + 'px;' : '') + '" data-fb="' + key + '" value="' + esc(val) + '" placeholder="..." /> ' + esc(bl.after || '') + corr + '</div>';
+              return '<div class="conv-line">' + spk + esc(bl.before || '') + ' <input type="text" class="' + cls + '" style="' + (bl.width ? 'width:' + bl.width + 'px;' : '') + '" data-fb="' + key + '" value="' + esc(val) + '" placeholder="..." /> ' + esc(bl.after || '') + corr + '</div>';
             }).join('');
             return '<div class="conv-card"><div class="conv-head">' + esc(it.head || ((i + 1) + '-topshiriq')) + '</div>' + lineHtml + '</div>';
           }
 
           // Single blank row
           if (it.example) {
-            return '<div class="sentence-row"><div class="row-left highlightable" data-hlid="' + exKey(exIdx) + '_fb' + i + '">' +
+            return '<div class="sentence-row"><div class="row-left">' +
               '<span class="row-num">' + (i + 1) + '</span>' +
               '<span>' + (it.prompt ? '<span style="color:var(--text-muted);margin-right:8px;">' + esc(it.prompt) + '</span>' : '') + esc(it.before || '') + ' <span class="drop-slot example" style="min-width:74px;min-height:32px;font-size:20px;">' + esc(it.example) + '</span> ' + esc(it.after || '') + '</span>' +
             '</div><span style="font-size:12px;font-weight:800;color:var(--primary-dark);">Namuna</span></div>';
@@ -1331,7 +1515,7 @@
             cls += ok ? ' correct' : ' wrong';
             if (!ok) corr = '<span class="ans-correction">' + esc(Array.isArray(it.ans) ? it.ans[0] : it.ans) + '</span>';
           }
-          return '<div class="sentence-row"><div class="row-left highlightable" data-hlid="' + exKey(exIdx) + '_fb' + i + '" style="' + (it.full ? 'flex-direction:column;align-items:flex-start;' : '') + '">' +
+          return '<div class="sentence-row"><div class="row-left" style="' + (it.full ? 'flex-direction:column;align-items:flex-start;' : '') + '">' +
             '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;">' +
               '<span class="row-num">' + (i + 1) + '</span>' +
               (it.prompt ? '<span style="color:var(--text-muted);font-size:15px;">' + esc(it.prompt) + '</span>' : '') +
@@ -1347,34 +1531,64 @@
         });
       }
 
-      // 7. CIRCLE_OPT (Animated Hand-Drawn SVG Pen Circle)
+      // 7. CIRCLE_OPT (Animated Hand-Drawn SVG Pen Circle — Supports BOTH stem+a/b/c/d AND inline before/options/after)
       var HAND_SVG = '<svg class="hand-svg" viewBox="0 0 180 68" preserveAspectRatio="none"><path class="hand-path" d="M 18 34 C 16 10, 62 6, 95 7 C 138 8, 171 15, 170 35 C 169 55, 134 62, 88 61 C 42 60, 12 52, 16 31 C 18 22, 32 14, 48 11"/></svg>';
       function renderCircleOpt(stage, ex, exIdx) {
         var ans = getExState(exIdx);
         var isChk = !!state.checked[exKey(exIdx)];
+        var letters = ['a', 'b', 'c', 'd', 'e'];
+        var allInline = ex.items.every(function(it) { return it.before !== undefined || it.after !== undefined; });
 
-        stage.innerHTML = '<div class="ex-card">' + exHeaderHtml(ex, exIdx) +
-          '<div class="circle-grid">' + ex.items.map(function(it, i) {
-            var chosen = it.example ? it.ans : ans[i];
-            var letters = ['a', 'b', 'c', 'd'];
-            return '<div class="circle-card"><div class="circle-q highlightable" data-hlid="' + exKey(exIdx) + '_co' + i + '">' +
-              '<span class="row-num" style="background:linear-gradient(135deg,#0284c7,#2563eb);">' + (i + 1) + '</span>' +
-              '<span>' + esc(it.stem) + '</span>' +
-              (it.example ? '<span style="font-size:11.5px;color:var(--primary-dark);margin-left:auto;">Namuna</span>' : '') +
-            '</div><div class="circle-options">' + it.options.map(function(optTxt, oi) {
-              var key = letters[oi];
-              var cls = 'circle-opt';
-              if (it.example && key === it.ans) cls += ' example-circled';
-              else if (chosen === key) {
-                cls += ' circled';
-                if (isChk) cls += (key === it.ans ? ' correct' : ' wrong');
-              } else if (isChk && key === it.ans) {
-                cls += ' correct';
-              }
-              return '<button class="' + cls + '" ' + (it.example ? 'disabled' : '') + ' data-coi="' + i + '" data-opt="' + key + '">' +
-                HAND_SVG + '<span class="opt-letter">' + key + '</span><span>' + esc(optTxt) + '</span></button>';
+        if (allInline) {
+          // Book-faithful full sentence rows with inline hand-circled options: "1  Hi, (am) / (I'm) Riko."
+          stage.innerHTML = '<div class="ex-card">' + exHeaderHtml(ex, exIdx) +
+            '<div class="sentence-list">' + ex.items.map(function(it, i) {
+              var chosen = it.example ? it.ans : ans[i];
+              var optsHtml = it.options.map(function(optTxt) {
+                var cls = 'circle-opt inline-circle-opt';
+                if (it.example && optTxt === it.ans) cls += ' example-circled';
+                else if (chosen === optTxt) {
+                  cls += ' circled';
+                  if (isChk) cls += (optTxt === it.ans ? ' correct' : ' wrong');
+                } else if (isChk && optTxt === it.ans) {
+                  cls += ' correct';
+                }
+                return '<button type="button" class="' + cls + '" ' + (it.example ? 'disabled' : '') + ' data-coi="' + i + '" data-opt="' + esc(optTxt) + '">' +
+                  HAND_SVG + '<span>' + esc(optTxt) + '</span></button>';
+              }).join('<span class="inline-opt-slash">/</span>');
+
+              var beforeHtml = it.before ? ('<span class="circle-inline-txt">' + esc(it.before) + '</span> ') : '';
+              var afterHtml = it.after ? (' <span class="circle-inline-txt">' + esc(it.after) + '</span>') : '';
+              return '<div class="sentence-row circle-inline-row"><div class="row-left">' +
+                '<span class="row-num" style="background:linear-gradient(135deg,#0284c7,#2563eb);">' + (i + 1) + '</span>' +
+                '<span class="circle-inline-sentence">' + beforeHtml + '<span class="circle-inline-group">' + optsHtml + '</span>' + afterHtml + '</span>' +
+              '</div>' + (it.example ? '<span style="font-size:12px;font-weight:800;color:var(--primary-dark);">Namuna</span>' : '') + '</div>';
             }).join('') + '</div></div>';
-          }).join('') + '</div></div>';
+        } else {
+          stage.innerHTML = '<div class="ex-card">' + exHeaderHtml(ex, exIdx) +
+            '<div class="circle-grid">' + ex.items.map(function(it, i) {
+              var isInline = (it.before !== undefined || it.after !== undefined);
+              var chosen = it.example ? it.ans : ans[i];
+              var stemTxt = it.stem || (((it.before || '') + ' _____ ' + (it.after || '')).trim());
+              return '<div class="circle-card"><div class="circle-q">' +
+                '<span class="row-num" style="background:linear-gradient(135deg,#0284c7,#2563eb);">' + (i + 1) + '</span>' +
+                '<span class="highlightable" data-hlid="' + exKey(exIdx) + '_co' + i + '">' + esc(stemTxt) + '</span>' +
+                (it.example ? '<span style="font-size:11.5px;color:var(--primary-dark);margin-left:auto;">Namuna</span>' : '') +
+              '</div><div class="circle-options">' + it.options.map(function(optTxt, oi) {
+                var valKey = isInline ? optTxt : letters[oi];
+                var cls = 'circle-opt';
+                if (it.example && valKey === it.ans) cls += ' example-circled';
+                else if (chosen === valKey) {
+                  cls += ' circled';
+                  if (isChk) cls += (valKey === it.ans ? ' correct' : ' wrong');
+                } else if (isChk && valKey === it.ans) {
+                  cls += ' correct';
+                }
+                return '<button type="button" class="' + cls + '" ' + (it.example ? 'disabled' : '') + ' data-coi="' + i + '" data-opt="' + esc(valKey) + '">' +
+                  HAND_SVG + '<span class="opt-letter">' + letters[oi] + '</span><span>' + esc(optTxt) + '</span></button>';
+              }).join('') + '</div></div>';
+            }).join('') + '</div></div>';
+        }
 
         stage.querySelectorAll('button[data-coi]').forEach(function(b) {
           b.onclick = function() {
@@ -1385,7 +1599,7 @@
         });
       }
 
-      // 8. CROSS_OUT (Tap wrong word to strike through)
+      // 8. CROSS_OUT (Tap wrong word to strike through — supports BOTH it.pair AND it.words + it.label/before)
       function renderCrossOut(stage, ex, exIdx) {
         var ans = getExState(exIdx);
         var isChk = !!state.checked[exKey(exIdx)];
@@ -1393,7 +1607,9 @@
         stage.innerHTML = '<div class="ex-card">' + exHeaderHtml(ex, exIdx) +
           '<div class="sentence-list">' + ex.items.map(function(it, i) {
             var picked = it.example ? it.wrongIdx : ans[i];
-            var pairHtml = it.pair.map(function(w, wi) {
+            var wordsArr = it.pair || it.words || [];
+            var prefix = it.before || it.label || '';
+            var pairHtml = wordsArr.map(function(w, wi) {
               var cls = 'cross-word' + (picked === wi ? ' crossed' : '');
               if (isChk && !it.example) {
                 if (picked === wi) cls += (wi === it.wrongIdx ? ' correct' : ' wrong');
@@ -1401,9 +1617,9 @@
               }
               return '<span class="' + cls + '" data-xrow="' + i + '" data-xidx="' + wi + '">' + esc(w) + '</span>';
             }).join(' <span style="color:var(--text-muted);font-weight:700;">/</span> ');
-            return '<div class="sentence-row"><div class="row-left highlightable" data-hlid="' + exKey(exIdx) + '_x' + i + '">' +
+            return '<div class="sentence-row"><div class="row-left">' +
               '<span class="row-num" style="background:linear-gradient(135deg,#e11d48,#f43f5e);">' + (i + 1) + '</span>' +
-              '<span>' + esc(it.before || '') + ' ' + pairHtml + ' ' + esc(it.after || '') + '</span>' +
+              '<span>' + esc(prefix) + ' ' + pairHtml + ' ' + esc(it.after || '') + '</span>' +
             '</div>' + (it.example ? '<span style="font-size:12px;font-weight:800;color:var(--primary-dark);">Namuna</span>' : '') + '</div>';
           }).join('') + '</div></div>';
 
@@ -1434,7 +1650,7 @@
             var zCls = 'order-answer-zone';
             var corr = '';
             if (isChk) {
-              var ok = matchAccepted(chosen.map(function(x) { return x.w; }).join(' '), it.ans);
+              var ok = matchAcceptedOrder(chosen.map(function(x) { return x.w; }).join(' '), it.ans);
               zCls += ok ? ' correct' : ' wrong';
               if (!ok) corr = '<div style="margin-top:6px;"><span class="ans-correction">To‘g‘ri tartib: ' + esc(Array.isArray(it.ans) ? it.ans[0] : it.ans) + '</span></div>';
             }
@@ -1553,6 +1769,12 @@
 
         var qsHtml = '<div class="sentence-list">' + ex.items.map(function(it, i) {
           if (it.input) {
+            if (it.example) {
+              var exTxt = Array.isArray(it.ans) ? it.ans[0] : (typeof it.example === 'string' ? it.example : it.ans);
+              return '<div class="sentence-row"><div class="row-left">' +
+                '<span class="row-num">' + (i + 1) + '</span><span class="highlightable" data-hlid="' + exKey(exIdx) + '_rq' + i + '">' + esc(it.q) + '</span></div>' +
+                '<div style="display:flex;align-items:center;gap:8px;"><span class="drop-slot example" style="min-width:90px;min-height:32px;font-size:20px;">' + esc(exTxt) + '</span><span style="font-size:12px;font-weight:800;color:var(--primary-dark);">Namuna</span></div></div>';
+            }
             var val = ans[i] || '';
             var cls = 'inline-gap-input wide';
             var corr = '';
@@ -1561,20 +1783,20 @@
               cls += ok ? ' correct' : ' wrong';
               if (!ok) corr = '<span class="ans-correction">' + esc(Array.isArray(it.ans) ? it.ans[0] : it.ans) + '</span>';
             }
-            return '<div class="sentence-row"><div class="row-left highlightable" data-hlid="' + exKey(exIdx) + '_rq' + i + '">' +
-              '<span class="row-num">' + (i + 1) + '</span><span>' + esc(it.q) + '</span></div>' +
+            return '<div class="sentence-row"><div class="row-left">' +
+              '<span class="row-num">' + (i + 1) + '</span><span class="highlightable" data-hlid="' + exKey(exIdx) + '_rq' + i + '">' + esc(it.q) + '</span></div>' +
               '<div><input type="text" class="' + cls + '" data-rqi="' + i + '" value="' + esc(val) + '" placeholder="Javob..." />' + corr + '</div></div>';
           }
           var opts = it.options || ['True', 'False'];
           var chosen = it.example ? it.ans : ans[i];
-          var corrBadge = (isChk && !it.example && chosen !== it.ans) ? '<span class="ans-correction">' + esc(it.ans) + '</span>' : '';
-          return '<div class="sentence-row"><div class="row-left highlightable" data-hlid="' + exKey(exIdx) + '_rq' + i + '">' +
-            '<span class="row-num">' + (i + 1) + '</span><span>' + esc(it.q) + '</span>' + corrBadge + '</div>' +
+          var corrBadge = (isChk && !it.example && !matchAccepted(chosen, it.ans)) ? '<span class="ans-correction">' + esc(Array.isArray(it.ans) ? it.ans[0] : it.ans) + '</span>' : '';
+          return '<div class="sentence-row"><div class="row-left">' +
+            '<span class="row-num">' + (i + 1) + '</span><span class="highlightable" data-hlid="' + exKey(exIdx) + '_rq' + i + '">' + esc(it.q) + '</span>' + corrBadge + '</div>' +
             '<div class="quick-toggle">' + opts.map(function(op) {
-              var picked = chosen === op;
+              var picked = norm(chosen) === norm(op);
               var st = '';
-              if (isChk && picked) st = (op === it.ans) ? 'background:#10b981;color:#fff;border-color:#10b981;' : 'background:#f43f5e;color:#fff;border-color:#f43f5e;';
-              return '<button class="qt-btn ' + (picked ? 'picked' : '') + '" style="' + st + '" ' + (it.example ? 'disabled' : '') + ' data-rqb="' + i + '" data-val="' + esc(op) + '">' + esc(op) + '</button>';
+              if (isChk && picked) st = matchAccepted(op, it.ans) ? 'background:#10b981;color:#fff;border-color:#10b981;' : 'background:#f43f5e;color:#fff;border-color:#f43f5e;';
+              return '<button type="button" class="qt-btn ' + (picked ? 'picked' : '') + '" style="' + st + '" ' + (it.example ? 'disabled' : '') + ' data-rqb="' + i + '" data-val="' + esc(op) + '">' + esc(op) + '</button>';
             }).join('') + '</div></div>';
         }).join('') + '</div>';
 

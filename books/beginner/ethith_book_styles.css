@@ -692,6 +692,88 @@ body.dark-mode .grammar-tip code { color: #c4b5fd; }
 .circle-opt.correct .hand-path { stroke: #10b981; stroke-dashoffset: 0; }
 .circle-opt.wrong .hand-path   { stroke: #f43f5e; stroke-dashoffset: 0; }
 
+/* Inline Circle Options inside full book sentences (e.g. "Hi, [am] / [I'm] Riko.") */
+.circle-inline-row { padding: 15px 18px; }
+.circle-inline-sentence { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 18px; font-weight: 600; line-height: 1.9; }
+.circle-inline-group { display: inline-flex; align-items: center; gap: 6px; margin: 0 3px; flex-wrap: wrap; }
+.inline-circle-opt { padding: 6px 15px; border-radius: 12px; font-size: 16px; }
+.inline-circle-opt.circled { border-color: #0284c7; background: rgba(2, 132, 199, 0.09); color: var(--accent); }
+.inline-circle-opt.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.12); color: #047857; }
+.inline-circle-opt.wrong   { border-color: #f43f5e; background: rgba(244, 63, 94, 0.11); color: #e11d48; }
+body.dark-mode .inline-circle-opt.correct { color: #34d399; }
+body.dark-mode .inline-circle-opt.wrong   { color: #fda4af; }
+.inline-opt-slash { color: var(--text-muted); font-weight: 800; font-size: 16px; user-select: none; }
+
+/* Full-Question Quick Choice Cards */
+.qc-question-card {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.qc-question-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.qc-options-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  padding-left: 39px;
+}
+@media (max-width: 640px) { .qc-options-stack { padding-left: 0; grid-template-columns: 1fr; } }
+.qc-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.qc-opt-btn:hover { border-color: var(--purple); transform: translateY(-1px); }
+.qc-opt-btn .qc-opt-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.qc-opt-btn.picked {
+  border-color: #7c3aed;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.13), rgba(79, 70, 229, 0.13));
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.16);
+}
+.qc-opt-btn.picked .qc-opt-letter { background: #7c3aed; color: #fff; border-color: transparent; }
+.qc-opt-btn.correct { border-color: #10b981 !important; background: rgba(16, 185, 129, 0.14) !important; color: #047857 !important; }
+.qc-opt-btn.correct .qc-opt-letter { background: #10b981 !important; color: #fff !important; border-color: transparent !important; }
+.qc-opt-btn.wrong { border-color: #f43f5e !important; background: rgba(244, 63, 94, 0.12) !important; color: #e11d48 !important; }
+.qc-opt-btn.wrong .qc-opt-letter { background: #f43f5e !important; color: #fff !important; border-color: transparent !important; }
+body.dark-mode .qc-opt-btn.correct { color: #34d399 !important; }
+body.dark-mode .qc-opt-btn.wrong { color: #fda4af !important; }
+
 /* Cross-out Strike */
 .cross-word {
   display: inline-block; padding: 4px 12px; margin: 0 3px; border-radius: 10px;
