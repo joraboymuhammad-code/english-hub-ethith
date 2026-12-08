@@ -376,6 +376,144 @@ async function updateStudentCoinsOnGitHub(targetIdentifier, targetName, amountTo
   return { ok: false, account: finalAccount };
 }
 
+// Atomic GitHub Push for ETHITH OLMOS (Diamonds — STRICTLY Donation-Only Currency)
+async function updateStudentDiamondsOnGitHub(targetIdentifier, targetName, amountToAdd, isAbsoluteSet = false) {
+  const cleanId = (targetIdentifier || '').toLowerCase().trim();
+  const headers = {
+    'Authorization': `token ${GH_TOKEN}`,
+    'User-Agent': 'ETHITH-AdminBot-Live',
+    'Accept': 'application/vnd.github.v3+json',
+    'Content-Type': 'application/json'
+  };
+  const url = `https://api.github.com/repos/${OWNER}/${REPO}/contents/shared_store.json`;
+
+  let finalAccount = null;
+
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    try {
+      const getRes = await fetchWithTimeout(`${url}?_t=${Date.now()}`, { headers, cache: 'no-store' }, 15000);
+      let sha = null;
+      let store = { accounts: [], classes: [] };
+
+      if (getRes.ok) {
+        const getData = await getRes.json();
+        sha = getData.sha;
+        let b64 = getData.content;
+        if (getData.sha && (!b64 || getData.encoding === 'none')) {
+          try {
+            const bRes = await fetchWithTimeout(`https://api.github.com/repos/${OWNER}/${REPO}/git/blobs/${getData.sha}`, { headers, cache: 'no-store' }, 15000);
+            if (bRes.ok) {
+              const bData = await bRes.json();
+              b64 = bData.content;
+            }
+          } catch(e) {}
+        }
+        if (b64) {
+          store = unifyAccountsAndStudents(JSON.parse(Buffer.from(b64.replace(/\s/g, ''), 'base64').toString('utf8')));
+        }
+      } else if (fs.existsSync(STORE_FILE)) {
+        store = unifyAccountsAndStudents(JSON.parse(fs.readFileSync(STORE_FILE, 'utf8')));
+      }
+
+      if (!Array.isArray(store.accounts)) store.accounts = [];
+      store.authorizedAdminChatIds = authorizedAdmins;
+
+      let acc = store.accounts.find(a => {
+        if (!a) return false;
+        const aLog = (a.login || a.id || '').toLowerCase().trim();
+        const aEm = (a.email || '').toLowerCase().trim();
+        return aLog === cleanId || aEm === cleanId;
+      });
+      if (!acc && targetName) {
+        acc = store.accounts.find(a => a && a.name && a.name.toLowerCase().trim() === targetName.toLowerCase().trim());
+      }
+
+      const now = Date.now();
+      if (acc) {
+        acc.diamonds = isAbsoluteSet ? Math.max(0, amountToAdd) : Math.max(0, ((Number(acc.diamonds) || 0) + amountToAdd));
+        if (targetName && !targetName.includes("Yangi") && (!acc.name || acc.name.includes("Yangi"))) {
+          acc.name = targetName;
+        }
+        acc.updatedAt = now;
+      } else {
+        const safeName = (targetName && !targetName.includes("Yangi")) ? targetName : cleanId;
+        const isEmail = cleanId.includes('@');
+        acc = {
+          id: cleanId,
+          login: isEmail ? cleanId.split('@')[0] : cleanId,
+          name: safeName,
+          email: isEmail ? cleanId : (cleanId + '@ethith.uz'),
+          role: 'student',
+          coins: 150,
+          diamonds: Math.max(0, amountToAdd),
+          level: 'B1+',
+          dailyMinutes: 0,
+          createdAt: now,
+          updatedAt: now
+        };
+        store.accounts.push(acc);
+      }
+
+      if (Array.isArray(store.classes)) {
+        store.classes.forEach(cls => {
+          if (cls && Array.isArray(cls.students)) {
+            cls.students.forEach(st => {
+              if (!st) return;
+              const stLog = (st.login || st.id || '').toLowerCase().trim();
+              const stEm = (st.email || '').toLowerCase().trim();
+              const stNm = (st.name || '').toLowerCase().trim();
+              if (stLog === cleanId || stEm === cleanId || (acc && (stLog === (acc.login||'').toLowerCase() || stEm === (acc.email||'').toLowerCase() || (acc.name && stNm === acc.name.toLowerCase())))) {
+                st.diamonds = acc.diamonds;
+                st.updatedAt = now;
+              }
+            });
+          }
+        });
+      }
+
+      store.updatedAt = now;
+      finalAccount = acc;
+
+      try {
+        fs.writeFileSync(STORE_FILE, JSON.stringify(store, null, 2), 'utf8');
+      } catch (e) {}
+
+      const sign = amountToAdd >= 0 ? `+${amountToAdd}` : `${amountToAdd}`;
+      const commitMsg = isAbsoluteSet
+        ? `Admin Olmos Bot: Set ${acc.login || cleanId} diamonds to ${acc.diamonds}`
+        : `Admin Olmos Bot: ${sign} ETHITH Olmos to ${acc.login || cleanId} (Total: ${acc.diamonds})`;
+      const contentBase64 = Buffer.from(JSON.stringify(store, null, 2), 'utf8').toString('base64');
+      const putRes = await fetchWithTimeout(url, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: commitMsg,
+          content: contentBase64,
+          sha: sha || undefined
+        })
+      }, 20000);
+
+      if (putRes.ok) {
+        const putData = await putRes.json();
+        console.log(`[ADMIN BOT] GitHub store updated for ${cleanId}: ${acc.diamonds} Olmos (commit ${putData.commit ? putData.commit.sha.slice(0, 7) : 'OK'})`);
+        return { ok: true, account: finalAccount };
+      } else if (putRes.status === 409) {
+        console.warn(`[ADMIN BOT] 409 Conflict (Olmos) on attempt ${attempt}, retrying...`);
+        await new Promise(r => setTimeout(r, 250 * attempt));
+        continue;
+      } else {
+        const errTxt = await putRes.text();
+        console.warn(`[ADMIN BOT] GitHub PUT (Olmos) status ${putRes.status}:`, errTxt);
+      }
+    } catch (err) {
+      console.warn(`[ADMIN BOT] GitHub update error (Olmos) on attempt ${attempt}:`, err.message);
+      await new Promise(r => setTimeout(r, 300));
+    }
+  }
+
+  return { ok: false, account: finalAccount };
+}
+
 // MQTT Instant Broadcaster to BOTH HiveMQ & EMQX (Pure Node.js TCP socket, sub-50ms)
 function publishSingleBroker(host, topic, payloadString) {
   return new Promise((resolve) => {
@@ -438,16 +576,136 @@ async function publishMqtt(topic, payloadObj) {
   ]);
 }
 
-// Main Menu Keyboard
+// Main Menu Keyboard (Coins + ETHITH Olmos Donation Control)
 function getMainMenuKeyboard() {
   return {
     keyboard: [
-      [{ text: '🔍 O\'quvchini Qidirish' }, { text: '🪙 Coin O\'tkazish' }],
-      [{ text: '👥 O\'quvchilar Ro\'yxati' }, { text: '🏆 Top Balanslar' }],
-      [{ text: '🔄 Baza Holati' }, { text: 'ℹ️ Yordam' }]
+      [{ text: '🪙 Coin O\'tkazish' }, { text: '💎 Olmos O\'tkazish' }],
+      [{ text: '🔍 O\'quvchini Qidirish' }, { text: '🏆 Top Balanslar' }],
+      [{ text: '👥 O\'quvchilar Ro\'yxati' }, { text: '🔄 Baza Holati' }, { text: 'ℹ️ Yordam' }]
     ],
     resize_keyboard: true
   };
+}
+
+// Helper: Show confirmation prompt for ETHITH OLMOS (Diamond) transfer
+async function promptDiamondConfirmation(chatId, targetIdentifier, targetName, currentDiamonds, amount, existingMsgId = null, isAbsoluteSet = false) {
+  const curNum = Number(currentDiamonds) || 0;
+  const newTotal = isAbsoluteSet ? Math.max(0, amount) : Math.max(0, curNum + amount);
+  adminStates[chatId] = {
+    step: 'confirm_diamond',
+    currency: 'diamond',
+    targetIdentifier: targetIdentifier,
+    targetEmail: targetIdentifier,
+    targetName: targetName,
+    amount: amount,
+    newTotal: newTotal,
+    isAbsoluteSet: isAbsoluteSet
+  };
+
+  const isDeduct = amount < 0;
+  const btnText = isAbsoluteSet
+    ? `🎯 Ha, ${amount.toLocaleString()} Olmos ga o'rnatish!`
+    : (isDeduct ? `⚠️ Ha, -${Math.abs(amount).toLocaleString()} Olmos Olib Tashlansin!` : `💎 Ha, +${amount.toLocaleString()} ETHITH Olmos O'tkazilsin!`);
+
+  const confirmButtons = {
+    inline_keyboard: [
+      [{ text: btnText, callback_data: `confirm_send_diamond:${amount}` }],
+      [{ text: '❌ Bekor qilish', callback_data: 'cancel_send' }]
+    ]
+  };
+
+  const actionLine = isAbsoluteSet
+    ? `🎯 O'rnatilayotgan Olmos: <b>${amount.toLocaleString()} Olmos</b>`
+    : (isDeduct ? `➖ Olib tashlanayotgan: <b>-${Math.abs(amount).toLocaleString()} Olmos</b>` : `➕ Qo'shilayotgan Donat: <b>+${amount.toLocaleString()} ETHITH Olmos</b>`);
+
+  const header = isDeduct
+    ? `⚠️ <b>ETHITH Olmosni hisobdan AYIRISHni tasdiqlaysizmi?</b>`
+    : (isAbsoluteSet ? `🎯 <b>ETHITH Olmos balansini o'rnatishni tasdiqlaysizmi?</b>` : `💎 <b>ETHITH Olmos donat o'tkazmasini tasdiqlaysizmi?</b>`);
+
+  const text = `${header}\n\n` +
+               `👤 Qabul qiluvchi: <b>${targetName}</b>\n` +
+               `🔑 Login (ID): <code>${targetIdentifier}</code>\n` +
+               `💎 Hozirgi Olmos: <b>${curNum.toLocaleString()} Olmos</b>\n` +
+               `${actionLine}\n` +
+               `🚀 Yangi Olmos Balansi: <b>${newTotal.toLocaleString()} Olmos</b>\n\n` +
+               `Tasdiqlash uchun quyidagi tugmani bosing:`;
+
+  if (existingMsgId) {
+    await tgCall('editMessageText', {
+      chat_id: chatId,
+      message_id: existingMsgId,
+      text: text,
+      parse_mode: 'HTML',
+      reply_markup: confirmButtons
+    });
+  } else {
+    await tgCall('sendMessage', {
+      chat_id: chatId,
+      text: text,
+      parse_mode: 'HTML',
+      reply_markup: confirmButtons
+    });
+  }
+}
+
+// Helper: Send preset ETHITH OLMOS buttons for a selected student
+async function sendPresetDiamondMenu(chatId, targetIdentifier, targetName, currentDiamonds) {
+  adminStates[chatId] = {
+    step: 'waiting_diamond_amount',
+    currency: 'diamond',
+    targetIdentifier: targetIdentifier,
+    targetEmail: targetIdentifier,
+    targetName: targetName,
+    currentDiamonds: Number(currentDiamonds) || 0
+  };
+
+  const presetKeyboard = {
+    inline_keyboard: [
+      [
+        { text: '💎 +50', callback_data: 'preset_diam:50' },
+        { text: '💎 +100', callback_data: 'preset_diam:100' },
+        { text: '💎 +150', callback_data: 'preset_diam:150' },
+        { text: '💎 +200', callback_data: 'preset_diam:200' }
+      ],
+      [
+        { text: '💎 +300', callback_data: 'preset_diam:300' },
+        { text: '💎 +500', callback_data: 'preset_diam:500' },
+        { text: '💎 +1,000', callback_data: 'preset_diam:1000' },
+        { text: '💎 +2,000', callback_data: 'preset_diam:2000' }
+      ],
+      [
+        { text: '💎 +4,000', callback_data: 'preset_diam:4000' },
+        { text: '💎 +10,000', callback_data: 'preset_diam:10000' }
+      ],
+      [
+        { text: '➖ 50', callback_data: 'preset_diam:-50' },
+        { text: '➖ 200', callback_data: 'preset_diam:-200' },
+        { text: '➖ 500', callback_data: 'preset_diam:-500' },
+        { text: '➖ 1,000', callback_data: 'preset_diam:-1000' }
+      ],
+      [
+        { text: '✏️ Boshqa Olmos qo\'shish (+)', callback_data: 'type_custom_diam_add' },
+        { text: '✏️ Boshqa Olmos ayirish (-)', callback_data: 'type_custom_diam_deduct' }
+      ],
+      [
+        { text: '🪙 Coin Menyusiga O\'tish', callback_data: `send_to:${targetIdentifier}` },
+        { text: '❌ Bekor qilish', callback_data: 'cancel_send' }
+      ]
+    ]
+  };
+
+  await tgCall('sendMessage', {
+    chat_id: chatId,
+    text: `💎 <b>ETHITH OLMOS DONAT MENYUSI</b>\n\n` +
+          `👤 O'quvchi: <b>${targetName}</b>\n` +
+          `🔑 Login (ID): <code>${targetIdentifier}</code>\n` +
+          `💎 Joriy Olmos: <b>${(Number(currentDiamonds) || 0).toLocaleString()} Olmos</b>\n\n` +
+          `<i>Eslatma: ETHITH Olmos faqat shu bot orqali donat sifatida beriladi.</i>\n` +
+          `Tugmalardan birini tanlang yoki miqdorni yozing (masalan: <code>+500</code> yoki <code>-100</code>):`,
+    parse_mode: 'HTML',
+    reply_markup: presetKeyboard
+  });
 }
 
 // Helper: Show confirmation prompt for coin transfer (Add or Deduct)
@@ -608,25 +866,29 @@ async function performStudentSearch(chatId, queryText) {
   for (const acc of matches.slice(0, 6)) {
     const loginId = acc.login || acc.id || acc.email;
     const coins = (Number(acc.coins) || 0).toLocaleString();
+    const diamonds = (Number(acc.diamonds) || 0).toLocaleString();
     const card = `👤 <b>${acc.name}</b>\n` +
                  `🔑 Login (ID): <code>${loginId}</code>\n` +
-                 `💰 Balans: <b>${coins} Coin</b>\n` +
+                 `💰 Coin: <b>${coins} Coin</b>\n` +
+                 `💎 Olmos: <b>${diamonds} ETHITH Olmos</b>\n` +
                  `🎓 Daraja: <b>${acc.level || 'B1+'}</b>`;
 
     const quickButtons = {
       inline_keyboard: [
         [
-          { text: '➕ 100', callback_data: `quick_send:${loginId}:100` },
-          { text: '➕ 500', callback_data: `quick_send:${loginId}:500` },
-          { text: '➕ 1,000', callback_data: `quick_send:${loginId}:1000` }
+          { text: '🪙 +100', callback_data: `quick_send:${loginId}:100` },
+          { text: '🪙 +500', callback_data: `quick_send:${loginId}:500` },
+          { text: '🪙 +1,000', callback_data: `quick_send:${loginId}:1000` }
         ],
         [
-          { text: '➖ 100', callback_data: `quick_send:${loginId}:-100` },
-          { text: '➖ 500', callback_data: `quick_send:${loginId}:-500` },
-          { text: '➖ 1,000', callback_data: `quick_send:${loginId}:-1000` }
+          { text: '💎 +50', callback_data: `quick_diam:${loginId}:50` },
+          { text: '💎 +200', callback_data: `quick_diam:${loginId}:200` },
+          { text: '💎 +500', callback_data: `quick_diam:${loginId}:500` },
+          { text: '💎 +1,000', callback_data: `quick_diam:${loginId}:1000` }
         ],
         [
-          { text: '⚙️ Barcha amallar (Menyu)', callback_data: `send_to:${loginId}` }
+          { text: '⚙️ Coin Menyu', callback_data: `send_to:${loginId}` },
+          { text: '💎 Olmos Menyu', callback_data: `send_diam_to:${loginId}` }
         ]
       ]
     };
@@ -701,12 +963,15 @@ async function handleMessage(msg) {
     adminStates[chatId] = { step: 'idle' };
     await tgCall('sendMessage', {
       chat_id: chatId,
-      text: 'ℹ️ <b>Admin Qo\'llanmasi (Online GitHub Baza):</b>\n\n' +
-            '1️⃣ <b>Tezkor usul:</b> Chatga shunchaki o\'quvchining <b>Login (ID)</b> sini yozing (masalan: <code>azimjon_848_toirov</code> yoki <code>tester_1</code>) — bot darhol tanga miqdorini so\'raydi!\n' +
-            '2️⃣ <b>Super tezkor usul:</b> Login (ID) va miqdorni bitta xabarda yozing (masalan: <code>azimjon_848_toirov 10000</code>).\n' +
-            '3️⃣ <b>🔍 O\'quvchini Qidirish:</b> Login (ID) yoki ism orqali GitHub bazasidan qidirish.\n' +
-            '4️⃣ <b>👥 O\'quvchilar Ro\'yxati:</b> Barcha ro\'yxatdagi o\'quvchilar va ularning Login (ID) lari.\n' +
-            '5️⃣ <b>🏆 Top Balanslar:</b> Eng ko\'p tangaga ega o\'quvchilar.',
+      text: 'ℹ️ <b>Admin Coin & ETHITH Olmos Qo\'llanmasi (Online GitHub Baza):</b>\n\n' +
+            '1️⃣ <b>Coin yuborish:</b> <code>login +500</code> yoki <code>login -100</code> yoki <code>/set login 1000</code>\n' +
+            '2️⃣ <b>💎 ETHITH Olmos yuborish (Donat):</b>\n' +
+            '   • <code>login olmos +500</code> (yoki <code>login diamond 2000</code>)\n' +
+            '   • <code>login olmos -100</code> (ayirish)\n' +
+            '   • <code>/setdiamond login 1000</code> (aniq miqdorga o\'rnatish)\n' +
+            '   • Yoki menyudan <b>💎 Olmos O\'tkazish</b> tugmasini bosing!\n' +
+            '3️⃣ <b>🔍 O\'quvchini Qidirish:</b> Ism yoki Login orqali topib Coin ham, Olmos ham bitta kartochkadan bering.\n' +
+            '4️⃣ <b>🏆 Top Balanslar:</b> Eng ko\'p Coin va Olmosga ega o\'quvchilar.',
       parse_mode: 'HTML',
       reply_markup: getMainMenuKeyboard()
     });
@@ -748,10 +1013,24 @@ async function handleMessage(msg) {
   }
 
   if (text === '🪙 Coin O\'tkazish' || text === '/sendcoin') {
-    adminStates[chatId] = { step: 'waiting_email' };
+    adminStates[chatId] = { step: 'waiting_email', currency: 'coin' };
     await tgCall('sendMessage', {
       chat_id: chatId,
       text: '🔑 <b>Qaysi o\'quvchiga coin o\'tkazmoqchisiz?</b>\n\nFoydalanuvchining <b>Login (ID)</b> yoki ismini yozing (masalan: <code>abror_421_karimov</code> yoki <code>nodirbek</code>):',
+      parse_mode: 'HTML',
+      reply_markup: {
+        keyboard: [[{ text: '❌ Bekor qilish' }]],
+        resize_keyboard: true
+      }
+    });
+    return;
+  }
+
+  if (text === '💎 Olmos O\'tkazish' || text === '/senddiamond' || text === '/olmos') {
+    adminStates[chatId] = { step: 'waiting_diamond_target', currency: 'diamond' };
+    await tgCall('sendMessage', {
+      chat_id: chatId,
+      text: '💎 <b>ETHITH Olmos Donat — Qaysi o\'quvchiga Olmos bermoqchisiz?</b>\n\nO\'quvchining <b>Login (ID)</b> yoki ismini yozing (masalan: <code>azimjon_848_toirov</code>), yoki darhol <code>login olmos +500</code> shaklida yuboring:',
       parse_mode: 'HTML',
       reply_markup: {
         keyboard: [[{ text: '❌ Bekor qilish' }]],
@@ -783,11 +1062,12 @@ async function handleMessage(msg) {
       const medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : `${i + 1}.`));
       const loginId = acc.login || acc.id || acc.email || 'ID yo\'q';
       const coins = (Number(acc.coins) || 0).toLocaleString();
-      topText += `${medal} <b>${acc.name || "O'quvchi"}</b> — <b>${coins} Coin</b>\n   🔑 ID: <code>${loginId}</code>\n\n`;
-      inlineButtons.push([{
-        text: `🪙 ${acc.name} (${coins}) ga coin berish`,
-        callback_data: `send_to:${loginId}`
-      }]);
+      const diamonds = (Number(acc.diamonds) || 0).toLocaleString();
+      topText += `${medal} <b>${acc.name || "O'quvchi"}</b> — <b>${coins} Coin</b> | 💎 <b>${diamonds} Olmos</b>\n   🔑 ID: <code>${loginId}</code>\n\n`;
+      inlineButtons.push([
+        { text: `🪙 ${acc.name} (Coin)`, callback_data: `send_to:${loginId}` },
+        { text: `💎 Olmos`, callback_data: `send_diam_to:${loginId}` }
+      ]);
     });
 
     await tgCall('sendMessage', {
@@ -818,11 +1098,12 @@ async function handleMessage(msg) {
     accounts.slice(0, 15).forEach((acc, i) => {
       const loginId = acc.login || acc.id || acc.email || 'ID yo\'q';
       const coins = (Number(acc.coins) || 0).toLocaleString();
-      listText += `${i + 1}. 👤 <b>${acc.name || "O'quvchi"}</b>\n   🔑 ID: <code>${loginId}</code>\n   💰 <b>${coins} Coin</b> | 🎓 ${acc.level || 'B1+'}\n\n`;
-      inlineButtons.push([{
-        text: `🪙 ${acc.name || loginId} ga coin berish`,
-        callback_data: `send_to:${loginId}`
-      }]);
+      const diamonds = (Number(acc.diamonds) || 0).toLocaleString();
+      listText += `${i + 1}. 👤 <b>${acc.name || "O'quvchi"}</b>\n   🔑 ID: <code>${loginId}</code>\n   💰 <b>${coins} Coin</b> | 💎 <b>${diamonds} Olmos</b> | 🎓 ${acc.level || 'B1+'}\n\n`;
+      inlineButtons.push([
+        { text: `🪙 ${acc.name || loginId} (Coin)`, callback_data: `send_to:${loginId}` },
+        { text: `💎 Olmos`, callback_data: `send_diam_to:${loginId}` }
+      ]);
     });
 
     await tgCall('sendMessage', {
@@ -835,6 +1116,55 @@ async function handleMessage(msg) {
   }
 
   // 3. SMART DIRECT COMMANDS:
+  // e.g. "/setdiamond azimjon_848_toirov 500" or "setdiamond azimjon_848_toirov 500"
+  if (text.startsWith('/setdiamond ') || text.startsWith('setdiamond ') || text.startsWith('/setolmos ')) {
+    const parts = text.split(/\s+/);
+    if (parts.length >= 3) {
+      const qClean = parts[1].toLowerCase().trim().replace(/^@/, '');
+      const val = parseInt(parts[2], 10);
+      if (!isNaN(val) && val >= 0) {
+        const store = await fetchLiveStoreFromGitHub();
+        const matchedAcc = (store.accounts || []).find(a => {
+          if (!a) return false;
+          const aLog = (a.login || a.id || '').toLowerCase().trim();
+          const aEm = (a.email || '').toLowerCase().trim();
+          const aNm = (a.name || '').toLowerCase().trim();
+          return aLog === qClean || aEm === qClean || aNm === qClean;
+        });
+        if (matchedAcc) {
+          const loginId = matchedAcc.login || matchedAcc.id || matchedAcc.email;
+          await promptDiamondConfirmation(chatId, loginId, matchedAcc.name, Number(matchedAcc.diamonds) || 0, val, null, true);
+          return;
+        }
+      }
+    }
+  }
+
+  // e.g. "azimjon_848_toirov olmos +500" or "azimjon_848_toirov diamond -100" or "azimjon_848_toirov 💎 500"
+  const diamDirectMatch = text.match(/^(.+?)\s+(?:olmos|diamond|diamonds|💎)\s+([+-]?\d+)$/i);
+  if (diamDirectMatch) {
+    const qClean = diamDirectMatch[1].toLowerCase().trim().replace(/^@/, '');
+    const amtStr = diamDirectMatch[2];
+    const isMinus = amtStr.startsWith('-');
+    const parsedAmt = parseInt(amtStr.replace(/[^0-9]/g, ''), 10);
+    if (!isNaN(parsedAmt) && parsedAmt > 0) {
+      const finalAmt = isMinus ? -parsedAmt : parsedAmt;
+      const store = await fetchLiveStoreFromGitHub();
+      const matchedAcc = (store.accounts || []).find(a => {
+        if (!a) return false;
+        const aLog = (a.login || a.id || '').toLowerCase().trim();
+        const aEm = (a.email || '').toLowerCase().trim();
+        const aNm = (a.name || '').toLowerCase().trim();
+        return aLog === qClean || aEm === qClean || aNm === qClean;
+      });
+      if (matchedAcc) {
+        const loginId = matchedAcc.login || matchedAcc.id || matchedAcc.email;
+        await promptDiamondConfirmation(chatId, loginId, matchedAcc.name, Number(matchedAcc.diamonds) || 0, finalAmt);
+        return;
+      }
+    }
+  }
+
   // e.g. "/set azimjon_848_toirov 160"
   if (text.startsWith('/set ') || text.startsWith('set ')) {
     const parts = text.split(/\s+/);
@@ -885,6 +1215,7 @@ async function handleMessage(msg) {
   }
 
   // Single query for login or student name
+  const statePre = adminStates[chatId] || { step: 'idle' };
   const cleanQ = text.toLowerCase().trim().replace(/^@/, '');
   const store = await fetchLiveStoreFromGitHub();
   const matchedAcc = (store.accounts || []).find(a => {
@@ -898,13 +1229,27 @@ async function handleMessage(msg) {
   if (matchedAcc) {
     const loginId = matchedAcc.login || matchedAcc.id || matchedAcc.email;
     const userName = matchedAcc.name || loginId;
-    const curCoins = Number(matchedAcc.coins) || 0;
-    await sendPresetAmountMenu(chatId, loginId, userName, curCoins);
+    if (statePre.step === 'waiting_diamond_target' || statePre.currency === 'diamond') {
+      await sendPresetDiamondMenu(chatId, loginId, userName, Number(matchedAcc.diamonds) || 0);
+    } else {
+      const curCoins = Number(matchedAcc.coins) || 0;
+      await sendPresetAmountMenu(chatId, loginId, userName, curCoins);
+    }
     return;
   }
 
   // 4. State-specific handling
   const state = adminStates[chatId] || { step: 'idle' };
+
+  if (state.step === 'waiting_diamond_amount') {
+    const isMinus = text.startsWith('-') || text.includes('minus') || text.includes('ayirish') || state.customMode === 'deduct';
+    const num = parseInt(text.replace(/[^0-9]/g, ''), 10);
+    if (!isNaN(num) && num > 0) {
+      const finalAmt = isMinus ? -num : num;
+      await promptDiamondConfirmation(chatId, state.targetIdentifier || state.targetEmail, state.targetName, state.currentDiamonds || 0, finalAmt);
+      return;
+    }
+  }
 
   if (state.step === 'waiting_amount') {
     const isMinus = text.startsWith('-') || text.includes('minus') || text.includes('ayirish') || state.customMode === 'deduct';
@@ -1051,6 +1396,143 @@ async function handleCallbackQuery(cb) {
       message_id: cb.message.message_id,
       text: '❌ O\'tkazma bekor qilindi.',
       parse_mode: 'HTML'
+    });
+    return;
+  }
+
+  if (data.startsWith('send_diam_to:')) {
+    const targetId = data.split('send_diam_to:')[1];
+    await tgCall('answerCallbackQuery', { callback_query_id: cb.id });
+    const store = await fetchLiveStoreFromGitHub();
+    const userAcc = (store.accounts || []).find(a => {
+      if (!a) return false;
+      const aLog = (a.login || a.id || '').toLowerCase().trim();
+      const aEm = (a.email || '').toLowerCase().trim();
+      return aLog === targetId.toLowerCase().trim() || aEm === targetId.toLowerCase().trim();
+    });
+    const userName = userAcc ? userAcc.name : targetId;
+    const curDiamonds = userAcc ? (Number(userAcc.diamonds) || 0) : 0;
+    await sendPresetDiamondMenu(chatId, targetId, userName, curDiamonds);
+    return;
+  }
+
+  if (data.startsWith('quick_diam:')) {
+    const parts = data.split(':');
+    const targetId = parts[1];
+    const amount = parseInt(parts[2], 10);
+    await tgCall('answerCallbackQuery', { callback_query_id: cb.id });
+    const store = await fetchLiveStoreFromGitHub();
+    const userAcc = (store.accounts || []).find(a => {
+      if (!a) return false;
+      const aLog = (a.login || a.id || '').toLowerCase().trim();
+      const aEm = (a.email || '').toLowerCase().trim();
+      return aLog === targetId.toLowerCase().trim() || aEm === targetId.toLowerCase().trim();
+    });
+    const userName = userAcc ? userAcc.name : targetId;
+    const curDiamonds = userAcc ? (Number(userAcc.diamonds) || 0) : 0;
+    await promptDiamondConfirmation(chatId, targetId, userName, curDiamonds, amount);
+    return;
+  }
+
+  if (data.startsWith('preset_diam:')) {
+    const amount = parseInt(data.split('preset_diam:')[1], 10);
+    const state = adminStates[chatId];
+    if (!state || (!state.targetIdentifier && !state.targetEmail)) {
+      await tgCall('answerCallbackQuery', { callback_query_id: cb.id, text: 'Iltimos, o\'quvchini qaytadan tanlang' });
+      return;
+    }
+    const targetId = state.targetIdentifier || state.targetEmail;
+    await tgCall('answerCallbackQuery', { callback_query_id: cb.id });
+    await promptDiamondConfirmation(chatId, targetId, state.targetName, state.currentDiamonds || 0, amount, cb.message.message_id);
+    return;
+  }
+
+  if (data === 'type_custom_diam_add' || data === 'type_custom_diam_deduct') {
+    const state = adminStates[chatId] || {};
+    state.step = 'waiting_diamond_amount';
+    state.currency = 'diamond';
+    state.customMode = (data === 'type_custom_diam_deduct') ? 'deduct' : 'add';
+    adminStates[chatId] = state;
+    await tgCall('answerCallbackQuery', { callback_query_id: cb.id });
+    await tgCall('sendMessage', {
+      chat_id: chatId,
+      text: state.customMode === 'deduct'
+        ? '➖ <b>Hisobdan AYIRMOQCHI bo\'lgan ETHITH Olmos miqdorini yozing:</b>\n(Masalan: <code>50</code> yoki <code>500</code>):'
+        : '💎 <b>Qo\'shmoqchi bo\'lgan ETHITH Olmos miqdorini yozing:</b>\n(Masalan: <code>200</code>, <code>1000</code> yoki <code>4000</code>):',
+      parse_mode: 'HTML'
+    });
+    return;
+  }
+
+  if (data.startsWith('confirm_send_diamond:')) {
+    const state = adminStates[chatId];
+    if (!state || state.step !== 'confirm_diamond') {
+      await tgCall('answerCallbackQuery', { callback_query_id: cb.id, text: 'Ushbu olmos o\'tkazmasi allaqachon bajarilgan yoki eskirgan' });
+      return;
+    }
+
+    const targetId = state.targetIdentifier || state.targetEmail;
+    const targetName = state.targetName;
+    const amount = state.amount;
+    const isAbsoluteSet = !!state.isAbsoluteSet;
+
+    adminStates[chatId] = { step: 'idle' };
+    await tgCall('answerCallbackQuery', { callback_query_id: cb.id, text: 'GitHub bazasiga Olmos yozilmoqda...' });
+
+    await tgCall('editMessageText', {
+      chat_id: chatId,
+      message_id: cb.message.message_id,
+      text: '⏳ <b>ETHITH Olmos GitHub bazasiga yozilmoqda... Iltimos kuting.</b>',
+      parse_mode: 'HTML'
+    });
+
+    const res = await updateStudentDiamondsOnGitHub(targetId, targetName, amount, isAbsoluteSet);
+    const acc = res.account || { name: targetName, login: targetId, email: targetId, diamonds: state.newTotal };
+
+    // Broadcast USER_DIAMONDS_UPDATE via Dual MQTT Brokers (HiveMQ + EMQX)
+    const mqttPayload = {
+      type: 'USER_DIAMONDS_UPDATE',
+      eventId: 'ev_admin_diam_' + Date.now(),
+      targetLogin: acc.login || targetId,
+      targetEmail: acc.email || targetId,
+      addedDiamonds: amount,
+      newDiamondBalance: acc.diamonds,
+      user: {
+        login: acc.login || targetId,
+        id: acc.id || targetId,
+        email: acc.email,
+        name: acc.name,
+        diamonds: acc.diamonds,
+        updatedAt: Date.now()
+      }
+    };
+    await publishMqtt('ethith/v3/global', mqttPayload);
+
+    const isDeduct = amount < 0;
+    const title = isAbsoluteSet
+      ? '🎯 <b>ETHITH Olmos Balansi O\'rnatildi!</b>'
+      : (isDeduct ? '✅ <b>ETHITH Olmos Olib Tashlandi!</b>' : '💎 <b>ETHITH Olmos Muvaffaqiyatli O\'tkazildi (GitHub + Live Sync)!</b>');
+    const changeLine = isAbsoluteSet
+      ? `🎯 Yangi Olmos: <b>${Number(acc.diamonds).toLocaleString()} Olmos</b>`
+      : (isDeduct ? `➖ Olib tashlangan: <b>-${Math.abs(amount).toLocaleString()} Olmos</b>` : `➕ O'tkazilgan: <b>+${amount.toLocaleString()} ETHITH Olmos</b>`);
+
+    await tgCall('editMessageText', {
+      chat_id: chatId,
+      message_id: cb.message.message_id,
+      text: `${title}\n\n` +
+            `👤 O'quvchi: <b>${acc.name}</b>\n` +
+            `🔑 Login (ID): <code>${acc.login || targetId}</code>\n` +
+            `${changeLine}\n` +
+            `💎 Yangi Olmos Balansi: <b>${Number(acc.diamonds).toLocaleString()} Olmos</b>\n` +
+            `☁️ GitHub Baza: <b>${res.ok ? 'Saqlandi ✅' : 'Sinxronlandi ⚡'}</b>\n\n` +
+            `⚡ <i>ETHITH Olmos o'quvchining hisobiga yozildi va ekranida darhol yangilandi!</i>`,
+      parse_mode: 'HTML'
+    });
+
+    await tgCall('sendMessage', {
+      chat_id: chatId,
+      text: 'Yana boshqa amal bajarish uchun quyidagi menyudan foydalaning:',
+      reply_markup: getMainMenuKeyboard()
     });
     return;
   }

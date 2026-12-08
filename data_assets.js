@@ -2729,6 +2729,144 @@ window.ETHITH_FUNNY_PRIZES = [
   }
 ];
 
+// ============================================================================
+// ETHITH 1,125+ UNIQUE COLLECTIBLE GIFTS CATALOG & COLLECTION POINTS ENGINE
+// ============================================================================
+window.ETHITH_GET_COLLECTION_POINTS = function(kind, rarity) {
+  var r = String(rarity || 'Common').trim().toLowerCase();
+  var isLarge = (kind === 'avatar' || kind === 'nameStyle' || kind === 'title' || kind === 'major');
+  if (isLarge) {
+    if (r === 'mythic') return 4000;
+    if (r === 'legendary') return 2000;
+    if (r === 'epic') return 1000;
+    if (r === 'rare') return 500;
+    return 200;
+  }
+  // Stickers, Gifts, Victory Sounds (small collectibles)
+  if (r === 'mythic') return 300;
+  if (r === 'legendary') return 200;
+  if (r === 'epic') return 150;
+  if (r === 'rare') return 100;
+  return 50;
+};
+
+(function expandGiftsCatalogTo1125Plus() {
+  var list = window.ETHITH_FUNNY_PRIZES || [];
+  // Normalize original 105 prizes with category, collectionPoints & diamondPrice
+  list.forEach(function(p, idx) {
+    if (!p.id) p.id = 'gift_orig_' + (idx + 1);
+    if (!p.category) p.category = 'Hazil & Klassik';
+    if (!p.artMotif) p.artMotif = p.icon || 'gift';
+    var pts = window.ETHITH_GET_COLLECTION_POINTS('gift', p.rarity);
+    p.collectionPoints = pts;
+    p.diamondPrice = pts;
+  });
+
+  var THEMES = [
+    {
+      cat: 'Shohona Xazina',
+      motifs: ['crown', 'ring', 'trophy', 'key', 'shield'],
+      prefixes: ['Kumush', 'Oltin', 'Zumrad', 'Yoqut', 'Olmos', 'Shohona', 'Imperator', 'Sulton', 'Qirollik', 'Samoviy', 'Abadiy', 'Noyob', 'Porloq', 'Mangu', 'Oliy', 'Xazina', 'Marvarid'],
+      nouns: ['Toj', 'Uzuk', 'Qadah', 'Taxt Ramzi', 'Oltin Kalit']
+    },
+    {
+      cat: 'Kiberpank 2099',
+      motifs: ['cyborg', 'bolt', 'watch', 'sword', 'star'],
+      prefixes: ['Neon', 'Kvant', 'Plazma', 'Kiber', 'Matritsa', 'Neyro', 'Lazer', 'Golografik', 'Titan', 'Siber', 'Kvantum', 'Vektor', 'Sinaps', 'Elektro', 'Xaker', 'Foton', 'Optik'],
+      nouns: ['Kiborg Qalqoni', 'Kvant Soat', 'Plazma Katana', 'Neyro Chip', 'Kiber Medalyon']
+    },
+    {
+      cat: 'Afsonaviy Maxluqlar',
+      motifs: ['dragon', 'phoenix', 'flame', 'shield', 'crystal'],
+      prefixes: ['Olovli', 'Muzli', 'Qadimiy', 'Soya', 'Oltin', 'Zulmat', 'Boqiy', 'Afsonaviy', 'Tilsimli', 'Moviy', 'Alanga', 'G‘azabli', 'Samoviy', 'Yashin', 'Vahshiy', 'Shoh', 'Sehrli'],
+      nouns: ['Ajdarho Tuxumi', 'Feniks Pati', 'Grifon Qanoti', 'Leviatan Toshi', 'Ajdarho Tilsimi']
+    },
+    {
+      cat: 'Koinot & Galaktika',
+      motifs: ['galaxy', 'rocket', 'star', 'crystal', 'hourglass'],
+      prefixes: ['Yulduzli', 'Galaktik', 'Supernova', 'Kvant', 'Qora Tuynuk', 'Oy', 'Quyosh', 'Mars', 'Saturn', 'Nebula', 'Kometali', 'Koinot', 'Astral', 'Orbital', 'Pulsar', 'Kvazar', 'Somon Yo‘li'],
+      nouns: ['Fazo Kemasi', 'Yulduz Kristali', 'Kometa Qoldig‘i', 'Galaktika Shar', 'Astral Kompas']
+    },
+    {
+      cat: 'Sehrgarlik & Alkimyo',
+      motifs: ['wand', 'potion', 'book', 'crystal', 'lantern'],
+      prefixes: ['Afsunli', 'Billur', 'Sirli', 'Mistik', 'Alkimyogar', 'Runali', 'Qadimiy', 'Sehrgar', 'Nurli', 'Tungi', 'Yashirin', 'Sohir', 'Mo‘jizaviy', 'Sokin', 'Yorqin', 'Oltin', 'Binafsha'],
+      nouns: ['Afsun Kitobi', 'Sehrli Tayoqcha', 'Abadiylik Damlamasi', 'Billur Fonus', 'Bashorat Sharchasi']
+    },
+    {
+      cat: 'Avto & Superkarlar',
+      motifs: ['car', 'bolt', 'rocket', 'trophy', 'key'],
+      prefixes: ['Turbo', 'Giper', 'Formula', 'Drift', 'Neon', 'Karbon', 'Oltin', 'Platina', 'Kiber', 'Chaqmoq', 'Qora', 'Qizil', 'Zumrad', 'Nitro', 'V12', 'Fantom', 'Eksklyuziv'],
+      nouns: ['Superkar', 'Sport Kupe', 'Giper-Bolit', 'Drift Mototsikl', 'Kosmik Yaxta']
+    },
+    {
+      cat: 'Sharq & Samarqand Merosi',
+      motifs: ['pyramid', 'lantern', 'crown', 'book', 'medal'],
+      prefixes: ['Registon', 'Samarqand', 'Buxoro', 'Xiva', 'Ipak Yo‘li', 'Temuriylar', 'Sharqona', 'Oltin', 'Feruza', 'Naqshinkor', 'Qadimiy', 'Marvarid', 'Ulug‘bek', 'Afrosiyob', 'Shohizinda', 'Ark', 'Sohibqiron'],
+      nouns: ['Oltin Medalyon', 'Feruza Sandiq', 'Qadimiy Chiroq', 'Sulton Muhri', 'Naqshli Qilich']
+    },
+    {
+      cat: 'Sport & Chempionlar',
+      motifs: ['trophy', 'medal', 'star', 'flame', 'shield'],
+      prefixes: ['Olimpiya', 'Chempion', 'Grandmaster', 'Super', 'Elita', 'Oltin', 'Platina', 'Jahon', 'Afsonaviy', 'Rekord', 'G‘olib', 'Tezkor', 'Kuchli', 'Yengilmas', 'Tilla', 'Lider', 'Kubok'],
+      nouns: ['Chempion Kubogi', 'Oltin Medali', 'G‘alaba Kamari', 'Olimpiya Mash’alasi', 'Shaxmat Shohi']
+    },
+    {
+      cat: 'Musiqa & San’at',
+      motifs: ['music', 'star', 'crown', 'lantern', 'gift'],
+      prefixes: ['Simfonik', 'Oltin', 'Billur', 'Kiber', 'Klassik', 'Rok', 'Jaz', 'Qirollik', 'Sehirli', 'Nafis', 'Ajoyib', 'Opera', 'Orkestr', 'Maestro', 'Harmoniya', 'Akustik', 'Yorqin'],
+      nouns: ['Skripka', 'Elektr Gitara', 'Oltin Nay', 'Billur Pianino', 'Maestro Tayog‘i']
+    },
+    {
+      cat: 'Tabiat & Elementlar',
+      motifs: ['flame', 'crystal', 'bolt', 'trident', 'star'],
+      prefixes: ['Vulqon', 'Muzlik', 'Chaqmoq', 'Bo‘ron', 'Okean', 'Zumrad', 'Quyosh', 'Toshqin', 'Qor', 'Yomg‘ir', 'Shamol', 'Tog‘', 'Dengiz', 'Sahro', 'O‘rmon', 'Kamalak', 'Zilzila'],
+      nouns: ['Element Kristali', 'Tabiat Tilsimi', 'Stixiya Sharchasi', 'Qadimiy Marvarid', 'Abadiy Yaproq']
+    },
+    {
+      cat: 'Qahramon Qurollari',
+      motifs: ['sword', 'helmet', 'shield', 'trident', 'bolt'],
+      prefixes: ['Samuray', 'Viking', 'Sparta', 'Ritsar', 'Zevs', 'Atlantida', 'Nindzya', 'Paladin', 'Gladiator', 'Temir', 'Olmos', 'Olovli', 'Muzli', 'Qora', 'Oltin', 'Soya', 'Boqiy'],
+      nouns: ['Katanasi', 'Zirhli Dubulg‘a', 'Jangovar Qalqon', 'Dengiz Tridenti', 'Chaqmoq Nayzasi']
+    },
+    {
+      cat: 'Elita Relikviyalar',
+      motifs: ['hourglass', 'watch', 'key', 'gift', 'crystal'],
+      prefixes: ['Vaqt', 'Sirli', 'Olmos', 'Platina', 'Kvant', 'VIP', 'Maxfiy', 'Eksklyuziv', 'Noyob', 'Qimmatbaho', 'Oliy', 'Xronos', 'Imperator', 'Sovereign', 'Supreme', 'Ultra', 'Omega'],
+      nouns: ['Qum Soati', 'Olmos Smartfon', 'Xazina Sandig‘i', 'Vaqt Kaliti', 'Gologramma Kub']
+    }
+  ];
+
+  // 12 themes × 17 prefixes × 5 nouns = 1,020 brand-new unique gifts (+ 105 original = 1,125 total!)
+  var rarities = ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'];
+  var nextNum = list.length + 1;
+  THEMES.forEach(function(th, tIdx) {
+    th.prefixes.forEach(function(pref, pIdx) {
+      th.nouns.forEach(function(noun, nIdx) {
+        var comboIdx = (tIdx * 85) + (pIdx * 5) + nIdx;
+        // Balanced distribution: ~35% Common, ~28% Rare, ~20% Epic, ~12% Legendary, ~5% Mythic
+        var mod = comboIdx % 20;
+        var rar = (mod === 19) ? 'Mythic' : (mod >= 16 ? 'Legendary' : (mod >= 12 ? 'Epic' : (mod >= 7 ? 'Rare' : 'Common')));
+        var pts = window.ETHITH_GET_COLLECTION_POINTS('gift', rar);
+        var motif = th.motifs[(nIdx + pIdx) % th.motifs.length];
+        list.push({
+          id: 'gift_c_' + nextNum,
+          name: pref + ' ' + noun,
+          desc: th.cat + ' kolleksiyasiga mansub ' + rar.toLowerCase() + ' darajali maxsus noyob buyum (+' + pts + ' kolleksiya balli).',
+          icon: motif,
+          artMotif: motif,
+          category: th.cat,
+          rarity: rar,
+          collectionPoints: pts,
+          diamondPrice: pts,
+          price: rar === 'Mythic' ? 1800 : (rar === 'Legendary' ? 950 : (rar === 'Epic' ? 450 : (rar === 'Rare' ? 180 : 75)))
+        });
+        nextNum++;
+      });
+    });
+  });
+})();
+
 window.ETHITH_GET_PRIZE_PRICE = function(prize) {
   if (!prize) return 50;
   if (typeof prize.price === 'number' && prize.price > 0) return prize.price;
@@ -2738,18 +2876,33 @@ window.ETHITH_GET_PRIZE_PRICE = function(prize) {
   hash = Math.abs(hash);
   var base = 50;
   var rarity = String(prize.rarity || 'Common').toLowerCase();
-  if (rarity === 'legendary') base = 650 + (hash % 600);
+  if (rarity === 'mythic') base = 1500 + (hash % 800);
+  else if (rarity === 'legendary') base = 650 + (hash % 600);
   else if (rarity === 'epic') base = 300 + (hash % 300);
   else if (rarity === 'rare') base = 120 + (hash % 150);
   else base = 40 + (hash % 60);
   return base;
 };
 
-window.ETHITH_GET_RANDOM_PRIZE = function(rank) {
-  var p = window.ETHITH_FUNNY_PRIZES || [];
-  if (!p.length) return { name: "Oltin Tapichka", icon: "🩴", desc: "Afsonaviy sovg'a!", rarity: "Legendary", price: 800 };
-  var selected = Object.assign({}, p[Math.floor(Math.random() * p.length)]);
+window.ETHITH_GET_RANDOM_PRIZE = function(rank, ownedIdsSet) {
+  var all = window.ETHITH_FUNNY_PRIZES || [];
+  if (!all.length) return { id: 'gift_fallback', name: "Oltin Toj", icon: "crown", artMotif: "crown", desc: "Afsonaviy sovg'a!", rarity: "Legendary", price: 800, collectionPoints: 200, diamondPrice: 200 };
+  var pool = all;
+  if (ownedIdsSet && ownedIdsSet.size > 0) {
+    var unowned = all.filter(function(item) {
+      return !ownedIdsSet.has(String(item.id)) && !ownedIdsSet.has(String(item.name || '').toLowerCase());
+    });
+    if (unowned.length > 0) pool = unowned;
+    else return null; // All 1,125+ gifts owned!
+  }
+  if (rank) {
+    var byRank = pool.filter(function(item) { return String(item.rarity || '').toLowerCase() === String(rank).toLowerCase(); });
+    if (byRank.length > 0) pool = byRank;
+  }
+  var selected = Object.assign({}, pool[Math.floor(Math.random() * pool.length)]);
   selected.price = window.ETHITH_GET_PRIZE_PRICE(selected);
+  selected.collectionPoints = selected.collectionPoints || window.ETHITH_GET_COLLECTION_POINTS('gift', selected.rarity);
+  selected.diamondPrice = selected.collectionPoints;
   return selected;
 };
 
@@ -7332,6 +7485,168 @@ window.ETHITH_RENDER_USER_AVATAR = function(user, size, extraClass, extraStyle) 
 // ====================================================
 // PACK OPENING DROP LOGIC (RNG & 15-PACK PITY SYSTEM)
 // ====================================================
+// ============================================================================
+// ANNOTATE ALL CATALOGS WITH RARITY, COLLECTION POINTS & DIAMOND PRICE
+// (1 Diamond = 1 Collection Point; VIPs & Avatars = Large, Stickers/Gifts/Sounds = Small)
+// ============================================================================
+(function annotateAllCollectibleCatalogs() {
+  var getPts = window.ETHITH_GET_COLLECTION_POINTS;
+  function tierFromCoinPrice(p, thresholds) {
+    var n = Number(p) || 0;
+    if (n >= thresholds[3]) return 'Mythic';
+    if (n >= thresholds[2]) return 'Legendary';
+    if (n >= thresholds[1]) return 'Epic';
+    if (n >= thresholds[0]) return 'Rare';
+    return 'Common';
+  }
+
+  // Avatars (Large: 200 / 500 / 1000 / 2000 / 4000)
+  (window.ETHITH_AVATARS || []).forEach(function(av, idx) {
+    if (!av.rarity) av.rarity = (idx % 15 === 0) ? 'Mythic' : (idx % 5 === 0 ? 'Legendary' : (idx % 3 === 0 ? 'Epic' : 'Rare'));
+    if (idx % 14 === 0 && av.rarity === 'Legendary') av.rarity = 'Mythic';
+    var pts = getPts('avatar', av.rarity);
+    av.collectionPoints = pts;
+    av.diamondPrice = pts;
+  });
+
+  // Chat Stickers / Emojis (Small: 50 / 100 / 150 / 200 / 300)
+  (window.ETHITH_CHAT_EMOJIS || []).forEach(function(em, idx) {
+    if (!em.rarity) em.rarity = 'Common';
+    if (idx % 18 === 0 && em.rarity === 'Legendary') em.rarity = 'Mythic';
+    var pts = getPts('sticker', em.rarity);
+    em.collectionPoints = pts;
+    em.diamondPrice = pts;
+  });
+
+  // VIP Cosmetics
+  var cos = window.ETHITH_COSMETICS || {};
+  (cos.nameStyles || []).forEach(function(ns) {
+    ns.rarity = ns.rarity || tierFromCoinPrice(ns.price, [480, 580, 720, 850]);
+    var pts = getPts('nameStyle', ns.rarity);
+    ns.collectionPoints = pts;
+    ns.diamondPrice = pts; // Permanent lifetime unlock in ETHITH Diamonds!
+  });
+  (cos.titles || []).forEach(function(tt, idx) {
+    tt.rarity = tt.rarity || tierFromCoinPrice(tt.price, [350, 550, 800, 1200]);
+    if (idx % 17 === 0 && tt.rarity === 'Legendary') tt.rarity = 'Mythic';
+    var pts = getPts('title', tt.rarity);
+    tt.collectionPoints = pts;
+    tt.diamondPrice = pts;
+  });
+  (cos.victorySounds || []).forEach(function(vs, idx) {
+    vs.rarity = vs.rarity || tierFromCoinPrice(vs.price, [280, 420, 620, 900]);
+    if (idx % 12 === 0 && vs.rarity === 'Legendary') vs.rarity = 'Mythic';
+    var pts = getPts('sound', vs.rarity);
+    vs.collectionPoints = pts;
+    vs.diamondPrice = pts;
+  });
+})();
+
+// ============================================================================
+// AUTHORITATIVE COLLECTION CALCULATOR (Used on Profile, Leaderboard & Public Profiles)
+// ============================================================================
+window.ETHITH_CALC_COLLECTION = function(user) {
+  var getPts = window.ETHITH_GET_COLLECTION_POINTS;
+  var res = {
+    totalPoints: 0,
+    totalItems: 0,
+    byCategory: { gifts: 0, avatars: 0, stickers: 0, nameStyles: 0, titles: 0, sounds: 0 },
+    byRarity: { Common: 0, Rare: 0, Epic: 0, Legendary: 0, Mythic: 0 },
+    items: [],
+    tier: { name: 'Boshlang‘ich Kolleksioner', color: '#94a3b8', nextAt: 500 }
+  };
+  if (!user) return res;
+
+  var seenGifts = {};
+  (Array.isArray(user.gifts) ? user.gifts : []).forEach(function(g) {
+    if (!g) return;
+    var gk = String(g.id || g.name || '').toLowerCase().trim();
+    if (!gk || seenGifts[gk]) return;
+    seenGifts[gk] = true;
+    var rar = g.rarity || 'Common';
+    var pts = Number(g.collectionPoints) || getPts('gift', rar);
+    res.totalPoints += pts;
+    res.totalItems++;
+    res.byCategory.gifts++;
+    if (res.byRarity[rar] !== undefined) res.byRarity[rar]++;
+    res.items.push({ kind: 'gift', id: g.id || gk, name: g.name || 'Sovg‘a', desc: g.desc || '', rarity: rar, points: pts, raw: g });
+  });
+
+  var seenAv = {};
+  var allAvs = window.ETHITH_AVATARS || [];
+  (Array.isArray(user.unlockedAvatars) ? user.unlockedAvatars : []).forEach(function(avId) {
+    if (!avId || seenAv[avId]) return;
+    seenAv[avId] = true;
+    var avObj = allAvs.find(function(a) { return a.id === avId; });
+    var rar = (avObj && avObj.rarity) || 'Epic';
+    var pts = (avObj && avObj.collectionPoints) || getPts('avatar', rar);
+    res.totalPoints += pts;
+    res.totalItems++;
+    res.byCategory.avatars++;
+    if (res.byRarity[rar] !== undefined) res.byRarity[rar]++;
+    res.items.push({ kind: 'avatar', id: avId, name: avObj ? avObj.name : avId, desc: avObj ? avObj.tagline : 'Eksklyuziv avatar', rarity: rar, points: pts, raw: avObj || { id: avId } });
+  });
+
+  var defEmojis = window.ETHITH_DEFAULT_FREE_EMOJIS || ['👍', '😊', '❤️'];
+  var allEm = window.ETHITH_CHAT_EMOJIS || [];
+  var seenEm = {};
+  (Array.isArray(user.unlockedEmojis) ? user.unlockedEmojis : []).forEach(function(emChar) {
+    if (!emChar || defEmojis.indexOf(emChar) !== -1 || seenEm[emChar]) return;
+    seenEm[emChar] = true;
+    var cat = allEm.find(function(e) { return e.emoji === emChar; });
+    var rar = (cat && cat.rarity) || 'Rare';
+    var pts = (cat && cat.collectionPoints) || getPts('sticker', rar);
+    res.totalPoints += pts;
+    res.totalItems++;
+    res.byCategory.stickers++;
+    if (res.byRarity[rar] !== undefined) res.byRarity[rar]++;
+    res.items.push({ kind: 'sticker', id: emChar, name: cat ? cat.name : 'Stiker', desc: 'Chat reaksiyasi / stiker', rarity: rar, points: pts, raw: cat || { emoji: emChar } });
+  });
+
+  var cos = window.ETHITH_COSMETICS || {};
+  var activeCos = user.activeCosmetics || {};
+  var nowTs = Date.now();
+  Object.keys(activeCos).forEach(function(cid) {
+    var info = activeCos[cid];
+    if (!info) return;
+    var isPerm = info.permanent === true;
+    var isActive = isPerm || (Number(info.expiresAt || 0) > nowTs);
+    if (!isActive) return;
+    var found = null;
+    var kind = info.type || '';
+    if (kind === 'nameStyle' || (cos.nameStyles || []).some(function(x) { return x.id === cid; })) {
+      found = (cos.nameStyles || []).find(function(x) { return x.id === cid; });
+      kind = 'nameStyle';
+    } else if (kind === 'title' || (cos.titles || []).some(function(x) { return x.id === cid; })) {
+      found = (cos.titles || []).find(function(x) { return x.id === cid; });
+      kind = 'title';
+    } else if (kind === 'victorySound' || (cos.victorySounds || []).some(function(x) { return x.id === cid; })) {
+      found = (cos.victorySounds || []).find(function(x) { return x.id === cid; });
+      kind = 'sound';
+    }
+    var rar = (found && found.rarity) || 'Epic';
+    var pts = (found && found.collectionPoints) || getPts(kind === 'sound' ? 'sound' : kind, rar);
+    res.totalPoints += pts;
+    res.totalItems++;
+    if (kind === 'nameStyle') res.byCategory.nameStyles++;
+    else if (kind === 'title') res.byCategory.titles++;
+    else res.byCategory.sounds++;
+    if (res.byRarity[rar] !== undefined) res.byRarity[rar]++;
+    res.items.push({ kind: kind, id: cid, name: (found && found.name) || info.name || cid, desc: isPerm ? 'Umrbod VIP litsenziya' : '7 kunlik faol VIP', rarity: rar, points: pts, permanent: isPerm, raw: found || info });
+  });
+
+  // Collector Tier Progression
+  var p = res.totalPoints;
+  if (p >= 50000) res.tier = { name: 'Supreme Mythic Kolleksioner', color: '#f43f5e', nextAt: 100000 };
+  else if (p >= 20000) res.tier = { name: 'Afsonaviy Imperator', color: '#fbbf24', nextAt: 50000 };
+  else if (p >= 10000) res.tier = { name: 'Grand Kolleksioner', color: '#c084fc', nextAt: 20000 };
+  else if (p >= 4000) res.tier = { name: 'Oltin Kolleksioner', color: '#f59e0b', nextAt: 10000 };
+  else if (p >= 1500) res.tier = { name: 'Kumush Kolleksioner', color: '#38bdf8', nextAt: 4000 };
+  else if (p >= 500) res.tier = { name: 'Havaskor Kolleksioner', color: '#34d399', nextAt: 1500 };
+
+  return res;
+};
+
 window.ETHITH_OPEN_PACK = function(packId, user) {
   var pack = (window.ETHITH_PACKS || []).find(function(p) { return p.id === packId; });
   if (!pack) return null;
@@ -7340,6 +7655,16 @@ window.ETHITH_OPEN_PACK = function(packId, user) {
   var userKey = (user.email || user.name || 'guest').toLowerCase().trim().replace(/\s+/g, '_');
   var pityStorageKey = 'ethith_pack_daily_pity_' + userKey;
   var dateStorageKey = 'ethith_pack_daily_date_' + userKey;
+
+  // Build STRICT NO-DUPLICATE sets for this student so they NEVER receive an already-owned item!
+  var ownedGiftsSet = new Set();
+  (Array.isArray(user.gifts) ? user.gifts : []).forEach(function(g) {
+    if (!g) return;
+    if (g.id) ownedGiftsSet.add(String(g.id));
+    if (g.name) ownedGiftsSet.add(String(g.name).toLowerCase());
+  });
+  var ownedAvatarsSet = new Set(Array.isArray(user.unlockedAvatars) ? user.unlockedAvatars : []);
+  var ownedEmojisSet = new Set(Array.isArray(user.unlockedEmojis) ? user.unlockedEmojis : []);
 
   // Daily calendar date check (Midnight 00:00 reset)
   var todayDateStr = (function() {
@@ -7362,29 +7687,25 @@ window.ETHITH_OPEN_PACK = function(packId, user) {
     currentDailyPity = Number(user.dailyPityCount !== undefined ? user.dailyPityCount : (localStorage.getItem(pityStorageKey) || 0));
   } catch(e) {}
 
-  // 10-PACK DAILY PITY RULE:
-  // If user opens 10 packs in a day (currentDailyPity >= 9, making this the 10th pack): 100% Epic or Legendary (50/50)!
   var isDailyPityTriggered = (currentDailyPity >= 9);
   var rarity = "Common";
 
   if (isDailyPityTriggered) {
-    // 100% GUARANTEED EPIC OR LEGENDARY
-    rarity = (Math.random() < 0.5) ? "Legendary" : "Epic";
-    currentDailyPity = 0; // Reset to 0 after guarantee trigger
+    var pr = Math.random();
+    rarity = (pr < 0.15) ? "Mythic" : ((pr < 0.55) ? "Legendary" : "Epic");
+    currentDailyPity = 0;
   } else {
-    // Normal RNG
     var rand = Math.random() * 100;
-    if (rand < 7) rarity = "Legendary";
-    else if (rand < 25) rarity = "Epic";
-    else if (rand < 55) rarity = "Rare";
+    if (rand < 2.2) rarity = "Mythic";
+    else if (rand < 9) rarity = "Legendary";
+    else if (rand < 27) rarity = "Epic";
+    else if (rand < 58) rarity = "Rare";
     else rarity = "Common";
 
-    // CRITICAL USER RULE:
-    // "agar u to'lmasdan o'quvchiga legent yoki epic narsa tushsa aftamatik boyagi garantiya 0 ga tenglashadi"
-    if (rarity === "Epic" || rarity === "Legendary") {
-      currentDailyPity = 0; // Reset to 0 if epic or legendary drops early
+    if (rarity === "Epic" || rarity === "Legendary" || rarity === "Mythic") {
+      currentDailyPity = 0;
     } else {
-      currentDailyPity += 1; // Increment towards 10
+      currentDailyPity += 1;
     }
   }
 
@@ -7395,96 +7716,119 @@ window.ETHITH_OPEN_PACK = function(packId, user) {
     localStorage.setItem(dateStorageKey, todayDateStr);
   } catch(e) {}
 
-  // ==========================================
-  // DROP LOGIC BY PACK TYPE
-  // ==========================================
-  
-  // Helper to get random avatar matching query
+  // Strictly NO-DUPLICATE Avatar Picker
   function getDropAvatar(gender, filterFn) {
-    var pool = (window.ETHITH_AVATARS || []).filter(function(a) {
+    var allAv = (window.ETHITH_AVATARS || []).filter(function(a) { return a && !ownedAvatarsSet.has(a.id); });
+    if (!allAv.length) return null; // Student already owns EVERY avatar!
+    var pool = allAv.filter(function(a) {
       if (gender && a.gender !== gender) return false;
       if (filterFn && !filterFn(a)) return false;
       return a.rarity === rarity || !rarity;
     });
     if (!pool.length) {
-      pool = (window.ETHITH_AVATARS || []).filter(function(a) {
+      pool = allAv.filter(function(a) {
         if (gender && a.gender !== gender) return false;
-        return a.rarity === rarity || !rarity;
+        if (filterFn && !filterFn(a)) return false;
+        return true;
       });
     }
-    if (!pool.length) pool = (window.ETHITH_AVATARS || []);
+    if (!pool.length) {
+      pool = allAv.filter(function(a) { return !gender || a.gender === gender; });
+    }
+    if (!pool.length) pool = allAv;
     return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  // Strictly NO-DUPLICATE Sticker/Emoji Picker
+  function getDropEmoji() {
+    var unowned = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) {
+      return e && !e.isDefault && !ownedEmojisSet.has(e.emoji);
+    });
+    if (!unowned.length) return null;
+    var byR = unowned.filter(function(e) { return e.rarity === rarity; });
+    var pool = byR.length ? byR : unowned;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  // Strictly NO-DUPLICATE Gift Picker (from 1,125+ unique catalog)
+  function getDropPrize() {
+    return window.ETHITH_GET_RANDOM_PRIZE(rarity, ownedGiftsSet);
+  }
+
+  function makeCoinDrop(descText) {
+    var coinAmounts = (rarity === "Mythic") ? [2200, 3000, 3600]
+      : ((rarity === "Legendary") ? [1200, 1600, 2200]
+      : ((rarity === "Epic") ? [500, 650, 850]
+      : ((rarity === "Rare") ? [240, 320, 420] : [100, 160, 200])));
+    var amount = coinAmounts[Math.floor(Math.random() * coinAmounts.length)];
+    return { type: "coins", rarity: rarity, amount: amount, name: amount + " ETHITH Coin!", desc: descText, icon: "coin" };
   }
 
   // 1. DAILY FREE PACK
   if (pack.type === "daily") {
     var roll = Math.random() * 100;
-    if (roll < 60) {
-      var coinAmounts = (rarity === "Legendary") ? [1200, 1600, 2200] : ((rarity === "Epic") ? [500, 650, 850] : ((rarity === "Rare") ? [240, 320, 420] : [100, 160, 200]));
-      var amount = coinAmounts[Math.floor(Math.random() * coinAmounts.length)];
-      return { type: "coins", rarity: rarity, amount: amount, name: amount + " ETHITH Coin!", desc: "Kunlik qutidan tushgan xazina! Hamyoningizga darhol qo'shildi!", icon: "coin" };
+    if (roll < 55) {
+      return makeCoinDrop("Kunlik qutidan tushgan xazina! Hamyoningizga darhol qo'shildi!");
     } else if (roll < 85) {
-      var pz = window.ETHITH_GET_RANDOM_PRIZE ? window.ETHITH_GET_RANDOM_PRIZE(rarity) : null;
-      return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Kutilmagan Sovg'a", desc: pz ? pz.desc : "Kunlik sovrin!", icon: pz ? pz.icon : "gift" };
+      var pz = getDropPrize();
+      if (!pz) return makeCoinDrop("Siz barcha sovg'alarni to'plagansiz — evaziga katta tanga bonusi berildi!");
+      return { type: "prize", rarity: pz.rarity, item: pz, name: pz.name, desc: pz.desc, icon: pz.icon, artMotif: pz.artMotif, collectionPoints: pz.collectionPoints, coinPrice: pz.price };
     } else {
-      var unlEmojis = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault && (e.rarity === rarity || !rarity); });
-      if (!unlEmojis.length) unlEmojis = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault; });
-      var em = unlEmojis[Math.floor(Math.random() * unlEmojis.length)];
-      return { type: "emoji", rarity: em.rarity, emoji: em.emoji, name: em.emoji + " " + em.name, desc: "Telegram chat va reaksiyalar uchun ochildi!", icon: em.emoji };
+      var em = getDropEmoji();
+      if (!em) return makeCoinDrop("Barcha stikerlar ochilgan — evaziga bonus tanga berildi!");
+      return { type: "emoji", rarity: em.rarity, emoji: em.emoji, name: em.name, desc: "Chat reaksiyalari va kolleksiyangizga (+ " + (em.collectionPoints || 50) + " ball) qo'shildi!", icon: em.emoji, collectionPoints: em.collectionPoints };
     }
   }
 
   // 2. PRIZE PACK
   if (pack.type === "prize") {
-    var pz = window.ETHITH_GET_RANDOM_PRIZE ? window.ETHITH_GET_RANDOM_PRIZE(rarity) : null;
-    return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Omadli Sovg'a", desc: pz ? pz.desc : "Ajoyib sovrin!", icon: pz ? pz.icon : "gem", coinPrice: pz ? pz.price : (rarity === "Legendary" ? 1000 : (rarity === "Epic" ? 450 : (rarity === "Rare" ? 200 : 80))) };
+    var pz = getDropPrize();
+    if (!pz) return makeCoinDrop("Siz barcha 1,125+ sovg'alarni yig'ib bo'lgansiz — bonus tanga berildi!");
+    return { type: "prize", rarity: pz.rarity, item: pz, name: pz.name, desc: pz.desc, icon: pz.icon, artMotif: pz.artMotif, collectionPoints: pz.collectionPoints, coinPrice: pz.price };
   }
 
   // 3. EMOJI PACK
   if (pack.type === "emoji") {
-    var matching = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault && (e.rarity === rarity || !rarity); });
-    if (!matching.length) matching = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault; });
-    var chosen = matching[Math.floor(Math.random() * matching.length)];
-    return { type: "emoji", rarity: chosen.rarity, emoji: chosen.emoji, name: chosen.emoji + " " + chosen.name, desc: "Telegram chat va barcha reaksiyalarda endi erkin foydalanishingiz mumkin!", icon: chosen.emoji };
+    var chosen = getDropEmoji();
+    if (!chosen) return makeCoinDrop("Barcha chat stikerlari allaqachon sizda bor — bonus tanga berildi!");
+    return { type: "emoji", rarity: chosen.rarity, emoji: chosen.emoji, name: chosen.name, desc: "Chat reaksiyalariga va kolleksiyangizga qo'shildi!", icon: chosen.emoji, collectionPoints: chosen.collectionPoints };
   }
 
   // 4. BOYS AVATAR PACK
   if (pack.type === "avatar_boy") {
     var boy = getDropAvatar("boy");
-    return { type: "avatar", rarity: boy.rarity, avatar: boy, name: boy.name, desc: boy.tagline, icon: boy.name };
+    if (!boy) return makeCoinDrop("Barcha yigitlar avatarlari allaqachon sizda bor — bonus tanga berildi!");
+    return { type: "avatar", rarity: boy.rarity, avatar: boy, name: boy.name, desc: boy.tagline, icon: boy.name, collectionPoints: boy.collectionPoints };
   }
 
   // 5. GIRLS AVATAR PACK
   if (pack.type === "avatar_girl") {
     var girl = getDropAvatar("girl");
-    return { type: "avatar", rarity: girl.rarity, avatar: girl, name: girl.name, desc: girl.tagline, icon: girl.name };
+    if (!girl) return makeCoinDrop("Barcha qizlar avatarlari allaqachon sizda bor — bonus tanga berildi!");
+    return { type: "avatar", rarity: girl.rarity, avatar: girl, name: girl.name, desc: girl.tagline, icon: girl.name, collectionPoints: girl.collectionPoints };
   }
 
   // 6. UNIVERSAL MEGA PACK
   if (pack.type === "mega") {
     var catRoll = Math.random() * 100;
-    if (catRoll < 25) {
-      var coinAmounts = (rarity === "Legendary") ? [1250, 1650, 2500] : ((rarity === "Epic") ? [600, 750, 950] : ((rarity === "Rare") ? [300, 420, 500] : [180, 220, 260]));
-      var amount = coinAmounts[Math.floor(Math.random() * coinAmounts.length)];
-      return { type: "coins", rarity: rarity, amount: amount, name: amount + " ETHITH Coin!", desc: "Universal Mega Packdan xazina!", icon: "coin" };
-    } else if (catRoll < 50) {
-      var pz = window.ETHITH_GET_RANDOM_PRIZE ? window.ETHITH_GET_RANDOM_PRIZE(rarity) : null;
-      return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Omadli Sovg'a", desc: pz ? pz.desc : "Mega Packdan tushgan maxsus sovrin!", icon: pz ? pz.icon : "gem", coinPrice: pz ? pz.price : (rarity === "Legendary" ? 1000 : (rarity === "Epic" ? 450 : 200)) };
+    if (catRoll < 22) {
+      return makeCoinDrop("Universal Mega Packdan oltin tangalar!");
+    } else if (catRoll < 52) {
+      var pzM = getDropPrize();
+      if (pzM) return { type: "prize", rarity: pzM.rarity, item: pzM, name: pzM.name, desc: pzM.desc, icon: pzM.icon, artMotif: pzM.artMotif, collectionPoints: pzM.collectionPoints, coinPrice: pzM.price };
     } else if (catRoll < 70) {
-      var matching = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault && (e.rarity === rarity || !rarity); });
-      if (!matching.length) matching = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault; });
-      var chosenEm = matching[Math.floor(Math.random() * matching.length)];
-      return { type: "emoji", rarity: chosenEm.rarity, emoji: chosenEm.emoji, name: chosenEm.emoji + " " + chosenEm.name, desc: "Universal Mega Packdan chat emojisi ochildi!", icon: chosenEm.emoji };
-    } else if (catRoll < 85) {
-      var boy = getDropAvatar("boy");
-      return { type: "avatar", rarity: boy.rarity, avatar: boy, name: boy.name, desc: boy.tagline, icon: boy.name };
+      var emM = getDropEmoji();
+      if (emM) return { type: "emoji", rarity: emM.rarity, emoji: emM.emoji, name: emM.name, desc: "Universal Mega Packdan yangi stiker ochildi!", icon: emM.emoji, collectionPoints: emM.collectionPoints };
     } else {
-      var girl = getDropAvatar("girl");
-      return { type: "avatar", rarity: girl.rarity, avatar: girl, name: girl.name, desc: girl.tagline, icon: girl.name };
+      var avM = getDropAvatar(catRoll < 85 ? "boy" : "girl");
+      if (avM) return { type: "avatar", rarity: avM.rarity, avatar: avM, name: avM.name, desc: avM.tagline, icon: avM.name, collectionPoints: avM.collectionPoints };
     }
+    var fallbackPz = getDropPrize();
+    if (fallbackPz) return { type: "prize", rarity: fallbackPz.rarity, item: fallbackPz, name: fallbackPz.name, desc: fallbackPz.desc, icon: fallbackPz.icon, artMotif: fallbackPz.artMotif, collectionPoints: fallbackPz.collectionPoints, coinPrice: fallbackPz.price };
+    return makeCoinDrop("Barcha noyob buyumlar yig'ilgan — super tanga bonusi!");
   }
 
-  // 7-20: THEMED PACKS (Cyber, Dragon, Galaxy, Crown, Ninja, Pharaoh, Wizard, Steampunk, Atlantis, Blackhole, Samurai, Cyberpunk2099, Phoenix, Gods)
+  // 7-20: THEMED PACKS
   var themeAvFilter = function(a) {
     var id = (a.id + ' ' + (a.name || '')).toLowerCase();
     if (pack.type === 'cyber_neon') return id.includes('cyber') || id.includes('neon') || id.includes('mecha') || id.includes('matrix');
@@ -7504,43 +7848,19 @@ window.ETHITH_OPEN_PACK = function(packId, user) {
     return true;
   };
 
-  var roll = Math.random() * 100;
-  if (roll < 45) {
-    // 45% chance Themed Avatar
+  var rollT = Math.random() * 100;
+  if (rollT < 38) {
     var av = getDropAvatar(null, themeAvFilter);
-    return {
-      type: "avatar",
-      rarity: av.rarity,
-      avatar: av,
-      name: av.name,
-      desc: pack.name + "dan afsonaviy personaj ochildi!",
-      icon: av.name
-    };
-  } else if (roll < 75) {
-    // 30% chance Large Coins
-    var amounts = (rarity === "Legendary") ? [1000, 1500, 2000] : ((rarity === "Epic") ? [600, 800, 1100] : ((rarity === "Rare") ? [350, 500, 700] : [200, 300, 400]));
-    var amt = amounts[Math.floor(Math.random() * amounts.length)];
-    return {
-      type: "coins",
-      rarity: rarity,
-      amount: amt,
-      name: amt + " ETHITH Coin!",
-      desc: pack.name + " maxsus xazinasidan chiqqan tangalar!",
-      icon: pack.icon || "coin"
-    };
-  } else {
-    // 25% chance Themed Emoji or Prize
-    var unlEmojis = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault && (e.rarity === rarity || !rarity); });
-    if (!unlEmojis.length) unlEmojis = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault; });
-    var em = unlEmojis[Math.floor(Math.random() * unlEmojis.length)];
-    return {
-      type: "emoji",
-      rarity: em.rarity,
-      emoji: em.emoji,
-      name: em.emoji + " " + em.name,
-      desc: pack.name + " maxsus emojisi ochildi!",
-      icon: em.emoji
-    };
+    if (av) return { type: "avatar", rarity: av.rarity, avatar: av, name: av.name, desc: pack.name + "dan yangi personaj ochildi!", icon: av.name, collectionPoints: av.collectionPoints };
   }
+  if (rollT < 74) {
+    var pzT = getDropPrize();
+    if (pzT) return { type: "prize", rarity: pzT.rarity, item: pzT, name: pzT.name, desc: pzT.desc, icon: pzT.icon, artMotif: pzT.artMotif, collectionPoints: pzT.collectionPoints, coinPrice: pzT.price };
+  }
+  if (rollT < 88) {
+    var emT = getDropEmoji();
+    if (emT) return { type: "emoji", rarity: emT.rarity, emoji: emT.emoji, name: emT.name, desc: pack.name + " maxsus stikeri ochildi!", icon: emT.emoji, collectionPoints: emT.collectionPoints };
+  }
+  return makeCoinDrop(pack.name + " maxsus xazinasidan chiqqan tangalar!");
 };
 

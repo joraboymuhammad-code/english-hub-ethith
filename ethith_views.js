@@ -2501,7 +2501,8 @@
           '</div>' : '') +
         ((!isOwn ? (function() {
           var senderSt = (window._ethithGetUserStatus ? window._ethithGetUserStatus({ id: m.senderId, email: m.senderEmail, name: m.senderName }) : { color: '#38bdf8', label: 'User' });
-          return '<div class="tg-msg-sender" style="display:flex;align-items:center;gap:6px">' + (window.ETHITH_RENDER_USER_AVATAR ? window.ETHITH_RENDER_USER_AVATAR({ name: m.senderName, avatar: m.senderAvatar }, 22) : '') + '<span>' + esc(m.senderName) + '</span><span title="' + senderSt.label + '" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + senderSt.color + ';box-shadow:0 0 6px ' + senderSt.color + ';"></span></div>';
+          var profKey = esc(m.senderId || m.senderEmail || m.senderName || '');
+          return '<div class="tg-msg-sender eth-clickable-student" style="display:flex;align-items:center;gap:6px;cursor:pointer" onclick="if(window.ETHITH_OPEN_PUBLIC_PROFILE)window.ETHITH_OPEN_PUBLIC_PROFILE(this.dataset.profKey)" data-prof-key="' + profKey + '" title="Profil va kolleksiyani ko\'rish">' + (window.ETHITH_RENDER_USER_AVATAR ? window.ETHITH_RENDER_USER_AVATAR({ name: m.senderName, avatar: m.senderAvatar }, 22) : '') + '<span>' + esc(m.senderName) + '</span><span title="' + senderSt.label + '" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + senderSt.color + ';box-shadow:0 0 6px ' + senderSt.color + ';"></span></div>';
         })() : '')) +
         '    <div class="tg-msg-text">' + esc(m.text) + '</div>' +
         '    <div class="tg-msg-meta">' + m.time + (isOwn ? ' ✓✓' : '') + '</div>' +
@@ -6964,25 +6965,32 @@
 
     if (gifts.length === 0 && sNotifs.length === 0) {
       html += '<div class="ap-card ap-empty" style="padding:32px 16px">' +
-              '  <div style="font-size:48px;margin-bottom:10px">🎁</div>' +
+              '  <div style="margin-bottom:10px;display:flex;justify-content:center">' + (window.ETHITH_RENDER_GIFT_ART ? window.ETHITH_RENDER_GIFT_ART({ id: 'empty_gift', name: 'Sovg\'a', icon: 'gift', rarity: 'Rare' }, 64) : ic('gift')) + '</div>' +
               '  <h3 style="font-size:16px;font-weight:800;color:var(--text)">Hozircha xabarlar yo\'q</h3>' +
               '  <p style="font-size:13px;color:var(--muted);max-width:320px;margin:4px auto 0">Quiz test bellashuvlarida qatnashing yoki sinfdoshlaringiz bilan sovg\'alar almashing!</p>' +
               '</div>';
     } else {
       html += '<div style="display:flex;flex-direction:column;gap:12px">';
       gifts.forEach(function(g) {
-        html += '<div class="ap-card" style="border:1.5px solid rgba(245,158,11,0.4);padding:14px;background:rgba(245,158,11,0.06);display:flex;align-items:center;gap:14px;border-radius:14px">' +
-                '  <div style="font-size:40px;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.2))">' + (g.icon || '🎁') + '</div>' +
-                '  <div style="flex:1">' +
-                '    <div style="font-size:11px;font-weight:800;color:#f59e0b;text-transform:uppercase;letter-spacing:0.5px">🎁 ' + (g.senderName ? (esc(g.senderName) + ' sizga sovg\'a yubordi!') : 'Yangi Sovg\'a!') + '</div>' +
-                '    <div style="font-size:15px;font-weight:900;color:var(--text);margin-top:2px">' + esc(g.name) + '</div>' +
+        var gRarity = g.rarity || 'Rare';
+        var gPts = Number(g.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('gift', gRarity) : 50);
+        var giftArtHtml = window.ETHITH_RENDER_GIFT_ART ? window.ETHITH_RENDER_GIFT_ART(g, 54) : ic('gift');
+        html += '<div class="ap-card" style="border:1.5px solid rgba(245,158,11,0.4);padding:14px;background:rgba(245,158,11,0.06);display:flex;align-items:center;gap:14px;border-radius:16px">' +
+                '  <div style="flex-shrink:0">' + giftArtHtml + '</div>' +
+                '  <div style="flex:1;min-width:0">' +
+                '    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px">' +
+                '      <span style="font-size:11px;font-weight:800;color:#f59e0b;text-transform:uppercase;letter-spacing:0.5px;display:inline-flex;align-items:center;gap:4px">' + ic('gift') + ' ' + (g.senderName ? (esc(g.senderName) + ' sizga sovg\'a yubordi!') : 'Yangi Sovg\'a!') + '</span>' +
+                '      <span class="eth-rarity-badge eth-rarity-' + gRarity + '" style="font-size:9px;padding:2px 6px">' + gRarity + '</span>' +
+                '      <span class="eth-pts-pill">+' + gPts + ' ball</span>' +
+                '    </div>' +
+                '    <div style="font-size:15px;font-weight:900;color:var(--text);margin-top:2px">' + esc(window.ethStripEmojis ? window.ethStripEmojis(g.name || 'Sovg\'a') : (g.name || 'Sovg\'a')) + '</div>' +
                 '    <div style="font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4">' + esc(g.desc || '') + '</div>' +
                 '  </div>' +
                 '</div>';
       });
       sNotifs.forEach(function(sn) {
         html += '<div class="ap-card" style="padding:14px;display:flex;align-items:center;gap:12px;border-radius:14px">' +
-                '  <div style="font-size:26px">⚡</div>' +
+                '  <div style="width:40px;height:40px;border-radius:12px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + (sn.isDiamond && window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(24) : ic('bolt')) + '</div>' +
                 '  <div style="flex:1">' +
                 '    <div style="font-size:13px;font-weight:800;color:var(--text)">' + esc(sn.title || 'Xabar') + '</div>' +
                 '    <div style="font-size:12px;color:var(--muted)">' + esc(sn.message || '') + '</div>' +
@@ -9240,14 +9248,19 @@
               var senderTitle = gift.fromFriend || gift.senderName || '';
               var giftPrice = window.ETHITH_GET_PRIZE_PRICE ? window.ETHITH_GET_PRIZE_PRICE(gift) : (gift.price || 50);
 
+              var giftRarity = gift.rarity || 'Rare';
+              var giftPts = Number(gift.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('gift', giftRarity) : 50);
+              var giftArtSvg = window.ETHITH_RENDER_GIFT_ART ? window.ETHITH_RENDER_GIFT_ART(gift, 66) : ic('gift');
+
               html += '<div class="eth-gift-card-3d">';
               html += '  <div>';
-              html += '    <div class="eth-gift-emoji-3d">' + (gift.icon || '🎁') + '</div>';
-              html += '    <h4 style="font-size:16px;font-weight:900;color:#ffffff;margin:8px 0 4px;line-height:1.3;">' + esc(gift.name || 'Sovrin') + '</h4>';
+              html += '    <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px"><span class="eth-rarity-badge eth-rarity-' + giftRarity + '" style="font-size:9.5px;padding:2px 7px">' + giftRarity + '</span><span class="eth-pts-pill">+' + giftPts + ' ball</span></div>';
+              html += '    <div class="eth-gift-emoji-3d" style="display:flex;justify-content:center;align-items:center;min-height:70px">' + giftArtSvg + '</div>';
+              html += '    <h4 style="font-size:16px;font-weight:900;color:#ffffff;margin:8px 0 4px;line-height:1.3;">' + esc(window.ethStripEmojis ? window.ethStripEmojis(gift.name || 'Sovrin') : (gift.name || 'Sovrin')) + '</h4>';
               html += '    <p style="font-size:12px;color:#94a3b8;line-height:1.5;margin:6px 0;">' + esc(gift.desc || '') + '</p>';
-              html += '    <div class="eth-gift-price-badge">' + (window.ETHITH_COIN_SVG ? window.ETHITH_COIN_SVG(16) : '🪙') + ' Qiymati: ' + giftPrice + ' ETHITH Coin</div>';
+              html += '    <div class="eth-gift-price-badge">' + (window.ETHITH_COIN_SVG ? window.ETHITH_COIN_SVG(16) : '') + ' Qiymati: ' + giftPrice + ' ETHITH Coin</div>';
               if (isFromFriend) {
-                html += '    <div style="margin-top:8px;font-size:11px;font-weight:900;color:#60a5fa;background:rgba(37,99,235,0.15);border:1px solid rgba(96,165,250,0.4);border-radius:8px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px;">🎁 Do\'stdan sovg\'a (' + esc(senderTitle) + ')</div>';
+                html += '    <div style="margin-top:8px;font-size:11px;font-weight:900;color:#60a5fa;background:rgba(37,99,235,0.15);border:1px solid rgba(96,165,250,0.4);border-radius:8px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px;">' + ic('gift') + ' Do\'stdan sovg\'a (' + esc(senderTitle) + ')</div>';
               }
               html += '  </div>';
               html += '  <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:8px;">';
@@ -11871,21 +11884,36 @@
       if (!existing) {
         uniqueStudents.push({
           id: cleanEmail || cleanId || cleanName,
+          rawId: cleanId,
+          login: (u.login || '').trim().toLowerCase(),
           name: cleanName || "O'quvchi",
           email: cleanEmail,
           level: u.level || 'A1',
           avatar: u.avatar || null,
           coins: coinCount,
+          diamonds: Number(u.diamonds || 0),
           nameStyle: u.nameStyle || null,
           title: u.title || null,
-          dailyMinutes: u.dailyMinutes || 0
+          dailyMinutes: u.dailyMinutes || 0,
+          gifts: Array.isArray(u.gifts) ? u.gifts.slice() : [],
+          unlockedAvatars: Array.isArray(u.unlockedAvatars) ? u.unlockedAvatars.slice() : [],
+          unlockedEmojis: Array.isArray(u.unlockedEmojis) ? u.unlockedEmojis.slice() : [],
+          activeCosmetics: u.activeCosmetics ? Object.assign({}, u.activeCosmetics) : {},
+          storedColPts: Number(u.collectionPoints || 0)
         });
       } else {
         existing.coins = Math.max(existing.coins, coinCount);
+        existing.diamonds = Math.max(existing.diamonds || 0, Number(u.diamonds || 0));
         if (u.avatar !== undefined && u.avatar !== null) existing.avatar = u.avatar;
         if (u.level) existing.level = u.level;
         if (u.nameStyle !== undefined && u.nameStyle !== null) existing.nameStyle = u.nameStyle;
         if (u.title !== undefined && u.title !== null) existing.title = u.title;
+        if (u.login && !existing.login) existing.login = String(u.login).trim().toLowerCase();
+        if (Array.isArray(u.gifts) && u.gifts.length > (existing.gifts ? existing.gifts.length : 0)) existing.gifts = u.gifts.slice();
+        if (Array.isArray(u.unlockedAvatars) && u.unlockedAvatars.length > (existing.unlockedAvatars ? existing.unlockedAvatars.length : 0)) existing.unlockedAvatars = u.unlockedAvatars.slice();
+        if (Array.isArray(u.unlockedEmojis) && u.unlockedEmojis.length > (existing.unlockedEmojis ? existing.unlockedEmojis.length : 0)) existing.unlockedEmojis = u.unlockedEmojis.slice();
+        if (u.activeCosmetics && Object.keys(u.activeCosmetics).length > Object.keys(existing.activeCosmetics || {}).length) existing.activeCosmetics = Object.assign({}, u.activeCosmetics);
+        existing.storedColPts = Math.max(existing.storedColPts || 0, Number(u.collectionPoints || 0));
         if (cleanEmail && (!existing.email || existing.email.endsWith('@ethith.uz'))) {
           existing.email = cleanEmail;
           existing.id = cleanEmail;
@@ -11911,10 +11939,15 @@
 
       if (meInList) {
         meInList.coins = myCoins;
+        meInList.diamonds = Number(S.user.diamonds || 0);
         meInList.avatar = S.user.avatar !== undefined ? S.user.avatar : meInList.avatar;
         meInList.level = S.level || S.user.level || meInList.level;
         meInList.nameStyle = S.user.nameStyle || meInList.nameStyle;
         meInList.title = S.user.title || meInList.title;
+        meInList.gifts = Array.isArray(S.user.gifts) ? S.user.gifts.slice() : meInList.gifts;
+        meInList.unlockedAvatars = Array.isArray(S.user.unlockedAvatars) ? S.user.unlockedAvatars.slice() : meInList.unlockedAvatars;
+        meInList.unlockedEmojis = Array.isArray(S.user.unlockedEmojis) ? S.user.unlockedEmojis.slice() : meInList.unlockedEmojis;
+        meInList.activeCosmetics = S.user.activeCosmetics ? Object.assign({}, S.user.activeCosmetics) : meInList.activeCosmetics;
         if (myEmail && (!meInList.email || meInList.email.endsWith('@ethith.uz'))) {
           meInList.email = myEmail;
           meInList.id = myEmail;
@@ -11923,27 +11956,50 @@
       } else {
         uniqueStudents.push({
           id: myEmail || myId || S.user.name,
+          rawId: myId,
+          login: (S.user.login || '').trim().toLowerCase(),
           name: S.user.name || "O'quvchi",
           email: myEmail,
           level: S.level || 'A1',
           avatar: S.user.avatar || null,
           coins: myCoins,
+          diamonds: Number(S.user.diamonds || 0),
           nameStyle: S.user.nameStyle || null,
           title: S.user.title || null,
-          dailyMinutes: S.user.dailyMinutes || 0
+          dailyMinutes: S.user.dailyMinutes || 0,
+          gifts: Array.isArray(S.user.gifts) ? S.user.gifts.slice() : [],
+          unlockedAvatars: Array.isArray(S.user.unlockedAvatars) ? S.user.unlockedAvatars.slice() : [],
+          unlockedEmojis: Array.isArray(S.user.unlockedEmojis) ? S.user.unlockedEmojis.slice() : [],
+          activeCosmetics: S.user.activeCosmetics ? Object.assign({}, S.user.activeCosmetics) : {}
         });
       }
     }
 
+    // Compute live Collection Points & item counts for every student
+    uniqueStudents.forEach(function(st) {
+      var col = window.ETHITH_CALC_COLLECTION ? window.ETHITH_CALC_COLLECTION(st) : { totalPoints: 0, totalItems: 0 };
+      st.collectionPoints = Math.max(col.totalPoints || 0, st.storedColPts || 0);
+      st.collectionCount = col.totalItems || 0;
+    });
+
+    if (!window._ethActiveLbSort) window._ethActiveLbSort = 'coins';
+    var lbSort = window._ethActiveLbSort;
+
     var students = uniqueStudents;
     students.sort(function(a, b) {
+      if (lbSort === 'collection') {
+        if ((b.collectionPoints || 0) !== (a.collectionPoints || 0)) return (b.collectionPoints || 0) - (a.collectionPoints || 0);
+        return (b.coins || 0) - (a.coins || 0);
+      }
       if (b.coins !== a.coins) return b.coins - a.coins;
+      if ((b.collectionPoints || 0) !== (a.collectionPoints || 0)) return (b.collectionPoints || 0) - (a.collectionPoints || 0);
       return (b.dailyMinutes || 0) - (a.dailyMinutes || 0);
     });
 
-    students = students.slice(0, 50);
+    students = students.slice(0, 80);
 
     var myRank = -1;
+    var myColPtsLb = (S.user && window.ETHITH_CALC_COLLECTION) ? window.ETHITH_CALC_COLLECTION(S.user).totalPoints : 0;
     if (S.user && S.user.role !== 'teacher') {
       var myKey = ((S.user.email && S.user.email.trim().toLowerCase()) || (S.user.id || S.user.name || '').toLowerCase()).trim();
       myRank = students.findIndex(function(s) {
@@ -11957,57 +12013,70 @@
 
     var html = '<div class="eth-leaderboard-screen animate-fade-in">';
 
-    // Header
+    // Header + Sort Switcher (Coins vs Collection)
     html += '<div class="eth-lb-header">' +
-      '<div class="eth-lb-title">⚡ ETHITH COIN LEADERBOARD ⚡</div>' +
-      '<p class="eth-lb-subtitle">Platformadagi barcha o\'quvchilarning tangalar bo\'yicha jonli reytingi</p>' +
-      (myRank > 0 ? '<div style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:20px;background:rgba(245,158,11,0.18);border:1px solid #f59e0b;font-size:13px;font-weight:800;color:#fde047">' +
-        'Sizning o\'rningiz: <b style="font-size:15px">#' + myRank + '</b> (' + (S.user.coins || 0).toLocaleString() + ' Coin)</div>' : '') +
+      '<div class="eth-lb-title">' + _mIco('trophy') + ' ETHITH REYTING & KOLLEKSIYA LEADERBOARD</div>' +
+      '<p class="eth-lb-subtitle">Istalgan o\'quvchi ustiga bosib uning shaxsiy profili va to\'plagan barcha kolleksiyasini ko\'rishingiz mumkin!</p>' +
+      '<div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap">' +
+        '<button type="button" class="eth-vault-filter-btn ' + (lbSort === 'coins' ? 'active' : '') + '" data-lb-sort="coins">' + window.ETHITH_COIN_SVG(15) + ' Coinlar Bo\'yicha</button>' +
+        '<button type="button" class="eth-vault-filter-btn ' + (lbSort === 'collection' ? 'active' : '') + '" data-lb-sort="collection">' + (window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(15) : '') + ' Kolleksiya Balli Bo\'yicha</button>' +
+      '</div>' +
+      (myRank > 0 ? '<div style="margin-top:12px;display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:20px;background:rgba(245,158,11,0.18);border:1px solid #f59e0b;font-size:13px;font-weight:800;color:#fde047;flex-wrap:wrap;justify-content:center">' +
+        '<span>Sizning o\'rningiz: <b style="font-size:15px">#' + myRank + '</b></span>' +
+        '<span>• ' + (S.user.coins || 0).toLocaleString() + ' Coin</span>' +
+        '<span style="color:#7dd3fc">• Kolleksiya: ' + myColPtsLb.toLocaleString() + ' ball</span>' +
+      '</div>' : '') +
     '</div>';
 
-    // Podium Row
+    // Podium Row (Every podium card clickable -> Public Profile!)
     if (first) {
       html += '<div class="eth-lb-podium-row">';
 
-      // Rank 2: Silver Motion
       if (second) {
-        html += '<div class="eth-lb-card-2">' +
-          '<div style="font-size:26px;margin-bottom:6px">🥈</div>' +
+        html += '<div class="eth-lb-card-2" style="cursor:pointer" data-lb-profile="' + esc(second.id || second.name) + '" title="Profil va kolleksiyani ochish">' +
+          '<div style="font-size:13px;font-weight:900;color:#cbd5e1;margin-bottom:6px">#2 KUMUSH</div>' +
           '<div style="display:flex;justify-content:center;margin-bottom:10px">' +
             window.ETHITH_RENDER_USER_AVATAR(second, 56) +
           '</div>' +
           '<div style="font-weight:800;font-size:16px;color:#f8fafc;margin-bottom:4px">' + (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(second) : esc(second.name)) + '</div>' +
-          '<div style="font-size:12px;color:#94a3b8;margin-bottom:10px">' + (second.level || 'A1') + ' Daraja</div>' +
-          '<div style="display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#cbd5e1;background:rgba(255,255,255,0.08);padding:4px 12px;border-radius:12px">' +
-            window.ETHITH_COIN_SVG(18) + ' ' + (second.coins || 0).toLocaleString() +
+          '<div style="font-size:12px;color:#94a3b8;margin-bottom:8px">' + (second.level || 'A1') + ' Daraja</div>' +
+          '<div style="display:flex;flex-direction:column;align-items:center;gap:6px">' +
+            '<div style="display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#cbd5e1;background:rgba(255,255,255,0.08);padding:4px 12px;border-radius:12px">' +
+              window.ETHITH_COIN_SVG(18) + ' ' + (second.coins || 0).toLocaleString() +
+            '</div>' +
+            '<span class="eth-pts-pill">Kolleksiya: ' + (second.collectionPoints || 0).toLocaleString() + ' ball</span>' +
           '</div>' +
         '</div>';
       }
 
-      // Rank 1: Crowned Golden Champion
-      html += '<div class="eth-lb-card-1">' +
-        '<div class="eth-crown-badge">👑</div>' +
+      html += '<div class="eth-lb-card-1" style="cursor:pointer" data-lb-profile="' + esc(first.id || first.name) + '" title="Profil va kolleksiyani ochish">' +
+        '<div class="eth-crown-badge">' + _mIco('crown') + '</div>' +
         '<div style="display:flex;justify-content:center;margin-bottom:12px;margin-top:8px">' +
           window.ETHITH_RENDER_USER_AVATAR(first, 68, '', 'box-shadow: 0 0 20px #f59e0b') +
         '</div>' +
         '<div style="font-weight:900;font-size:18px;color:#fde047;margin-bottom:4px">' + (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(first) : esc(first.name)) + '</div>' +
-        '<div style="font-size:12.5px;color:#fef08a;margin-bottom:12px;font-weight:700">👑 1-O\'RIN CHEMPION (' + (first.level || 'A1') + ')</div>' +
-        '<div style="display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#fbbf24;background:rgba(245,158,11,0.22);border:1px solid #f59e0b;padding:6px 16px;border-radius:16px;font-size:16px">' +
-          window.ETHITH_COIN_SVG(22) + ' ' + (first.coins || 0).toLocaleString() + ' <span style="font-size:11px">COIN</span>' +
+        '<div style="font-size:12.5px;color:#fef08a;margin-bottom:10px;font-weight:700">1-O\'RIN CHEMPION (' + (first.level || 'A1') + ')</div>' +
+        '<div style="display:flex;flex-direction:column;align-items:center;gap:6px">' +
+          '<div style="display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#fbbf24;background:rgba(245,158,11,0.22);border:1px solid #f59e0b;padding:6px 16px;border-radius:16px;font-size:16px">' +
+            window.ETHITH_COIN_SVG(22) + ' ' + (first.coins || 0).toLocaleString() + ' <span style="font-size:11px">COIN</span>' +
+          '</div>' +
+          '<span class="eth-pts-pill" style="font-size:11.5px;padding:4px 12px">Kolleksiya: ' + (first.collectionPoints || 0).toLocaleString() + ' ball (' + (first.collectionCount || 0) + ' ta)</span>' +
         '</div>' +
       '</div>';
 
-      // Rank 3: Bronze Motion
       if (third) {
-        html += '<div class="eth-lb-card-3">' +
-          '<div style="font-size:26px;margin-bottom:6px">🥉</div>' +
+        html += '<div class="eth-lb-card-3" style="cursor:pointer" data-lb-profile="' + esc(third.id || third.name) + '" title="Profil va kolleksiyani ochish">' +
+          '<div style="font-size:13px;font-weight:900;color:#f59e0b;margin-bottom:6px">#3 BRONZA</div>' +
           '<div style="display:flex;justify-content:center;margin-bottom:10px">' +
             window.ETHITH_RENDER_USER_AVATAR(third, 56) +
           '</div>' +
           '<div style="font-weight:800;font-size:16px;color:#f8fafc;margin-bottom:4px">' + (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(third) : esc(third.name)) + '</div>' +
-          '<div style="font-size:12px;color:#94a3b8;margin-bottom:10px">' + (third.level || 'A1') + ' Daraja</div>' +
-          '<div style="display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#f59e0b;background:rgba(255,255,255,0.08);padding:4px 12px;border-radius:12px">' +
-            window.ETHITH_COIN_SVG(18) + ' ' + (third.coins || 0).toLocaleString() +
+          '<div style="font-size:12px;color:#94a3b8;margin-bottom:8px">' + (third.level || 'A1') + ' Daraja</div>' +
+          '<div style="display:flex;flex-direction:column;align-items:center;gap:6px">' +
+            '<div style="display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#f59e0b;background:rgba(255,255,255,0.08);padding:4px 12px;border-radius:12px">' +
+              window.ETHITH_COIN_SVG(18) + ' ' + (third.coins || 0).toLocaleString() +
+            '</div>' +
+            '<span class="eth-pts-pill">Kolleksiya: ' + (third.collectionPoints || 0).toLocaleString() + ' ball</span>' +
           '</div>' +
         '</div>';
       }
@@ -12015,25 +12084,29 @@
       html += '</div>';
     }
 
-    // Remaining Ranks 4+ (Minimalist, uniform, no-effect clean rows)
+    // Remaining Ranks 4+ (Every row clickable -> opens Public Profile!)
     var restStudents = students.slice(3);
     if (restStudents.length > 0) {
       html += '<div class="eth-lb-list">';
-      html += '<div style="font-weight:800;font-size:14px;color:var(--muted);margin-bottom:8px;padding-left:4px">BOSHQA O\'QUVCHILAR:</div>';
+      html += '<div style="font-weight:800;font-size:14px;color:var(--muted);margin-bottom:8px;padding-left:4px">BOSHQA O\'QUVCHILAR (Profilini ko\'rish uchun bosing):</div>';
       restStudents.forEach(function(st, idx) {
         var rank = idx + 4;
         var isMe = S.user && ((st.email && S.user.email && st.email.toLowerCase() === S.user.email.toLowerCase()) || st.name.toLowerCase() === S.user.name.toLowerCase());
-        html += '<div class="eth-lb-row ' + (isMe ? 'is-me' : '') + '">' +
+        html += '<div class="eth-lb-row ' + (isMe ? 'is-me' : '') + '" style="cursor:pointer" data-lb-profile="' + esc(st.id || st.name) + '" title="Profil va kolleksiyani ochish">' +
           '<div class="eth-lb-rank-num">#' + rank + '</div>' +
           '<div class="eth-lb-user-info">' +
             window.ETHITH_RENDER_USER_AVATAR(st, 36) +
             '<div style="min-width:0;flex:1">' +
               '<div class="eth-lb-name">' + (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(st) : esc(st.name)) + (isMe ? ' <span style="font-size:11px;color:#f59e0b;font-weight:800">(Siz)</span>' : '') + '</div>' +
-              '<div style="font-size:11.5px;color:var(--muted)">' + (st.level || 'A1') + ' Daraja</div>' +
+              '<div style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+                '<span>' + (st.level || 'A1') + ' Daraja</span>' +
+                '<span class="eth-pts-pill" style="font-size:10px;padding:1px 7px">Kolleksiya: ' + (st.collectionPoints || 0).toLocaleString() + ' ball</span>' +
+              '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="eth-lb-coins">' +
-            window.ETHITH_COIN_SVG(16) + ' ' + (st.coins || 0).toLocaleString() +
+          '<div class="eth-lb-coins" style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">' +
+            '<div style="display:inline-flex;align-items:center;gap:4px">' + window.ETHITH_COIN_SVG(16) + ' ' + (st.coins || 0).toLocaleString() + '</div>' +
+            '<span style="font-size:10px;color:#38bdf8;font-weight:700">Profil →</span>' +
           '</div>' +
         '</div>';
       });
@@ -12042,6 +12115,23 @@
 
     html += '</div>';
     container.innerHTML = html;
+
+    // Bind Sort & Public Profile clicks
+    container.querySelectorAll('[data-lb-sort]').forEach(function(btn) {
+      btn.onclick = function() {
+        window._ethActiveLbSort = btn.dataset.lbSort;
+        renderLeaderboardView(container);
+      };
+    });
+    container.querySelectorAll('[data-lb-profile]').forEach(function(el) {
+      el.onclick = function() {
+        var key = el.dataset.lbProfile;
+        var stObj = students.find(function(x) { return String(x.id || x.name) === String(key); });
+        if (window.ETHITH_OPEN_PUBLIC_PROFILE) {
+          window.ETHITH_OPEN_PUBLIC_PROFILE(stObj || key);
+        }
+      };
+    });
   }
 
   // ====================================================
@@ -12760,12 +12850,21 @@
   }
 
   // ====================================================
-  // 2. ETHITH 2.0 MULTI-TAB MARKET, BOOSTERS & P2P AUCTION
+  // 2. ETHITH 2.0 MULTI-TAB MARKET, OLMOS BOUTIQUE, BOOSTERS & P2P AUCTION
   // ====================================================
-  var _activeMarketTab = 'packs'; // 'packs', 'boosters', 'p2p', 'cosmetics', 'vault'
+  var _activeMarketTab = 'packs'; // 'packs', 'diamonds', 'boosters', 'p2p', 'cosmetics', 'vault'
   var _activeVaultFilter = 'all';
   var _activeP2pFilter = 'all'; // 'all', 'mine'
+  var _activeBoutiqueCat = 'gifts'; // 'gifts', 'avatars', 'stickers', 'nameStyles', 'titles', 'sounds'
+  var _activeBoutiqueRarity = 'all';
+  var _activeBoutiqueSearch = '';
+  var _activeBoutiquePage = 1;
   var _currentlyPlayingPreview = null;
+
+  window._ethithOpenMarketTab = function(tabName) {
+    _activeMarketTab = tabName || 'packs';
+    if (window.go) window.go('market');
+  };
 
   function isSameCalendarDay(ts1, ts2) {
     if (!ts1) return false;
@@ -12782,10 +12881,22 @@
   function _mArt(kind, idOrIcon, opts) {
     return (window.ethMarketArtwork ? window.ethMarketArtwork(kind, idOrIcon, opts) : '');
   }
+  function _mGiftArt(item, size) {
+    if (window.ETHITH_RENDER_GIFT_ART) return window.ETHITH_RENDER_GIFT_ART(item, size || 54);
+    return _mArt('prize', (item && item.icon) || 'gift', { size: size || 54, rarity: (item && item.rarity) || 'Rare' });
+  }
+  function _mDiamondSvg(size) {
+    return (window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(size || 18) : _mIco('gem'));
+  }
   function _mSyncAccountCoins() {
     if (!S.user) return;
     var ts = Date.now();
     S.user.updatedAt = ts;
+    var colInfo = window.ETHITH_CALC_COLLECTION ? window.ETHITH_CALC_COLLECTION(S.user) : null;
+    if (colInfo) {
+      S.user.collectionPoints = colInfo.totalPoints;
+      S.user.collectionCount = colInfo.totalItems;
+    }
     if (Array.isArray(S.accounts)) {
       var uId = String(S.user.id || '');
       var uEmail = String(S.user.email || '').trim().toLowerCase();
@@ -12801,30 +12912,76 @@
       });
       if (myAcc) {
         myAcc.coins = Number(S.user.coins || 0);
+        myAcc.diamonds = Number(S.user.diamonds || 0);
         myAcc.updatedAt = ts;
+        if (Array.isArray(S.user.gifts)) myAcc.gifts = S.user.gifts;
+        if (Array.isArray(S.user.unlockedAvatars)) myAcc.unlockedAvatars = S.user.unlockedAvatars;
+        if (Array.isArray(S.user.unlockedEmojis)) myAcc.unlockedEmojis = S.user.unlockedEmojis;
+        if (S.user.avatar !== undefined) myAcc.avatar = S.user.avatar;
         if (S.user.boosters) myAcc.boosters = S.user.boosters;
         if (S.user.nameStyle !== undefined) myAcc.nameStyle = S.user.nameStyle;
         if (S.user.title !== undefined) myAcc.title = S.user.title;
         if (S.user.victorySound !== undefined) myAcc.victorySound = S.user.victorySound;
         if (S.user.activeCosmetics) myAcc.activeCosmetics = S.user.activeCosmetics;
+        if (colInfo) {
+          myAcc.collectionPoints = colInfo.totalPoints;
+          myAcc.collectionCount = colInfo.totalItems;
+        }
       }
     }
   }
 
+  function _mBroadcastUserState() {
+    if (!S.user || !window.EthithSync) return;
+    if (window.EthithSync.broadcastUserState) {
+      window.EthithSync.broadcastUserState();
+    } else if (window.EthithSync.publishLive) {
+      window.EthithSync.publishLive({
+        type: 'USER_STATE_SYNC',
+        user: {
+          id: S.user.id,
+          name: S.user.name,
+          email: S.user.email,
+          login: S.user.login,
+          role: S.user.role,
+          coins: Number(S.user.coins || 0),
+          diamonds: Number(S.user.diamonds || 0),
+          updatedAt: S.user.updatedAt || Date.now(),
+          avatar: S.user.avatar,
+          level: S.level || S.user.level,
+          nameStyle: S.user.nameStyle,
+          title: S.user.title,
+          victorySound: S.user.victorySound,
+          activeCosmetics: S.user.activeCosmetics,
+          gifts: S.user.gifts,
+          unlockedAvatars: S.user.unlockedAvatars,
+          unlockedEmojis: S.user.unlockedEmojis,
+          collectionPoints: S.user.collectionPoints || 0,
+          collectionCount: S.user.collectionCount || 0,
+          dailyMinutes: S.user.dailyMinutes
+        }
+      });
+    }
+    if (window.EthithSync.pushRemoteStore) window.EthithSync.pushRemoteStore();
+  }
+
   function getCosmeticStatus(user, itemId) {
     if (!user || !user.activeCosmetics || !user.activeCosmetics[itemId]) {
-      return { active: false, expired: false, label: '7 kunlik litsenziya', isOwned: false };
+      return { active: false, permanent: false, expired: false, label: '7 kunlik / Umrbod', isOwned: false };
     }
     var info = user.activeCosmetics[itemId];
+    if (info.permanent === true) {
+      return { active: true, permanent: true, expired: false, label: _mIco('crown') + ' Umrbod (VIP)', isOwned: true };
+    }
     var exp = Number(info.expiresAt || 0);
     var now = Date.now();
     if (now >= exp) {
-      return { active: false, expired: true, label: _mIco('dotRed') + ' Muddati tugagan', isOwned: true };
+      return { active: false, permanent: false, expired: true, label: _mIco('dotRed') + ' Muddati tugagan', isOwned: true };
     }
     var daysLeft = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
     var hoursLeft = Math.ceil((exp - now) / (1000 * 60 * 60));
     var displayStr = (daysLeft > 1) ? (daysLeft + ' kun qoldi') : (hoursLeft + ' soat qoldi');
-    return { active: true, expired: false, daysLeft: daysLeft, label: _mIco('hourglass') + ' ' + displayStr, isOwned: true };
+    return { active: true, permanent: false, expired: false, daysLeft: daysLeft, label: _mIco('hourglass') + ' ' + displayStr, isOwned: true };
   }
 
   function renderMarketView(container) {
@@ -12840,6 +12997,8 @@
     };
 
     var userCoins = (S.user && S.user.coins !== undefined) ? Number(S.user.coins) : 0;
+    var userDiamonds = (S.user && S.user.diamonds !== undefined) ? Number(S.user.diamonds) : 0;
+    var myColSummary = (S.user && window.ETHITH_CALC_COLLECTION) ? window.ETHITH_CALC_COLLECTION(S.user) : { totalPoints: 0, totalItems: 0 };
     var lastDaily = (S.user && S.user.lastDailyPackAt) ? Number(S.user.lastDailyPackAt) : 0;
     var now = Date.now();
     
@@ -12876,22 +13035,35 @@
         '<h2 style="font-size:26px;font-weight:900;margin:0 0 8px">Sehrli Qutilar, Kuchaytirgichlar & O\'quvchilar Savdo Maydoni</h2>' +
         '<p style="font-size:14px;color:#cbd5e1;margin:0;max-width:580px">Tangalarga qutilar oching, testlar uchun super kuchlar sotib oling yoki boshqa o\'quvchilar bilan to\'g\'ridan-to\'g\'ri savdo qiling!</p>' +
       '</div>' +
-      '<div style="text-align:right;flex-shrink:0">' +
-        '<div style="font-size:12px;color:#94a3b8;font-weight:700;margin-bottom:4px">HAMYONINGIZ:</div>' +
-        '<div style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,0.45);border:1px solid #f59e0b;padding:8px 18px;border-radius:20px;box-shadow:0 0 16px rgba(245,158,11,0.25)">' +
-          window.ETHITH_COIN_SVG(26) +
-          '<span style="font-size:20px;font-weight:900;color:#fde047;font-family:monospace">' + userCoins.toLocaleString() + '</span>' +
-          '<span style="font-size:11px;font-weight:800;color:#f59e0b">COIN</span>' +
+      '<div style="text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px">' +
+        '<div style="font-size:11.5px;color:#94a3b8;font-weight:800;letter-spacing:0.6px">HAMYONINGIZ & KOLLEKSIYA:</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">' +
+          '<div style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,0.45);border:1px solid #f59e0b;padding:7px 15px;border-radius:18px;box-shadow:0 0 16px rgba(245,158,11,0.25)">' +
+            window.ETHITH_COIN_SVG(24) +
+            '<span style="font-size:19px;font-weight:900;color:#fde047;font-family:monospace">' + userCoins.toLocaleString() + '</span>' +
+            '<span style="font-size:10.5px;font-weight:800;color:#f59e0b">COIN</span>' +
+          '</div>' +
+          '<div style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(14,165,233,0.22),rgba(99,102,241,0.22));border:1px solid #38bdf8;padding:7px 15px;border-radius:18px;box-shadow:0 0 18px rgba(56,189,248,0.32)">' +
+            _mDiamondSvg(23) +
+            '<span style="font-size:19px;font-weight:900;color:#e0f2fe;font-family:monospace">' + userDiamonds.toLocaleString() + '</span>' +
+            '<span style="font-size:10.5px;font-weight:800;color:#7dd3fc">OLMOS</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="font-size:11px;color:#7dd3fc;font-weight:700;display:inline-flex;align-items:center;gap:6px">' +
+          '<span>Kolleksiya: <b>' + myColSummary.totalPoints.toLocaleString() + ' ball</b> (' + myColSummary.totalItems + ' buyum)</span>' +
+          '<span style="opacity:0.5">•</span>' +
+          '<span style="color:#94a3b8">ETHITH Olmos faqat rasmiy donat orqali olinadi</span>' +
         '</div>' +
       '</div>' +
     '</div>';
 
-    // Market Navigation Tabs (5 Tabs — Bespoke Vector Icons)
+    // Market Navigation Tabs (6 Tabs — Bespoke Vector Icons)
     html += '<div class="eth-market-tabs-wrap">' +
       '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'packs' ? 'active' : '') + '" data-market-tab="packs">' + _mIco('gift') + ' Qutilar (' + (window.ETHITH_PACKS || []).length + ' ta)</button>' +
+      '<button type="button" class="eth-market-tab-btn eth-tab-diamonds ' + (_activeMarketTab === 'diamonds' ? 'active' : '') + '" data-market-tab="diamonds">' + _mDiamondSvg(16) + ' Olmos Do\'koni (To\'g\'ridan-to\'g\'ri)</button>' +
+      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'cosmetics' ? 'active' : '') + '" data-market-tab="cosmetics">' + _mIco('crown') + ' VIP Pardozlar & Ovozlar</button>' +
       '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'boosters' ? 'active' : '') + '" data-market-tab="boosters">' + _mIco('bolt') + ' Kuchaytirgichlar (' + (window.ETHITH_BOOSTERS || []).length + ' ta)</button>' +
       '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'p2p' ? 'active' : '') + '" data-market-tab="p2p">' + _mIco('tag') + ' Sotish & Savdo (P2P)</button>' +
-      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'cosmetics' ? 'active' : '') + '" data-market-tab="cosmetics">' + _mIco('crown') + ' VIP Pardozlar & Ovozlar</button>' +
       '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'vault' ? 'active' : '') + '" data-market-tab="vault">' + _mIco('vault') + ' Shaxsiy Seyf (Sell Vault)</button>' +
     '</div>';
 
@@ -13028,7 +13200,7 @@
           } else if (it.type === 'emoji' || it.emojiChar) {
             visualHtml = '<span class="eth-chat-emoji-preview" style="font-size:28px;">' + esc(it.emojiChar || it.emoji || '') + '</span>';
           } else {
-            visualHtml = _mArt('prize', it.icon || 'gift', { size: 48, rarity: rarity });
+            visualHtml = _mGiftArt(it, 52);
           }
 
           html += '<div class="eth-p2p-card">' +
@@ -13045,7 +13217,9 @@
             '</div>' +
             '<div class="eth-p2p-seller-info">' +
               '<span>Sotuvchi:</span> ' +
-              (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML({ name: l.sellerName, nameStyle: l.sellerNameStyle, title: l.sellerTitle }) : ('<b>' + esc(l.sellerName || 'O\'quvchi') + '</b>')) +
+              '<span class="eth-clickable-student" data-open-profile="' + esc(l.sellerId || l.sellerEmail || l.sellerName || '') + '" data-open-profile-name="' + esc(l.sellerName || '') + '" title="O\'quvchi profili va kolleksiyasini ko\'rish">' +
+                (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML({ name: l.sellerName, nameStyle: l.sellerNameStyle, title: l.sellerTitle }) : ('<b>' + esc(l.sellerName || 'O\'quvchi') + '</b>')) +
+              '</span>' +
             '</div>' +
             '<div class="eth-p2p-actions-row">' +
               '<div style="display:inline-flex;align-items:center;gap:5px;font-size:16px;font-weight:900;color:#fde047;font-family:monospace">' +
@@ -13067,7 +13241,7 @@
     }
 
     // -------------------------------------------------------------
-    // TAB 4: VIP COSMETICS, 15 GLOWING NAMES, 100 TITLES & 50 SOUNDS
+    // TAB 4: VIP COSMETICS (7-DAY COIN LICENSE + PERMANENT ETHITH OLMOS)
     // -------------------------------------------------------------
     else if (_activeMarketTab === 'cosmetics') {
       var cosmetics = window.ETHITH_COSMETICS || {};
@@ -13075,11 +13249,18 @@
       var myTitle = S.user ? S.user.title : null;
       var myVictorySound = S.user ? S.user.victorySound : null;
 
-      // 1. 15 GLOWING NICKNAME STYLES
+      html += '<div style="margin-bottom:22px;background:linear-gradient(135deg,rgba(14,165,233,0.14),rgba(168,85,247,0.14));border:1.5px solid rgba(56,189,248,0.4);padding:14px 18px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">' +
+        '<div style="font-size:13px;color:#e0f2fe;line-height:1.45">' +
+          '<b>VIP Qoida:</b> Har bir VIP pardoz, unvon va ovozni <b>7 kunga Coin</b> bilan yoki <b>UMRBOD (butun umrga) faqat ETHITH Olmos</b> bilan xarid qilishingiz mumkin!' +
+        '</div>' +
+        '<span class="eth-pts-pill">' + _mDiamondSvg(14) + ' Sizda: ' + userDiamonds.toLocaleString() + ' Olmos</span>' +
+      '</div>';
+
+      // 1. GLOWING NICKNAME STYLES
       html += '<div style="margin-bottom:34px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">' +
           '<h3 style="font-size:18px;font-weight:900;color:#fde047;margin:0;display:flex;align-items:center;gap:8px">' + _mIco('flame') + ' 1. Yonib Turuvchi Nikneym Effektlari (' + (cosmetics.nameStyles || []).length + ' xil)</h3>' +
-          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mIco('hourglass') + ' 7 Kunlik Litsenziya</span>' +
+          '<span style="font-size:12px;font-weight:800;color:#7dd3fc;background:rgba(56,189,248,0.14);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mDiamondSvg(14) + ' 7 kun (Coin) • Umrbod (Olmos)</span>' +
         '</div>' +
         '<p style="font-size:13px;color:#94a3b8;margin:0 0 16px">Turnir jadvali, shaxsiy profilingiz va chatda ismingiz olov, neon yoki shohona ranglar bilan yonib turadi!</p>' +
         '<div class="eth-cosmetic-grid">';
@@ -13088,25 +13269,37 @@
         var status = getCosmeticStatus(S.user, ns.id);
         var isEquipped = (myNameStyle === ns.id) && status.active;
         var cleanNsName = window.ethStripEmojis ? window.ethStripEmojis(ns.name) : ns.name;
+        var nsRar = ns.rarity || 'Epic';
+        var nsDiam = Number(ns.diamondPrice) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('nameStyle', nsRar) : 1000);
 
-        html += '<div class="eth-cosmetic-card" style="border-color:' + (isEquipped ? '#f59e0b' : 'rgba(255,255,255,0.12)') + '">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
-            '<span style="font-size:12px;color:#94a3b8;font-weight:700">PREVIEW:</span>' +
-            '<span class="eth-vip-timer-badge ' + (status.expired ? 'expired' : '') + '">' + status.label + '</span>' +
+        html += '<div class="eth-cosmetic-card" style="border-color:' + (status.permanent ? '#38bdf8' : (isEquipped ? '#f59e0b' : 'rgba(255,255,255,0.12)')) + '">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;flex-wrap:wrap">' +
+            '<div style="display:inline-flex;align-items:center;gap:5px">' +
+              '<span class="eth-rarity-badge eth-rarity-' + nsRar + '" style="font-size:9.5px;padding:2px 7px">' + nsRar + '</span>' +
+              '<span class="eth-pts-pill">+' + nsDiam.toLocaleString() + ' ball</span>' +
+            '</div>' +
+            '<span class="eth-vip-timer-badge ' + (status.permanent ? 'permanent' : (status.expired ? 'expired' : '')) + '">' + status.label + '</span>' +
           '</div>' +
           '<div style="background:#030712;padding:12px;border-radius:12px;text-align:center;margin-bottom:14px;border:1px solid #1f2937">' +
             '<span class="' + ns.className + '" style="font-size:18px;font-weight:900">' + esc(S.user ? S.user.name : 'Muhammadyusuf') + '</span>' +
           '</div>' +
           '<div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:7px">' + _mIco(ns.iconKey || 'sparkles') + ' <span>' + esc(cleanNsName) + '</span></div>' +
           '<div style="font-size:12.5px;color:#cbd5e1;line-height:1.4;margin-bottom:16px;flex:1">' + esc(ns.desc) + '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px">' +
-            '<div style="font-size:15px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(16) + ' ' + ns.price + ' Coin</div>' +
-            (isEquipped ?
-              '<button type="button" class="eth-vault-sell-btn" style="background:#475569;font-size:12px;padding:6px 12px" data-action="unequip-name-style">O\'chirish</button>' :
-              '<button type="button" class="eth-p2p-buy-btn" style="font-size:12px;padding:6px 14px" data-action="equip-name-style" data-style-id="' + ns.id + '" data-price="' + ns.price + '" data-style-name="' + esc(cleanNsName) + '">' +
-                (status.active ? 'Tanlash' : (status.expired ? 'Yangilash (7 kun)' : 'Sotib Olish (7 kun)')) +
+          '<div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+              '<div style="font-size:14px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(15) + ' ' + ns.price + ' Coin</div>' +
+              (isEquipped ?
+                '<button type="button" class="eth-vault-sell-btn" style="background:#475569;font-size:11.5px;padding:6px 12px" data-action="unequip-name-style">O\'chirish</button>' :
+                '<button type="button" class="eth-p2p-buy-btn" style="flex:0 0 auto;font-size:11.5px;padding:6px 12px" data-action="equip-name-style" data-style-id="' + ns.id + '" data-price="' + ns.price + '" data-style-name="' + esc(cleanNsName) + '">' +
+                  (status.active ? 'Tanlash' : (status.expired ? 'Yangilash (7 kun)' : '7 kunlik olish')) +
+                '</button>'
+              ) +
+            '</div>' +
+            (!status.permanent ? (
+              '<button type="button" class="eth-diamond-buy-btn" style="width:100%" data-action="buy-vip-permanent" data-vip-type="nameStyle" data-vip-id="' + ns.id + '" data-vip-name="' + esc(cleanNsName) + '" data-diamond-price="' + nsDiam + '">' +
+                _mDiamondSvg(15) + ' Umrbod Sotib Olish (' + nsDiam.toLocaleString() + ' Olmos)' +
               '</button>'
-            ) +
+            ) : '<div style="text-align:center;font-size:11.5px;font-weight:800;color:#7dd3fc">Sizda umrbod faol</div>') +
           '</div>' +
         '</div>';
       });
@@ -13116,7 +13309,7 @@
       html += '<div style="margin-bottom:34px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">' +
           '<h3 style="font-size:18px;font-weight:900;color:#60a5fa;margin:0;display:flex;align-items:center;gap:8px">' + _mIco('crown') + ' 2. Maxsus Maqomlar & Unvonlar (' + (cosmetics.titles || []).length + ' ta)</h3>' +
-          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mIco('hourglass') + ' 7 Kunlik Litsenziya</span>' +
+          '<span style="font-size:12px;font-weight:800;color:#7dd3fc;background:rgba(56,189,248,0.14);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mDiamondSvg(14) + ' 7 kun (Coin) • Umrbod (Olmos)</span>' +
         '</div>' +
         '<p style="font-size:13px;color:#94a3b8;margin:0 0 16px">Ismingiz ostida barchaga ko\'rinib turuvchi eksklyuziv oliy maqomlar va unvonlar yorlig\'i.</p>' +
         '<div class="eth-cosmetic-grid" style="grid-template-columns:repeat(auto-fill, minmax(260px, 1fr))">';
@@ -13125,25 +13318,37 @@
         var status = getCosmeticStatus(S.user, tt.id);
         var cleanTitle = window.ethStripEmojis ? window.ethStripEmojis(tt.name) : tt.name;
         var isEquipped = (myTitle === cleanTitle || myTitle === tt.name) && status.active;
+        var ttRar = tt.rarity || 'Rare';
+        var ttDiam = Number(tt.diamondPrice) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('title', ttRar) : 500);
 
-        html += '<div class="eth-cosmetic-card" style="border-color:' + (isEquipped ? '#3b82f6' : 'rgba(255,255,255,0.12)') + '">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
-            '<span style="font-size:11px;color:#94a3b8;font-weight:700">UNVON:</span>' +
-            '<span class="eth-vip-timer-badge ' + (status.expired ? 'expired' : '') + '">' + status.label + '</span>' +
+        html += '<div class="eth-cosmetic-card" style="border-color:' + (status.permanent ? '#38bdf8' : (isEquipped ? '#3b82f6' : 'rgba(255,255,255,0.12)')) + '">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:8px;flex-wrap:wrap">' +
+            '<div style="display:inline-flex;align-items:center;gap:4px">' +
+              '<span class="eth-rarity-badge eth-rarity-' + ttRar + '" style="font-size:9px;padding:2px 6px">' + ttRar + '</span>' +
+              '<span class="eth-pts-pill">+' + ttDiam.toLocaleString() + '</span>' +
+            '</div>' +
+            '<span class="eth-vip-timer-badge ' + (status.permanent ? 'permanent' : (status.expired ? 'expired' : '')) + '">' + status.label + '</span>' +
           '</div>' +
           '<div style="background:#030712;padding:10px;border-radius:12px;text-align:center;margin-bottom:12px;border:1px solid #1f2937">' +
             '<span class="eth-user-title-badge" style="font-size:12.5px;padding:3px 10px;display:inline-flex;align-items:center;gap:5px">' + _mIco(tt.iconKey || 'crown') + ' ' + esc(cleanTitle) + '</span>' +
           '</div>' +
           '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:4px">' + esc(cleanTitle) + '</div>' +
           '<div style="font-size:11.5px;color:#cbd5e1;line-height:1.4;margin-bottom:14px;flex:1">' + esc(tt.desc) + '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px">' +
-            '<div style="font-size:14px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(15) + ' ' + tt.price + ' Coin</div>' +
-            (isEquipped ?
-              '<button type="button" class="eth-vault-sell-btn" style="background:#475569;font-size:11px;padding:5px 10px" data-action="unequip-title">O\'chirish</button>' :
-              '<button type="button" class="eth-p2p-buy-btn" style="font-size:11px;padding:5px 12px" data-action="equip-title" data-title-id="' + tt.id + '" data-title-name="' + esc(cleanTitle) + '" data-price="' + tt.price + '">' +
-                (status.active ? 'Tanlash' : (status.expired ? 'Yangilash (7 kun)' : 'Sotib Olish (7 kun)')) +
+          '<div style="display:flex;flex-direction:column;gap:7px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
+              '<div style="font-size:13.5px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(14) + ' ' + tt.price + ' Coin</div>' +
+              (isEquipped ?
+                '<button type="button" class="eth-vault-sell-btn" style="background:#475569;font-size:11px;padding:5px 10px" data-action="unequip-title">O\'chirish</button>' :
+                '<button type="button" class="eth-p2p-buy-btn" style="flex:0 0 auto;font-size:11px;padding:5px 10px" data-action="equip-title" data-title-id="' + tt.id + '" data-title-name="' + esc(cleanTitle) + '" data-price="' + tt.price + '">' +
+                  (status.active ? 'Tanlash' : (status.expired ? 'Yangilash' : '7 kun')) +
+                '</button>'
+              ) +
+            '</div>' +
+            (!status.permanent ? (
+              '<button type="button" class="eth-diamond-buy-btn" style="width:100%" data-action="buy-vip-permanent" data-vip-type="title" data-vip-id="' + tt.id + '" data-vip-name="' + esc(cleanTitle) + '" data-diamond-price="' + ttDiam + '">' +
+                _mDiamondSvg(14) + ' Umrbod (' + ttDiam.toLocaleString() + ' Olmos)' +
               '</button>'
-            ) +
+            ) : '<div style="text-align:center;font-size:11px;font-weight:800;color:#7dd3fc">Umrbod kolleksiyangizda</div>') +
           '</div>' +
         '</div>';
       });
@@ -13153,7 +13358,7 @@
       html += '<div style="margin-bottom:34px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">' +
           '<h3 style="font-size:18px;font-weight:900;color:#a855f7;margin:0;display:flex;align-items:center;gap:8px">' + _mIco('megaphone') + ' 3. Quiz G\'alaba Ovozlar (' + (cosmetics.victorySounds || []).length + ' ta - 2s dan 10s gacha)</h3>' +
-          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mIco('hourglass') + ' 7 Kunlik Litsenziya</span>' +
+          '<span style="font-size:12px;font-weight:800;color:#7dd3fc;background:rgba(56,189,248,0.14);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mDiamondSvg(14) + ' 7 kun (Coin) • Umrbod (Olmos)</span>' +
         '</div>' +
         '<p style="font-size:13px;color:#94a3b8;margin:0 0 16px">Quiz Bellashuvida 1-o\'rinni olganingizda ustoz va barcha sinfdoshlar ekranida maxsus qarsaklar, URA! hayqiriqlari yoki orkestr sadolari yangraydi!</p>' +
         '<div class="eth-cosmetic-grid" style="grid-template-columns:repeat(auto-fill, minmax(260px, 1fr))">';
@@ -13163,31 +13368,201 @@
         var isEquipped = (myVictorySound === vs.id) || (!myVictorySound && vs.id === 'applause_stadium_4s');
         var isPlayingThis = (_currentlyPlayingPreview === vs.id);
         var cleanSoundName = window.ethStripEmojis ? window.ethStripEmojis(vs.name) : vs.name;
+        var vsRar = vs.rarity || 'Rare';
+        var vsDiam = Number(vs.diamondPrice) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('sound', vsRar) : 100);
 
-        html += '<div class="eth-cosmetic-card" style="border-color:' + (isEquipped ? '#a855f7' : 'rgba(255,255,255,0.12)') + '">' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
-            '<span style="font-size:11px;font-weight:800;color:#c084fc;background:rgba(168,85,247,0.15);padding:2px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:4px">' + _mIco('timer') + ' ' + esc(vs.duration) + '</span>' +
-            '<span class="eth-vip-timer-badge ' + (status.expired ? 'expired' : '') + '">' + status.label + '</span>' +
+        html += '<div class="eth-cosmetic-card" style="border-color:' + (status.permanent ? '#38bdf8' : (isEquipped ? '#a855f7' : 'rgba(255,255,255,0.12)')) + '">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:8px;flex-wrap:wrap">' +
+            '<div style="display:inline-flex;align-items:center;gap:4px">' +
+              '<span class="eth-rarity-badge eth-rarity-' + vsRar + '" style="font-size:9px;padding:2px 6px">' + vsRar + '</span>' +
+              '<span class="eth-pts-pill">+' + vsDiam + '</span>' +
+            '</div>' +
+            '<span class="eth-vip-timer-badge ' + (status.permanent ? 'permanent' : (status.expired ? 'expired' : '')) + '">' + status.label + '</span>' +
           '</div>' +
           '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:6px">' + _mIco(vs.iconKey || 'music') + ' <span>' + esc(cleanSoundName) + '</span></div>' +
           '<div style="font-size:11.5px;color:#cbd5e1;line-height:1.4;margin-bottom:12px;flex:1">' + esc(vs.desc) + '</div>' +
-          '<div style="margin-bottom:12px">' +
+          '<div style="margin-bottom:10px">' +
             '<button type="button" class="eth-sound-preview-btn ' + (isPlayingThis ? 'playing' : '') + '" style="width:100%;justify-content:center;display:inline-flex;align-items:center;gap:6px" data-action="preview-sound" data-sound-id="' + vs.id + '">' +
               (isPlayingThis ? (_mIco('stop') + ' To\'xtatish') : (_mIco('play') + ' Tinglash (' + esc(vs.duration) + ')')) +
             '</button>' +
           '</div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px">' +
-            '<div style="font-size:14px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(15) + ' ' + vs.price + ' Coin</div>' +
-            (isEquipped ?
-              '<span style="font-size:11px;font-weight:900;color:#a855f7;display:inline-flex;align-items:center;gap:4px">' + _mIco('check') + ' Tanlangan</span>' :
-              '<button type="button" class="eth-p2p-buy-btn" style="font-size:11px;padding:5px 12px" data-action="equip-sound" data-sound-id="' + vs.id + '" data-price="' + vs.price + '" data-sound-name="' + esc(cleanSoundName) + '">' +
-                (status.active ? 'Tanlash' : (status.expired ? 'Yangilash (7 kun)' : 'Sotib Olish (7 kun)')) +
+          '<div style="display:flex;flex-direction:column;gap:7px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
+              '<div style="font-size:13.5px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(14) + ' ' + vs.price + ' Coin</div>' +
+              (isEquipped ?
+                '<span style="font-size:11px;font-weight:900;color:#a855f7;display:inline-flex;align-items:center;gap:4px">' + _mIco('check') + ' Tanlangan</span>' :
+                '<button type="button" class="eth-p2p-buy-btn" style="flex:0 0 auto;font-size:11px;padding:5px 10px" data-action="equip-sound" data-sound-id="' + vs.id + '" data-price="' + vs.price + '" data-sound-name="' + esc(cleanSoundName) + '">' +
+                  (status.active ? 'Tanlash' : (status.expired ? 'Yangilash' : '7 kun')) +
+                '</button>'
+              ) +
+            '</div>' +
+            (!status.permanent ? (
+              '<button type="button" class="eth-diamond-buy-btn" style="width:100%" data-action="buy-vip-permanent" data-vip-type="victorySound" data-vip-id="' + vs.id + '" data-vip-name="' + esc(cleanSoundName) + '" data-diamond-price="' + vsDiam + '">' +
+                _mDiamondSvg(14) + ' Umrbod (' + vsDiam.toLocaleString() + ' Olmos)' +
               '</button>'
-            ) +
+            ) : '<div style="text-align:center;font-size:11px;font-weight:800;color:#7dd3fc">Umrbod kolleksiyangizda</div>') +
           '</div>' +
         '</div>';
       });
       html += '</div></div>';
+    }
+
+    // -------------------------------------------------------------
+    // TAB 6: ETHITH OLMOS DO'KONI (DIRECT PERMANENT BOUTIQUE)
+    // -------------------------------------------------------------
+    else if (_activeMarketTab === 'diamonds') {
+      var allPrizes = window.ETHITH_FUNNY_PRIZES || [];
+      var allAvatars = window.ETHITH_AVATARS || [];
+      var allStickers = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault; });
+      var allCos = window.ETHITH_COSMETICS || {};
+      var allNS = allCos.nameStyles || [];
+      var allTT = allCos.titles || [];
+      var allVS = allCos.victorySounds || [];
+
+      var ownedGiftSet = new Set();
+      (S.user && Array.isArray(S.user.gifts) ? S.user.gifts : []).forEach(function(g) {
+        if (!g) return;
+        if (g.id) ownedGiftSet.add(String(g.id));
+        if (g.name) ownedGiftSet.add(String(g.name).toLowerCase());
+      });
+      var ownedAvSet = new Set((S.user && Array.isArray(S.user.unlockedAvatars)) ? S.user.unlockedAvatars : []);
+      var ownedStSet = new Set((S.user && Array.isArray(S.user.unlockedEmojis)) ? S.user.unlockedEmojis : []);
+      var activeCosMap = (S.user && S.user.activeCosmetics) || {};
+
+      var rawList = [];
+      if (_activeBoutiqueCat === 'gifts') {
+        rawList = allPrizes.map(function(p) {
+          var pts = Number(p.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('gift', p.rarity) : 50);
+          return { kind: 'gift', id: String(p.id), name: p.name, desc: p.desc || '', category: p.category || '', rarity: p.rarity || 'Common', pts: pts, price: pts, owned: ownedGiftSet.has(String(p.id)) || ownedGiftSet.has(String(p.name || '').toLowerCase()), raw: p };
+        });
+      } else if (_activeBoutiqueCat === 'avatars') {
+        rawList = allAvatars.map(function(a) {
+          var pts = Number(a.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('avatar', a.rarity) : 500);
+          return { kind: 'avatar', id: String(a.id), name: a.name, desc: a.tagline || '', rarity: a.rarity || 'Epic', pts: pts, price: pts, owned: ownedAvSet.has(String(a.id)), raw: a };
+        });
+      } else if (_activeBoutiqueCat === 'stickers') {
+        rawList = allStickers.map(function(e) {
+          var pts = Number(e.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('sticker', e.rarity) : 50);
+          return { kind: 'sticker', id: String(e.emoji), name: e.name || 'Stiker', desc: 'Eksklyuziv chat stiker & reaksiya', rarity: e.rarity || 'Rare', pts: pts, price: pts, owned: ownedStSet.has(String(e.emoji)), raw: e };
+        });
+      } else if (_activeBoutiqueCat === 'nameStyles') {
+        rawList = allNS.map(function(ns) {
+          var pts = Number(ns.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('nameStyle', ns.rarity) : 1000);
+          var isPerm = Boolean(activeCosMap[ns.id] && activeCosMap[ns.id].permanent === true);
+          return { kind: 'nameStyle', id: String(ns.id), name: window.ethStripEmojis ? window.ethStripEmojis(ns.name) : ns.name, desc: ns.desc || '', rarity: ns.rarity || 'Epic', pts: pts, price: pts, owned: isPerm, raw: ns };
+        });
+      } else if (_activeBoutiqueCat === 'titles') {
+        rawList = allTT.map(function(tt) {
+          var pts = Number(tt.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('title', tt.rarity) : 500);
+          var isPerm = Boolean(activeCosMap[tt.id] && activeCosMap[tt.id].permanent === true);
+          return { kind: 'title', id: String(tt.id), name: window.ethStripEmojis ? window.ethStripEmojis(tt.name) : tt.name, desc: tt.desc || '', rarity: tt.rarity || 'Rare', pts: pts, price: pts, owned: isPerm, raw: tt };
+        });
+      } else if (_activeBoutiqueCat === 'sounds') {
+        rawList = allVS.map(function(vs) {
+          var pts = Number(vs.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('sound', vs.rarity) : 100);
+          var isPerm = Boolean(activeCosMap[vs.id] && activeCosMap[vs.id].permanent === true);
+          return { kind: 'victorySound', id: String(vs.id), name: window.ethStripEmojis ? window.ethStripEmojis(vs.name) : vs.name, desc: (vs.duration ? '[' + vs.duration + '] ' : '') + (vs.desc || ''), rarity: vs.rarity || 'Rare', pts: pts, price: pts, owned: isPerm, raw: vs };
+        });
+      }
+
+      var q = (_activeBoutiqueSearch || '').trim().toLowerCase();
+      var filteredBoutique = rawList.filter(function(item) {
+        if (_activeBoutiqueRarity !== 'all' && String(item.rarity || '').toLowerCase() !== _activeBoutiqueRarity.toLowerCase()) return false;
+        if (q) {
+          var hay = (item.name + ' ' + item.desc + ' ' + (item.category || '') + ' ' + item.rarity).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      var pageSize = 36;
+      var totalPages = Math.max(1, Math.ceil(filteredBoutique.length / pageSize));
+      if (_activeBoutiquePage > totalPages) _activeBoutiquePage = totalPages;
+      if (_activeBoutiquePage < 1) _activeBoutiquePage = 1;
+      var startIdx = (_activeBoutiquePage - 1) * pageSize;
+      var pageItems = filteredBoutique.slice(startIdx, startIdx + pageSize);
+
+      html += '<div class="eth-boutique-controls">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">' +
+          '<div>' +
+            '<h3 style="margin:0 0 4px;font-size:19px;font-weight:900;color:#e0f2fe;display:flex;align-items:center;gap:8px">' + _mDiamondSvg(22) + ' ETHITH Olmos Do\'koni — Istalgan Buyumni To\'g\'ridan-to\'g\'ri Oling!</h3>' +
+            '<p style="margin:0;font-size:12.5px;color:#94a3b8">Narx = Kolleksiya balli (50/100/150/200/300 kichik buyumlar • 200/500/1,000/2,000/4,000 katta buyumlar). Barcha xaridlar <b>UMRBOD</b> beriladi!</p>' +
+          '</div>' +
+          '<div style="display:inline-flex;align-items:center;gap:8px;background:rgba(14,165,233,0.18);border:1px solid #38bdf8;padding:8px 14px;border-radius:14px">' +
+            _mDiamondSvg(19) +
+            '<b style="color:#e0f2fe;font-size:16px;font-family:monospace">' + userDiamonds.toLocaleString() + '</b>' +
+            '<span style="font-size:11px;font-weight:800;color:#7dd3fc">ETHITH OLMOS</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'gifts' ? 'active' : '') + '" data-boutique-cat="gifts">Sovg\'alar (' + allPrizes.length.toLocaleString() + ')</button>' +
+          '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'avatars' ? 'active' : '') + '" data-boutique-cat="avatars">Avatarlar (' + allAvatars.length + ')</button>' +
+          '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'stickers' ? 'active' : '') + '" data-boutique-cat="stickers">Chat Stikerlari (' + allStickers.length + ')</button>' +
+          '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'nameStyles' ? 'active' : '') + '" data-boutique-cat="nameStyles">VIP Nikneym (' + allNS.length + ')</button>' +
+          '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'titles' ? 'active' : '') + '" data-boutique-cat="titles">VIP Unvonlar (' + allTT.length + ')</button>' +
+          '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'sounds' ? 'active' : '') + '" data-boutique-cat="sounds">G\'alaba Ovozlar (' + allVS.length + ')</button>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+          '<input type="text" id="ethBoutiqueSearchInput" value="' + esc(_activeBoutiqueSearch) + '" placeholder="Nom, tema yoki kategoriya bo\'yicha qidirish..." style="flex:1;min-width:210px;padding:9px 14px;border-radius:12px;background:#030712;border:1px solid rgba(56,189,248,0.35);color:#fff;font-size:13px;outline:none" />' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            ['all', 'Common', 'Rare', 'Epic', 'Legendary', 'Mythic'].map(function(rk) {
+              return '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueRarity === rk ? 'active' : '') + '" style="padding:6px 11px;font-size:11.5px" data-boutique-rarity="' + rk + '">' + (rk === 'all' ? 'Hammasi' : rk) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+      if (pageItems.length === 0) {
+        html += '<div class="eth-vault-empty"><h3 style="color:#cbd5e1;margin:0 0 6px">Mos buyum topilmadi</h3><p style="color:#64748b;margin:0;font-size:13px">Qidiruv matnini yoki rarity filtrini o\'zgartirib ko\'ring.</p></div>';
+      } else {
+        html += '<div class="eth-boutique-grid">';
+        pageItems.forEach(function(item) {
+          var visHtml = '';
+          if (item.kind === 'gift') {
+            visHtml = _mGiftArt(item.raw, 62);
+          } else if (item.kind === 'avatar') {
+            visHtml = '<div style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid rgba(56,189,248,0.5)">' + (item.raw.svg || '') + '</div>';
+          } else if (item.kind === 'sticker') {
+            visHtml = '<span class="eth-chat-emoji-preview" style="font-size:40px;line-height:1">' + esc(item.id) + '</span>';
+          } else if (item.kind === 'nameStyle') {
+            visHtml = '<span class="' + (item.raw.className || '') + '" style="font-size:16px;font-weight:900">' + esc(S.user ? S.user.name : 'ETHITH') + '</span>';
+          } else if (item.kind === 'title') {
+            visHtml = '<span class="eth-user-title-badge" style="font-size:11.5px;padding:4px 10px;display:inline-flex;align-items:center;gap:4px">' + _mIco(item.raw.iconKey || 'crown') + ' ' + esc(item.name) + '</span>';
+          } else {
+            visHtml = '<div style="width:52px;height:52px;border-radius:14px;background:rgba(168,85,247,0.2);border:1px solid #a855f7;color:#c084fc;display:flex;align-items:center;justify-content:center">' + _mIco(item.raw.iconKey || 'music') + '</div>';
+          }
+
+          html += '<div class="eth-boutique-card ' + (item.owned ? 'is-owned' : '') + '">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
+              '<span class="eth-rarity-badge eth-rarity-' + item.rarity + '" style="font-size:9.5px;padding:2px 7px">' + item.rarity + '</span>' +
+              '<span class="eth-pts-pill">+' + item.pts.toLocaleString() + ' ball</span>' +
+            '</div>' +
+            '<div style="height:74px;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.55);border-radius:14px;border:1px solid rgba(255,255,255,0.06);padding:6px">' +
+              visHtml +
+            '</div>' +
+            '<div style="font-size:14px;font-weight:900;color:#ffffff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="' + esc(item.name) + '">' + esc(item.name) + '</div>' +
+            '<div style="font-size:11.5px;color:#94a3b8;line-height:1.35;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(item.desc || item.category || '') + '</div>' +
+            '<div style="padding-top:8px;border-top:1px solid rgba(255,255,255,0.08)">' +
+              (item.owned ?
+                '<button type="button" class="eth-diamond-buy-btn owned" style="width:100%" disabled>' + _mIco('check') + ' Kolleksiyada bor (Umrbod)</button>' :
+                '<button type="button" class="eth-diamond-buy-btn" style="width:100%" data-action="buy-diamond-item" data-b-kind="' + item.kind + '" data-b-id="' + esc(item.id) + '" data-b-name="' + esc(item.name) + '" data-b-price="' + item.price + '">' +
+                  _mDiamondSvg(15) + ' ' + item.price.toLocaleString() + ' Olmos — Umrbod Olish' +
+                '</button>'
+              ) +
+            '</div>' +
+          '</div>';
+        });
+        html += '</div>';
+
+        // Pagination bar
+        if (totalPages > 1) {
+          html += '<div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 24px;flex-wrap:wrap">' +
+            '<button type="button" class="eth-vault-filter-btn" id="btnBoutiquePrev" ' + (_activeBoutiquePage <= 1 ? 'disabled style="opacity:0.4;cursor:not-allowed"' : '') + '>← Oldingi</button>' +
+            '<span style="font-size:13px;font-weight:800;color:#cbd5e1;font-family:monospace">Sahifa ' + _activeBoutiquePage + ' / ' + totalPages + ' (' + filteredBoutique.length.toLocaleString() + ' ta buyum)</span>' +
+            '<button type="button" class="eth-vault-filter-btn" id="btnBoutiqueNext" ' + (_activeBoutiquePage >= totalPages ? 'disabled style="opacity:0.4;cursor:not-allowed"' : '') + '>Keyingi →</button>' +
+          '</div>';
+        }
+      }
     }
 
     // -------------------------------------------------------------
@@ -13286,7 +13661,7 @@
           } else if (item.type === 'emoji') {
             visualHtml = '<span class="eth-chat-emoji-preview" style="font-size:30px">' + esc(item.icon) + '</span>';
           } else {
-            visualHtml = _mArt('prize', item.icon || 'gift', { size: 54, rarity: item.rarity });
+            visualHtml = _mGiftArt(item, 56);
           }
 
           html += '<div class="eth-vault-card">' +
@@ -13338,6 +13713,166 @@
     container.querySelectorAll('[data-p2p-filter]').forEach(function(btn) {
       btn.onclick = function() {
         _activeP2pFilter = btn.dataset.p2pFilter;
+        renderMarketView(container);
+      };
+    });
+
+    // Clickable student profiles inside Market (P2P seller names)
+    container.querySelectorAll('[data-open-profile]').forEach(function(el) {
+      el.onclick = function(ev) {
+        ev.stopPropagation();
+        if (window.ETHITH_OPEN_PUBLIC_PROFILE) {
+          window.ETHITH_OPEN_PUBLIC_PROFILE(el.dataset.openProfile || el.dataset.openProfileName);
+        }
+      };
+    });
+
+    // Olmos Do'koni (Direct Boutique) filters, search, pagination & purchase
+    container.querySelectorAll('[data-boutique-cat]').forEach(function(btn) {
+      btn.onclick = function() {
+        _activeBoutiqueCat = btn.dataset.boutiqueCat;
+        _activeBoutiquePage = 1;
+        renderMarketView(container);
+      };
+    });
+    container.querySelectorAll('[data-boutique-rarity]').forEach(function(btn) {
+      btn.onclick = function() {
+        _activeBoutiqueRarity = btn.dataset.boutiqueRarity;
+        _activeBoutiquePage = 1;
+        renderMarketView(container);
+      };
+    });
+    var bSearchEl = container.querySelector('#ethBoutiqueSearchInput');
+    if (bSearchEl) {
+      bSearchEl.oninput = function() {
+        _activeBoutiqueSearch = bSearchEl.value || '';
+        _activeBoutiquePage = 1;
+        clearTimeout(window._ethBoutiqueSearchTimer);
+        window._ethBoutiqueSearchTimer = setTimeout(function() {
+          renderMarketView(container);
+          var refocused = container.querySelector('#ethBoutiqueSearchInput');
+          if (refocused) {
+            refocused.focus();
+            var l = refocused.value.length;
+            try { refocused.setSelectionRange(l, l); } catch(e) {}
+          }
+        }, 220);
+      };
+    }
+    var bPrev = container.querySelector('#btnBoutiquePrev');
+    if (bPrev) bPrev.onclick = function() { _activeBoutiquePage = Math.max(1, _activeBoutiquePage - 1); renderMarketView(container); };
+    var bNext = container.querySelector('#btnBoutiqueNext');
+    if (bNext) bNext.onclick = function() { _activeBoutiquePage = _activeBoutiquePage + 1; renderMarketView(container); };
+
+    // Direct Permanent Diamond Purchase (Olmos Do'koni — price === exact collection points)
+    container.querySelectorAll('[data-action="buy-diamond-item"]').forEach(function(btn) {
+      btn.onclick = function() {
+        var bKind = btn.dataset.bKind;
+        var bId = btn.dataset.bId;
+        var bName = btn.dataset.bName || bId;
+        var bPrice = Number(btn.dataset.bPrice) || 0;
+        var myDiam = Number((S.user && S.user.diamonds) || 0);
+
+        if (bPrice <= 0) return;
+        if (myDiam < bPrice) {
+          alert("ETHITH Olmos yetarli emas!\nSizda: " + myDiam.toLocaleString() + " Olmos\nNarxi: " + bPrice.toLocaleString() + " Olmos\n\nEslatma: ETHITH Olmos faqat rasmiy donat orqali olinadi.");
+          return;
+        }
+        if (!confirm('"' + bName + '" buyumini ' + bPrice.toLocaleString() + ' ETHITH Olmosga UMRBOD sotib olishni tasdiqlaysizmi?\n(Kolleksiyangizga +' + bPrice.toLocaleString() + ' ball qo\'shiladi)')) {
+          return;
+        }
+
+        // Duplicate guard & grant item permanently
+        if (bKind === 'gift') {
+          if (!Array.isArray(S.user.gifts)) S.user.gifts = [];
+          var existsG = S.user.gifts.some(function(g) { return g && (String(g.id) === String(bId) || String(g.name || '').toLowerCase() === String(bName).toLowerCase()); });
+          if (existsG) { alert("Bu sovg'a allaqachon kolleksiyangizda bor!"); return; }
+          var catalogG = (window.ETHITH_FUNNY_PRIZES || []).find(function(p) { return String(p.id) === String(bId); });
+          var newGift = catalogG ? Object.assign({}, catalogG) : { id: bId, name: bName, icon: 'gift', rarity: 'Rare', collectionPoints: bPrice, diamondPrice: bPrice };
+          newGift.read = true;
+          newGift.obtainedVia = 'diamond_boutique';
+          S.user.gifts.unshift(newGift);
+        } else if (bKind === 'avatar') {
+          if (!Array.isArray(S.user.unlockedAvatars)) S.user.unlockedAvatars = [];
+          if (S.user.unlockedAvatars.indexOf(bId) !== -1) { alert("Bu avatar allaqachon kolleksiyangizda bor!"); return; }
+          S.user.unlockedAvatars.push(bId);
+          S.user.avatar = bId;
+        } else if (bKind === 'sticker') {
+          if (!Array.isArray(S.user.unlockedEmojis)) S.user.unlockedEmojis = (window.ETHITH_DEFAULT_FREE_EMOJIS || []).slice();
+          if (S.user.unlockedEmojis.indexOf(bId) !== -1) { alert("Bu stiker allaqachon kolleksiyangizda bor!"); return; }
+          S.user.unlockedEmojis.push(bId);
+        } else if (bKind === 'nameStyle' || bKind === 'title' || bKind === 'victorySound') {
+          if (!S.user.activeCosmetics) S.user.activeCosmetics = {};
+          if (S.user.activeCosmetics[bId] && S.user.activeCosmetics[bId].permanent === true) {
+            alert("Bu VIP element sizda allaqachon umrbod faol!");
+            return;
+          }
+          S.user.activeCosmetics[bId] = {
+            id: bId,
+            type: bKind,
+            name: bName,
+            permanent: true,
+            purchasedAt: Date.now(),
+            expiresAt: 8640000000000000
+          };
+          if (bKind === 'nameStyle') S.user.nameStyle = bId;
+          else if (bKind === 'title') { S.user.title = bName; S.user.titleId = bId; }
+          else if (bKind === 'victorySound') S.user.victorySound = bId;
+        }
+
+        S.user.diamonds = Math.max(0, myDiam - bPrice);
+        _mSyncAccountCoins();
+        App.saveState();
+        if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
+        _mBroadcastUserState();
+        playPackMagicSound('reveal');
+        alert('Tabriklaymiz! "' + bName + '" UMRBOD kolleksiyangizga qo\'shildi (+' + bPrice.toLocaleString() + ' kolleksiya balli)!');
+        renderMarketView(container);
+      };
+    });
+
+    // Permanent Lifetime VIP Purchase from VIP Cosmetics Tab (STRICTLY ETHITH OLMOS ONLY!)
+    container.querySelectorAll('[data-action="buy-vip-permanent"]').forEach(function(btn) {
+      btn.onclick = function() {
+        var vType = btn.dataset.vipType;
+        var vId = btn.dataset.vipId;
+        var vName = btn.dataset.vipName || vId;
+        var dPrice = Number(btn.dataset.diamondPrice) || 0;
+        var myDiam = Number((S.user && S.user.diamonds) || 0);
+
+        if (dPrice <= 0) return;
+        if (S.user && S.user.activeCosmetics && S.user.activeCosmetics[vId] && S.user.activeCosmetics[vId].permanent === true) {
+          alert("Ushbu VIP element sizda allaqachon umrbod ochilgan!");
+          return;
+        }
+        if (myDiam < dPrice) {
+          alert("ETHITH Olmos yetarli emas!\nSizda: " + myDiam.toLocaleString() + " Olmos\nUmrbod VIP narxi: " + dPrice.toLocaleString() + " Olmos\n\nUmrbod VIP litsenziyalar faqat ETHITH Olmos (donat) evaziga olinadi.");
+          return;
+        }
+        if (!confirm('"' + vName + '" VIP elementini ' + dPrice.toLocaleString() + ' ETHITH Olmosga UMRBOD (butun umrga) sotib olasizmi?')) {
+          return;
+        }
+
+        S.user.diamonds = Math.max(0, myDiam - dPrice);
+        if (!S.user.activeCosmetics) S.user.activeCosmetics = {};
+        S.user.activeCosmetics[vId] = {
+          id: vId,
+          type: vType,
+          name: vName,
+          permanent: true,
+          purchasedAt: Date.now(),
+          expiresAt: 8640000000000000
+        };
+        if (vType === 'nameStyle') S.user.nameStyle = vId;
+        else if (vType === 'title') { S.user.title = vName; S.user.titleId = vId; }
+        else if (vType === 'victorySound') S.user.victorySound = vId;
+
+        _mSyncAccountCoins();
+        App.saveState();
+        if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
+        _mBroadcastUserState();
+        playPackMagicSound('reveal');
+        alert('Tabriklaymiz! "' + vName + '" UMRBOD faollashtirildi va kolleksiyangizga +' + dPrice.toLocaleString() + ' ball qo\'shildi!');
         renderMarketView(container);
       };
     });
@@ -13899,7 +14434,7 @@
       myItems.forEach(function(item, idx) {
         var rowVisual = item.type === 'avatar'
           ? (item.svg ? '<div style="width:36px;height:36px;border-radius:10px;overflow:hidden;flex-shrink:0">' + item.svg + '</div>' : _mArt('p2p', 'user', { size: 36 }))
-          : (item.type === 'emoji' ? '<span class="eth-chat-emoji-preview" style="font-size:24px;width:36px;text-align:center">' + esc(item.icon) + '</span>' : _mArt('prize', item.icon || 'gift', { size: 36, rarity: item.rarity }));
+          : (item.type === 'emoji' ? '<span class="eth-chat-emoji-preview" style="font-size:24px;width:36px;text-align:center">' + esc(item.icon) + '</span>' : _mGiftArt(item, 38));
         html += '<div class="eth-p2p-select-item ' + (idx === 0 ? 'selected' : '') + '" data-item-idx="' + idx + '" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:' + (idx === 0 ? 'rgba(245,158,11,0.18)' : '#0f172a') + ';border:1.5px solid ' + (idx === 0 ? '#f59e0b' : '#374151') + ';cursor:pointer;transition:all 0.2s ease">' +
           rowVisual +
           '<div style="flex:1;min-width:0">' +
@@ -14043,7 +14578,7 @@
       myItems.forEach(function(item, idx) {
         var bVisual = item.type === 'emoji'
           ? '<span class="eth-chat-emoji-preview" style="font-size:24px;width:36px;text-align:center">' + esc(item.icon) + '</span>'
-          : _mArt('prize', item.icon || 'gift', { size: 36, rarity: item.rarity });
+          : _mGiftArt(item, 38);
         html += '<div class="eth-barter-opt ' + (idx === 0 ? 'selected' : '') + '" data-item-idx="' + idx + '" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:' + (idx === 0 ? 'rgba(139,92,246,0.22)' : '#0f172a') + ';border:1.5px solid ' + (idx === 0 ? '#8b5cf6' : '#374151') + ';cursor:pointer;transition:all 0.2s ease">' +
           bVisual +
           '<div style="flex:1;min-width:0">' +
@@ -14361,7 +14896,13 @@
           S.user.coins = (S.user.coins || 0) + wonItem.amount;
         } else if (wonItem.type === 'prize') {
           if (!S.user.gifts) S.user.gifts = [];
-          S.user.gifts.unshift(wonItem.item || { name: wonItem.name, desc: wonItem.desc, icon: wonItem.icon, rarity: wonItem.rarity, price: wonItem.coinPrice || 100 });
+          var prizeObj = wonItem.item || { id: wonItem.id || ('gift_' + Date.now()), name: wonItem.name, desc: wonItem.desc, icon: wonItem.icon, artMotif: wonItem.artMotif, rarity: wonItem.rarity, price: wonItem.coinPrice || 100, collectionPoints: wonItem.collectionPoints };
+          var alreadyHasPrize = S.user.gifts.some(function(g) {
+            return g && ((prizeObj.id && String(g.id) === String(prizeObj.id)) || (prizeObj.name && String(g.name || '').toLowerCase() === String(prizeObj.name).toLowerCase()));
+          });
+          if (!alreadyHasPrize) {
+            S.user.gifts.unshift(prizeObj);
+          }
         } else if (wonItem.type === 'emoji') {
           if (!S.user.unlockedEmojis) S.user.unlockedEmojis = (window.ETHITH_DEFAULT_FREE_EMOJIS || []).slice();
           if (S.user.unlockedEmojis.indexOf(wonItem.emoji) === -1) {
@@ -14480,13 +15021,17 @@
       } else if (won.type === 'emoji') {
         cardGraphic = '<div class="eth-chat-emoji-preview" style="font-size:68px;margin:10px auto 16px;filter:drop-shadow(0 0 16px rgba(255,255,255,0.6))">' + esc(won.emoji) + '</div>';
       } else {
-        cardGraphic = '<div style="display:flex;justify-content:center;margin:14px auto 18px;">' + _mArt('prize', won.icon || 'gift', { size: 88, rarity: won.rarity }) + '</div>';
+        cardGraphic = '<div style="display:flex;justify-content:center;margin:14px auto 18px;">' + _mGiftArt(won.item || won, 94) + '</div>';
       }
 
       var rarityCls = (won.rarity || 'common').toLowerCase();
+      var wonPts = Number(won.collectionPoints) || (won.type === 'avatar' ? (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('avatar', won.rarity) : 500) : (won.type === 'prize' || won.type === 'emoji' ? (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('gift', won.rarity) : 50) : 0));
       var revealHtml = '' +
         '<div class="eth-revealed-card eth-card-rarity-' + rarityCls + ' eth-reveal-' + rarityCls + '">' +
-        '  <div class="eth-rarity-badge eth-rarity-' + won.rarity + '">' + won.rarity + '</div>' +
+        '  <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">' +
+        '    <div class="eth-rarity-badge eth-rarity-' + won.rarity + '">' + won.rarity + '</div>' +
+             (wonPts > 0 ? '<span class="eth-pts-pill">+' + wonPts.toLocaleString() + ' Kolleksiya Balli</span>' : '') +
+        '  </div>' +
            cardGraphic +
         '  <div style="font-weight:900;font-size:20px;color:#fde047;margin-bottom:8px">' + esc(won.name) + '</div>' +
         '  <div style="font-size:13px;color:#cbd5e1;line-height:1.5;margin-bottom:20px">' + esc(won.desc) + '</div>' +
@@ -14541,6 +15086,11 @@
     var unlockedAvatars = user.unlockedAvatars || [];
     var unlockedEmojis = user.unlockedEmojis || window.ETHITH_DEFAULT_FREE_EMOJIS || ['👍', '😊', '❤️'];
     var gifts = user.gifts || [];
+    var colData = (!isStaff && window.ETHITH_CALC_COLLECTION) ? window.ETHITH_CALC_COLLECTION(user) : { totalPoints: 0, totalItems: 0, byCategory: { gifts: 0, avatars: 0, stickers: 0, nameStyles: 0, titles: 0, sounds: 0 }, byRarity: { Common: 0, Rare: 0, Epic: 0, Legendary: 0, Mythic: 0 }, items: [], tier: { name: 'Kolleksioner', color: '#38bdf8', nextAt: 500 } };
+    if (!window._ethProfileColCat) window._ethProfileColCat = 'all';
+    if (!window._ethProfileColRarity) window._ethProfileColRarity = 'all';
+    if (!window._ethProfileColPage) window._ethProfileColPage = 1;
+    if (window._ethProfilePeerSearch === undefined) window._ethProfilePeerSearch = '';
 
     var html = '<div class="eth-profile-screen animate-fade-in">';
 
@@ -14576,6 +15126,20 @@
             '<div class="eth-pstat-lbl">Jami ETHITH Coinlar</div>' +
           '</div>' +
         '</div>' +
+        '<div class="eth-pstat-card" style="cursor:pointer;border-color:rgba(56,189,248,0.4)" id="btnProfileDiamondStat" title="Olmos Do\'konini ochish">' +
+          '<div>' + _mDiamondSvg(36) + '</div>' +
+          '<div>' +
+            '<div class="eth-pstat-val" style="color:#38bdf8">' + Number(user.diamonds || 0).toLocaleString() + '</div>' +
+            '<div class="eth-pstat-lbl">ETHITH Olmos (Donat)</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="eth-pstat-card" style="border-color:rgba(168,85,247,0.4)">' +
+          (window.ethTile ? window.ethTile('sparkles', 'violet', 'lg') : '') +
+          '<div>' +
+            '<div class="eth-pstat-val" style="color:#c084fc">' + colData.totalPoints.toLocaleString() + ' ball</div>' +
+            '<div class="eth-pstat-lbl">Umumiy Kolleksiya (' + colData.totalItems + ' ta)</div>' +
+          '</div>' +
+        '</div>' +
         '<div class="eth-pstat-card">' +
           (window.ethTile ? window.ethTile('crown', 'amber', 'lg') : '') +
           '<div>' +
@@ -14591,10 +15155,10 @@
           '</div>' +
         '</div>' +
         '<div class="eth-pstat-card">' +
-          '<div style="font-size:32px">🎁</div>' +
+          (window.ethTile ? window.ethTile('gift', 'amber', 'lg') : '') +
           '<div>' +
             '<div class="eth-pstat-val">' + gifts.length + ' ta</div>' +
-            '<div class="eth-pstat-lbl">Yutilgan Sovrinlar</div>' +
+            '<div class="eth-pstat-lbl">Yutilgan Sovg\'alar</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -14688,18 +15252,146 @@
 
       // Emojis showcase
       html += '<div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:24px">';
-      html += '<h3 style="font-size:18px;font-weight:900;color:var(--text);margin:0 0 16px;display:flex;align-items:center;gap:8px">⚡ Mening Chat Emojilarim (' + unlockedEmojis.length + ')</h3>';
+      html += '<h3 style="font-size:18px;font-weight:900;color:var(--text);margin:0 0 16px;display:flex;align-items:center;gap:8px">' + _mIco('bolt') + ' Mening Chat Emojilarim (' + unlockedEmojis.length + ')</h3>';
       html += '<div style="display:flex;gap:10px;flex-wrap:wrap">';
       (window.ETHITH_CHAT_EMOJIS || []).forEach(function(emItem) {
         var isUnlocked = emItem.isDefault || (unlockedEmojis.indexOf(emItem.emoji) !== -1);
         html += '<div style="padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid ' + (isUnlocked ? 'var(--line)' : 'rgba(239,68,68,0.25)') + ';display:inline-flex;align-items:center;gap:6px;opacity:' + (isUnlocked ? '1' : '0.45') + '">' +
-          '<span style="font-size:20px">' + emItem.emoji + '</span>' +
+          '<span class="eth-chat-emoji-preview" style="font-size:20px">' + emItem.emoji + '</span>' +
           '<span style="font-size:12px;font-weight:700;color:var(--text)">' + esc(emItem.name) + '</span>' +
-          (!isUnlocked ? '<span style="font-size:10px">🔒</span>' : '') +
+          (!isUnlocked ? _mIco('lock') : '') +
         '</div>';
       });
       html += '</div>';
       html += '</div>';
+
+      // ============================================================
+      // BOTTOM OF PROFILE: FULL SHAXSIY KOLLEKSIYA SHOWCASE
+      // ============================================================
+      var tierPct = Math.min(100, Math.round((colData.totalPoints / Math.max(1, colData.tier.nextAt || 500)) * 100));
+      var filteredCol = (colData.items || []).filter(function(ci) {
+        if (window._ethProfileColCat === 'gifts' && ci.kind !== 'gift') return false;
+        if (window._ethProfileColCat === 'avatars' && ci.kind !== 'avatar') return false;
+        if (window._ethProfileColCat === 'vip' && ci.kind !== 'nameStyle' && ci.kind !== 'title') return false;
+        if (window._ethProfileColCat === 'stickers' && ci.kind !== 'sticker' && ci.kind !== 'sound') return false;
+        if (window._ethProfileColRarity !== 'all' && String(ci.rarity || '').toLowerCase() !== window._ethProfileColRarity.toLowerCase()) return false;
+        return true;
+      });
+      var colPageSize = 24;
+      var colTotalPages = Math.max(1, Math.ceil(filteredCol.length / colPageSize));
+      if (window._ethProfileColPage > colTotalPages) window._ethProfileColPage = colTotalPages;
+      if (window._ethProfileColPage < 1) window._ethProfileColPage = 1;
+      var colSlice = filteredCol.slice((window._ethProfileColPage - 1) * colPageSize, window._ethProfileColPage * colPageSize);
+
+      html += '<div class="eth-collection-showcase" id="ethMyCollectionSection">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:14px">' +
+          '<div>' +
+            '<div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:4px">' +
+              _mDiamondSvg(22) +
+              '<h3 style="margin:0;font-size:21px;font-weight:900;color:#ffffff">Mening Kolleksiyam</h3>' +
+              '<span style="font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid ' + (colData.tier.color || '#38bdf8') + ';color:' + (colData.tier.color || '#38bdf8') + '">' + esc(colData.tier.name) + '</span>' +
+            '</div>' +
+            '<p style="margin:0;font-size:12px;color:#94a3b8">Kichik (Sovg\'a/Stiker/Ovoz): Common 50 • Rare 100 • Epic 150 • Legend 200 • Mythic 300 | Katta (Avatar/VIP): 200 / 500 / 1,000 / 2,000 / 4,000</p>' +
+          '</div>' +
+          '<div style="text-align:right">' +
+            '<div style="font-size:26px;font-weight:900;color:#7dd3fc;font-family:monospace;line-height:1">' + colData.totalPoints.toLocaleString() + ' <span style="font-size:12px;color:#94a3b8">BALL</span></div>' +
+            '<div style="font-size:11.5px;color:#cbd5e1;font-weight:700;margin-top:3px">Jami: ' + colData.totalItems + ' ta noyob buyum</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="height:8px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:14px">' +
+          '<div style="height:100%;width:' + tierPct + '%;background:linear-gradient(90deg,#38bdf8,#818cf8,#c084fc);border-radius:999px;transition:width 0.35s ease"></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">' +
+          ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'].map(function(rk) {
+            return '<span class="eth-rarity-badge eth-rarity-' + rk + '" style="font-size:10.5px;padding:3px 9px">' + rk + ': ' + ((colData.byRarity && colData.byRarity[rk]) || 0) + '</span>';
+          }).join('') +
+        '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08)">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<button type="button" class="eth-vault-filter-btn ' + (window._ethProfileColCat === 'all' ? 'active' : '') + '" data-pcol-cat="all">Hammasi (' + colData.totalItems + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (window._ethProfileColCat === 'gifts' ? 'active' : '') + '" data-pcol-cat="gifts">Sovg\'alar (' + colData.byCategory.gifts + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (window._ethProfileColCat === 'avatars' ? 'active' : '') + '" data-pcol-cat="avatars">Avatarlar (' + colData.byCategory.avatars + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (window._ethProfileColCat === 'vip' ? 'active' : '') + '" data-pcol-cat="vip">VIP Pardoz (' + (colData.byCategory.nameStyles + colData.byCategory.titles) + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (window._ethProfileColCat === 'stickers' ? 'active' : '') + '" data-pcol-cat="stickers">Stiker & Ovoz (' + (colData.byCategory.stickers + colData.byCategory.sounds) + ')</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+            ['all', 'Common', 'Rare', 'Epic', 'Legendary', 'Mythic'].map(function(rk) {
+              return '<button type="button" class="eth-vault-filter-btn ' + (window._ethProfileColRarity === rk ? 'active' : '') + '" style="padding:5px 9px;font-size:11px" data-pcol-rar="' + rk + '">' + (rk === 'all' ? 'Barcha daraja' : rk) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+
+      if (colSlice.length === 0) {
+        html += '<div style="text-align:center;padding:30px 14px;color:#94a3b8">' +
+          '<div style="font-size:15px;font-weight:800;color:#cbd5e1;margin-bottom:6px">Bu bo\'limda hozircha buyum yo\'q</div>' +
+          '<p style="font-size:12.5px;margin:0 0 12px">Qutilar oching yoki Olmos Do\'konidan istalgan buyumni to\'g\'ridan-to\'g\'ri kolleksiyangizga qo\'shing!</p>' +
+          '<button type="button" class="eth-diamond-buy-btn" id="btnColOpenBoutique">' + _mDiamondSvg(15) + ' Olmos Do\'konini Ochish</button>' +
+        '</div>';
+      } else {
+        html += '<div class="eth-collection-grid">';
+        colSlice.forEach(function(ci) {
+          var cVis = '';
+          if (ci.kind === 'gift') cVis = _mGiftArt(ci.raw || ci, 58);
+          else if (ci.kind === 'avatar') cVis = '<div style="width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid rgba(56,189,248,0.5)">' + ((ci.raw && ci.raw.svg) || '') + '</div>';
+          else if (ci.kind === 'sticker') cVis = '<span class="eth-chat-emoji-preview" style="font-size:36px">' + esc(ci.id) + '</span>';
+          else if (ci.kind === 'nameStyle') cVis = '<span class="' + ((ci.raw && ci.raw.className) || '') + '" style="font-size:14px;font-weight:900">' + esc(user.name) + '</span>';
+          else if (ci.kind === 'title') cVis = '<span class="eth-user-title-badge" style="font-size:10.5px;padding:3px 7px">' + esc(window.ethStripEmojis ? window.ethStripEmojis(ci.name) : ci.name) + '</span>';
+          else cVis = '<div style="width:46px;height:46px;border-radius:12px;background:rgba(168,85,247,0.2);border:1px solid #a855f7;color:#c084fc;display:flex;align-items:center;justify-content:center">' + _mIco('music') + '</div>';
+
+          html += '<div class="eth-collection-card rarity-' + (ci.rarity || 'Common') + '">' +
+            '<div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px">' +
+              '<span class="eth-rarity-badge eth-rarity-' + (ci.rarity || 'Common') + '" style="font-size:9px;padding:2px 6px">' + (ci.rarity || 'Common') + '</span>' +
+              '<span class="eth-pts-pill">+' + Number(ci.points || 0).toLocaleString() + '</span>' +
+            '</div>' +
+            '<div style="height:64px;display:flex;align-items:center;justify-content:center">' + cVis + '</div>' +
+            '<div style="font-size:12.5px;font-weight:900;color:#ffffff;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="' + esc(ci.name) + '">' + esc(window.ethStripEmojis && ci.kind !== 'sticker' ? window.ethStripEmojis(ci.name) : ci.name) + '</div>' +
+            (ci.permanent ? '<span style="font-size:10px;font-weight:800;color:#7dd3fc">Umrbod VIP</span>' : '') +
+          '</div>';
+        });
+        html += '</div>';
+        if (colTotalPages > 1) {
+          html += '<div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px">' +
+            '<button type="button" class="eth-vault-filter-btn" id="btnPColPrev" ' + (window._ethProfileColPage <= 1 ? 'disabled style="opacity:0.4"' : '') + '>← Oldingi</button>' +
+            '<span style="font-size:12px;font-weight:800;color:#cbd5e1;font-family:monospace">' + window._ethProfileColPage + ' / ' + colTotalPages + '</span>' +
+            '<button type="button" class="eth-vault-filter-btn" id="btnPColNext" ' + (window._ethProfileColPage >= colTotalPages ? 'disabled style="opacity:0.4"' : '') + '>Keyingi →</button>' +
+          '</div>';
+        }
+      }
+      html += '</div>';
+
+      // ============================================================
+      // PEER COLLECTIONS DIRECTORY (VIEW ANY STUDENT'S PROFILE!)
+      // ============================================================
+      var peerList = _ethCollectAllStudentsForDirectory();
+      var pq = String(window._ethProfilePeerSearch || '').trim().toLowerCase();
+      var shownPeers = peerList.filter(function(st) {
+        if (!pq) return true;
+        return (st.name || '').toLowerCase().indexOf(pq) !== -1 || (st.level || '').toLowerCase().indexOf(pq) !== -1;
+      }).slice(0, 18);
+
+      html += '<div style="margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">' +
+          '<div>' +
+            '<h3 style="margin:0 0 3px;font-size:17px;font-weight:900;color:var(--text);display:flex;align-items:center;gap:8px">' + _mIco('users') + ' Boshqa O\'quvchilar Profili & Kolleksiyasi</h3>' +
+            '<p style="margin:0;font-size:12px;color:var(--muted)">Istalgan o\'quvchi ustiga bosib uning to\'liq kolleksiyasi va umumiy ballini ko\'ring!</p>' +
+          '</div>' +
+          '<input type="text" id="ethPeerSearchInput" value="' + esc(window._ethProfilePeerSearch) + '" placeholder="O\'quvchi ismini qidiring..." style="padding:8px 13px;border-radius:11px;background:var(--soft);border:1px solid var(--line);color:var(--text);font-size:12.5px;min-width:200px;outline:none" />' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">';
+
+      shownPeers.forEach(function(st) {
+        html += '<div class="eth-clickable-student" data-peer-profile="' + esc(st.id || st.name) + '" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft);border:1px solid var(--line);text-decoration:none">' +
+          window.ETHITH_RENDER_USER_AVATAR(st, 38) +
+          '<div style="min-width:0;flex:1">' +
+            '<div style="font-size:13px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(st.name) + '</div>' +
+            '<div style="display:flex;align-items:center;gap:6px;margin-top:2px">' +
+              '<span class="eth-pts-pill" style="font-size:10px;padding:1px 7px">' + (st.collectionPoints || 0).toLocaleString() + ' ball</span>' +
+              '<span style="font-size:10.5px;color:var(--muted)">' + (st.collectionCount || 0) + ' ta</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      });
+      html += '</div></div>';
     }
 
     html += '</div>';
@@ -14781,22 +15473,265 @@
       btn.onclick = function() {
         var targetId = btn.dataset.avId;
         S.user.avatar = targetId;
+        _mSyncAccountCoins();
         App.saveState();
-        if (window.EthithSync && window.EthithSync.publishLive) {
-          window.EthithSync.publishLive({
-            type: 'USER_STATE_SYNC',
-            user: S.user,
-            updatedAt: Date.now()
-          });
-        }
-        if (window.EthithSync && window.EthithSync.pushRemoteStore) {
-          window.EthithSync.pushRemoteStore();
-        }
+        _mBroadcastUserState();
         if (window._ethithRefreshTopNav) window._ethithRefreshTopNav();
         renderProfileView(container);
       };
     });
+
+    // Profile Collection & Peer Directory handlers
+    var pDiamStat = container.querySelector('#btnProfileDiamondStat');
+    if (pDiamStat) pDiamStat.onclick = function() { _activeMarketTab = 'diamonds'; if (window.go) window.go('market'); };
+    var pColBout = container.querySelector('#btnColOpenBoutique');
+    if (pColBout) pColBout.onclick = function() { _activeMarketTab = 'diamonds'; if (window.go) window.go('market'); };
+
+    container.querySelectorAll('[data-pcol-cat]').forEach(function(btn) {
+      btn.onclick = function() { window._ethProfileColCat = btn.dataset.pcolCat; window._ethProfileColPage = 1; renderProfileView(container); };
+    });
+    container.querySelectorAll('[data-pcol-rar]').forEach(function(btn) {
+      btn.onclick = function() { window._ethProfileColRarity = btn.dataset.pcolRar; window._ethProfileColPage = 1; renderProfileView(container); };
+    });
+    var pColPrev = container.querySelector('#btnPColPrev');
+    if (pColPrev) pColPrev.onclick = function() { window._ethProfileColPage = Math.max(1, (window._ethProfileColPage || 1) - 1); renderProfileView(container); };
+    var pColNext = container.querySelector('#btnPColNext');
+    if (pColNext) pColNext.onclick = function() { window._ethProfileColPage = (window._ethProfileColPage || 1) + 1; renderProfileView(container); };
+
+    var peerSearchEl = container.querySelector('#ethPeerSearchInput');
+    if (peerSearchEl) {
+      peerSearchEl.oninput = function() {
+        window._ethProfilePeerSearch = peerSearchEl.value || '';
+        clearTimeout(window._ethPeerSearchTimer);
+        window._ethPeerSearchTimer = setTimeout(function() {
+          renderProfileView(container);
+          var rf = container.querySelector('#ethPeerSearchInput');
+          if (rf) { rf.focus(); var len = rf.value.length; try { rf.setSelectionRange(len, len); } catch(e) {} }
+        }, 200);
+      };
+    }
+    container.querySelectorAll('[data-peer-profile]').forEach(function(card) {
+      card.onclick = function() {
+        if (window.ETHITH_OPEN_PUBLIC_PROFILE) window.ETHITH_OPEN_PUBLIC_PROFILE(card.dataset.peerProfile);
+      };
+    });
   }
+
+  // ====================================================
+  // 4B. PUBLIC STUDENT PROFILE & COLLECTION VIEWER MODAL
+  // ====================================================
+  function _ethCollectAllStudentsForDirectory() {
+    var reg = [];
+    try { reg = JSON.parse(localStorage.getItem('ethith_all_registered_users') || '[]'); } catch(e) {}
+    var clsSts = [];
+    (S.classes || []).forEach(function(c) {
+      if (Array.isArray(c.students)) c.students.forEach(function(st) { if (st) clsSts.push(st); });
+    });
+    var pool = (S.accounts || []).concat(reg).concat(clsSts);
+    if (S.user && S.user.role !== 'teacher' && S.user.role !== 'admin') pool.unshift(S.user);
+
+    var map = [];
+    pool.forEach(function(u) {
+      if (!u || u.role === 'teacher' || u.role === 'admin' || u.role === 'administrator') return;
+      var nm = (u.name || '').trim();
+      var em = (u.email || '').trim().toLowerCase();
+      var lg = (u.login || '').trim().toLowerCase();
+      var id = String(u.id || '').trim();
+      if (!nm && !em && !id) return;
+      var ln = nm.toLowerCase();
+      if (ln === 'john doe' || ln === 'test' || em.indexOf('example.com') !== -1) return;
+
+      var ex = map.find(function(x) {
+        if (id && x.rawId && id === x.rawId) return true;
+        if (lg && x.login && lg === x.login) return true;
+        if (em && x.email && em === x.email) return true;
+        if (ln && x.name && ln === x.name.toLowerCase()) return true;
+        return false;
+      });
+      if (!ex) {
+        map.push({
+          id: id || em || lg || nm,
+          rawId: id,
+          login: lg,
+          email: em,
+          name: nm || 'O\'quvchi',
+          level: u.level || 'A1',
+          avatar: u.avatar || null,
+          coins: Number(u.coins || 0),
+          diamonds: Number(u.diamonds || 0),
+          nameStyle: u.nameStyle || null,
+          title: u.title || null,
+          gifts: Array.isArray(u.gifts) ? u.gifts.slice() : [],
+          unlockedAvatars: Array.isArray(u.unlockedAvatars) ? u.unlockedAvatars.slice() : [],
+          unlockedEmojis: Array.isArray(u.unlockedEmojis) ? u.unlockedEmojis.slice() : [],
+          activeCosmetics: u.activeCosmetics ? Object.assign({}, u.activeCosmetics) : {},
+          storedPts: Number(u.collectionPoints || 0)
+        });
+      } else {
+        ex.coins = Math.max(ex.coins, Number(u.coins || 0));
+        ex.diamonds = Math.max(ex.diamonds, Number(u.diamonds || 0));
+        if (u.avatar) ex.avatar = u.avatar;
+        if (u.nameStyle) ex.nameStyle = u.nameStyle;
+        if (u.title) ex.title = u.title;
+        if (u.level) ex.level = u.level;
+        if (Array.isArray(u.gifts) && u.gifts.length > ex.gifts.length) ex.gifts = u.gifts.slice();
+        if (Array.isArray(u.unlockedAvatars) && u.unlockedAvatars.length > ex.unlockedAvatars.length) ex.unlockedAvatars = u.unlockedAvatars.slice();
+        if (Array.isArray(u.unlockedEmojis) && u.unlockedEmojis.length > ex.unlockedEmojis.length) ex.unlockedEmojis = u.unlockedEmojis.slice();
+        if (u.activeCosmetics && Object.keys(u.activeCosmetics).length > Object.keys(ex.activeCosmetics).length) ex.activeCosmetics = Object.assign({}, u.activeCosmetics);
+        ex.storedPts = Math.max(ex.storedPts || 0, Number(u.collectionPoints || 0));
+      }
+    });
+    map.forEach(function(st) {
+      var c = window.ETHITH_CALC_COLLECTION ? window.ETHITH_CALC_COLLECTION(st) : { totalPoints: 0, totalItems: 0 };
+      st.collectionPoints = Math.max(c.totalPoints || 0, st.storedPts || 0);
+      st.collectionCount = c.totalItems || 0;
+    });
+    map.sort(function(a, b) {
+      if (b.collectionPoints !== a.collectionPoints) return b.collectionPoints - a.collectionPoints;
+      return b.coins - a.coins;
+    });
+    return map;
+  }
+
+  window.ETHITH_OPEN_PUBLIC_PROFILE = function(target) {
+    if (!target) return;
+    var allPeers = _ethCollectAllStudentsForDirectory();
+    var resolved = null;
+    if (typeof target === 'object') {
+      var tkId = String(target.id || target.rawId || '').trim().toLowerCase();
+      var tkEm = String(target.email || '').trim().toLowerCase();
+      var tkNm = String(target.name || '').trim().toLowerCase();
+      resolved = allPeers.find(function(p) {
+        return (tkId && (String(p.id).toLowerCase() === tkId || String(p.rawId).toLowerCase() === tkId)) ||
+               (tkEm && p.email === tkEm) ||
+               (tkNm && p.name.toLowerCase() === tkNm);
+      }) || target;
+    } else {
+      var q = String(target).trim().toLowerCase();
+      resolved = allPeers.find(function(p) {
+        return String(p.id).toLowerCase() === q || String(p.rawId).toLowerCase() === q || p.login === q || p.email === q || p.name.toLowerCase() === q;
+      });
+      if (!resolved) {
+        resolved = { id: target, name: String(target), level: 'A1', coins: 0, diamonds: 0, gifts: [], unlockedAvatars: [], unlockedEmojis: [], activeCosmetics: {} };
+      }
+    }
+
+    var existingOv = document.getElementById('ethPublicProfileOverlay');
+    if (existingOv) existingOv.remove();
+
+    var overlay = document.createElement('div');
+    overlay.id = 'ethPublicProfileOverlay';
+    overlay.className = 'eth-public-profile-overlay animate-fade-in';
+
+    var activeCat = 'all';
+    var activeRar = 'all';
+
+    function renderModalBody() {
+      var col = window.ETHITH_CALC_COLLECTION ? window.ETHITH_CALC_COLLECTION(resolved) : { totalPoints: 0, totalItems: 0, byCategory: { gifts: 0, avatars: 0, stickers: 0, nameStyles: 0, titles: 0, sounds: 0 }, byRarity: { Common: 0, Rare: 0, Epic: 0, Legendary: 0, Mythic: 0 }, items: [], tier: { name: 'Kolleksioner', color: '#38bdf8', nextAt: 500 } };
+      var displayPts = Math.max(col.totalPoints || 0, Number(resolved.collectionPoints || 0));
+      var items = (col.items || []).filter(function(ci) {
+        if (activeCat === 'gifts' && ci.kind !== 'gift') return false;
+        if (activeCat === 'avatars' && ci.kind !== 'avatar') return false;
+        if (activeCat === 'vip' && ci.kind !== 'nameStyle' && ci.kind !== 'title') return false;
+        if (activeCat === 'stickers' && ci.kind !== 'sticker' && ci.kind !== 'sound') return false;
+        if (activeRar !== 'all' && String(ci.rarity || '').toLowerCase() !== activeRar.toLowerCase()) return false;
+        return true;
+      });
+
+      var styledName = window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(resolved) : esc(resolved.name || 'O\'quvchi');
+
+      var mHtml = '<div class="eth-public-profile-modal">' +
+        '<button type="button" id="btnClosePublicProfile" style="position:absolute;top:16px;right:18px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);color:#e2e8f0;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center">&times;</button>' +
+        '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:18px">' +
+          window.ETHITH_RENDER_USER_AVATAR(resolved, 78, '', 'border:3px solid #38bdf8;box-shadow:0 0 22px rgba(56,189,248,0.4)') +
+          '<div style="flex:1;min-width:200px">' +
+            '<div style="font-size:22px;font-weight:900;margin-bottom:6px">' + styledName + '</div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+              '<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:10px;background:rgba(59,130,246,0.18);color:#93c5fd">' + esc(resolved.level || 'A1') + ' Daraja</span>' +
+              '<span style="font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:10px;background:rgba(56,189,248,0.15);border:1px solid ' + (col.tier.color || '#38bdf8') + ';color:' + (col.tier.color || '#38bdf8') + '">' + esc(col.tier.name) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px">' +
+          '<div style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:14px;padding:12px">' +
+            '<div style="font-size:11px;color:#fcd34d;font-weight:800">COINLAR</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#fde047;font-family:monospace;display:flex;align-items:center;gap:6px;margin-top:3px">' + window.ETHITH_COIN_SVG(18) + ' ' + Number(resolved.coins || 0).toLocaleString() + '</div>' +
+          '</div>' +
+          '<div style="background:rgba(14,165,233,0.14);border:1px solid rgba(56,189,248,0.4);border-radius:14px;padding:12px">' +
+            '<div style="font-size:11px;color:#7dd3fc;font-weight:800">ETHITH OLMOS</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#e0f2fe;font-family:monospace;display:flex;align-items:center;gap:6px;margin-top:3px">' + _mDiamondSvg(18) + ' ' + Number(resolved.diamonds || 0).toLocaleString() + '</div>' +
+          '</div>' +
+          '<div style="background:rgba(168,85,247,0.14);border:1px solid rgba(192,132,252,0.4);border-radius:14px;padding:12px">' +
+            '<div style="font-size:11px;color:#d8b4fe;font-weight:800">UMUMIY KOLLEKSIYA</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#f5d0fe;font-family:monospace;margin-top:3px">' + displayPts.toLocaleString() + ' ball</div>' +
+          '</div>' +
+          '<div style="background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.35);border-radius:14px;padding:12px">' +
+            '<div style="font-size:11px;color:#6ee7b7;font-weight:800">TO\'PLANGAN BUYUMLAR</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#a7f3d0;font-family:monospace;margin-top:3px">' + col.totalItems + ' ta</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">' +
+          ['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'].map(function(rk) {
+            return '<span class="eth-rarity-badge eth-rarity-' + rk + '" style="font-size:10px;padding:2px 8px">' + rk + ': ' + ((col.byRarity && col.byRarity[rk]) || 0) + '</span>';
+          }).join('') +
+        '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<button type="button" class="eth-vault-filter-btn ' + (activeCat === 'all' ? 'active' : '') + '" data-pub-cat="all">Hammasi (' + col.totalItems + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (activeCat === 'gifts' ? 'active' : '') + '" data-pub-cat="gifts">Sovg\'alar (' + col.byCategory.gifts + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (activeCat === 'avatars' ? 'active' : '') + '" data-pub-cat="avatars">Avatarlar (' + col.byCategory.avatars + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (activeCat === 'vip' ? 'active' : '') + '" data-pub-cat="vip">VIP (' + (col.byCategory.nameStyles + col.byCategory.titles) + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (activeCat === 'stickers' ? 'active' : '') + '" data-pub-cat="stickers">Stiker & Ovoz (' + (col.byCategory.stickers + col.byCategory.sounds) + ')</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:4px;flex-wrap:wrap">' +
+            ['all', 'Common', 'Rare', 'Epic', 'Legendary', 'Mythic'].map(function(rk) {
+              return '<button type="button" class="eth-vault-filter-btn ' + (activeRar === rk ? 'active' : '') + '" style="padding:4px 8px;font-size:10.5px" data-pub-rar="' + rk + '">' + (rk === 'all' ? 'Barcha' : rk) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+
+      if (items.length === 0) {
+        mHtml += '<div style="text-align:center;padding:34px 14px;color:#94a3b8;background:rgba(255,255,255,0.03);border-radius:16px">Bu bo\'limda hozircha buyum yo\'q.</div>';
+      } else {
+        mHtml += '<div class="eth-collection-grid" style="max-height:360px;overflow-y:auto;padding-right:4px">';
+        items.forEach(function(ci) {
+          var vHtml = '';
+          if (ci.kind === 'gift') vHtml = _mGiftArt(ci.raw || ci, 52);
+          else if (ci.kind === 'avatar') vHtml = '<div style="width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid rgba(56,189,248,0.5)">' + ((ci.raw && ci.raw.svg) || '') + '</div>';
+          else if (ci.kind === 'sticker') vHtml = '<span class="eth-chat-emoji-preview" style="font-size:32px">' + esc(ci.id) + '</span>';
+          else if (ci.kind === 'nameStyle') vHtml = '<span class="' + ((ci.raw && ci.raw.className) || '') + '" style="font-size:13px;font-weight:900">' + esc(resolved.name) + '</span>';
+          else if (ci.kind === 'title') vHtml = '<span class="eth-user-title-badge" style="font-size:10px;padding:2px 6px">' + esc(window.ethStripEmojis ? window.ethStripEmojis(ci.name) : ci.name) + '</span>';
+          else vHtml = '<div style="width:42px;height:42px;border-radius:10px;background:rgba(168,85,247,0.2);color:#c084fc;display:flex;align-items:center;justify-content:center">' + _mIco('music') + '</div>';
+
+          mHtml += '<div class="eth-collection-card rarity-' + (ci.rarity || 'Common') + '">' +
+            '<div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px">' +
+              '<span class="eth-rarity-badge eth-rarity-' + (ci.rarity || 'Common') + '" style="font-size:8.5px;padding:2px 5px">' + (ci.rarity || 'Common') + '</span>' +
+              '<span class="eth-pts-pill">+' + Number(ci.points || 0).toLocaleString() + '</span>' +
+            '</div>' +
+            '<div style="height:56px;display:flex;align-items:center;justify-content:center">' + vHtml + '</div>' +
+            '<div style="font-size:12px;font-weight:800;color:#fff;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(window.ethStripEmojis && ci.kind !== 'sticker' ? window.ethStripEmojis(ci.name) : ci.name) + '</div>' +
+          '</div>';
+        });
+        mHtml += '</div>';
+      }
+
+      mHtml += '</div>';
+      overlay.innerHTML = mHtml;
+
+      var btnX = overlay.querySelector('#btnClosePublicProfile');
+      if (btnX) btnX.onclick = function() { overlay.remove(); };
+      overlay.querySelectorAll('[data-pub-cat]').forEach(function(b) {
+        b.onclick = function() { activeCat = b.dataset.pubCat; renderModalBody(); };
+      });
+      overlay.querySelectorAll('[data-pub-rar]').forEach(function(b) {
+        b.onclick = function() { activeRar = b.dataset.pubRar; renderModalBody(); };
+      });
+    }
+
+    renderModalBody();
+    overlay.onclick = function(e) { if (e.target === overlay) overlay.remove(); };
+    document.body.appendChild(overlay);
+  };
 
   // ====================================================
   // 5. AVATAR PICKER MODAL (ONLY UNLOCKED AVATARS)

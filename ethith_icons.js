@@ -585,12 +585,188 @@
     obs.observe(document.body, { childList: true, subtree: true });
   }
 
+  // Handcrafted Luminous ETHITH Olmos (Diamond) Premium Currency SVG
+  var _diamUidSeq = 0;
+  function ethDiamondSvg(size, extraClass) {
+    var sz = Number(size || 20);
+    var uid = 'ethD' + (++_diamUidSeq);
+    return '<svg class="eth-diamond-svg' + (extraClass ? ' ' + extraClass : '') + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 32 32" fill="none" style="display:inline-block;vertical-align:middle;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(56,189,248,0.65));" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="' + uid + 'a" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">' +
+          '<stop offset="0%" stop-color="#e0f2fe"/>' +
+          '<stop offset="35%" stop-color="#38bdf8"/>' +
+          '<stop offset="72%" stop-color="#6366f1"/>' +
+          '<stop offset="100%" stop-color="#a855f7"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="' + uid + 'b" x1="16" y1="4" x2="16" y2="29" gradientUnits="userSpaceOnUse">' +
+          '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>' +
+          '<stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.45"/>' +
+          '<stop offset="100%" stop-color="#312e81" stop-opacity="0.7"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<polygon points="9,4 23,4 29,12 16,29 3,12" fill="url(#' + uid + 'a)" stroke="#bae6fd" stroke-width="1.3" stroke-linejoin="round"/>' +
+      '<polygon points="9,4 23,4 20,12 12,12" fill="#ffffff" fill-opacity="0.42"/>' +
+      '<polygon points="12,12 20,12 16,29" fill="url(#' + uid + 'b)"/>' +
+      '<path d="M3 12H29M9 4L12 12L16 29L20 12L23 4" stroke="#e0f2fe" stroke-width="0.9" stroke-opacity="0.75" stroke-linejoin="round"/>' +
+      '<polygon points="24,5 25,7 27,8 25,9 24,11 23,9 21,8 23,7" fill="#ffffff"/>' +
+    '</svg>';
+  }
+
+  // =========================================================================
+  // PROCEDURAL MULTI-LAYER VECTOR GIFT ART ENGINE (21,500+ unique combinations)
+  // Generates rich, glowing, collectible SVG artworks for all 1,125+ Gifts!
+  // =========================================================================
+  var GIFT_MOTIFS = {
+    crown: '<path d="M5 17.5L6.5 8.5l4.2 3.8L14 6l3.3 6.3 4.2-3.8 1.5 9a1.4 1.4 0 0 1-1.4 1.6H6.4A1.4 1.4 0 0 1 5 17.5z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.7"/><circle cx="14" cy="5.2" r="1.4" fill="#fff"/>',
+    sword: '<path d="M21 5l-2.5 7.5-7 7-3.5-3.5 7-7L21 5z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 13.5l7 7M5.5 22.5l4-4M21 5L10.5 15.5" stroke="currentColor" stroke-width="1.8"/>',
+    dragon: '<path d="M6 20c1.4-5.5 5-9.8 10.5-11.5l-1.5-3.2 4.5 2 2.8-1.5-.7 4c1.2 1.6 1.5 3.8.5 5.6-1.5 2.8-4.8 3.6-8.2 3.5-2.2-.1-4 .8-5.4 2.5H6z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="10.2" r="1.2" fill="#fff"/>',
+    phoenix: '<path d="M14 5c2.2 2.4 2.8 5 2 7.6 2.8-2.5 5.8-3.5 8.2-2.8-1.5 4.4-4.6 7.5-8.6 8.5L14 23.5l-1.6-5.2C8.4 17.3 5.3 14.2 3.8 9.8c2.4-.7 5.4.3 8.2 2.8-.8-2.6-.2-5.2 2-7.6z" fill="currentColor" fill-opacity="0.36" stroke="currentColor" stroke-width="1.6"/>',
+    crystal: '<path d="M14 3.5l7.5 7.2L14 24.5 6.5 10.7 14 3.5z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.7"/><path d="M14 3.5v21M6.5 10.7h15" stroke="#fff" stroke-opacity="0.65" stroke-width="1.2"/>',
+    trophy: '<path d="M8.5 5.5h11v6.2a5.5 5.5 0 0 1-11 0V5.5z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 7.5H5.5a1.8 1.8 0 0 0-1.8 1.8v1A4.2 4.2 0 0 0 7.9 14.5h.8M19.5 7.5h3a1.8 1.8 0 0 1 1.8 1.8v1a4.2 4.2 0 0 1-4.2 4.2h-.8M14 17.2v4.8M9.5 22.5h9" stroke="currentColor" stroke-width="1.7"/>',
+    ring: '<circle cx="14" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><polygon points="14,5 18,9 14,12 10,9" fill="#fff" fill-opacity="0.85" stroke="currentColor" stroke-width="1.4"/>',
+    watch: '<rect x="10.5" y="3.5" width="7" height="3.5" rx="1" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"/><rect x="10.5" y="21" width="7" height="3.5" rx="1" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="6.8" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.8"/><path d="M14 10.5V14l2.8 1.8" stroke="#fff" stroke-width="1.7"/>',
+    car: '<path d="M4.5 16.5l2.2-5.2A2.5 2.5 0 0 1 9 9.8h10a2.5 2.5 0 0 1 2.3 1.5l2.2 5.2v3.5h-2.5v-1.5h-14v1.5H4.5v-3.5z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="18.2" r="2.1" fill="#fff"/><circle cx="19.5" cy="18.2" r="2.1" fill="#fff"/><path d="M8 13.5h12" stroke="#fff" stroke-opacity="0.7" stroke-width="1.3"/>',
+    rocket: '<path d="M16.5 4.8c3.2-.7 6-.2 6-.2s.5 2.8-.2 6c-1 4-4.4 7.2-8 8.6l-5.2-5.2c1.4-3.6 4.6-7 7.4-9.2z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="10.8" r="1.6" fill="#fff"/><path d="M9.1 14L5.5 14.8 4 18.5l3.7-1.5.8-3.6M13.5 18.5l-.8 3.6-3.7 1.5 1.5-3.7 3.6-.8" stroke="currentColor" stroke-width="1.5"/>',
+    potion: '<path d="M11 4.5h6M12 4.5v4.5l-5.2 8.8A2.8 2.8 0 0 0 9.2 22h9.6a2.8 2.8 0 0 0 2.4-4.2L16 9V4.5" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.7"/><path d="M8.4 16.5h11.2" stroke="#fff" stroke-opacity="0.75" stroke-width="1.4"/><circle cx="12.5" cy="18.5" r="1" fill="#fff"/><circle cx="16" cy="15" r="0.9" fill="#fff"/>',
+    book: '<path d="M5.5 6.2A2.4 2.4 0 0 1 7.9 3.8h13a1.6 1.6 0 0 1 1.6 1.6v16.8a1.6 1.6 0 0 1-1.6 1.6h-13a2.4 2.4 0 0 1-2.4-2.4V6.2z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 3.8v20M13 10h6M13 13.8h4.5" stroke="#fff" stroke-opacity="0.8" stroke-width="1.6"/>',
+    shield: '<path d="M14 3.8l8.8 3.6v6.4c0 5.3-3.6 9.2-8.8 11-5.2-1.8-8.8-5.7-8.8-11V7.4L14 3.8z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.7"/><path d="M14 8.5l2 3.8 4 .6-2.9 2.8.7 4-3.8-2-3.8 2 .7-4L8 12.9l4-.6 2-3.8z" fill="#fff" fill-opacity="0.75"/>',
+    medal: '<circle cx="14" cy="16.5" r="6.2" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 4.2L12.2 10.6M18.5 4.2L15.8 10.6" stroke="currentColor" stroke-width="2"/><polygon points="14,12.8 15.1,15.2 17.6,15.5 15.8,17.2 16.3,19.7 14,18.5 11.7,19.7 12.2,17.2 10.4,15.5 12.9,15.2" fill="#fff"/>',
+    trident: '<path d="M14 4.5v19M7.2 7.5v3.8a6.8 6.8 0 0 0 13.6 0V7.5" stroke="currentColor" stroke-width="1.9"/><path d="M14 3.5l-2.2 3.8h4.4L14 3.5zM7.2 6l-1.6 3h3.2L7.2 6zM20.8 6l-1.6 3h3.2L20.8 6z" fill="currentColor" fill-opacity="0.45" stroke="currentColor" stroke-width="1.3"/>',
+    galaxy: '<circle cx="14" cy="14" r="3.6" fill="#fff" fill-opacity="0.85" stroke="currentColor" stroke-width="1.6"/><ellipse cx="14" cy="14" rx="10.5" ry="4" transform="rotate(-24 14 14)" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7.5" r="1.2" fill="#fff"/><circle cx="21" cy="20.5" r="1.2" fill="#fff"/>',
+    music: '<path d="M11 20V7.2l11-2.2v12.8" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="20" r="3" fill="currentColor" fill-opacity="0.36" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="17.8" r="3" fill="currentColor" fill-opacity="0.36" stroke="currentColor" stroke-width="1.7"/>',
+    key: '<circle cx="9.8" cy="16.5" r="4.6" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2L22.5 4M19 7.5l3 3M16.2 10.2l2.4 2.4" stroke="currentColor" stroke-width="2"/>',
+    gift: '<rect x="5" y="10" width="18" height="4.4" rx="1.2" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.6"/><path d="M6.6 14.4v8a1.6 1.6 0 0 0 1.6 1.6h11.6a1.6 1.6 0 0 0 1.6-1.6v-8M14 10v14" stroke="currentColor" stroke-width="1.7"/><path d="M14 10h-3.6a2.4 2.4 0 1 1 0-4.8C12.8 5.2 14 10 14 10zm0 0h3.6a2.4 2.4 0 1 0 0-4.8C15.2 5.2 14 10 14 10z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"/>',
+    helmet: '<path d="M6 15a8 8 0 0 1 16 0v5.5a2 2 0 0 1-2 2h-3l-1-3h-4l-1 3H8a2 2 0 0 1-2-2V15z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 14h9M14 7v7" stroke="#fff" stroke-opacity="0.8" stroke-width="1.6"/>',
+    wand: '<path d="M5 22.8L18.8 9l2.4 2.4L7.4 25.2 5 22.8z" fill="currentColor" fill-opacity="0.34" stroke="currentColor" stroke-width="1.6"/><path d="M14 3.5v3M21.5 6l2-2M24 13.5h-3M9 7.5L7 5.5" stroke="#fff" stroke-width="1.7"/>',
+    star: '<polygon points="14,3.5 17.2,10.2 24.5,11.2 19.2,16.4 20.5,23.6 14,20.2 7.5,23.6 8.8,16.4 3.5,11.2 10.8,10.2" fill="currentColor" fill-opacity="0.36" stroke="currentColor" stroke-width="1.7"/>',
+    cyborg: '<rect x="6" y="6" width="16" height="16" rx="4.5" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 12h9M10.5 16.8h7M14 3v3M14 22v3M3 14h3M22 14h3" stroke="currentColor" stroke-width="1.7"/><circle cx="11" cy="12" r="1.4" fill="#fff"/><circle cx="17" cy="12" r="1.4" fill="#fff"/>',
+    flame: '<path d="M14.6 3.5c.5 4-3.3 6.2-3.3 9.6 0 1.6 1.2 2.8 2.8 2.8s3-1.3 2.8-3.3c2.6 1.8 4.2 4.5 4.2 7.2a7 7 0 1 1-14 0c0-4.4 3.1-7.2 5-10 1.1-1.6 1.9-3.7 2.5-6.3z" fill="currentColor" fill-opacity="0.38" stroke="currentColor" stroke-width="1.6"/>',
+    hourglass: '<path d="M7.5 4.5h13M7.5 23.5h13M9 4.5v3.8c0 2.5 2.4 4.2 5 5.7-2.6 1.5-5 3.2-5 5.7v3.8M19 4.5v3.8c0 2.5-2.4 4.2-5 5.7 2.6 1.5 5 3.2 5 5.7v3.8" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.7"/>',
+    pyramid: '<path d="M14 4.2L4 22.5h20L14 4.2z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.7"/><path d="M14 4.2v18.3M7.5 16.2h13M10.2 11.4h7.6" stroke="#fff" stroke-opacity="0.65" stroke-width="1.3"/>',
+    lantern: '<path d="M11 4.5h6M10 8.5h8l2 5.5-2 6h-8l-2-6 2-5.5zM10.5 23h7" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.7"/><circle cx="14" cy="14" r="2.2" fill="#fff"/>',
+    bolt: '<path d="M15.8 3.2L5.8 15.4h7.4L11.7 24.8l11-13h-7.5l.6-8.6z" fill="currentColor" fill-opacity="0.38" stroke="currentColor" stroke-width="1.7"/>'
+  };
+  var GIFT_MOTIF_KEYS = Object.keys(GIFT_MOTIFS);
+
+  var RARITY_PALETTES = {
+    common: [
+      { bg1: '#0f172a', bg2: '#334155', accent: '#94a3b8', glow: 'rgba(148,163,184,0.35)' },
+      { bg1: '#064e3b', bg2: '#0f766e', accent: '#5eead4', glow: 'rgba(94,234,212,0.35)' },
+      { bg1: '#1e293b', bg2: '#475569', accent: '#cbd5e1', glow: 'rgba(203,213,225,0.35)' },
+      { bg1: '#14532d', bg2: '#15803d', accent: '#86efac', glow: 'rgba(134,239,172,0.35)' }
+    ],
+    rare: [
+      { bg1: '#0c4a6e', bg2: '#0284c7', accent: '#7dd3fc', glow: 'rgba(56,189,248,0.48)' },
+      { bg1: '#1e3a8a', bg2: '#2563eb', accent: '#93c5fd', glow: 'rgba(59,130,246,0.48)' },
+      { bg1: '#164e63', bg2: '#0891b2', accent: '#67e8f9', glow: 'rgba(6,182,212,0.48)' },
+      { bg1: '#312e81', bg2: '#4f46e5', accent: '#a5b4fc', glow: 'rgba(99,102,241,0.48)' }
+    ],
+    epic: [
+      { bg1: '#3b0764', bg2: '#7e22ce', accent: '#e9d5ff', glow: 'rgba(168,85,247,0.58)' },
+      { bg1: '#581c87', bg2: '#a855f7', accent: '#f5d0fe', glow: 'rgba(192,132,252,0.58)' },
+      { bg1: '#831843', bg2: '#db2777', accent: '#fbcfe8', glow: 'rgba(236,72,153,0.58)' },
+      { bg1: '#4c1d95', bg2: '#6d28d9', accent: '#ddd6fe', glow: 'rgba(139,92,246,0.58)' }
+    ],
+    legendary: [
+      { bg1: '#78350f', bg2: '#f59e0b', accent: '#fef08a', glow: 'rgba(245,158,11,0.68)' },
+      { bg1: '#7c2d12', bg2: '#ea580c', accent: '#fed7aa', glow: 'rgba(249,115,22,0.68)' },
+      { bg1: '#7f1d1d', bg2: '#dc2626', accent: '#fecaca', glow: 'rgba(239,68,68,0.68)' },
+      { bg1: '#713f12', bg2: '#eab308', accent: '#fef9c3', glow: 'rgba(250,204,21,0.68)' }
+    ],
+    mythic: [
+      { bg1: '#09090b', bg2: '#be185d', accent: '#fde047', glow: 'rgba(244,63,94,0.8)' },
+      { bg1: '#1e1b4b', bg2: '#06b6d4', accent: '#f0abfc', glow: 'rgba(192,132,252,0.85)' },
+      { bg1: '#450a0a', bg2: '#f59e0b', accent: '#ffffff', glow: 'rgba(251,191,36,0.85)' },
+      { bg1: '#022c22', bg2: '#6366f1', accent: '#67e8f9', glow: 'rgba(56,189,248,0.85)' }
+    ]
+  };
+
+  function hashSeedStr(str) {
+    var h = 2166136261;
+    var s = String(str || 'ethith');
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0);
+  }
+
+  var _giftSvgSeq = 0;
+  function ethGiftArtwork(item, size) {
+    var sz = Number(size || 56);
+    var obj = (item && typeof item === 'object') ? item : { name: String(item || 'Sovrin'), icon: String(item || 'gift'), rarity: 'Rare' };
+    var rarityRaw = String(obj.rarity || 'Rare').toLowerCase();
+    var rKey = RARITY_PALETTES[rarityRaw] ? rarityRaw : 'rare';
+    var seed = hashSeedStr((obj.id || '') + '|' + (obj.name || '') + '|' + (obj.category || '') + '|' + (obj.icon || ''));
+    var palArr = RARITY_PALETTES[rKey];
+    var pal = palArr[seed % palArr.length];
+
+    // Pick semantic motif from obj.artMotif or obj.icon or hash
+    var motifKey = (obj.artMotif && GIFT_MOTIFS[obj.artMotif]) ? obj.artMotif
+      : ((obj.icon && GIFT_MOTIFS[obj.icon]) ? obj.icon : GIFT_MOTIF_KEYS[(seed >>> 3) % GIFT_MOTIF_KEYS.length]);
+    var motifPath = GIFT_MOTIFS[motifKey];
+
+    var frameType = (seed >>> 7) % 6; // 6 distinct frame silhouettes
+    var bgPattern = (seed >>> 11) % 4; // 4 background ornamentation layers
+    var uid = 'eg' + (++_giftSvgSeq);
+
+    var frameSvg = '';
+    if (frameType === 0) {
+      frameSvg = '<polygon points="28,3 50,15.5 50,40.5 28,53 6,40.5 6,15.5" fill="url(#' + uid + ')" stroke="' + pal.accent + '" stroke-width="2" stroke-opacity="0.85"/>';
+    } else if (frameType === 1) {
+      frameSvg = '<rect x="4" y="4" width="48" height="48" rx="14" fill="url(#' + uid + ')" stroke="' + pal.accent + '" stroke-width="2" stroke-opacity="0.85"/>';
+    } else if (frameType === 2) {
+      frameSvg = '<circle cx="28" cy="28" r="24" fill="url(#' + uid + ')" stroke="' + pal.accent + '" stroke-width="2" stroke-opacity="0.85"/>';
+    } else if (frameType === 3) {
+      frameSvg = '<path d="M28 3L51 11v17c0 13-9.5 21.5-23 25.5C14.5 49.5 5 41 5 28V11L28 3z" fill="url(#' + uid + ')" stroke="' + pal.accent + '" stroke-width="2" stroke-opacity="0.85"/>';
+    } else if (frameType === 4) {
+      frameSvg = '<polygon points="28,2 44,8 54,28 44,48 28,54 12,48 2,28 12,8" fill="url(#' + uid + ')" stroke="' + pal.accent + '" stroke-width="2" stroke-opacity="0.85"/>';
+    } else {
+      frameSvg = '<polygon points="28,2 53,28 28,54 3,28" fill="url(#' + uid + ')" stroke="' + pal.accent + '" stroke-width="2" stroke-opacity="0.85"/>';
+    }
+
+    var decoSvg = '';
+    if (bgPattern === 0) {
+      decoSvg = '<circle cx="28" cy="28" r="17" fill="none" stroke="' + pal.accent + '" stroke-opacity="0.24" stroke-dasharray="3 3"/>';
+    } else if (bgPattern === 1) {
+      decoSvg = '<path d="M28 6v44M6 28h44M12 12l32 32M44 12L12 44" stroke="' + pal.accent + '" stroke-opacity="0.14" stroke-width="1"/>';
+    } else if (bgPattern === 2) {
+      decoSvg = '<circle cx="15" cy="14" r="1.4" fill="#fff" fill-opacity="0.75"/><circle cx="42" cy="16" r="1.1" fill="#fff" fill-opacity="0.65"/><circle cx="40" cy="42" r="1.5" fill="#fff" fill-opacity="0.7"/><circle cx="14" cy="40" r="1" fill="#fff" fill-opacity="0.55"/>';
+    } else {
+      decoSvg = '<circle cx="28" cy="28" r="19.5" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1"/><circle cx="28" cy="28" r="14" fill="' + pal.accent + '" fill-opacity="0.12"/>';
+    }
+
+    var mythicAura = (rKey === 'mythic' || rKey === 'legendary')
+      ? '<polygon points="44,8 45.3,11 48.5,12.2 45.3,13.4 44,16.5 42.7,13.4 39.5,12.2 42.7,11" fill="#ffffff"/>'
+      : '';
+
+    return '<span class="eth-gift-art-wrap eth-art-rarity-' + rKey + '" style="display:inline-flex;align-items:center;justify-content:center;width:' + sz + 'px;height:' + sz + 'px;flex-shrink:0;filter:drop-shadow(0 5px 12px ' + pal.glow + ');" aria-hidden="true">' +
+      '<svg viewBox="0 0 56 56" width="' + sz + '" height="' + sz + '" fill="none">' +
+        '<defs>' +
+          '<radialGradient id="' + uid + '" cx="30%" cy="22%" r="82%">' +
+            '<stop offset="0%" stop-color="' + pal.bg2 + '"/>' +
+            '<stop offset="100%" stop-color="' + pal.bg1 + '"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        frameSvg +
+        decoSvg +
+        '<g transform="translate(14 14)" style="color:' + pal.accent + ';" stroke-linecap="round" stroke-linejoin="round">' +
+          motifPath +
+        '</g>' +
+        mythicAura +
+      '</svg>' +
+    '</span>';
+  }
+
   window.ETHITH_ICONS = ICONS;
   window.ethIcon = ethIcon;
   window.ethTile = ethTile;
   window.ethBookTile = ethBookTile;
   window.ethMarketArtwork = ethMarketArtwork;
   window.ethStripEmojis = ethStripEmojis;
+  window.ETHITH_DIAMOND_SVG = ethDiamondSvg;
+  window.ETHITH_RENDER_GIFT_ART = ethGiftArtwork;
+  window.ethGiftArtwork = ethGiftArtwork;
   window.ETHITH_UPGRADE_UI_ICONS = upgradeRoot;
 
   if (document.readyState === 'loading') {

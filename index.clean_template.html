@@ -1547,7 +1547,9 @@ font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;col
     }
 
     var coinSvg = window.ETHITH_COIN_SVG ? window.ETHITH_COIN_SVG(20) : '🪙';
-    var userCoins = (user && user.coins !== undefined && user.coins !== null) ? user.coins : 0;
+    var diamondSvg = window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(19) : '💎';
+    var userCoins = (user && user.coins !== undefined && user.coins !== null) ? Number(user.coins) : 0;
+    var userDiamonds = (user && user.diamonds !== undefined && user.diamonds !== null) ? Number(user.diamonds) : 0;
     var isTeacherRole = user && user.role === 'teacher';
     var isAdminRole = user && (user.role === 'admin' || user.role === 'administrator');
     var isStaffRole = isTeacherRole || isAdminRole;
@@ -1586,13 +1588,18 @@ font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;col
         '<button type="button" id="apScreenZoomIn" style="background:transparent;color:#38bdf8;border:none;border-radius:6px;width:24px;height:24px;font-size:15px;font-weight:900;cursor:pointer;line-height:1;">+</button>' +
       '</div>' +
       (!isStaffRole ? (
-        '<div id="topEthCoinPill" class="eth-top-coin-pill" title="ETHITH Coin Hamyoni (Bosib Market va Reytingni ko\\\'rish)">' +
+        '<div id="topEthCoinPill" class="eth-top-coin-pill" title="ETHITH Coin Hamyoni (Bosib Marketni ochish)">' +
           coinSvg +
           ' <b id="topEthCoinVal" style="color:#fbbf24;font-family:monospace;font-size:13.5px;font-weight:900">' + userCoins.toLocaleString() + '</b>' +
           ' <span class="eth-coin-pill-unit" style="font-size:11px;font-weight:800;color:#f59e0b;text-transform:uppercase">Coin</span>' +
         '</div>' +
-        '<button id="btnTopBuyCoin" class="eth-btn-buy-coin" title="Rasmiy Coin xarid qilish">' +
-          '<span class="eth-buy-coin-lbl-full">➕ COIN Olish</span><span class="eth-buy-coin-lbl-mob">+Coin</span>' +
+        '<div id="topEthDiamondPill" class="eth-top-diamond-pill" title="ETHITH Olmos Hamyoni (Faqat donat orqali • Olmos Do\\\'konini ochish)">' +
+          diamondSvg +
+          ' <b id="topEthDiamondVal" style="color:#7dd3fc;font-family:monospace;font-size:13.5px;font-weight:900">' + userDiamonds.toLocaleString() + '</b>' +
+          ' <span class="eth-diamond-pill-unit" style="font-size:11px;font-weight:800;color:#38bdf8;text-transform:uppercase">Olmos</span>' +
+        '</div>' +
+        '<button id="btnTopBuyCoin" class="eth-btn-buy-coin" title="Rasmiy Coin va Olmos xarid qilish">' +
+          '<span class="eth-buy-coin-lbl-full">➕ Donat</span><span class="eth-buy-coin-lbl-mob">+Donat</span>' +
         '</button>'
       ) : '') +
       '<div class="eth-usage-time-pill" title="Foydalanilayotgan muddat: ' + (user.dailyMinutes || 0) + ' min">' +
@@ -1620,13 +1627,19 @@ font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;col
           )) +
         '</div>' +
       '</div>';
-        '</div>' +
-      '</div>';
 
     var cPill = $('topEthCoinPill');
     if (cPill) {
       cPill.onclick = function() {
         go('market');
+      };
+    }
+
+    var dPill = $('topEthDiamondPill');
+    if (dPill) {
+      dPill.onclick = function() {
+        if (window._ethithOpenMarketTab) window._ethithOpenMarketTab('diamonds');
+        else go('market');
       };
     }
 
@@ -1731,8 +1744,10 @@ font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;col
   window._ethithRefreshTopNav = function() { top(); };
   window._ethithUpdateTopCoins = function() {
     var valEl = $('topEthCoinVal');
-    if (valEl && S.user) {
-      valEl.textContent = (S.user.coins || 0).toLocaleString();
+    var diamEl = $('topEthDiamondVal');
+    if (S.user && (valEl || diamEl)) {
+      if (valEl) valEl.textContent = Number(S.user.coins || 0).toLocaleString();
+      if (diamEl) diamEl.textContent = Number(S.user.diamonds || 0).toLocaleString();
     } else {
       top();
     }

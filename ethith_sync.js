@@ -2614,7 +2614,7 @@
         }
       }
     }
-    else if (event.type === 'USER_STATE_SYNC' || event.type === 'USER_COINS_UPDATE' || event.type === 'USER_REGISTERED') {
+    else if (event.type === 'USER_STATE_SYNC' || event.type === 'USER_COINS_UPDATE' || event.type === 'USER_DIAMONDS_UPDATE' || event.type === 'USER_REGISTERED') {
       if (event.user && (event.user.email || event.user.name || event.user.id)) {
         var u = event.user;
         var oldEmail = (event.oldEmail || '').toLowerCase().trim();
@@ -2670,6 +2670,8 @@
           }
           if (event.type === 'USER_COINS_UPDATE' || event.type === 'COIN_TRANSFER') {
             if (u.coins !== undefined) existingAcc.coins = Number(u.coins);
+          } else if (event.type === 'USER_DIAMONDS_UPDATE') {
+            if (u.diamonds !== undefined) existingAcc.diamonds = Number(u.diamonds);
           } else {
             if (uName) existingAcc.name = uName;
             if (u.login) existingAcc.login = u.login;
@@ -2677,11 +2679,18 @@
             if (uEmail) existingAcc.email = uEmail;
             if (uId && existingAcc.role !== 'teacher') existingAcc.id = uId;
             if (u.coins !== undefined) existingAcc.coins = Number(u.coins);
+            if (u.diamonds !== undefined) existingAcc.diamonds = Number(u.diamonds);
             if (u.avatar !== undefined) existingAcc.avatar = u.avatar;
             if (u.level) existingAcc.level = u.level;
             if (u.nameStyle !== undefined) existingAcc.nameStyle = u.nameStyle;
             if (u.title !== undefined) existingAcc.title = u.title;
             if (u.victorySound !== undefined) existingAcc.victorySound = u.victorySound;
+            if (u.activeCosmetics !== undefined) existingAcc.activeCosmetics = u.activeCosmetics;
+            if (Array.isArray(u.gifts)) existingAcc.gifts = u.gifts;
+            if (Array.isArray(u.unlockedAvatars)) existingAcc.unlockedAvatars = u.unlockedAvatars;
+            if (Array.isArray(u.unlockedEmojis)) existingAcc.unlockedEmojis = u.unlockedEmojis;
+            if (u.collectionPoints !== undefined) existingAcc.collectionPoints = Number(u.collectionPoints);
+            if (u.collectionCount !== undefined) existingAcc.collectionCount = Number(u.collectionCount);
             if (u.dailyMinutes !== undefined) existingAcc.dailyMinutes = u.dailyMinutes;
           }
           existingAcc.updatedAt = Date.now();
@@ -2740,8 +2749,14 @@
           if (uEmail) regList[rIdx].email = uEmail;
           if (uId) regList[rIdx].id = uId;
           if (u.coins !== undefined) regList[rIdx].coins = Number(u.coins);
+          if (u.diamonds !== undefined) regList[rIdx].diamonds = Number(u.diamonds);
           if (u.avatar !== undefined) regList[rIdx].avatar = u.avatar;
           if (u.level) regList[rIdx].level = u.level;
+          if (Array.isArray(u.gifts)) regList[rIdx].gifts = u.gifts;
+          if (Array.isArray(u.unlockedAvatars)) regList[rIdx].unlockedAvatars = u.unlockedAvatars;
+          if (Array.isArray(u.unlockedEmojis)) regList[rIdx].unlockedEmojis = u.unlockedEmojis;
+          if (u.activeCosmetics !== undefined) regList[rIdx].activeCosmetics = u.activeCosmetics;
+          if (u.collectionPoints !== undefined) regList[rIdx].collectionPoints = Number(u.collectionPoints);
         } else {
           regList.push(u);
         }
@@ -2758,9 +2773,15 @@
                 if (uEmail) st.email = uEmail;
                 if (uId) st.id = uId;
                 if (u.coins !== undefined) st.coins = Number(u.coins);
+                if (u.diamonds !== undefined) st.diamonds = Number(u.diamonds);
                 if (u.avatar !== undefined) st.avatar = u.avatar;
                 if (u.nameStyle !== undefined) st.nameStyle = u.nameStyle;
                 if (u.title !== undefined) st.title = u.title;
+                if (Array.isArray(u.gifts)) st.gifts = u.gifts;
+                if (Array.isArray(u.unlockedAvatars)) st.unlockedAvatars = u.unlockedAvatars;
+                if (Array.isArray(u.unlockedEmojis)) st.unlockedEmojis = u.unlockedEmojis;
+                if (u.activeCosmetics !== undefined) st.activeCosmetics = u.activeCosmetics;
+                if (u.collectionPoints !== undefined) st.collectionPoints = Number(u.collectionPoints);
                 if (u.dailyMinutes !== undefined) st.dailyMinutes = u.dailyMinutes;
               }
             });
@@ -2789,7 +2810,7 @@
             if (uEmail === 'teacher@ethith.uz' && !S.user.login) {
               S.user.name = 'Ustoz';
               S.user.id = 'admin_official_teacher';
-            } else if (event.type !== 'USER_COINS_UPDATE' && event.type !== 'COIN_TRANSFER') {
+            } else if (event.type !== 'USER_COINS_UPDATE' && event.type !== 'COIN_TRANSFER' && event.type !== 'USER_DIAMONDS_UPDATE') {
               if (uName && (!S.user.name || !isPlaceholder(uName))) S.user.name = uName;
               if (uEmail) S.user.email = uEmail;
               if (uId) S.user.id = uId;
@@ -2797,15 +2818,26 @@
               if (u.nameStyle !== undefined) S.user.nameStyle = u.nameStyle;
               if (u.title !== undefined) S.user.title = u.title;
             }
-            var newCoins = (event.newBalance !== undefined && event.newBalance !== null) ? Number(event.newBalance) : (u.coins !== undefined ? Number(u.coins) : S.user.coins);
-            S.user.coins = newCoins;
+            if (event.type !== 'USER_DIAMONDS_UPDATE') {
+              var newCoins = (event.newBalance !== undefined && event.newBalance !== null) ? Number(event.newBalance) : (u.coins !== undefined ? Number(u.coins) : S.user.coins);
+              S.user.coins = newCoins;
+            }
+            if (event.type === 'USER_DIAMONDS_UPDATE' || u.diamonds !== undefined) {
+              var newDiamonds = (event.newDiamondBalance !== undefined && event.newDiamondBalance !== null)
+                ? Number(event.newDiamondBalance)
+                : (u.diamonds !== undefined ? Number(u.diamonds) : Number(S.user.diamonds || 0));
+              S.user.diamonds = newDiamonds;
+              S.user.updatedAt = Date.now();
+            }
 
             // Direct 0ms DOM mutation across the entire interface:
             try {
-              var topBadge = document.getElementById('topCoinCount') || document.querySelector('.eth-coin-val') || document.getElementById('coinBalance');
-              if (topBadge) topBadge.textContent = Number(newCoins).toLocaleString();
-              var allCoinSpans = document.querySelectorAll('.user-coin-badge, .eth-top-coin-pill span, [data-user-coins], #topUserCoins');
-              allCoinSpans.forEach(function(sp) { if (sp) sp.textContent = Number(newCoins).toLocaleString(); });
+              var topBadge = document.getElementById('topCoinCount') || document.querySelector('.eth-coin-val') || document.getElementById('coinBalance') || document.getElementById('topEthCoinVal');
+              if (topBadge && S.user.coins !== undefined) topBadge.textContent = Number(S.user.coins).toLocaleString();
+              var topDiamBadge = document.getElementById('topEthDiamondVal');
+              if (topDiamBadge && S.user.diamonds !== undefined) topDiamBadge.textContent = Number(S.user.diamonds).toLocaleString();
+              var allCoinSpans = document.querySelectorAll('.user-coin-badge, [data-user-coins], #topUserCoins');
+              allCoinSpans.forEach(function(sp) { if (sp && S.user.coins !== undefined) sp.textContent = Number(S.user.coins).toLocaleString(); });
             } catch(e) {}
 
             if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
@@ -2821,9 +2853,28 @@
               var toast = document.createElement('div');
               toast.className = 'eth-toast-toast animate-slide-in';
               toast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg, #10b981, #059669);color:#fff;padding:12px 24px;border-radius:14px;font-weight:900;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,0.3);z-index:999999;display:flex;align-items:center;gap:10px';
-              toast.innerHTML = '<span>🪙</span> <span>+' + Number(event.addedCoins).toLocaleString() + ' ETHITH Coin hisobingizga tushdi! (Jami: ' + Number(S.user.coins).toLocaleString() + ')</span>';
+              toast.innerHTML = (window.ETHITH_COIN_SVG ? window.ETHITH_COIN_SVG(20) : '') + ' <span>+' + Number(event.addedCoins).toLocaleString() + ' ETHITH Coin hisobingizga tushdi! (Jami: ' + Number(S.user.coins).toLocaleString() + ')</span>';
               document.body.appendChild(toast);
               setTimeout(function() { toast.remove(); }, 4500);
+            }
+
+            // Instant celebration chime and luminous cyan banner on incoming ETHITH Olmos donation!
+            if (event.type === 'USER_DIAMONDS_UPDATE' && event.addedDiamonds) {
+              try {
+                if (window.ETHITH_SOUNDS_AUDIO && window.ETHITH_SOUNDS_AUDIO.playSuccess) {
+                  window.ETHITH_SOUNDS_AUDIO.playSuccess();
+                }
+              } catch(se) {}
+              var dToast = document.createElement('div');
+              dToast.className = 'eth-toast-toast animate-slide-in';
+              dToast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg, #0284c7, #6366f1, #a855f7);color:#fff;padding:12px 24px;border-radius:16px;font-weight:900;font-size:15px;border:1.5px solid #bae6fd;box-shadow:0 12px 34px rgba(56,189,248,0.45);z-index:999999;display:flex;align-items:center;gap:10px';
+              var dSign = Number(event.addedDiamonds) >= 0 ? ('+' + Number(event.addedDiamonds).toLocaleString()) : Number(event.addedDiamonds).toLocaleString();
+              dToast.innerHTML = (window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(22) : '') + ' <span>' + dSign + ' ETHITH Olmos hisobingizga tushdi! (Jami: ' + Number(S.user.diamonds || 0).toLocaleString() + ' Olmos)</span>';
+              document.body.appendChild(dToast);
+              setTimeout(function() { dToast.remove(); }, 5000);
+              if (window._ethithRefreshMarket && window._ethithCurrentView === 'market') {
+                try { window._ethithRefreshMarket(); } catch(err) {}
+              }
             }
           }
         }
@@ -3779,45 +3830,82 @@
           }
           if (rAcc.classId) existing.classId = rAcc.classId;
           if (rAcc.coins !== undefined) existing.coins = Number(rAcc.coins);
+          if (rAcc.diamonds !== undefined) existing.diamonds = Number(rAcc.diamonds);
           if (rAcc.avatar) existing.avatar = rAcc.avatar;
           if (rAcc.level) existing.level = rAcc.level;
           if (rAcc.nameStyle !== undefined) existing.nameStyle = rAcc.nameStyle;
           if (rAcc.title !== undefined) existing.title = rAcc.title;
           if (rAcc.victorySound !== undefined) existing.victorySound = rAcc.victorySound;
+          if (rAcc.activeCosmetics !== undefined) existing.activeCosmetics = rAcc.activeCosmetics;
+          if (Array.isArray(rAcc.gifts)) existing.gifts = rAcc.gifts;
+          if (Array.isArray(rAcc.unlockedAvatars)) existing.unlockedAvatars = rAcc.unlockedAvatars;
+          if (Array.isArray(rAcc.unlockedEmojis)) existing.unlockedEmojis = rAcc.unlockedEmojis;
+          if (rAcc.collectionPoints !== undefined) existing.collectionPoints = Number(rAcc.collectionPoints);
+          if (rAcc.collectionCount !== undefined) existing.collectionCount = Number(rAcc.collectionCount);
           if (rAcc.dailyMinutes !== undefined) existing.dailyMinutes = rAcc.dailyMinutes;
           existing.updatedAt = Math.max(lUpdated, rUpdated || Date.now());
           changed = true;
         }
       }
 
-      if (activeUserEmail && rEmail === activeUserEmail && S && S.user && rAcc.coins !== undefined) {
-        var rCoins = Number(rAcc.coins) || 0;
-        var myCoins = Number(S.user.coins) || 0;
+      if (activeUserEmail && rEmail === activeUserEmail && S && S.user) {
         var rAccTs = Number(rAcc.updatedAt) || 0;
         var myTs = Number(S.user.updatedAt) || 0;
-        if (rCoins !== myCoins && rAccTs > myTs) {
-          var diff = rCoins - myCoins;
-          S.user.coins = rCoins;
-          S.user.updatedAt = rAccTs;
-          try {
-            localStorage.setItem('ethith_active_user', JSON.stringify(S.user));
-            localStorage.setItem('ethith_user', JSON.stringify(S.user));
-          } catch(e) {}
-          if (window._ethithUpdateTopCoins) {
-            try { window._ethithUpdateTopCoins(); } catch(e) {}
-          }
-          if (diff > 0 && typeof document !== 'undefined' && document.body) {
-            var toastEl = document.getElementById('ethCoinLiveToast');
-            if (!toastEl) {
-              toastEl = document.createElement('div');
-              toastEl.id = 'ethCoinLiveToast';
-              toastEl.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:12px 24px;border-radius:16px;font-weight:900;font-size:14px;z-index:2147483647;box-shadow:0 15px 35px rgba(245,158,11,0.5);border:1.5px solid #fde68a;display:flex;align-items:center;gap:10px;';
-              document.body.appendChild(toastEl);
+        if (rAcc.coins !== undefined) {
+          var rCoins = Number(rAcc.coins) || 0;
+          var myCoins = Number(S.user.coins) || 0;
+          if (rCoins !== myCoins && rAccTs > myTs) {
+            var diff = rCoins - myCoins;
+            S.user.coins = rCoins;
+            S.user.updatedAt = rAccTs;
+            try {
+              localStorage.setItem('ethith_active_user', JSON.stringify(S.user));
+              localStorage.setItem('ethith_user', JSON.stringify(S.user));
+            } catch(e) {}
+            if (window._ethithUpdateTopCoins) {
+              try { window._ethithUpdateTopCoins(); } catch(e) {}
             }
-            toastEl.innerHTML = '<span>🪙</span> <span>+' + diff.toLocaleString() + ' ETHITH Coin hisobingizga tushdi! (Jami: ' + rCoins.toLocaleString() + ' Coin)</span>';
-            setTimeout(function() { if (toastEl && toastEl.parentNode) toastEl.remove(); }, 5000);
+            if (diff > 0 && typeof document !== 'undefined' && document.body) {
+              var toastEl = document.getElementById('ethCoinLiveToast');
+              if (!toastEl) {
+                toastEl = document.createElement('div');
+                toastEl.id = 'ethCoinLiveToast';
+                toastEl.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:12px 24px;border-radius:16px;font-weight:900;font-size:14px;z-index:2147483647;box-shadow:0 15px 35px rgba(245,158,11,0.5);border:1.5px solid #fde68a;display:flex;align-items:center;gap:10px;';
+                document.body.appendChild(toastEl);
+              }
+              toastEl.innerHTML = (window.ETHITH_COIN_SVG ? window.ETHITH_COIN_SVG(20) : '') + ' <span>+' + diff.toLocaleString() + ' ETHITH Coin hisobingizga tushdi! (Jami: ' + rCoins.toLocaleString() + ' Coin)</span>';
+              setTimeout(function() { if (toastEl && toastEl.parentNode) toastEl.remove(); }, 5000);
+            }
+            changed = true;
           }
-          changed = true;
+        }
+        if (rAcc.diamonds !== undefined) {
+          var rDiam = Number(rAcc.diamonds) || 0;
+          var myDiam = Number(S.user.diamonds) || 0;
+          if (rDiam !== myDiam && rAccTs > myTs) {
+            var dDiff = rDiam - myDiam;
+            S.user.diamonds = rDiam;
+            S.user.updatedAt = rAccTs;
+            try {
+              localStorage.setItem('ethith_active_user', JSON.stringify(S.user));
+              localStorage.setItem('ethith_user', JSON.stringify(S.user));
+            } catch(e) {}
+            if (window._ethithUpdateTopCoins) {
+              try { window._ethithUpdateTopCoins(); } catch(e) {}
+            }
+            if (dDiff > 0 && typeof document !== 'undefined' && document.body) {
+              var dToastEl = document.getElementById('ethDiamondLiveToast');
+              if (!dToastEl) {
+                dToastEl = document.createElement('div');
+                dToastEl.id = 'ethDiamondLiveToast';
+                dToastEl.style.cssText = 'position:fixed;top:76px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#0284c7,#6366f1,#a855f7);color:#fff;padding:12px 24px;border-radius:16px;font-weight:900;font-size:14px;z-index:2147483647;box-shadow:0 15px 35px rgba(56,189,248,0.5);border:1.5px solid #bae6fd;display:flex;align-items:center;gap:10px;';
+                document.body.appendChild(dToastEl);
+              }
+              dToastEl.innerHTML = (window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(20) : '') + ' <span>+' + dDiff.toLocaleString() + ' ETHITH Olmos hisobingizga tushdi! (Jami: ' + rDiam.toLocaleString() + ' Olmos)</span>';
+              setTimeout(function() { if (dToastEl && dToastEl.parentNode) dToastEl.remove(); }, 5000);
+            }
+            changed = true;
+          }
         }
       }
 
@@ -5118,29 +5206,47 @@
              (S.user.id && a.id && a.id === S.user.id);
     });
 
+    var colSnap = (window.ETHITH_CALC_COLLECTION && S.user) ? window.ETHITH_CALC_COLLECTION(S.user) : null;
     if (!userAcc) {
       userAcc = {
         id: S.user.id || ('st_' + Date.now().toString(36)),
+        login: S.user.login || undefined,
         role: S.user.role || 'student',
         name: curName || "O'quvchi",
         email: curEmail || (curName.toLowerCase().replace(/\s+/g, '.') + '@ethith.uz'),
         coins: S.user.coins !== undefined ? Number(S.user.coins) : 150,
+        diamonds: S.user.diamonds !== undefined ? Number(S.user.diamonds) : 0,
         avatar: S.user.avatar || null,
         level: S.level || S.user.level || 'A1',
         dailyMinutes: S.user.dailyMinutes || 0,
         nameStyle: S.user.nameStyle || null,
         title: S.user.title || null,
         victorySound: S.user.victorySound || null,
+        activeCosmetics: S.user.activeCosmetics || {},
+        gifts: Array.isArray(S.user.gifts) ? S.user.gifts : [],
+        unlockedAvatars: Array.isArray(S.user.unlockedAvatars) ? S.user.unlockedAvatars : [],
+        unlockedEmojis: Array.isArray(S.user.unlockedEmojis) ? S.user.unlockedEmojis : [],
+        collectionPoints: colSnap ? colSnap.totalPoints : Number(S.user.collectionPoints || 0),
+        collectionCount: colSnap ? colSnap.totalItems : Number(S.user.collectionCount || 0),
         updatedAt: Date.now()
       };
       S.accounts.push(userAcc);
     } else {
       userAcc.coins = S.user.coins !== undefined ? Number(S.user.coins) : userAcc.coins;
+      userAcc.diamonds = S.user.diamonds !== undefined ? Number(S.user.diamonds) : (userAcc.diamonds || 0);
       userAcc.avatar = S.user.avatar || userAcc.avatar;
       userAcc.level = S.level || S.user.level || userAcc.level;
-      userAcc.nameStyle = S.user.nameStyle || userAcc.nameStyle;
-      userAcc.title = S.user.title || userAcc.title;
-      userAcc.victorySound = S.user.victorySound || userAcc.victorySound;
+      userAcc.nameStyle = S.user.nameStyle !== undefined ? S.user.nameStyle : userAcc.nameStyle;
+      userAcc.title = S.user.title !== undefined ? S.user.title : userAcc.title;
+      userAcc.victorySound = S.user.victorySound !== undefined ? S.user.victorySound : userAcc.victorySound;
+      if (S.user.activeCosmetics) userAcc.activeCosmetics = S.user.activeCosmetics;
+      if (Array.isArray(S.user.gifts)) userAcc.gifts = S.user.gifts;
+      if (Array.isArray(S.user.unlockedAvatars)) userAcc.unlockedAvatars = S.user.unlockedAvatars;
+      if (Array.isArray(S.user.unlockedEmojis)) userAcc.unlockedEmojis = S.user.unlockedEmojis;
+      if (colSnap) {
+        userAcc.collectionPoints = colSnap.totalPoints;
+        userAcc.collectionCount = colSnap.totalItems;
+      }
       userAcc.dailyMinutes = S.user.dailyMinutes || userAcc.dailyMinutes;
       userAcc.updatedAt = Date.now();
     }
