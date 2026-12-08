@@ -3,90 +3,168 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 5,
   title: 'Stuff and things',
-  subtitle: 'Possessions, articles, money matters, quantifiers, suffixes, explaining unknown words & returning an online product',
+  subtitle: 'Adjectives for describing objects, articles, money, quantifiers, suffixes, explaining words you don\'t know & returning an online product',
   lessons: [
     // ==================== 5.1 ====================
     {
       code: '5.1',
-      title: 'Possessions',
+      title: 'Your world in objects',
       pages: '32-33',
-      desc: 'Vocabulary (adjectives for describing objects) & Grammar (articles: a/an, the, zero article)',
-      ican: ['describe objects using a wide range of adjectives.', 'use a/an, the and the zero article accurately.'],
+      desc: 'Vocabulary (adjectives for describing objects) & Grammar (articles)',
+      ican: [
+        'describe objects.',
+        'use articles.'
+      ],
       exercises: [
         {
-          type: 'drag_fill',
-          shortTitle: 'Buyum sifatlari',
-          category: 'Vocabulary · describing objects',
-          title: '1. Complete the sentences with the adjectives for describing objects in the box.',
-          hint: 'Tepadagi buyumlarni tasvirlovchi sifatlarni gap ma’nosiga mos bo‘sh o‘rinlarga tortib qo‘ying.',
-          bank: [
-            { text: 'valuable', example: true }, 'brand-new', 'heavy', 'leather',
-            'ordinary', 'tiny', 'useful', 'antique'
-          ],
+          type: 'circle_opt',
+          shortTitle: 'Farqli so‘zni toping',
+          category: 'Vocabulary · adjectives for describing objects',
+          title: '1. Circle the word or phrase that is different.',
+          hint: 'Har bir qatordagi boshqa ikki so‘zdan ma’no guruhi bo‘yicha farq qiladigan so‘zni tanlang.',
           items: [
-            { before: 'My grandmother gave me a', example: 'valuable', after: 'gold ring that has been in our family for eighty years.' },
-            { before: 'This suitcase is far too', ans: 'heavy', after: 'to lift onto the luggage rack by myself.' },
-            { before: 'A good portable charger is a really', ans: 'useful', after: 'gadget when you travel by train.' },
-            { before: 'He bought a', ans: 'brand-new', after: 'laptop yesterday — it is still in its original box.' },
-            { before: 'She keeps all her travel documents inside a dark brown', ans: 'leather', after: 'wallet.' },
-            { before: 'At first sight it looks like an', ans: 'ordinary', after: 'silver pen, but it also has a built-in torch.' },
-            { before: 'They found an', ans: 'antique', after: 'wooden clock from the nineteenth century at the street market.' },
-            { before: 'The memory card is so', ans: 'tiny', after: 'that I nearly lost it in my pocket.' }
+            { before: '', options: ['dark blue', 'metal', 'pale grey'], after: '', ans: 'metal', example: true },
+            { before: '', options: ['large', 'tiny', 'useful'], after: '', ans: 'useful' },
+            { before: '', options: ['comfortable', 'heavy', 'light'], after: '', ans: 'comfortable' },
+            { before: '', options: ['leather', 'plastic', 'thin'], after: '', ans: 'thin' },
+            { before: '', options: ['gold', 'personal', 'ordinary'], after: '', ans: 'gold' },
+            { before: '', options: ['antique', 'brand new', 'special'], after: '', ans: 'special' }
           ]
         },
         {
-          type: 'word_classify',
-          shortTitle: 'Sifat turlari',
-          category: 'Vocabulary · categorizing object adjectives',
-          title: '2. Sort the adjectives into Material, Size & Shape, and Opinion & Condition.',
-          hint: 'Har bir sifatni Material (xomashyo), Size & Shape (o‘lcham va shakl) yoki Opinion & Condition (baholash va holat) guruhiga ajrating.',
-          buckets: ['Material', 'Size & Shape', 'Opinion & Condition'],
-          words: [
-            { word: 'plastic', bucket: 0, example: true },
-            { word: 'metal', bucket: 0 },
-            { word: 'wooden', bucket: 0 },
-            { word: 'gold', bucket: 0 },
-            { word: 'round', bucket: 1 },
-            { word: 'huge', bucket: 1 },
-            { word: 'thin', bucket: 1 },
-            { word: 'square', bucket: 1 },
-            { word: 'useless', bucket: 2 },
-            { word: 'special', bucket: 2 },
-            { word: 'shiny', bucket: 2 },
-            { word: 'second-hand', bucket: 2 }
+          type: 'drag_fill',
+          shortTitle: 'Ta’riflarni moslang',
+          category: 'Vocabulary · adjectives for describing objects',
+          title: '2. Match definitions 1-8 to words in the box.',
+          hint: 'Tepadagi sifatlarni mos keladigan ta’riflar yoniga tortib qo‘ying yoki bosing.',
+          bank: [
+            'amazing', { text: 'gold', example: true }, 'leather', 'light',
+            'ordinary', 'special', 'useful', 'valuable'
+          ],
+          items: [
+            { before: 'made from an expensive metal —', example: 'gold', after: '' },
+            { before: 'not weighing much —', ans: 'light', after: '' },
+            { before: 'difficult to believe —', ans: 'amazing', after: '' },
+            { before: 'made from the skin of animals —', ans: 'leather', after: '' },
+            { before: 'important for some reason —', ans: 'special', after: '' },
+            { before: 'helpful and practical —', ans: 'useful', after: '' },
+            { before: 'costing a lot of money —', ans: 'valuable', after: '' },
+            { before: 'very normal —', ans: 'ordinary', after: '' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Televizorlar maqolasi',
+          category: 'Vocabulary · adjectives for describing objects',
+          title: '3. Complete the article "Televisions: past and present" with the words in the box.',
+          hint: 'Maqoladagi bo‘sh o‘rinlarni qutidagi sifatlar bilan to‘ldiring.',
+          figureImg: 'assets/p32_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 32-bet · Televisions: past and present',
+          bank: [
+            { text: 'amazing', example: true }, 'antique', 'brand new', 'comfortable',
+            'heavy', 'large', 'thin', 'tiny'
+          ],
+          items: [
+            { before: 'It\'s', example: 'amazing', after: 'how much televisions have changed over the years.' },
+            { before: 'Early televisions were very', ans: 'heavy', after: 'and they needed at least two people to carry them.' },
+            { before: 'It was difficult to see the image on an', ans: 'antique', after: 'television,' },
+            { before: 'because the screen was', ans: 'tiny', after: '.' },
+            { before: 'Today,', ans: 'brand new', after: 'televisions are a completely different shape.' },
+            { before: 'They are very', ans: 'thin', after: ', which makes them easier to carry,' },
+            { before: 'and they have a', ans: 'large', after: 'screen, which is easy to see.' },
+            { before: 'And watching TV is much more', ans: 'comfortable', after: 'these days, because you don\'t have to get up from the sofa every time you want to change the channel!' }
           ]
         },
         {
           type: 'circle_opt',
-          shortTitle: 'Artikllar (tanlash)',
-          category: 'Grammar · a/an, the and zero article',
-          title: '3. Circle the correct article (or "-" for no article) in each sentence.',
-          hint: 'Birinchi marta tilga olingan birlik otlar uchun a/an, aniq narsalar uchun the, umumiy ko‘plik yoki sanalmaydigan otlar uchun artiklsiz (-) shaklini tanlang.',
+          shortTitle: 'Artikllar (5)',
+          category: 'Grammar · articles',
+          title: '5. Choose the correct option a/an, the or (X) (= nothing) to complete the sentences.',
+          hint: 'Har bir gap uchun to‘g‘ri artiklni (a/an, the) yoki artikl qo‘yilmasligini (X) tanlang.',
           items: [
-            { before: 'I bought', options: ['a', 'the', '-'], after: 'second-hand camera at the weekend market.', ans: 'a', example: true },
-            { before: 'Could you pass me', options: ['a', 'the', '-'], after: 'black umbrella next to the front door?', ans: 'the' },
-            { before: 'In general,', options: ['a', 'the', '-'], after: 'smartphones are much thinner than they used to be.', ans: '-' },
-            { before: 'My uncle collects', options: ['an', 'the', '-'], after: 'old vinyl records from the 1970s.', ans: '-' },
-            { before: 'She gave me', options: ['a', 'an', 'the'], after: 'unusual glass vase for my birthday.', ans: 'an' },
-            { before: 'Have you seen', options: ['a', 'the', '-'], after: 'keys I left on the kitchen table?', ans: 'the' },
-            { before: 'Most people believe that', options: ['a', 'the', '-'], after: 'time is more precious than money.', ans: '-' }
+            { before: 'It\'s my mother\'s birthday so I need to buy', options: ['a', 'the', '(X)'], after: 'present.', ans: 'a', example: true },
+            { before: 'Your coat is hanging in', options: ['a', 'the', '(X)'], after: 'wardrobe.', ans: 'the' },
+            { before: 'I\'ve forgotten', options: ['a', 'the', '(X)'], after: 'name of that film we saw last night.', ans: 'the' },
+            { before: 'I\'ve never liked', options: ['a', 'the', '(X)'], after: 'big dogs, especially if they\'re barking.', ans: '(X)' },
+            { before: 'Yesterday was', options: ['an', 'the', '(X)'], after: 'ordinary day — we didn\'t do anything special.', ans: 'an' },
+            { before: '', options: ['A', 'The', '(X)'], after: 'ring my partner gave me is very valuable.', ans: 'The' },
+            { before: 'We never eat', options: ['a', 'the', '(X)'], after: 'fast food because it isn\'t very healthy.', ans: '(X)' },
+            { before: 'Our dishwasher is broken so we need to buy', options: ['a', 'the', '(X)'], after: 'new one.', ans: 'a' }
           ]
         },
         {
-          type: 'quick_choice',
-          shortTitle: 'Artikllar (matnda)',
-          category: 'Grammar · articles in context',
-          title: '4. Complete the short text about a favourite possession with a, an, the or - (no article).',
-          hint: 'Har bir bo‘sh o‘rin uchun a, an, the yoki artikl qo‘yilmaydigan (-) variantni tanlang.',
-          options: ['a', 'an', 'the', '-'],
+          type: 'circle_opt',
+          shortTitle: 'Vaqt kapsulalari',
+          category: 'Grammar · articles',
+          title: '6. Read "Time capsules in space" and choose the correct article (or no article) for items 1-12.',
+          hint: 'Matndagi har bir ajratilgan iboraning to‘g‘ri artiklli yoki artiklsiz shaklini tanlang.',
+          figureImg: 'assets/p33_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 33-bet · Time capsules in space',
           items: [
-            { before: 'My favourite possession is', example: 'an', after: 'old silver watch that belonged to my grandfather.' },
-            { before: 'He bought', ans: 'the', after: 'watch in Switzerland when he was twenty-five.' },
-            { before: 'It has', ans: 'a', after: 'round white face and a dark blue strap.' },
-            { before: 'Nowadays, many young people do not wear', ans: '-', after: 'watches because they check their phones.' },
-            { before: 'However, I always wear mine on', ans: '-', after: 'special occasions and family dinners.' },
-            { before: 'Last month I took it to', ans: 'a', after: 'local repair shop to clean the glass.' },
-            { before: 'When I picked it up,', ans: 'the', after: 'owner told me it was in amazing condition.' }
+            { before: 'In 1977, NASA sent Voyager 1 and Voyager 2 into', options: ['space', 'the space'], after: '', ans: 'space', example: true },
+            { before: 'to study', options: ['planets', 'the planets'], after: 'Jupiter and Saturn.', ans: 'the planets', example: true },
+            { before: 'Each Voyager is carrying', options: ['time capsule', 'a time capsule'], after: '', ans: 'a time capsule' },
+            { before: 'with', options: ['pictures', 'the pictures'], after: '', ans: 'pictures' },
+            { before: 'that show', options: ['the life', 'life'], after: 'on Earth.', ans: 'life' },
+            { before: '', options: ['The capsules', 'Capsules'], after: 'also contain', ans: 'The capsules' },
+            { before: '', options: ['the music', 'music'], after: 'and different sounds, such as', ans: 'music' },
+            { before: '', options: ['the birds', 'birds'], after: 'singing.', ans: 'birds' },
+            { before: 'Each capsule is', options: ['a present', 'the present'], after: 'for the person who finds it.', ans: 'a present' },
+            { before: 'In the future, someone may look at', options: ['pictures', 'the pictures'], after: '', ans: 'the pictures' },
+            { before: 'and listen to', options: ['music', 'the music'], after: '.', ans: 'the music' },
+            { before: 'Or perhaps', options: ['an alien', 'alien'], after: 'will find one. Who knows?', ans: 'an alien' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Suhbatlarda artikl',
+          category: 'Grammar · articles',
+          title: '7. Complete the conversations with a/an, the or X (= nothing).',
+          hint: 'Suhbatdagi bo‘sh o‘rinlarga a, an, the yozing; artikl kerak bo‘lmagan joyga X (yoki -) yozing.',
+          layout: 'grid',
+          items: [
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'A', before: 'Where is', example: 'the', after: 'milk?' },
+                { speaker: 'B', before: 'I put it back in', ans: 'the', after: 'fridge.', width: 80 }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'A', before: 'Do you want to have', ans: 'a', after: 'shower?', width: 80 },
+                { speaker: 'B', before: 'Yes, please. Can I have', ans: 'a', after: 'towel?', width: 80 }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'A', before: 'Have you got', ans: 'a', after: 'car?', width: 80 },
+                { speaker: 'B', before: 'Yes, but I prefer using', ans: ['X', '-', 'nothing'], after: 'public transport.', width: 80 }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'A', before: 'I\'ve just read', ans: 'a', after: 'great book. I cried at the end.', width: 80 },
+                { speaker: 'B', before: 'Really? I don\'t like', ans: ['X', '-', 'nothing'], after: 'books with sad endings.', width: 80 }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'A', before: 'Where can I find information about', ans: ['X', '-', 'nothing'], after: 'cheap flights?', width: 80 },
+                { speaker: 'B', before: 'On', ans: 'the', after: 'internet.', width: 80 }
+              ]
+            },
+            {
+              head: '6',
+              blanks: [
+                { speaker: 'A', before: 'Do your parents live in', ans: 'the', after: 'house where you were born?', width: 80 },
+                { speaker: 'B', before: 'No, they moved to', ans: 'the', after: 'countryside when they retired.', width: 80 }
+              ]
+            }
           ]
         }
       ]
@@ -95,80 +173,157 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 5.2 ====================
     {
       code: '5.2',
-      title: 'Money matters',
+      title: 'It\'s all about the money',
       pages: '34-35',
-      desc: 'Vocabulary (money) & Grammar (quantifiers: too much, too many, enough, a lot of, a few, a little)',
-      ican: ['use common verbs and nouns related to money.', 'talk about quantities accurately using quantifiers.'],
+      desc: 'Vocabulary (money) & Grammar (quantifiers)',
+      ican: [
+        'talk about money.',
+        'talk about quantity.'
+      ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Pul atamalari',
+          type: 'fill_blank',
+          shortTitle: 'Pul so‘zlari',
           category: 'Vocabulary · money',
-          title: '1. Match the money verbs and expressions 1-6 to their meanings a-f.',
-          hint: 'Pulga oid fe’l va iboralarni ularning to‘g‘ri izohlari bilan chiziq orqali bog‘lang.',
-          left: [
-            { n: 1, text: 'afford something', example: true },
-            { n: 2, text: 'borrow money' },
-            { n: 3, text: 'lend money' },
-            { n: 4, text: 'owe money' },
-            { n: 5, text: 'waste money' },
-            { n: 6, text: 'earn money' }
+          title: '2. Complete the words in the sentences.',
+          hint: 'Qavs ichidagi bosh harflardan foydalanib, pulga oid so‘z yoki iborani to‘liq yozing.',
+          figures: [
+            { src: 'assets/p34_1.jpg', caption: 'Oxford Navigate B1 · 34-bet · Wallet' },
+            { src: 'assets/p34_2.jpg', caption: 'Oxford Navigate B1 · 34-bet · Bank note' }
           ],
-          right: [
-            { l: 'a', text: 'give someone money for a short time until they return it' },
-            { l: 'b', text: 'spend money on things you do not really need' },
-            { l: 'c', text: 'have enough money to buy something', example: true },
-            { l: 'd', text: 'receive money by doing a job' },
-            { l: 'e', text: 'need to pay someone back money that they gave you' },
-            { l: 'f', text: 'take someone else\'s money with a promise to return it' }
-          ],
-          key: { 1: 'c', 2: 'f', 3: 'a', 4: 'e', 5: 'b', 6: 'd' }
+          items: [
+            { before: 'Do you usually pay for your shopping in', example: 'cash', after: 'or by credit card?' },
+            { before: 'Do you have any (ch...)', ans: 'change', after: 'in your pocket right now?', width: 120 },
+            { before: 'How old were you when you opened your first (b... a...)', ans: 'bank account', after: '?', width: 155 },
+            { before: 'Have you ever been (i... d...)', ans: 'in debt', after: 'to a member of your family?', width: 120 },
+            { before: 'Do you know the exact (a...)', ans: 'amount', after: 'of money in your purse or wallet?', width: 120 },
+            { before: 'Where do you check your (b...)', ans: 'balance', after: '— at the bank or on the internet?', width: 120 },
+            { before: 'Do you own your house or flat or do you pay (r...)', ans: 'rent', after: '?', width: 110 }
+          ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Pul fe’llari',
-          category: 'Vocabulary · money in context',
-          title: '2. Complete the sentences with the correct form of these verbs: afford, borrow, earn, lend, owe, save, waste.',
-          hint: 'Gap ma’nosiga mos pul fe’lini to‘g‘ri zamon va shaklda yozing (har bir fe’l bir marta ishlatiladi).',
+          shortTitle: 'Bankdan qarz olish',
+          category: 'Vocabulary · money verbs',
+          title: '3. Complete the text "Borrowing from the bank" with the correct form of the verbs in the box.',
+          hint: 'Qutidagi fe’llardan mosini tanlab, grammatik jihatdan to‘g‘ri shaklda (kerak bo‘lsa -s qo‘shib) yozing.',
+          tip: 'Verbs: <code>afford</code> <code>borrow</code> <code>lend</code> <code>owe</code> <code>pay for</code> <code>save up</code> <code>spend</code>',
           items: [
-            { before: 'I am trying to', example: 'save', after: 'enough money to visit Japan next summer.' },
-            { before: 'Could you', ans: 'lend', after: 'me £10 until Friday? I left my bank card at home.' },
-            { before: 'He still', ans: 'owes', after: 'his brother £50 from their last holiday.' },
-            { before: 'We cannot', ans: 'afford', after: 'to eat in expensive restaurants every weekend.' },
-            { before: 'Do not', ans: 'waste', after: 'your money on cheap sunglasses that break in a week.' },
-            { before: 'How much did you', ans: 'earn', after: 'at your summer job in the bookshop?' },
-            { before: 'When students buy a flat, they usually have to', ans: 'borrow', after: 'money from a bank.' }
+            { before: 'Most of us', example: 'owe', after: 'money to a bank at some time in our lives' },
+            { before: 'because we can\'t', ans: 'afford', after: 'to buy a place to live without some help.', width: 115 },
+            { before: 'Some people', ans: 'save up', after: 'for the future when they are living with their parents,', width: 115 },
+            { before: 'and others', ans: 'spend', after: 'all their money on clothes and going out.', width: 110 },
+            { before: 'But nearly everybody', ans: 'borrows', after: 'money from a bank', width: 120 },
+            { before: 'to', ans: 'pay for', after: 'their first house.', width: 115 },
+            { before: 'The problem is that when a bank', ans: 'lends', after: 'you a lot of money, it can take many years to pay it back.', width: 110 }
           ]
         },
         {
           type: 'circle_opt',
-          shortTitle: 'Quantifiers',
+          shortTitle: 'Miqdor so‘zlari (4)',
           category: 'Grammar · quantifiers',
-          title: '3. Choose the correct quantifier to complete each sentence.',
-          hint: 'Sanaladigan ko‘plik otlar uchun too many / a few, sanalmaydigan otlar uchun too much / a little, yetarlilik uchun enough tanlang.',
+          title: '4. Choose the correct option to complete the sentences.',
+          hint: 'Sanaladigan va sanalmaydigan otlarga qarab to‘g‘ri miqdor so‘zini tanlang.',
           items: [
-            { stem: 'There are ___ shopping websites these days — it is hard to choose one.', options: ['too much', 'too many', 'a little'], ans: 'b', example: true },
-            { stem: 'We do not have ___ cash to pay for the taxi, so let us find a cash machine.', options: ['enough', 'many', 'a few'], ans: 'a' },
-            { stem: 'He spends ___ time playing online games instead of looking for a job.', options: ['too many', 'too much', 'a few'], ans: 'b' },
-            { stem: 'Only ___ people in my office still pay their bills at the post office.', options: ['a little', 'much', 'a few'], ans: 'c' },
-            { stem: 'I have got ___ change in my pocket, about seventy pence.', options: ['a little', 'a few', 'many'], ans: 'a' },
-            { stem: 'Did they spend ___ money on redecorating their kitchen?', options: ['many', 'a lot of', 'a few'], ans: 'b' },
-            { stem: 'This flat is not big ___ for a family of five.', options: ['too', 'much', 'enough'], ans: 'c' }
+            { before: 'We took', options: ['any', 'some'], after: 'great photos while we were on holiday.', ans: 'some', example: true },
+            { before: 'My partner is very keen on reading. She\'s got', options: ['a lot of', 'too much'], after: 'books.', ans: 'a lot of' },
+            { before: 'There\'s too', options: ['much', 'many'], after: 'sugar in my coffee. I can\'t drink it.', ans: 'much' },
+            { before: 'We live in a small village. There are only a', options: ['little', 'few'], after: 'houses.', ans: 'few' },
+            { before: 'How', options: ['much', 'many'], after: 'credit cards have you got?', ans: 'many' },
+            { before: 'The bill is right. There aren\'t', options: ['any', 'some'], after: 'mistakes.', ans: 'any' },
+            { before: 'Do you do', options: ['many', 'much'], after: 'exercise?', ans: 'much' },
+            { before: 'My brother has', options: ['enough', 'too many'], after: 'money to buy a brand new car.', ans: 'enough' }
           ]
         },
         {
-          type: 'word_order',
-          shortTitle: 'So‘z tartibi',
-          category: 'Grammar · quantifier word order',
-          title: '4. Put the words in the correct order to make sentences about money and spending.',
-          hint: 'enough so‘zi otdan OLDIN (enough money), lekin sifatdan KEYIN (cheap enough) kelishiga e’tibor bering.',
+          type: 'dialogue',
+          shortTitle: 'Avtoturargoh suhbati',
+          category: 'Grammar · quantifiers',
+          title: '5. Complete the conversation with the quantifiers in the box.',
+          hint: 'Qutidagi miqdor so‘zlarini suhbatdagi bo‘sh o‘rinlarga joylashtiring.',
+          figureImg: 'assets/p35_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 35-bet · Paying for parking',
+          bank: [
+            'a few', 'any', 'enough', 'lots of', 'many', 'much',
+            { text: 'some', example: true }, 'too much'
+          ],
+          lines: [
+            { speaker: 'A', side: 'a', text: 'Great! We managed to find a parking space.' },
+            { speaker: 'B', side: 'b', text: 'Yes, but now we need {{ex:some}} money for the machine. Have you got {{2}} change?' },
+            { speaker: 'A', side: 'a', text: 'Yes, I think I\'ve got {{3}} coins in my purse, but not many. How {{4}} money do we need?' },
+            { speaker: 'B', side: 'b', text: 'It depends how long we stay. Will 20 minutes give us {{5}} time to speak to the manager?' },
+            { speaker: 'A', side: 'a', text: 'I\'m not sure. There are usually {{6}} people in the bank on Fridays and it can take a long time.' },
+            { speaker: 'B', side: 'b', text: 'OK, how about an hour?' },
+            { speaker: 'A', side: 'a', text: 'No, that\'s {{7}} time. We don\'t have {{8}} questions to ask. Let\'s put 40 minutes.' },
+            { speaker: 'B', side: 'b', text: 'Right. Come on, then. Let\'s go.' }
+          ],
+          key: {
+            '2': 'any',
+            '3': 'a few',
+            '4': 'much',
+            '5': 'enough',
+            '6': 'lots of',
+            '7': 'too much',
+            '8': 'many'
+          }
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Miqdor + ot birikmasi',
+          category: 'Grammar · quantifiers + nouns',
+          title: '6. Complete the conversations with a quantifier from box A and a noun from box B.',
+          hint: 'A qutidan bitta miqdor so‘zi va B qutidan unga mos bitta otni birlashtirib yozing.',
+          tip: 'Box A: <code>a few</code> <code>a little</code> <code>any</code> <code>enough</code> <code>lots of</code> <code>some</code> <code>too many</code> <code>too much</code><br>Box B: <code>biscuits</code> <code>days</code> <code>food</code> <code>friends</code> <code>petrol</code> <code>Portuguese</code> <code>shopping</code> <code>things</code>',
+          layout: 'grid',
           items: [
-            { words: ['spend', 'too', 'coffee', 'I', 'much', 'on', 'money.'], example: 'I spend too much money on coffee.' },
-            { words: ['pairs', 'too', 'has', 'shoes', 'She', 'many', 'of.'], ans: 'She has too many pairs of shoes.' },
-            { words: ['have', 'We', 'enough', 'don\'t', 'time', 'today.'], ans: "We don't have enough time today." },
-            { words: ['jacket', 'is', 'enough', 'This', 'warm', 'not.'], ans: 'This jacket is not warm enough.' },
-            { words: ['left', 'a', 'have', 'only', 'few', 'We', 'coins.'], ans: ['We only have a few coins left.', 'We have only a few coins left.'] },
-            { words: ['lot', 'saves', 'a', 'money', 'He', 'of', 'every', 'month.'], ans: 'He saves a lot of money every month.' }
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'A', before: 'How long were you away?', example: 'a few days', after: '(B: Only ... Just for the weekend.)' }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'A', before: 'Why did you call a taxi? — B: I had', ans: 'too much shopping', after: '. I couldn\'t carry it all.', width: 185 }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'A', before: 'Can you speak any foreign languages? — B: Yes, I speak English, Spanish and', ans: 'a little Portuguese', after: '.', width: 185 }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'A', before: 'Are you going camping alone? — B: No, we\'re going with', ans: 'some friends', after: '. There will be six of us.', width: 165 }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'A', before: 'Why aren\'t you hungry? — B: I\'ve eaten', ans: 'too many biscuits', after: '. I finished the packet and I don\'t feel well!', width: 185 }
+              ]
+            },
+            {
+              head: '6',
+              blanks: [
+                { speaker: 'A', before: 'What\'s your hometown like? — B: Very interesting. There are', ans: 'lots of things', after: 'to see and do.', width: 165 }
+              ]
+            },
+            {
+              head: '7',
+              blanks: [
+                { speaker: 'A', before: 'What\'s the matter with the car? — B: We\'ve stopped. We haven\'t got', ans: 'any petrol', after: '.', width: 155 }
+              ]
+            },
+            {
+              head: '8',
+              blanks: [
+                { speaker: 'A', before: 'Would you like a sandwich? — B: No, thanks. I\'ve eaten', ans: 'enough food', after: 'for one day.', width: 160 }
+              ]
+            }
           ]
         }
       ]
@@ -179,81 +334,98 @@ window.ETHITH_UNIT_DATA = {
       code: '5.3',
       title: 'Vocabulary development',
       pages: '36',
-      desc: 'Vocabulary development (suffixes: -ful, -less, -able, -ion, -ment) & Unit 5 vocabulary review',
-      ican: ['form nouns and adjectives using common suffixes.', 'recognise word families in context.'],
+      desc: 'Vocabulary development (suffixes) & Unit 5 vocabulary review',
+      ican: [
+        'understand and use suffixes.',
+        'review object adjectives and money vocabulary.'
+      ],
       exercises: [
         {
           type: 'fill_blank',
-          shortTitle: 'Qo‘shimchalar',
-          category: 'Vocabulary · suffixes (-ful, -less, -able, -ion, -ment)',
-          title: '1. Complete each sentence by adding a suffix (-ful, -less, -able, -ion or -ment) to the word in (brackets).',
-          hint: 'Qavsdagi so‘zga ma’nosiga mos qo‘shimcha (-ful, -less, -able, -ion, -ment) qo‘shib yangi so‘z yasang.',
+          shortTitle: 'So‘z yasash (1)',
+          category: 'Vocabulary · suffixes',
+          title: '1. Complete the sentences with the correct form of the words in brackets.',
+          hint: 'Qavs ichidagi asos so‘zga mos qo‘shimcha (-al, -ment, -able, -er, -ful, -ion) qo‘shib yozing.',
           items: [
-            { before: 'Be', example: 'careful', after: '(care) with that antique mirror — it is very fragile!' },
-            { before: 'This broken charger is completely', ans: 'useless', after: '(use); it does not work at all.' },
-            { before: 'These leather boots are surprisingly', ans: 'comfortable', after: '(comfort) for long walks.' },
-            { before: 'Making the right financial', ans: 'decision', after: '(decide) takes time and research.' },
-            { before: 'Online banking was a major', ans: 'improvement', after: '(improve) for busy customers.' },
-            { before: 'My collection of vintage coins is not very', ans: 'valuable', after: '(value), but I love it.' },
-            { before: 'There is a huge', ans: 'collection', after: '(collect) of nineteenth-century clocks in this museum.' },
-            { before: 'Good', ans: 'management', after: '(manage) of your monthly budget helps you avoid debt.' }
+            { before: 'My parents bought a new', example: 'digital', after: 'camera for their holiday. (digit)' },
+            { before: 'We haven\'t got any', ans: 'arrangements', after: 'for next weekend. (arrange)', width: 150 },
+            { before: 'I had a great time at the party. It was very', ans: 'enjoyable', after: '. (enjoy)', width: 130 },
+            { before: 'Have you found a', ans: 'buyer', after: 'for your house yet? (buy)', width: 110 },
+            { before: 'I never drive in the city centre. It\'s too', ans: 'stressful', after: '. (stress)', width: 125 },
+            { before: 'It was a', ans: 'normal', after: 'day, the same as every other. (norm)', width: 115 },
+            { before: 'You have to pay extra to take sports', ans: 'equipment', after: 'on a plane. (equip)', width: 135 },
+            { before: 'The match was a real', ans: 'disappointment', after: '. We lost 5-0. (disappoint)', width: 160 },
+            { before: 'We didn\'t sleep well because the beds weren\'t very', ans: 'comfortable', after: '. (comfort)', width: 145 },
+            { before: 'Can you give me some', ans: 'information', after: 'about the exhibition, please? (inform)', width: 145 }
           ]
         },
         {
-          type: 'word_classify',
-          shortTitle: 'Qo‘shimcha guruhi',
-          category: 'Vocabulary · sorting suffixes',
-          title: '2. Sort the words into Adjective (-ful / -less), Adjective (-able) and Noun (-ion / -ment).',
-          hint: 'So‘zlarni qo‘shimchasi va so‘z turkumiga qarab uchta guruhga ajrating.',
-          buckets: ['Adjective (-ful / -less)', 'Adjective (-able)', 'Noun (-ion / -ment)'],
-          words: [
-            { word: 'helpful', bucket: 0, example: true },
-            { word: 'careless', bucket: 0 },
-            { word: 'hopeful', bucket: 0 },
-            { word: 'homeless', bucket: 0 },
-            { word: 'affordable', bucket: 1 },
-            { word: 'reliable', bucket: 1 },
-            { word: 'enjoyable', bucket: 1 },
-            { word: 'suitable', bucket: 1 },
-            { word: 'payment', bucket: 2 },
-            { word: 'possession', bucket: 2 },
-            { word: 'agreement', bucket: 2 },
-            { word: 'information', bucket: 2 }
-          ]
-        },
-        {
-          type: 'cross_out',
-          shortTitle: 'Xato shakl',
-          category: 'Vocabulary · suffix accuracy',
-          title: '3. Tap the INCORRECT word in each sentence to cross it out.',
-          hint: 'Har bir gapda ma’no yoki grammatika jihatidan noto‘g‘ri qo‘shimchali so‘zni bosib o‘chiring.',
+          type: 'fill_blank',
+          shortTitle: 'Xayriya do‘koni matni',
+          category: 'Vocabulary · suffixes',
+          title: '2. Complete the text with the correct form of the words in brackets.',
+          hint: 'Matn mazmuniga qarab qavsdagi so‘zlarni to‘g‘ri ot yoki sifat shakliga o‘zgartiring.',
           items: [
-            { before: 'Thank you for your', pair: ['helpful', 'helpless'], after: 'advice about choosing a laptop.', wrongIdx: 1, example: true },
-            { before: 'This hotel is clean, modern and very', pair: ['afford', 'affordable'], after: 'for students.', wrongIdx: 0 },
-            { before: 'We received a quick', pair: ['decide', 'decision'], after: 'from the bank about our loan.', wrongIdx: 0 },
-            { before: 'My phone fell into the lake and became completely', pair: ['useful', 'useless'], after: '.', wrongIdx: 0 },
-            { before: 'Please keep a record of every monthly', pair: ['pay', 'payment'], after: 'you make.', wrongIdx: 0 },
-            { before: 'He was', pair: ['careful', 'careless'], after: 'with his wallet and left it on the bus.', wrongIdx: 0 }
+            { before: 'If you have made the', example: 'decision', after: '(DECIDE) to throw away' },
+            { before: 'some of your', ans: 'possessions', after: '(POSSESS), then why not take them to a charity shop?', width: 140 },
+            { before: 'These shops are', ans: 'essential', after: '(ESSENCE) for people in need, because your old things make money to help them.', width: 130 },
+            { before: 'You can also find many', ans: 'useful', after: '(USE) things in the shops to buy.', width: 115 },
+            { before: 'There are leather bags, children\'s toys and', ans: 'beautiful', after: '(BEAUTY) cards which you can send to friends and family on their birthdays.', width: 130 },
+            { before: 'The clothes aren\'t usually very', ans: 'fashionable', after: '(FASHION),', width: 140 },
+            { before: 'but you can sometimes find something', ans: 'suitable', after: '(SUIT) for a special occasion.', width: 125 },
+            { before: 'In some of the shops you can even find', ans: 'computers', after: '(COMPUTE)!', width: 135 }
           ]
         },
         {
           type: 'drag_fill',
-          shortTitle: 'Lug‘at takrorlash',
-          category: 'Vocabulary · Unit 5 review',
-          title: '4. Review: Complete the sentences with words from Unit 5.',
-          hint: '5-bo‘limdagi asosiy so‘zlarni mos bo‘sh o‘rinlarga tortib qo‘ying.',
+          shortTitle: 'Sifat guruhlari',
+          category: 'Vocabulary review · describing objects',
+          title: '3. Complete the table with the headings in the box.',
+          hint: 'Har bir sifatlar guruhiga mos keladigan sarlavhani tanlab qo‘ying.',
           bank: [
-            { text: 'receipt', example: true }, 'bank account', 'change', 'debt',
-            'light', 'plastic', 'special'
+            'age', { text: 'colour', example: true }, 'material', 'opinion', 'size / shape', 'weight'
           ],
           items: [
-            { before: 'Always keep your', example: 'receipt', after: 'in case the item is damaged.' },
-            { before: 'I opened my first', ans: 'bank account', after: 'when I started university.' },
-            { before: 'This hiking backpack is remarkably', ans: 'light', after: ', so it never hurts my shoulders.' },
-            { before: 'We are trying to buy fewer', ans: 'plastic', after: 'bottles to protect the environment.' },
-            { before: 'If you spend more than you earn every month, you can quickly get into', ans: 'debt', after: '.' },
-            { before: 'Here is a £20 note — please keep the', ans: 'change', after: '.' },
-            { before: 'Every object in this box has a', ans: 'special', after: 'memory from my childhood.' }
+            { before: 'dark blue, pale grey ->', example: 'colour', after: '' },
+            { before: 'amazing, comfortable, ordinary, personal, special, useful ->', ans: 'opinion', after: '' },
+            { before: 'heavy, light ->', ans: 'weight', after: '' },
+            { before: 'gold, leather, metal, plastic ->', ans: 'material', after: '' },
+            { before: 'antique, brand new ->', ans: 'age', after: '' },
+            { before: 'large, thin, tiny ->', ans: 'size / shape', after: '' }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'Pul: ot va fe’llar',
+          category: 'Vocabulary review · money',
+          title: '4. Sort the money words into the correct group: Money nouns or Money verbs.',
+          hint: 'Pulga oid so‘zlarni otlar (nouns) va fe’llar (verbs) bo‘limlariga ajrating.',
+          buckets: ['Money: nouns', 'Money: verbs'],
+          words: [
+            { word: 'balance', bucket: 0, example: true },
+            { word: 'afford', bucket: 1 },
+            { word: 'cash', bucket: 0 },
+            { word: 'lend', bucket: 1 },
+            { word: 'note', bucket: 0 },
+            { word: 'pay for', bucket: 1 },
+            { word: 'rent', bucket: 0 },
+            { word: 'save up', bucket: 1 }
+          ]
+        },
+        {
+          type: 'table_fill',
+          shortTitle: 'Qo‘shimchalar jadvali',
+          category: 'Vocabulary review · suffixes',
+          title: '5. Complete the table with the correct form of the words in the box: buy, disappoint, inform, norm, suit, use.',
+          hint: 'Berilgan 6 ta asos so‘zdan jadvaldagi qo‘shimchaga mos yangi so‘z yasab yozing.',
+          headers: ['Suffix', 'Other examples', 'Missing word'],
+          rows: [
+            ['Noun: -ment', 'arrangement, equipment', { example: 'disappointment' }],
+            ['Noun: -ion', 'condition, possession', { ans: 'information' }],
+            ['Noun: -er', 'computer, scooter', { ans: 'buyer' }],
+            ['Adjective: -ful', 'beautiful, stressful', { ans: 'useful' }],
+            ['Adjective: -able', 'comfortable, enjoyable, fashionable', { ans: 'suitable' }],
+            ['Adjective: -al', 'digital, essential', { ans: 'normal' }]
           ]
         }
       ]
@@ -264,123 +436,101 @@ window.ETHITH_UNIT_DATA = {
       code: '5.4',
       title: 'Speaking and writing',
       pages: '37',
-      desc: 'Speaking (explaining words you don\'t know) & Writing (returning an online product)',
-      ican: ['explain what an object is when I do not know the exact word.', 'write a clear email to return an online product.'],
+      desc: 'Speaking (explaining words you don\'t know) & Writing (email: returning an online product)',
+      ican: [
+        'understand and use suffixes.',
+        'explain words I don\'t know.',
+        'write an email to return an online product.'
+      ],
       exercises: [
         {
           type: 'match_lines',
-          shortTitle: 'Buyumni tushuntirish',
+          shortTitle: 'Suhbat tartibi (1a)',
           category: 'Speaking · explaining words you don\'t know',
-          title: '1. Match the descriptions 1-6 to the objects a-f.',
-          hint: 'Nomi aytilmagan buyum tavsiflarini to‘g‘ri narsalarga chiziq bilan bog‘lang.',
+          title: '1a. Put the conversation in the correct order 1-9.',
+          hint: 'Chap tarafdagi tartib raqamlarini (1-9) o‘ng tarafdagi mos suhbat qatorlari bilan bog‘lang.',
+          figureImg: 'assets/p37_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 37-bet · Explaining words you don\'t know',
           left: [
-            { n: 1, text: 'It\'s a small metal thing you use to open tins of food.', example: true },
-            { n: 2, text: 'It\'s a kind of soft cloth you use to dry yourself after a shower.' },
-            { n: 3, text: 'It\'s a machine for heating water quickly to make tea or coffee.' },
-            { n: 4, text: 'It\'s something you plug into a wall to give power to your phone.' },
-            { n: 5, text: 'They\'re a bit like glasses, but you wear them in bright sunshine.' },
-            { n: 6, text: 'It\'s the stuff you put on a toothbrush to clean your teeth.' }
+            { n: 1, text: 'Line 1 (Opening)', example: true },
+            { n: 2, text: 'Line 2' },
+            { n: 3, text: 'Line 3' },
+            { n: 4, text: 'Line 4' },
+            { n: 5, text: 'Line 5' },
+            { n: 6, text: 'Line 6' },
+            { n: 7, text: 'Line 7' },
+            { n: 8, text: 'Line 8' },
+            { n: 9, text: 'Line 9 (Closing)' }
           ],
           right: [
-            { l: 'a', text: 'a kettle' },
-            { l: 'b', text: 'toothpaste' },
-            { l: 'c', text: 'a tin opener', example: true },
-            { l: 'd', text: 'sunglasses' },
-            { l: 'e', text: 'a charger' },
-            { l: 'f', text: 'a towel' }
+            { l: 'a', text: 'That\'s right. Do you know what I mean?' },
+            { l: 'b', text: 'Well, can you describe it for me?' },
+            { l: 'c', text: 'Oh, hello. Yes, I am, but I don\'t know the word in English.' },
+            { l: 'd', text: 'Yes, it\'s a thing that you use to keep warm in the winter.' },
+            { l: 'e', text: 'Good morning. Are you looking for anything in particular?', example: true },
+            { l: 'f', text: 'No, it looks like a carpet, but it\'s smaller.' },
+            { l: 'g', text: 'Yes, I do. It\'s a rug. Come with me and I\'ll show you where they are.' },
+            { l: 'h', text: 'Is it something you wear?' },
+            { l: 'i', text: 'And do you put it on the floor?' }
           ],
-          key: { 1: 'c', 2: 'f', 3: 'a', 4: 'e', 5: 'd', 6: 'b' }
+          key: { 1: 'e', 2: 'c', 3: 'b', 4: 'd', 5: 'h', 6: 'f', 7: 'i', 8: 'a', 9: 'g' }
         },
         {
           type: 'dialogue',
-          shortTitle: 'So‘zni ta’riflash',
-          category: 'Speaking · explaining unknown words',
-          title: '2. Complete the conversation in a hardware shop with the phrases in the box.',
-          hint: 'Tepadagi iboralarni suhbatdagi bo‘sh o‘rinlarga tortib qo‘ying yoki yozing.',
+          shortTitle: 'So‘zni tushuntirish (2)',
+          category: 'Speaking · explaining words you don\'t know',
+          title: '2. Complete the conversation with the phrases in the box.',
+          hint: 'Qutidagi iboralarni do‘kondagi suhbatning bo‘sh o‘rinlariga joylashtiring.',
           bank: [
-            { text: 'I\'ve forgotten the word', example: true }, 'a kind of', 'you use it to',
-            'made of', 'What does it look like?', 'Do you mean', 'That\'s it!'
+            'Exactly! That\'s what I\'m looking for.',
+            'I\'ve forgotten the word in English.',
+            'It\'s quite big, like a sheet.',
+            { text: 'what\'s it called?', example: true },
+            'You use it to dry yourself'
           ],
           lines: [
-            { speaker: 'Customer', side: 'a', text: "Excuse me, I'm looking for something for my bicycle, but {{ex:I've forgotten the word}} in English." },
-            { speaker: 'Assistant', side: 'b', text: "No problem! Tell me about it. {{1}}" },
-            { speaker: 'Customer', side: 'a', text: "Well, it's {{2}} long tube and it's usually {{3}} metal or hard plastic." },
-            { speaker: 'Assistant', side: 'b', text: "Right, and what is it for?" },
-            { speaker: 'Customer', side: 'a', text: "{{4}} put air into your bicycle tyres when they are flat." },
-            { speaker: 'Assistant', side: 'b', text: "Oh! {{5}} a bicycle pump?" },
-            { speaker: 'Customer', side: 'a', text: "Yes, {{6}} A bicycle pump! Where can I find one?" },
-            { speaker: 'Assistant', side: 'b', text: "They're right over there in aisle four." }
+            { speaker: 'A', side: 'a', text: 'Hi. Can I help you?' },
+            { speaker: 'B', side: 'b', text: 'Yes, I\'m looking for ... {{ex:what\'s it called?}}' },
+            { speaker: 'A', side: 'a', text: 'Yes?' },
+            { speaker: 'B', side: 'b', text: '{{2}}' },
+            { speaker: 'A', side: 'a', text: 'Well, what does it look like?' },
+            { speaker: 'B', side: 'b', text: '{{3}}' },
+            { speaker: 'A', side: 'a', text: 'Do you mean a duvet?' },
+            { speaker: 'B', side: 'b', text: 'No, no. {{4}} after you have a shower.' },
+            { speaker: 'A', side: 'a', text: 'Oh! You mean a towel!' },
+            { speaker: 'B', side: 'b', text: '{{5}}' },
+            { speaker: 'A', side: 'a', text: 'Good. The towels are over there on the right.' },
+            { speaker: 'B', side: 'b', text: 'Thank you very much.' },
+            { speaker: 'A', side: 'a', text: 'You\'re welcome.' }
           ],
           key: {
-            '1': 'What does it look like?',
-            '2': 'a kind of',
-            '3': 'made of',
-            '4': 'you use it to',
-            '5': 'Do you mean',
-            '6': "That's it!"
+            '2': 'I\'ve forgotten the word in English.',
+            '3': 'It\'s quite big, like a sheet.',
+            '4': ['You use it to dry yourself', 'you use it to dry yourself'],
+            '5': 'Exactly! That\'s what I\'m looking for.'
           }
         },
         {
-          type: 'quick_choice',
-          shortTitle: 'Mahsulotni qaytarish',
-          category: 'Writing · returning an online product',
-          title: '3. Choose the best formal phrase for an email returning a faulty online order.',
-          hint: 'Onlayn xaridni qaytarish haqidagi rasmiy xat uchun eng to‘g‘ri iborani tanlang.',
+          type: 'drag_fill',
+          shortTitle: 'Mahsulotni qaytarish emaili',
+          category: 'Writing · email (3): returning an online product',
+          title: '3. Complete the email with the phrases in the box.',
+          hint: 'Onlayn buyurtmani qaytarish haqidagi rasmiy xatni qutidagi iboralar bilan to‘ldiring.',
+          bank: [
+            'Could you please send', 'get a refund', 'I didn\'t receive',
+            'I\'m afraid I\'m not happy', 'I\'d like to return',
+            { text: 'recently ordered', example: true },
+            'they are completely different', 'Yours sincerely'
+          ],
           items: [
-            {
-              q: 'How should you start the email when you do not know the customer service agent\'s name?',
-              options: [
-                'Dear Sir or Madam,',
-                'Hey there friend,',
-                'Hi guys at the shop,'
-              ],
-              ans: 'Dear Sir or Madam,'
-            },
-            {
-              q: 'Which sentence clearly states your reason for writing?',
-              options: [
-                'I am writing to inform you that I would like to return a jacket I ordered on 12 May.',
-                'Your jacket is terrible and I hate shopping with you.',
-                'Can you give me money now please?'
-              ],
-              ans: 'I am writing to inform you that I would like to return a jacket I ordered on 12 May.'
-            },
-            {
-              q: 'What important detail should you include so the company can find your purchase?',
-              options: [
-                'My order reference number is #48291.',
-                'My favourite colour is dark blue.',
-                'I usually shop on Saturdays.'
-              ],
-              ans: 'My order reference number is #48291.'
-            },
-            {
-              q: 'How can you describe the problem politely and clearly?',
-              options: [
-                'Unfortunately, the zip was broken when the parcel arrived, and the size is smaller than advertised.',
-                'It came broken and I threw the box away angrily.',
-                'Maybe it is okay, I am not sure what happened.'
-              ],
-              ans: 'Unfortunately, the zip was broken when the parcel arrived, and the size is smaller than advertised.'
-            },
-            {
-              q: 'Which sentence politely asks for a refund or replacement?',
-              options: [
-                'I would be grateful if you could send me a full refund or a replacement in size medium.',
-                'Send my cash back by tonight or else.',
-                'Do not forget to pay me soon.'
-              ],
-              ans: 'I would be grateful if you could send me a full refund or a replacement in size medium.'
-            },
-            {
-              q: 'Which sign-off matches "Dear Sir or Madam,"?',
-              options: [
-                'Yours faithfully,',
-                'See you later,',
-                'Lots of love,'
-              ],
-              ans: 'Yours faithfully,'
-            }
+            { before: 'Dear Sir/Madam, Re: order number 492JM — I', example: 'recently ordered', after: 'some headphones from your online store.' },
+            { before: 'I received them this morning, but', ans: 'I\'m afraid I\'m not happy', after: 'with them because they\'re damaged.' },
+            { before: 'Also,', ans: 'they are completely different', after: 'from the headphones in the photo on the website.' },
+            { before: 'Those were purple and they came with a purple bag.', ans: 'I didn\'t receive', after: 'the bag.' },
+            { before: 'As a result,', ans: 'I\'d like to return', after: 'the headphones.' },
+            { before: '', ans: 'Could you please send', after: 'me the headphones that are in the photo on the website?' },
+            { before: 'If this is not possible, I would like to', ans: 'get a refund', after: '.' },
+            { before: '', ans: 'Yours sincerely', after: ', Yasmin Husseini' }
           ]
         }
       ]

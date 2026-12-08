@@ -3,66 +3,108 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 6,
   title: 'People',
-  subtitle: 'Family traits, comparatives & superlatives, generations, present perfect vs past simple, adjective prefixes, news & Martin Luther King',
+  subtitle: 'Character adjectives, making comparisons, family, present perfect simple & past simple, adjective prefixes, giving/responding to news, Little Rock & Review 5-6',
   lessons: [
     // ==================== 6.1 ====================
     {
       code: '6.1',
-      title: 'Family traits',
+      title: 'The quiet revolution',
       pages: '38-39',
-      desc: 'Vocabulary (describing character) & Grammar (making comparisons: comparatives, superlatives, (not) as...as)',
-      ican: ['describe people\'s character and personality traits.', 'compare people and things using comparatives, superlatives and (not) as...as.'],
+      desc: 'Vocabulary (adjectives for describing character) & Grammar (making comparisons)',
+      ican: [
+        'describe character.',
+        'talk about similarities and differences.'
+      ],
       exercises: [
         {
-          type: 'drag_fill',
-          shortTitle: 'Xarakter sifatlari',
-          category: 'Vocabulary · describing character',
-          title: '1. Complete the sentences with the character adjectives in the box.',
-          hint: 'Tepadagi inson xarakterini bildiruvchi sifatlarni gap ma’nosiga mos bo‘sh o‘rinlarga tortib qo‘ying.',
-          bank: [
-            { text: 'sociable', example: true }, 'confident', 'patient', 'generous',
-            'creative', 'tidy', 'honest', 'lazy'
-          ],
+          type: 'fill_blank',
+          shortTitle: 'Xarakter krossvordi',
+          category: 'Vocabulary · adjectives for describing character',
+          title: '1. Complete the puzzle to discover the hidden adjective (creative).',
+          hint: 'Har bir ta’rifga mos xarakter sifatini yozing (1-8).',
+          figureImg: 'assets/p38_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 38-bet · Describing character',
           items: [
-            { before: 'My cousin Nadia is very', example: 'sociable', after: '— she loves meeting new people at parties.' },
-            { before: 'Teachers need to be extremely', ans: 'patient', after: 'when students take time to understand a new rule.' },
-            { before: 'Our uncle is so', ans: 'generous', after: 'that he always insists on paying for the whole family meal.' },
-            { before: 'Amir is really', ans: 'creative', after: '; he designs his own posters and writes short stories.' },
-            { before: 'She felt', ans: 'confident', after: 'before the interview because she had practised all her answers.' },
-            { before: 'My brother keeps his desk spotless — he is the most', ans: 'tidy', after: 'person in the house.' },
-            { before: 'I trust Leyla completely because she is always', ans: 'honest', after: 'even when the truth is difficult.' },
-            { before: 'Stop being so', ans: 'lazy', after: 'and help us carry the shopping bags upstairs!' }
+            { before: 'not shy about speaking with people ->', example: 'sociable', after: '' },
+            { before: 'very intelligent ->', ans: 'smart', after: '', width: 120 },
+            { before: 'not talking much ->', ans: 'quiet', after: '', width: 120 },
+            { before: 'not wanting to work ->', ans: 'lazy', after: '', width: 120 },
+            { before: 'not putting things in the right place ->', ans: 'untidy', after: '', width: 120 },
+            { before: 'very sure about what you are doing ->', ans: 'confident', after: '', width: 130 },
+            { before: 'not stupid ->', ans: 'clever', after: '', width: 120 },
+            { before: 'not telling lies ->', ans: 'honest', after: '', width: 120 }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Xarakter sifatlari',
+          category: 'Vocabulary · adjectives for describing character',
+          title: '2. Choose the correct option to complete the sentences.',
+          hint: 'Gap mazmuniga mos keladigan xarakter sifatini tanlang.',
+          items: [
+            { before: 'You\'re really', options: ['clever', 'sociable'], after: '. You always get good marks in exams.', ans: 'clever', example: true },
+            { before: 'My sister gets nervous when she meets new people. She\'s quite', options: ['shy', 'tidy'], after: '.', ans: 'shy' },
+            { before: 'I don\'t usually mind waiting. I\'m quite', options: ['patient', 'confident'], after: '.', ans: 'patient' },
+            { before: 'We\'re a bit', options: ['lazy', 'unsociable'], after: '. We prefer to be on our own.', ans: 'unsociable' },
+            { before: 'Most people think my brother is', options: ['untidy', 'stupid'], after: ', but actually, he\'s really smart.', ans: 'stupid' },
+            { before: 'My partner enjoys her job and does it well. She\'s very', options: ['hard-working', 'honest'], after: '.', ans: 'hard-working' },
+            { before: 'My husband likes having things in the right place. He\'s very', options: ['tidy', 'smart'], after: '.', ans: 'tidy' },
+            { before: 'Most of my friends are artists. They are all very', options: ['creative', 'quiet'], after: '.', ans: 'creative' }
+          ]
+        },
+        {
+          type: 'table_fill',
+          shortTitle: 'Qiyosiy va orttirma',
+          category: 'Grammar · making comparisons',
+          title: '4. Complete the table with the comparative and superlative forms of the adjectives.',
+          hint: 'Sifatlarning qiyosiy (comparative) va orttirma (superlative) darajalarini jadvalga yozing.',
+          headers: ['Adjective', 'Comparative adjective', 'Superlative adjective'],
+          rows: [
+            ['1. bad', { example: 'worse' }, { ans: ['worst', 'the worst'], before: 'the' }],
+            ['2. good', { ans: 'better' }, { ans: ['best', 'the best'], before: 'the' }],
+            ['3. honest', { ans: 'more honest' }, { ans: ['most honest', 'the most honest'], before: 'the' }],
+            ['4. lazy', { ans: 'lazier' }, { ans: ['laziest', 'the laziest'], before: 'the' }],
+            ['5. old', { ans: 'older' }, { ans: ['oldest', 'the oldest'], before: 'the' }],
+            ['6. smart', { ans: 'smarter' }, { ans: ['smartest', 'the smartest'], before: 'the' }],
+            ['7. sociable', { ans: 'more sociable' }, { ans: ['most sociable', 'the most sociable'], before: 'the' }],
+            ['8. tidy', { ans: 'tidier' }, { ans: ['tidiest', 'the tidiest'], before: 'the' }]
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Qiyosiy darajalar',
-          category: 'Grammar · comparatives and superlatives',
-          title: '2. Complete the sentences with the comparative or superlative form of the adjective in (brackets).',
-          hint: 'Ikki narsani solishtirishda qiyosiy (-er / more ...), uchta va undan ko‘pida orttirma (the -est / the most ...) darajadan foydalaning.',
+          shortTitle: 'Qiyosiy gaplar (5)',
+          category: 'Grammar · comparative & superlative sentences',
+          title: '5. Write sentences using comparative or superlative adjectives.',
+          hint: 'Berilgan so‘zlardan qiyosiy (-er/more ... than) yoki orttirma (the -est/the most ...) darajada to‘liq gap tuzing.',
+          figureImg: 'assets/p39_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 39-bet · Fruit is healthier than chocolate',
           items: [
-            { before: 'My younger sister is much', example: 'more talkative', after: '(talkative) than I am.' },
-            { before: 'Who is', ans: ['the tallest', 'tallest'], after: '(tall) person in your whole family?' },
-            { before: 'My dad is', ans: 'calmer', after: '(calm) than my mum when we are stuck in traffic.' },
-            { before: 'This is', ans: ['the best', 'best'], after: '(good) family photograph we have ever taken.' },
-            { before: 'Samira is', ans: 'more ambitious', after: '(ambitious) than her twin brother.' },
-            { before: 'Living in a big city is', ans: 'noisier', after: '(noisy) than living in our grandparents\' village.' },
-            { before: 'He is', ans: ['the most generous', 'most generous'], after: '(generous) friend anyone could ask for.' }
+            { prompt: 'fruit / healthy / chocolate', example: 'Fruit is healthier than chocolate.' },
+            { prompt: 'rugs / small / carpets', full: true, ans: 'Rugs are smaller than carpets.' },
+            { prompt: 'Monday / bad / day of the week', full: true, ans: 'Monday is the worst day of the week.' },
+            { prompt: 'gold / expensive / plastic', full: true, ans: 'Gold is more expensive than plastic.' },
+            { prompt: 'I think / skiing / exciting / sport', full: true, ans: 'I think skiing is the most exciting sport.' },
+            { prompt: 'they say flying / safe / way to travel', full: true, ans: 'They say flying is the safest way to travel.' },
+            { prompt: 'your English / good / mine', full: true, ans: 'Your English is better than mine.' },
+            { prompt: 'my hometown / lively / place I know', full: true, ans: 'My hometown is the liveliest place I know.' }
           ]
         },
         {
-          type: 'word_order',
-          shortTitle: 'As ... as tartibi',
-          category: 'Grammar · (not) as...as comparisons',
-          title: '3. Put the words in the correct order to make comparison sentences.',
-          hint: '(not) as + sifat + as tuzilishiga e’tibor berib so‘zlarni to‘g‘ri tartibda joylashtiring.',
+          type: 'fill_blank',
+          shortTitle: '(not) as ... as',
+          category: 'Grammar · (not) as ... as',
+          title: '6. Rewrite the comparative sentences with (not) as ... as. Use the adjectives in the box.',
+          hint: 'Qutidagi qarama-qarshi ma’noli sifatlardan foydalanib gaplarni (not) as ... as tuzilmasida davom ettiring.',
+          tip: 'Adjectives: <code>big</code> <code>dangerous</code> <code>dark</code> <code>difficult</code> <code>hard-working</code> <code>old</code> <code>thin</code> <code>wet</code>',
           items: [
-            { words: ['as', 'am', 'patient', 'not', 'my', 'I', 'mother', 'as.'], example: 'I am not as patient as my mother.' },
-            { words: ['as', 'is', 'clever', 'her', 'She', 'as', 'sister.'], ans: 'She is as clever as her sister.' },
-            { words: ['brother', 'My', 'much', 'me', 'is', 'than', 'taller.'], ans: 'My brother is much taller than me.' },
-            { words: ['as', 'not', 'Tom', 'was', 'as', 'shy', 'before.'], ans: 'Tom was not as shy as before.' },
-            { words: ['confident', 'is', 'our', 'class', 'in', 'the', 'most', 'Maya', 'student.'], ans: 'Maya is the most confident student in our class.' },
-            { words: ['less', 'is', 'job', 'His', 'new', 'than', 'stressful', 'the', 'old', 'one.'], ans: 'His new job is less stressful than the old one.' }
+            { prompt: 'English is easier than Chinese.', before: 'English', example: 'isn\'t as difficult as Chinese.', after: '' },
+            { prompt: 'Today is drier than yesterday.', before: 'Today', ans: ['isn\'t as wet as yesterday', 'is not as wet as yesterday'], after: '.', wide: true },
+            { prompt: 'A duvet is thicker than a sheet.', before: 'A duvet', ans: ['isn\'t as thin as a sheet', 'is not as thin as a sheet'], after: '.', wide: true },
+            { prompt: 'My brother is lazier than me.', before: 'He', ans: ['isn\'t as hard-working as me', 'is not as hard-working as me', 'isn\'t as hard working as me'], after: '.', wide: true },
+            { prompt: 'Your hair is lighter than mine.', before: 'Your hair', ans: ['isn\'t as dark as mine', 'is not as dark as mine'], after: '.', wide: true },
+            { prompt: 'I\'m younger than my wife.', before: 'I\'m', ans: 'not as old as my wife', after: '.', wide: true },
+            { prompt: 'My office is smaller than yours.', before: 'My office', ans: ['isn\'t as big as yours', 'is not as big as yours'], after: '.', wide: true },
+            { prompt: 'Cars are safer than motorbikes.', before: 'Cars', ans: ['aren\'t as dangerous as motorbikes', 'are not as dangerous as motorbikes'], after: '.', wide: true }
           ]
         }
       ]
@@ -71,73 +113,181 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 6.2 ====================
     {
       code: '6.2',
-      title: 'Generations',
+      title: 'A long way home',
       pages: '40-41',
-      desc: 'Vocabulary (family & relationships) & Grammar (present perfect simple vs past simple)',
-      ican: ['talk about family members and generations.', 'choose accurately between the present perfect simple and the past simple.'],
+      desc: 'Vocabulary (family) & Grammar (present perfect simple and past simple)',
+      ican: [
+        'talk about family.',
+        'talk about experiences.'
+      ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Oila va avlodlar',
-          category: 'Vocabulary · family and relationships',
-          title: '1. Match the family words and phrases 1-6 to their meanings a-f.',
-          hint: 'Oila va munosabatlarga oid so‘z va iboralarni ularning to‘g‘ri ta’rifiga bog‘lang.',
-          left: [
-            { n: 1, text: 'an only child', example: true },
-            { n: 2, text: 'twins' },
-            { n: 3, text: 'get on well with someone' },
-            { n: 4, text: 'take after someone' },
-            { n: 5, text: 'relatives' },
-            { n: 6, text: 'a couple' }
+          type: 'table_fill',
+          shortTitle: 'Oila jadvali (1)',
+          category: 'Vocabulary · family',
+          title: '1. Complete the table with the correct family words.',
+          hint: 'Ayollar (Females) va erkaklar (Males) ustunlariga mos qarindoshlik so‘zlarini yozing.',
+          figures: [
+            { src: 'assets/p40_1.jpg', caption: 'Oxford Navigate B1 · 40-bet · Females' },
+            { src: 'assets/p40_2.jpg', caption: 'Oxford Navigate B1 · 40-bet · Males' }
           ],
-          right: [
-            { l: 'a', text: 'have a friendly relationship with a person' },
-            { l: 'b', text: 'two people who are married or in a romantic relationship' },
-            { l: 'c', text: 'a person who has no brothers or sisters', example: true },
-            { l: 'd', text: 'members of your extended family such as aunts, uncles and cousins' },
-            { l: 'e', text: 'be similar in character or appearance to an older family member' },
-            { l: 'f', text: 'two children born to the same mother at the same time' }
+          headers: ['Females', 'Males'],
+          rows: [
+            ['aunt', { example: 'uncle' }],
+            [{ ans: 'cousin' }, 'cousin'],
+            ['daughter', { ans: 'son' }],
+            [{ ans: 'grandmother' }, 'grandfather'],
+            ['great-grandmother', { ans: 'great-grandfather' }],
+            [{ ans: 'half-sister' }, 'half-brother'],
+            ['mother-in-law', { ans: 'father-in-law' }],
+            [{ ans: 'niece' }, 'nephew'],
+            ['stepmother', { ans: 'stepfather' }]
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Oila suhbatlari (2)',
+          category: 'Vocabulary · family',
+          title: '2. Complete the words in the conversations.',
+          hint: 'Qavs ichidagi bosh harflarga qarab oilaga oid to‘g‘ri so‘z yoki iborani to‘liq yozing.',
+          layout: 'grid',
+          items: [
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'A', before: 'Is that your boyfriend? — B: Yes, his name\'s Rashid. We\'re a', example: 'couple', after: '.' }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'A', before: 'Have you got any brothers or sisters? — B: No, I haven\'t. I\'m an (o... ch...)', ans: 'only child', after: '.', width: 130 }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'A', before: 'Have you got a large family? — B: Yes, but I only see my (r...)', ans: 'relatives', after: 'at weddings.', width: 125 }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'A', before: 'Has your friend left her husband? — B: Yes. They\'re going to (g... d...)', ans: 'get divorced', after: '.', width: 140 }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'A', before: 'You look exactly like your sister. — B: Yes, we\'re (tw...)', ans: 'twins', after: '.', width: 105 }
+              ]
+            },
+            {
+              head: '6',
+              blanks: [
+                { speaker: 'A', before: 'Are you married? — B: No, I\'m a (s... p...)', ans: 'single parent', after: '.', width: 145 }
+              ]
+            },
+            {
+              head: '7',
+              blanks: [
+                { speaker: 'A', before: 'How many children would you like? — B: Two or three. But I\'d also like to (a...)', ans: 'adopt', after: 'one.', width: 110 }
+              ]
+            },
+            {
+              head: '8',
+              blanks: [
+                { speaker: 'A', before: 'Is your sister going out with Matt? — B: Yes. They\'re going to (g... e...)', ans: 'get engaged', after: 'next month.', width: 140 }
+              ]
+            }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Dunyo oilalari (3)',
+          category: 'Vocabulary · family',
+          title: '3. Complete the article "Family facts around the world" with the words in the box.',
+          hint: 'Qutidagi oilaga oid so‘zlarni maqoladagi bo‘sh o‘rinlarga joylashtiring.',
+          bank: [
+            'couples', 'daughters', 'get divorced', 'grandfathers',
+            'only child', 'relatives', { text: 'single parent', example: true }, 'uncles'
           ],
-          key: { 1: 'c', 2: 'f', 3: 'a', 4: 'e', 5: 'd', 6: 'b' }
+          items: [
+            { before: 'However, more children live with a', example: 'single parent', after: 'in the Americas, Europe, Oceania and Africa than in the rest of the world.' },
+            { before: 'In these families, it is the oldest relatives, such as grandmothers and', ans: 'grandfathers', after: ', who help to look after the younger children.' },
+            { before: 'Sharing a house with other', ans: 'relatives', after: 'is more common in Asia, the Middle East, South America and Africa.' },
+            { before: 'People in these areas often live with grandparents and great-grandparents, but some live with aunts and', ans: 'uncles', after: ', too.' },
+            { before: '', ans: ['Couples', 'couples'], after: 'are more likely to be married in Africa, Asia and the Middle East.' },
+            { before: 'In the Americas, Europe and Oceania more people', ans: 'get divorced', after: 'than in other places.' },
+            { before: 'It is unusual for African families to have an', ans: 'only child', after: '.' },
+            { before: 'In Nigeria, women usually have five or six sons and', ans: 'daughters', after: '.' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Present perfect (5)',
+          category: 'Grammar · present perfect simple',
+          title: '5. Use the words to write present perfect simple sentences and questions.',
+          hint: 'Berilgan so‘zlardan Present Perfect Simple (have/has + V3) zamonida darak, inkor yoki so‘roq gap yozing.',
+          items: [
+            { prompt: 'my grandfather / give me / his old car', example: 'My grandfather has given me his old car.' },
+            { prompt: 'they / not hear / from their son this week', full: true, ans: ['They haven\'t heard from their son this week.', 'They have not heard from their son this week.'] },
+            { prompt: 'your friend / ever / speak / to her stepbrother?', full: true, ans: 'Has your friend ever spoken to her stepbrother?' },
+            { prompt: 'I / never / meet / my cousins in Australia', full: true, ans: ['I\'ve never met my cousins in Australia.', 'I have never met my cousins in Australia.'] },
+            { prompt: 'my sister / find / a new boyfriend', full: true, ans: ['My sister has found a new boyfriend.', 'My sister\'s found a new boyfriend.'] },
+            { prompt: 'we / not see / our great-grandparents recently', full: true, ans: ['We haven\'t seen our great-grandparents recently.', 'We have not seen our great-grandparents recently.'] },
+            { prompt: 'my mother-in-law / never / invite us / for a meal', full: true, ans: ['My mother-in-law has never invited us for a meal.', 'My mother-in-law\'s never invited us for a meal.'] },
+            { prompt: 'you / ever / fall / down the stairs?', full: true, ans: 'Have you ever fallen down the stairs?' }
+          ]
         },
         {
           type: 'circle_opt',
-          shortTitle: 'Perfect / Past',
-          category: 'Grammar · present perfect simple vs past simple',
-          title: '2. Circle the correct verb form (present perfect simple or past simple).',
-          hint: 'Aniq tugagan vaqt (yesterday, in 2018, last year) uchun Past Simple, hayotiy tajriba yoki hozirgacha davom etgan holat (ever, never, for, since, yet) uchun Present Perfect tanlang.',
+          shortTitle: 'Perfect vs Past (6)',
+          category: 'Grammar · present perfect simple and past simple',
+          title: '6. Choose the correct option to complete the sentences.',
+          hint: 'Aniq o‘tgan vaqt (last week, yesterday, when I was young) uchun Past Simple, umumiy tajriba uchun Present Perfect tanlang.',
           items: [
-            { before: 'My grandparents', options: ['have lived', 'lived'], after: 'in the same house since 1985.', ans: 'have lived', example: true },
-            { before: 'They', options: ['have met', 'met'], after: 'at a university concert in 1979.', ans: 'met' },
-            { before: 'Have you', options: ['ever researched', 'ever research'], after: 'your family history online?', ans: 'ever researched' },
-            { before: 'Last Sunday, all our relatives', options: ['have come', 'came'], after: 'over for my grandfather\'s eightieth birthday.', ans: 'came' },
-            { before: 'My cousin', options: ['has just moved', 'just moved'], after: 'to Canada — here is a photo of his new flat!', ans: 'has just moved' },
-            { before: 'When I was a child, I', options: ['have spent', 'spent'], after: 'every summer with my aunt by the sea.', ans: 'spent' },
-            { before: 'I', options: ['haven\'t seen', 'didn\'t see'], after: 'my uncle David for almost three years.', ans: "haven't seen" }
+            { before: 'Have you ever lent money to your family? — No, but I', options: ['\'ve lent', 'lent'], after: 'money to a friend last week.', ans: 'lent', example: true },
+            { before: 'Have you ever been camping? — Yes, but we', options: ['haven\'t enjoyed', 'didn\'t enjoy'], after: 'it last time.', ans: 'didn\'t enjoy' },
+            { before: 'Have you been on a plane? — No, I', options: ['haven\'t flown', 'didn\'t fly'], after: 'before.', ans: 'haven\'t flown' },
+            { before: 'Have you ever seen the Eiffel Tower? — Yes, I', options: ['\'ve lived', 'lived'], after: 'in Paris when I was young.', ans: 'lived' },
+            { before: 'Have you ever done yoga? — Yes, I', options: ['\'ve had', 'had'], after: 'a yoga class yesterday.', ans: 'had' },
+            { before: 'Have you ever driven on the motorway? — Yes, I', options: ['\'ve done', 'did'], after: 'it lots of times.', ans: '\'ve done' },
+            { before: 'Have you ever been to China? — No, but I', options: ['\'ve been', 'went'], after: 'to Japan a few years ago.', ans: 'went' }
           ]
         },
         {
           type: 'dialogue',
-          shortTitle: 'Avlodlar suhbati',
-          category: 'Grammar · present perfect vs past simple in context',
-          title: '3. Complete the interview between a student and her grandfather using the present perfect simple or past simple of the verbs in (brackets).',
-          hint: 'Qavsdagi fe’llarni vaqt ko‘rsatkichiga qarab Present Perfect Simple yoki Past Simple shaklida yozing.',
+          shortTitle: 'Ferrari suhbati (7)',
+          category: 'Grammar · present perfect simple and past simple',
+          title: '7. Complete the conversation with the correct present perfect simple or past simple form of the verb in brackets.',
+          hint: 'Qavsdagi ega va fe’lni suhbat mazmuniga ko‘ra Present Perfect Simple yoki Past Simple shaklida yozing.',
+          figureImg: 'assets/p41_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 41-bet · Driving a Ferrari',
           lines: [
-            { speaker: 'Elena', side: 'a', text: "Grandad, {{ex:have you ever lived}} (you / ever / live) in another country?" },
-            { speaker: 'Grandad', side: 'b', text: "Yes, I have! When I was twenty-two, I {{1}} (work) in Germany for two years." },
-            { speaker: 'Elena', side: 'a', text: "Really? Why {{2}} (you / decide) to go there?" },
-            { speaker: 'Grandad', side: 'b', text: "My older brother {{3}} (find) a job in Munich and invited me to join him." },
-            { speaker: 'Elena', side: 'a', text: "{{4}} (you / ever / go) back to Munich since then?" },
-            { speaker: 'Grandad', side: 'b', text: "Oh yes, your grandmother and I {{5}} (visit) the city three times together." },
-            { speaker: 'Elena', side: 'a', text: "That's lovely! I {{6}} (never / be) to Germany, so maybe we can all go next spring." }
+            { speaker: 'A', side: 'a', text: '{{ex:Have you ever done}} (you/ever/do) anything really exciting?' },
+            { speaker: 'B', side: 'b', text: 'Well, {{2}} (I/not/travel) into space, if that\'s what you mean! But, yes, {{3}} (I/drive) a Ferrari.' },
+            { speaker: 'A', side: 'a', text: 'Really? When {{4}} (you/do) that?' },
+            { speaker: 'B', side: 'b', text: 'Last year. {{5}} (my girlfriend/give) me 30 minutes in a Ferrari as a present.' },
+            { speaker: 'A', side: 'a', text: 'How far {{6}} (you/go)?' },
+            { speaker: 'B', side: 'b', text: '{{7}} (I/not/drive) very far — about 50 km.' },
+            { speaker: 'A', side: 'a', text: '{{8}} (you/enjoy) it?' },
+            { speaker: 'B', side: 'b', text: 'Yes, it was fun.' },
+            { speaker: 'A', side: 'a', text: 'What about your girlfriend? {{9}} (she/ever/do) anything similar?' },
+            { speaker: 'B', side: 'b', text: 'Yes, she loves exciting sports and she often goes skiing and surfing. {{10}} (she/climb) Everest too, and {{11}} (she/fly) a helicopter. But {{12}} (she/not/jump) out of a plane. I\'m going to give her a parachute jump for her next birthday!' }
           ],
           key: {
-            '1': 'worked',
-            '2': 'did you decide',
-            '3': 'found',
-            '4': 'Have you ever been',
-            '5': ['have visited', "'ve visited"],
-            '6': ['have never been', "'ve never been"]
+            '2': ['I haven\'t travelled', 'I have not travelled', 'I haven\'t traveled', 'I have not traveled'],
+            '3': ['I\'ve driven', 'I have driven'],
+            '4': 'did you do',
+            '5': 'My girlfriend gave',
+            '6': 'did you go',
+            '7': ['I didn\'t drive', 'I did not drive'],
+            '8': 'Did you enjoy',
+            '9': 'Has she ever done',
+            '10': ['She\'s climbed', 'She has climbed'],
+            '11': ['she\'s flown', 'she has flown'],
+            '12': ['she hasn\'t jumped', 'she has not jumped']
           }
         }
       ]
@@ -148,61 +298,142 @@ window.ETHITH_UNIT_DATA = {
       code: '6.3',
       title: 'Vocabulary development',
       pages: '42',
-      desc: 'Vocabulary development (adjective prefixes: un-, im-, in-, dis-, ir-)',
-      ican: ['form opposite adjectives using un-, im-, in-, dis- and ir-.', 'avoid common prefix errors when describing people.'],
+      desc: 'Vocabulary development (adjective prefixes) & Unit 6 vocabulary review',
+      ican: [
+        'understand and use adjective prefixes.',
+        'review character and family vocabulary.'
+      ],
       exercises: [
         {
           type: 'word_classify',
-          shortTitle: 'Old qo‘shimchalar',
-          category: 'Vocabulary · sorting adjective prefixes',
-          title: '1. Sort the base adjectives into the correct negative prefix group: un-, im- / in-, or dis- / ir-.',
-          hint: 'Har bir sifatning inkor shaklini yasaydigan old qo‘shimcha guruhiga joylashtiring (masalan: fair -> unfair).',
-          buckets: ['un-', 'im- / in-', 'dis- / ir-'],
+          shortTitle: 'Old qo‘shimchalar (1)',
+          category: 'Vocabulary · adjective prefixes',
+          title: '1. Sort the adjectives into the correct negative prefix column: dis-, un- or im-.',
+          hint: 'Har bir sifatning zid ma’nosini yasaydigan old qo‘shimchani (dis-, un-, im-) tanlang.',
+          buckets: ['dis-', 'un-', 'im-'],
           words: [
-            { word: 'fair', bucket: 0, example: true },
-            { word: 'friendly', bucket: 0 },
-            { word: 'tidy', bucket: 0 },
-            { word: 'reliable', bucket: 0 },
-            { word: 'patient', bucket: 1 },
-            { word: 'polite', bucket: 1 },
-            { word: 'correct', bucket: 1 },
-            { word: 'independent', bucket: 1 },
-            { word: 'honest', bucket: 2 },
-            { word: 'organized', bucket: 2 },
-            { word: 'responsible', bucket: 2 },
-            { word: 'regular', bucket: 2 }
+            { word: 'fair', bucket: 1, example: true },
+            { word: 'friendly', bucket: 1 },
+            { word: 'happy', bucket: 1 },
+            { word: 'healthy', bucket: 1 },
+            { word: 'honest', bucket: 0 },
+            { word: 'kind', bucket: 1 },
+            { word: 'lucky', bucket: 1 },
+            { word: 'necessary', bucket: 1 },
+            { word: 'organized', bucket: 0 },
+            { word: 'patient', bucket: 2 },
+            { word: 'pleasant', bucket: 1 },
+            { word: 'polite', bucket: 2 },
+            { word: 'possible', bucket: 2 },
+            { word: 'usual', bucket: 1 }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Inkor sifatlar',
-          category: 'Vocabulary · forming negative adjectives',
-          title: '2. Complete the sentences with the opposite of the adjective in (brackets) using un-, im-, in-, dis- or ir-.',
-          hint: 'Qavsdagi sifat oldiga to‘g‘ri inkor qo‘shimcha (un-, im-, in-, dis-, ir-) qo‘shib yozing.',
+          shortTitle: 'Prefiksli suhbatlar (2)',
+          category: 'Vocabulary · adjective prefixes',
+          title: '2. Complete the conversations with eight negative adjectives from exercise 1.',
+          hint: '1-mashqdagi zid ma’noli sifatlardan (unusual, impossible, unhealthy, dishonest, impolite, unpleasant, disorganized, unhappy) mosini yozing.',
+          figureImg: 'assets/p42_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 42-bet · Unusual hats',
+          layout: 'grid',
           items: [
-            { before: 'It is', example: 'impolite', after: '(polite) to look at your phone while someone is talking to you.' },
-            { before: 'My younger brother is very', ans: 'untidy', after: '(tidy) — his clothes are always on the floor.' },
-            { before: 'He gave an', ans: 'incorrect', after: '(correct) address, so the parcel never arrived.' },
-            { before: 'She gets', ans: 'impatient', after: '(patient) whenever she has to wait in a long queue.' },
-            { before: 'Leaving the front door unlocked all night was completely', ans: 'irresponsible', after: '(responsible).' },
-            { before: 'I felt really', ans: 'unhappy', after: '(happy) when my best friend moved to another city.' },
-            { before: 'Nobody trusts a', ans: 'dishonest', after: '(honest) salesperson who hides the real price.' },
-            { before: 'It is', ans: 'impossible', after: '(possible) to finish this whole project in twenty minutes.' }
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'A', before: 'Does anyone in your family wear strange clothes? — B: Yes, I\'ve got an aunt who wears', example: 'unusual', after: 'hats.' }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'A', before: 'Did you find the homework difficult? — B: I couldn\'t do it. It was', ans: 'impossible', after: '.', width: 130 }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'A', before: 'What do you do to keep fit? — B: Nothing. I\'m really', ans: 'unhealthy', after: 'at the moment.', width: 125 }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'A', before: 'Does your niece tell lies? — B: Yes, she\'s a bit', ans: 'dishonest', after: '.', width: 125 }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'A', before: 'Why are those children rude? — B: They\'re always', ans: 'impolite', after: '.', width: 120 }
+              ]
+            },
+            {
+              head: '6',
+              blanks: [
+                { speaker: 'A', before: 'What\'s that horrible smell? — B: I don\'t know, but it\'s very', ans: 'unpleasant', after: '.', width: 130 }
+              ]
+            },
+            {
+              head: '7',
+              blanks: [
+                { speaker: 'A', before: 'Is your husband tidy? — B: No, he\'s a bit', ans: ['disorganized', 'disorganised'], after: '.', width: 140 }
+              ]
+            },
+            {
+              head: '8',
+              blanks: [
+                { speaker: 'A', before: 'Why is your brother sad? — B: He\'s', ans: 'unhappy', after: 'because he\'s getting divorced.', width: 120 }
+              ]
+            }
           ]
         },
         {
-          type: 'cross_out',
-          shortTitle: 'Noto‘g‘ri prefiks',
-          category: 'Vocabulary · prefix accuracy',
-          title: '3. Tap the INCORRECT negative adjective in each sentence to cross it out.',
-          hint: 'Ingliz tilida mavjud bo‘lmagan noto‘g‘ri inkor sifat shaklini bosib ustidan chizing.',
+          type: 'table_fill',
+          shortTitle: 'Zid sifatlar (3)',
+          category: 'Vocabulary review · character adjectives',
+          title: '3. Complete the table with the opposite adjectives for describing character: confident, lazy, sociable, stupid, untidy.',
+          hint: 'Berilgan 5 ta so‘zdan jadvaldagi bo‘sh o‘rinlarni to‘ldiring.',
+          headers: ['Adjective', 'Opposite'],
+          rows: [
+            ['clever / smart', { example: 'stupid' }],
+            [{ ans: 'confident' }, 'shy'],
+            ['hard-working', { ans: 'lazy' }],
+            [{ ans: 'sociable' }, 'unsociable'],
+            ['tidy', { ans: 'untidy' }]
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Oila so‘zlari (4)',
+          category: 'Vocabulary review · family',
+          title: '4. Complete the family words.',
+          hint: 'Tushib qolgan unlilarni qo‘yib, oila so‘zlarini to‘liq shaklda yozing.',
           items: [
-            { before: 'Waiting two hours at the airport made everyone feel', pair: ['impatient', 'unpatient'], after: '.', wrongIdx: 1, example: true },
-            { before: 'Our new neighbour seemed a bit', pair: ['disfriendly', 'unfriendly'], after: 'at first, but he is just shy.', wrongIdx: 0 },
-            { before: 'That shop assistant was very', pair: ['impolite', 'inpolite'], after: 'when I asked for help.', wrongIdx: 1 },
-            { before: 'My desk is completely', pair: ['disorganized', 'irorganized'], after: 'before exam week.', wrongIdx: 1 },
-            { before: 'It would be', pair: ['unfair', 'disfair'], after: 'to give one team extra time.', wrongIdx: 1 },
-            { before: 'Don\'t be', pair: ['unhonest', 'dishonest'], after: 'about why you were late.', wrongIdx: 0 }
+            { before: 'c _ _ s _ n ->', example: 'cousin', after: '' },
+            { before: 'gr _ _ t-gr _ ndm _ th _ r ->', ans: 'great-grandmother', after: '', width: 180 },
+            { before: 'h _ lf-s _ st _ r ->', ans: 'half-sister', after: '', width: 140 },
+            { before: 'n _ ph _ w ->', ans: 'nephew', after: '', width: 120 },
+            { before: 'c _ _ pl _ ->', ans: 'couple', after: '', width: 120 },
+            { before: 'g _ t _ ng _ g _ d ->', ans: 'get engaged', after: '', width: 140 },
+            { before: 'r _ l _ t _ v _ s ->', ans: 'relatives', after: '', width: 130 },
+            { before: 'tw _ ns ->', ans: 'twins', after: '', width: 110 }
+          ]
+        },
+        {
+          type: 'table_fill',
+          shortTitle: 'Prefikslar jadvali (5)',
+          category: 'Vocabulary review · adjective prefixes',
+          title: '5. Complete the table with the opposite form of the adjectives in the box: friendly, healthy, lucky, organized, pleasant, polite.',
+          hint: 'Qutidagi sifatlarga mos dis-, im-, un- old qo‘shimchasini qo‘shib jadvalni to‘ldiring.',
+          headers: ['Prefix', 'Root adjective', 'Opposite form'],
+          rows: [
+            ['dis-', 'organized', { example: 'disorganized' }],
+            ['im-', 'polite', { ans: 'impolite' }],
+            ['un-', 'friendly', { ans: 'unfriendly' }],
+            ['un-', 'healthy', { ans: 'unhealthy' }],
+            ['un-', 'lucky', { ans: 'unlucky' }],
+            ['un-', 'pleasant', { ans: 'unpleasant' }]
           ]
         }
       ]
@@ -213,123 +444,78 @@ window.ETHITH_UNIT_DATA = {
       code: '6.4',
       title: 'Speaking and writing',
       pages: '43',
-      desc: 'Speaking (giving and responding to news) & Writing (responding to news on social media)',
-      ican: ['give good and bad news and respond naturally.', 'write appropriate comments to respond to news on social media.'],
+      desc: 'Writing (responding to news on social media; just, already, yet) & Speaking (giving and responding to news)',
+      ican: [
+        'understand and use adjective prefixes.',
+        'give and respond to news.',
+        'use the present perfect simple with just, already and yet.'
+      ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Xabarlarga javob',
-          category: 'Speaking · giving and responding to news',
-          title: '1. Match the pieces of news 1-6 to the most natural response a-f.',
-          hint: 'Har bir xushxabar yoki noxush xabarga eng mos munosabatni chiziq bilan bog‘lang.',
-          left: [
-            { n: 1, text: 'I\'ve got some great news — I got the scholarship!', example: true },
-            { n: 2, text: 'I\'m afraid I failed my driving test again.' },
-            { n: 3, text: 'Guess what! My sister is having twins in October.' },
-            { n: 4, text: 'Did you hear? Amir broke his ankle playing football.' },
-            { n: 5, text: 'We finally sold our old flat and bought a house with a garden.' },
-            { n: 6, text: 'Unfortunately, our flight has been cancelled because of the fog.' }
-          ],
-          right: [
-            { l: 'a', text: 'Oh no! I\'m really sorry to hear that. Better luck next time.' },
-            { l: 'b', text: 'What a nightmare! Are they putting you on another plane?' },
-            { l: 'c', text: 'Congratulations! You worked so hard for it!', example: true },
-            { l: 'd', text: 'How awful! Is he in hospital right now?' },
-            { l: 'e', text: 'That\'s fantastic news! When are you moving in?' },
-            { l: 'f', text: 'No way! Twins? That\'s wonderful news!' }
-          ],
-          key: { 1: 'c', 2: 'a', 3: 'f', 4: 'd', 5: 'e', 6: 'b' }
-        },
-        {
-          type: 'dialogue',
-          shortTitle: 'Xabar ulashish',
-          category: 'Speaking · news conversation',
-          title: '2. Complete the conversation with the expressions in the box.',
-          hint: 'Tepadagi xabar berish va javob qaytarish iboralarini suhbatga joylashtiring.',
-          bank: [
-            { text: 'Guess what!', example: true }, 'That\'s brilliant!', 'When do you start?',
-            'I\'m afraid', 'What a pity!', 'Never mind,', 'Let\'s celebrate!'
-          ],
-          lines: [
-            { speaker: 'Zara', side: 'a', text: "Hi Tariq! {{ex:Guess what!}} I've just been offered the job at the design studio!" },
-            { speaker: 'Tariq', side: 'b', text: "Really? {{1}} You completely deserve it! {{2}}" },
-            { speaker: 'Zara', side: 'a', text: "On Monday next week! I'm so excited." },
-            { speaker: 'Tariq', side: 'b', text: "We should go out for dinner tonight. {{3}}" },
-            { speaker: 'Zara', side: 'a', text: "Actually, {{4}} I have a bit of bad news too — my brother can't come to my birthday next weekend because of work." },
-            { speaker: 'Tariq', side: 'b', text: "Oh no, {{5}} You were really looking forward to seeing him." },
-            { speaker: 'Zara', side: 'a', text: "Yeah, I was. Still, he's visiting next month instead." },
-            { speaker: 'Tariq', side: 'b', text: "{{6}} At least you'll see him soon!" }
-          ],
-          key: {
-            '1': "That's brilliant!",
-            '2': 'When do you start?',
-            '3': "Let's celebrate!",
-            '4': "I'm afraid",
-            '5': 'What a pity!',
-            '6': 'Never mind,'
-          }
+          type: 'cross_out',
+          shortTitle: 'Noto‘g‘ri javobni o‘chiring',
+          category: 'Writing · responding to news on social media',
+          title: '1. Cross out the INCORRECT response to each social media post.',
+          hint: 'Har bir postga mantiqan mos KELMAYDIGAN bitta javob ustiga bosing.',
+          items: [
+            { before: 'Tony: "Holiday cancelled. Not happy!" — Kristine:', words: ['Bad luck!', 'I\'m SO jealous!', 'Sorry to hear that.'], after: '', wrongIdx: 1, example: true },
+            { before: 'Marta: "Just arrived at the airport. Barbados here we come!" — Sarah:', words: ['You lucky thing!', 'Have a fab time!', 'Get well soon.'], after: '', wrongIdx: 2 },
+            { before: 'Mary: "Great news — won my tennis match!" — John:', words: ['Congratulations!', 'Thinking of you.', 'Well done!'], after: '', wrongIdx: 1 },
+            { before: 'Jill: "Bad back — can\'t move!" — Stuart:', words: ['Get well soon.', 'Good luck!', 'Hope you feel better soon.'], after: '', wrongIdx: 1 },
+            { before: 'Doris: "My new niece — isn\'t she beautiful!" — Dominique:', words: ['You\'ll be fine.', 'Great pic.', 'Love the pic!'], after: '', wrongIdx: 0 },
+            { before: 'Eldon: "Driving test tomorrow ..." — Ania:', words: ['Best of luck!', 'Fingers crossed!', 'Well done!'], after: '', wrongIdx: 2 }
+          ]
         },
         {
           type: 'quick_choice',
-          shortTitle: 'Ijtimoiy tarmoqlar',
-          category: 'Writing · responding to news on social media',
-          title: '3. Choose the best social media comment for each friend\'s post.',
-          hint: 'Ijtimoiy tarmoqlardagi postlarga eng tabiiy va mos izohni tanlang.',
+          shortTitle: 'just, already, yet',
+          category: 'Writing · present perfect with just, already, yet',
+          title: '2. Complete the sentences with just, already or yet.',
+          hint: 'Hozirgina (just), allaqachon (already) va hali/savolda (yet) so‘zlaridan mosini tanlang.',
+          options: ['just', 'already', 'yet'],
           items: [
-            {
-              q: 'Post: "Just graduated from university with first-class honours! So proud right now."',
-              options: [
-                'Huge congratulations! So proud of you — time to celebrate!',
-                'I am writing to inform you of your graduation.',
-                'What a terrible shame about your degree.'
-              ],
-              ans: 'Huge congratulations! So proud of you — time to celebrate!'
-            },
-            {
-              q: 'Post: "Lost my wallet on the train this morning. What a start to the week."',
-              options: [
-                'Oh no, so sorry to hear that! Hope someone hands it in soon.',
-                'Brilliant news! Well done!',
-                'Lucky you! Send me some photos!'
-              ],
-              ans: 'Oh no, so sorry to hear that! Hope someone hands it in soon.'
-            },
-            {
-              q: 'Post: "Moving to Lisbon next month for a new job! Nervous but excited."',
-              options: [
-                'Amazing news! Wishing you all the best in Lisbon — keep us updated!',
-                'Yours faithfully, please return the parcel.',
-                'That sounds really boring, sorry.'
-              ],
-              ans: 'Amazing news! Wishing you all the best in Lisbon — keep us updated!'
-            },
-            {
-              q: 'Post: "Our little dog Max is finally home from the vet and feeling much better."',
-              options: [
-                'So glad to hear he is on the mend! Give him a big hug from us.',
-                'How awful, I am sorry he is sick.',
-                'Congratulations on your new job!'
-              ],
-              ans: 'So glad to hear he is on the mend! Give him a big hug from us.'
-            },
-            {
-              q: 'Post: "Finished my very first half-marathon in under two hours!"',
-              options: [
-                'What an incredible achievement! Well done!',
-                'Never mind, you will do better next time.',
-                'What a pity you missed the race.'
-              ],
-              ans: 'What an incredible achievement! Well done!'
-            },
-            {
-              q: 'Which feature is most typical of friendly comments on social media?',
-              options: [
-                'Short, warm sentences that often drop "I am" or "It is" (e.g., "So happy for you!").',
-                'Formal greetings such as "Dear Sir or Madam".',
-                'Long academic paragraphs with reference numbers.'
-              ],
-              ans: 'Short, warm sentences that often drop "I am" or "It is" (e.g., "So happy for you!").'
-            }
+            { before: 'He\'s', ans: 'just', after: 'left the office — if you run, you might see him in the car park.' },
+            { before: 'They\'ve', ans: 'already', after: 'booked their flights to Goa in September, so you don\'t need to do it for them.' },
+            { before: 'Have you seen the new Scarlet Johansson film', ans: 'yet', after: '?' },
+            { before: 'He\'s', ans: 'already', after: 'seen his exam results online, he doesn\'t need to go to the school.' }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Yangiliklarga munosabat',
+          category: 'Speaking · giving and responding to news',
+          title: '3. Choose the correct options to complete the conversations.',
+          hint: 'Yaxshi va yomon yangiliklarga mos keladigan javob iboralarini tanlang.',
+          items: [
+            { before: 'Conv. 1 — A: Hey, Becky.', options: ['Guess what?', 'Never mind.'], after: 'B: What? A: I\'m getting engaged!', ans: 'Guess what?', example: true },
+            { before: 'B: Congratulations!', options: ['That\'s great news!', 'What a pity!'], after: 'A: We\'re having a party on May 1st. Can you come?', ans: 'That\'s great news!' },
+            { before: 'B: Yes, I\'d love to.', options: ['Oh dear. I\'m sorry.', 'I\'m really happy for you.'], after: '', ans: 'I\'m really happy for you.' },
+            { before: 'Conv. 2 — B: My grandfather\'s in hospital. — A:', options: ['Oh no!', 'Oh wow!'], after: 'What\'s the problem?', ans: 'Oh no!' },
+            { before: 'B: He fell over last night. — A:', options: ['Oh dear. I\'m sorry.', 'How amazing!'], after: '', ans: 'Oh dear. I\'m sorry.' },
+            { before: 'B: He spent all night on the floor of the bathroom. — A:', options: ['That\'s wonderful!', 'What a shame!'], after: 'What have the doctors said?', ans: 'What a shame!' },
+            { before: 'B: I don\'t know yet. I\'m going to visit him this evening. — A:', options: ['Never mind.', 'Guess what?'], after: 'I\'m sure he\'ll be OK.', ans: 'Never mind.' }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'Ikki suhbatni ajrating',
+          category: 'Speaking · giving and responding to news',
+          title: '4. Read the lines from two conversations. Decide if they belong to Conversation 1 or Conversation 2.',
+          hint: 'Qatorlarni 1-suhbat (yaxshi yangilik — bola asrab olish) va 2-suhbat (yomon yangilik — ajrashish) guruhlariga ajrating.',
+          buckets: ['Conversation 1 (Good news)', 'Conversation 2 (Bad news)'],
+          words: [
+            { word: 'A: Have you heard the news? About my sister and her husband?', bucket: 0, example: true },
+            { word: 'A: I\'ve got some bad news for you, Danny.', bucket: 1, example: true },
+            { word: 'B: What?', bucket: 1 },
+            { word: 'B: No. What?', bucket: 0 },
+            { word: 'A: Tom and Alice are getting divorced.', bucket: 1 },
+            { word: 'A: They\'re adopting a baby.', bucket: 0 },
+            { word: 'B: That\'s terrible! What happened?', bucket: 1 },
+            { word: 'B: How exciting! When are they getting him?', bucket: 0 },
+            { word: 'A: They\'re going to get him next month.', bucket: 0 },
+            { word: 'A: Tom moved out last week.', bucket: 1 },
+            { word: 'B: Oh wow! I can\'t wait to see him!', bucket: 0 },
+            { word: 'B: How awful! I\'ll call Alice tonight.', bucket: 1 }
           ]
         }
       ]
@@ -338,68 +524,137 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 6.5 ====================
     {
       code: '6.5',
-      title: 'Review & Reading',
+      title: 'Reading for pleasure & Review 5-6',
       pages: '44-45',
-      desc: 'Reading (Martin Luther King and Little Rock) & Review: Units 5 & 6',
-      ican: ['read and understand a historical text about civil rights and courage.', 'review grammar and vocabulary from Units 5 and 6.'],
+      desc: 'Reading for pleasure (Little Rock) & Review: Units 5 and 6 (Grammar, Vocabulary & Speaking)',
+      ican: [
+        'read and understand a biographical extract (Little Rock).',
+        'review grammar, vocabulary and speaking from Units 5 and 6.'
+      ],
       exercises: [
         {
           type: 'reading_qa',
-          shortTitle: 'Little Rock hikoyasi',
-          category: 'Reading · Martin Luther King and Little Rock',
-          title: '1. Read the text about Little Rock and Martin Luther King Jr., then answer the questions.',
-          hint: 'Matnni diqqat bilan o‘qing (muhim joylarni marker bilan belgilashingiz mumkin) va savollarga to‘g‘ri javob bering.',
-          passageTitle: 'Courage at Little Rock',
+          shortTitle: 'Little Rock (o‘qish)',
+          category: 'Reading for pleasure · Little Rock',
+          title: '1-3. Look at the photo and read the extract from the biography of Martin Luther King. Then answer the questions.',
+          hint: 'Matnni diqqat bilan o‘qing va rasm hamda qisqacha xulosa bo‘yicha to‘g‘ri variantlarni tanlang.',
+          figureImg: 'assets/p44_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 44-bet · Little Rock Central High School (1957)',
+          passageTitle: 'Big trouble in Little Rock',
           passage: [
-            "In the 1950s, many schools in the southern United States were legally segregated, meaning Black and white students had to attend separate schools. In 1954, the US Supreme Court made a historic decision: separating children by race in public schools was unfair and against the law. However, changing the law was only the first step, and many local leaders refused to follow it.",
-            "In September 1957, nine brave African-American teenagers — who became known as the Little Rock Nine — enrolled at Central High School in Little Rock, Arkansas. On their first morning, an angry crowd gathered outside the school gates, and state soldiers blocked the students from entering the building. Fifteen-year-old Elizabeth Eckford arrived alone because her family did not have a telephone to hear about the group's meeting plan, and photographs of her walking calmly past the shouting crowd shocked people around the world.",
-            "Civil rights leader Dr Martin Luther King Jr. closely followed the events in Little Rock. He sent a telegram to President Dwight D. Eisenhower urging him to protect the teenagers and defend the law. Later that month, the President ordered federal troops to escort the nine students safely into their classrooms. Even inside the school, the teenagers faced daily insults and isolation, yet they showed extraordinary patience and determination.",
-            "In May 1958, Ernest Green became the first African-American student to graduate from Central High School, and Martin Luther King Jr. attended his graduation ceremony to celebrate the milestone. Today, Central High School is still an active school and a National Historic Site, reminding visitors how the courage of nine young people helped change a nation."
+            'The story so far: Martin Luther King Junior (January 15th, 1929 – April 4th, 1968) was the leader of the African-American Civil Rights Movement. The incident in the extract took place just after he and his new wife moved back to the South of the United States.',
+            'There were many other things in the South that needed to change. Schools were segregated: white children went to all-white schools, black children went to all-black schools. Although there were more black children than white children in the South, much more money was spent on white schools than on black schools.',
+            'But in 1954 the law was changed. Now it was against the law to have different schools for black children and white children. The new law said that all schools had to take both black children and white children.',
+            'Change came slowly to the South. Many white people hated the new law, and in many Southern states, they refused to obey it. Arkansas was one of these states. In the state capital, Little Rock, nine black students tried to enter the Central High School at the start of the 1957–58 school year. Little Rock soon became one of the most famous places in the story of the fight for civil rights.',
+            'On 2 September, the night before the start of the new school year, the leader of the Arkansas government, Orval Faubus, ordered the National Guard to stand outside Central High School. He told them to stop any black student from entering the school, because he was afraid of trouble from protesters. The school was closed. But a judge said that Faubus could not use the National Guard to do something that was against the law. On 23 September the Little Rock police took the nine black students into Central High. A crowd of more than a thousand white people tried to stop the black students from entering. The crowd rioted and attacked the police. The pictures of the riot were seen all over the world, and many Americans were shocked to see such ugly attacks in their own country. Next day, the President of the United States, Dwight D. Eisenhower, ordered the army to Little Rock. A thousand soldiers entered Little Rock Central High School. Every morning the nine black children walked to the school, and every morning the soldiers protected them as they walked through crowds of angry whites.'
           ],
           items: [
-            { q: 'In 1954, the US Supreme Court decided that segregated public schools were illegal.', options: ['True', 'False'], ans: 'True' },
-            { q: 'All local leaders immediately accepted the 1954 court decision without any opposition.', options: ['True', 'False'], ans: 'False' },
-            { q: 'Why did Elizabeth Eckford arrive at Central High School alone?', options: ['She was late for the bus', 'Her family did not have a telephone to get the meeting plan', 'She did not want to walk with the other students'], ans: 'Her family did not have a telephone to get the meeting plan' },
-            { q: 'What did Martin Luther King Jr. do during the crisis in September 1957?', options: ['He sent a telegram asking the President to protect the students', 'He became the headteacher of Central High School', 'He asked the teenagers to leave Arkansas'], ans: 'He sent a telegram asking the President to protect the students' },
-            { q: 'Once federal troops escorted the nine students inside, all of their difficulties ended immediately.', options: ['True', 'False'], ans: 'False' },
-            { q: 'Why did Martin Luther King Jr. visit Central High School in May 1958?', options: ['To give a lecture to the state soldiers', 'To attend Ernest Green\'s graduation ceremony', 'To open a museum next door'], ans: 'To attend Ernest Green\'s graduation ceremony' },
-            { q: 'Central High School is no longer used as a real school today.', options: ['True', 'False'], ans: 'False' }
+            { q: 'Ex 1. Look at the photo. What kind of discrimination does it show?', options: ['age', 'racial', 'religious', 'sex'], ans: 'racial' },
+            { q: 'Ex 3 (1). There were problems in the South because the local population wanted the schools to be ...', options: ['mixed', 'segregated'], ans: 'segregated', example: true },
+            { q: 'Ex 3 (2). Change started to come in the 1950s when the law changed ...', options: ['and black children wanted to go to Central High School', 'and white children wanted to go to another school'], ans: 'and black children wanted to go to Central High School' },
+            { q: 'Ex 3 (3). On 2nd September Orval Faubus tried to ...', options: ['break the law', 'enforce the law'], ans: 'break the law' },
+            { q: 'Ex 3 (4). Later in the same month ...', options: ['there were more protests outside Central High', 'everything calmed down'], ans: 'there were more protests outside Central High' },
+            { q: 'Ex 3 (5). The president ...', options: ['reacted to the situation', 'ignored the situation'], ans: 'reacted to the situation' },
+            { q: 'Ex 3 (6). From then on the black children were protected ...', options: ['by soldiers', 'by police'], ans: 'by soldiers' }
           ]
         },
         {
           type: 'circle_opt',
-          shortTitle: 'Grammatika takrori',
-          category: 'Grammar · Review Units 5 & 6',
-          title: '2. Review: Choose the best option to complete each sentence.',
-          hint: '5 va 6-bo‘lim grammatikasi (artikllar, quantifiers, qiyosiy daraja, Present Perfect va Past Simple) bo‘yicha to‘g‘ri variantni tanlang.',
+          shortTitle: 'Takrorlash: Grammatika 1',
+          category: 'Grammar · Review Units 5 and 6',
+          title: 'Review 1. Choose the correct option to complete the sentences.',
+          hint: '5- va 6-bo‘lim grammatikasi asosida to‘g‘ri variantni tanlang.',
           items: [
-            { stem: 'Do we have ___ chairs for all the relatives coming tonight?', options: ['too much', 'enough', 'a little'], ans: 'b', example: true },
-            { stem: 'She bought ___ antique silver necklace from a small shop in Rome.', options: ['a', 'an', '-'], ans: 'b' },
-            { stem: 'My uncle ___ to Australia in 2016 and he still lives there.', options: ['moved', 'has moved', 'moves'], ans: 'a' },
-            { stem: 'This hotel is not ___ as the one we stayed in last year.', options: ['as quiet', 'quieter', 'quietest'], ans: 'a' },
-            { stem: 'Have you ___ met anyone famous in your life?', options: ['yet', 'ever', 'ago'], ans: 'b' },
-            { stem: 'There is ___ traffic on the bridge today because of the roadworks.', options: ['too many', 'a few', 'too much'], ans: 'c' },
-            { stem: 'Who is ___ patient person in your office?', options: ['more', 'the most', 'as'], ans: 'b' }
+            { before: 'Alaska is the', options: ['larger', 'largest', 'most large', 'least large'], after: 'state in the USA.', ans: 'largest', example: true },
+            { before: 'There weren\'t', options: ['any', 'little', 'much', 'some'], after: 'black US presidents before Barack Obama.', ans: 'any' },
+            { before: 'We', options: ['go', 'has been', 'have been', 'went'], after: 'to Disneyland last year.', ans: 'went' },
+            { before: 'You\'ll need', options: ['any', 'some', 'much', 'a little'], after: 'American dollars if you\'re going to the US.', ans: 'some' },
+            { before: 'The United States was', options: ['a', 'an', '-', 'the'], after: 'country with problems in the 1950s and 1960s.', ans: 'a' },
+            { before: '', options: ['Are', 'Did', 'Do', 'Have'], after: 'you ever been to San Francisco?', ans: 'Have' },
+            { before: 'New York is', options: ['more', 'most', 'as', 'less'], after: 'important than Little Rock.', ans: 'more' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Mahatma Gandi matni',
+          category: 'Grammar · Review Units 5 and 6',
+          title: 'Review 2. Complete the text about Mahatma Gandhi. Write one word in each space.',
+          hint: 'Har bir bo‘sh joyga faqat bitta grammatik so‘z (artikl, miqdor so‘zi, yordamchi fe’l yoki qiyos so‘zi) yozing.',
+          items: [
+            { before: 'Mahatma Gandhi is one of the', example: 'most', after: 'famous human rights leaders who has ever lived.' },
+            { before: 'There are few people who', ans: 'have', after: 'never heard of him.', width: 95 },
+            { before: 'Gandhi was born in India in 1869, but after university he went to London to become', ans: 'a', after: 'lawyer.', width: 75 },
+            { before: 'From there he went to South Africa, where he tried to help', ans: 'the', after: 'Indian immigrants who lived there.', width: 85 },
+            { before: 'During his twenty years in South Africa, he went to prison', ans: 'many', after: 'times, but in the end conditions got better.', width: 95 },
+            { before: 'Gandhi returned home in 1915, but the situation in India was almost as bad', ans: 'as', after: 'in South Africa because India had a British government.', width: 80 },
+            { before: 'Gandhi protested against the British, but he was never violent. Soon', ans: 'lots', after: 'of people were following him.', width: 90 },
+            { before: 'The British left India in 1947, but Gandhi was assassinated the following year. Since then, his birthday has', ans: 'been', after: 'a national holiday in India.', width: 95 }
+          ]
+        },
+        {
+          type: 'cross_out',
+          shortTitle: 'Farqli so‘z (Review 3)',
+          category: 'Vocabulary · Review Units 5 and 6',
+          title: 'Review 3. Cross out the word that is different in each group.',
+          hint: 'Har bir qatordagi mavzuga mos kelmaydigan bitta ortiqcha so‘zni tanlang.',
+          items: [
+            { before: '', words: ['metal', 'cash', 'leather', 'plastic'], after: '', wrongIdx: 1, example: true },
+            { before: '', words: ['lend', 'owe', 'adopt', 'borrow'], after: '', wrongIdx: 2 },
+            { before: '', words: ['antique', 'confident', 'lazy', 'sociable'], after: '', wrongIdx: 0 },
+            { before: '', words: ['only child', 'bank account', 'half-sister', 'single'], after: '', wrongIdx: 1 },
+            { before: '', words: ['engaged', 'special', 'useful', 'valuable'], after: '', wrongIdx: 0 },
+            { before: '', words: ['balance', 'change', 'uncle', 'rent'], after: '', wrongIdx: 2 },
+            { before: '', words: ['smart', 'tidy', 'creative', 'divorced'], after: '', wrongIdx: 3 }
           ]
         },
         {
           type: 'drag_fill',
-          shortTitle: 'Lug‘at takrori',
-          category: 'Vocabulary · Review Units 5 & 6',
-          title: '3. Review: Complete the sentences with vocabulary from Units 5 and 6.',
-          hint: '5 va 6-bo‘limdagi asosiy so‘zlarni mos bo‘sh o‘rinlarga tortib qo‘ying.',
+          shortTitle: 'Aung San Suu Kyi',
+          category: 'Vocabulary · Review Units 5 and 6',
+          title: 'Review 4. Complete the text with the words in the box.',
+          hint: 'Qutidagi so‘zlarni Aung San Suu Kyi haqidagi matnga joylashtiring.',
           bank: [
-            { text: 'afford', example: true }, 'generous', 'impatient', 'improvement',
-            'only child', 'take after', 'useful'
+            'amount', 'comfortable', 'couple',
+            { text: 'ordinary', example: true },
+            'patient', 'quiet', 'son'
           ],
           items: [
-            { before: 'I would love a new bike, but I cannot', example: 'afford', after: 'one right now.' },
-            { before: 'Growing up as an', ans: 'only child', after: 'meant I never had to share my bedroom.' },
-            { before: 'Everyone says I', ans: 'take after', after: 'my grandmother because we have the same calm personality.' },
-            { before: 'A good bilingual dictionary is really', ans: 'useful', after: 'when you are learning new words.' },
-            { before: 'Thank you for being so', ans: 'generous', after: 'with your time and helping me prepare.' },
-            { before: 'Try not to get', ans: 'impatient', after: '— the train will arrive in five minutes.' },
-            { before: 'Her English speaking showed a huge', ans: 'improvement', after: 'after just one term.' }
+            { before: 'Aung San Suu Kyi is no', example: 'ordinary', after: 'woman. Because of her ideas, she spent more than twenty years of her life under house arrest at her home in Myanmar.' },
+            { before: 'Towards the end, her house was not very', ans: 'comfortable', after: 'because she had no electricity.' },
+            { before: 'But Ms Suu Kyi was', ans: 'patient', after: 'and today she is free.' },
+            { before: 'She was born in Myanmar in 1945, but she went to university in Oxford, England, where she met her husband. The', ans: 'couple', after: 'got married in 1972' },
+            { before: 'and had their first', ans: 'son', after: 'in 1973.' },
+            { before: 'Ms Suu Kyi returned to Myanmar in 1988 to look after her mother, who was ill, and she stayed to protest against the government. The country\'s leaders put her under house arrest because they wanted her to be', ans: 'quiet', after: '.' },
+            { before: 'In 1991, Ms Suu Kyi received the Nobel Peace Prize for her work, which came with a large', ans: 'amount', after: 'of money.' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'So‘z yasash (Review 5)',
+          category: 'Vocabulary · Review Units 5 and 6',
+          title: 'Review 5. Complete the sentences with the correct form of the words in brackets.',
+          hint: 'Qavs ichidagi so‘zlarga mos old yoki orqa qo‘shimcha qo‘shib yozing.',
+          items: [
+            { before: 'The staff in that shop are very', example: 'unfriendly', after: '. (friendly)' },
+            { before: 'Moving house can be very', ans: 'stressful', after: '. (stress)', width: 125 },
+            { before: 'That was very', ans: 'dishonest', after: 'of you to take that money without asking. (honest)', width: 125 },
+            { before: 'Is this film', ans: 'suitable', after: 'for children to watch? (suit)', width: 120 },
+            { before: 'The party was a', ans: 'disappointment', after: '— nobody enjoyed it. (disappoint)', width: 160 },
+            { before: 'I keep all my most valuable', ans: 'possessions', after: 'on my chest of drawers. (possess)', width: 145 }
+          ]
+        },
+        {
+          type: 'word_order',
+          shortTitle: 'So‘z tartibi (Review 6)',
+          category: 'Speaking · Review Units 5 and 6',
+          title: 'Review 6. Put the words in the correct order to make sentences.',
+          hint: '5- va 6-bo‘lim og‘zaki nutq iboralarini to‘g‘ri tartibda tering.',
+          items: [
+            { words: ['forgotten', 'English', 'the', 'in', 'I\'ve', 'word'], example: 'I\'ve forgotten the word in English.' },
+            { words: ['really', 'you', 'happy', 'I\'m', 'for'], ans: 'I\'m really happy for you.' },
+            { words: ['you', 'news', 'heard', 'Have', 'the'], ans: 'Have you heard the news?' },
+            { words: ['what', 'for', 'I\'m', 'That\'s', 'looking'], ans: 'That\'s what I\'m looking for.' },
+            { words: ['open', 'use', 'doors', 'it', 'You', 'to'], ans: 'You use it to open doors.' }
           ]
         }
       ]

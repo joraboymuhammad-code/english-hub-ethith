@@ -3,100 +3,165 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 9,
   title: 'Cooking and eating',
-  subtitle: 'Food & drink, countable/uncountable nouns (a/an, some, any), cooking methods, quantifiers (much/many/a lot of), saying numbers & in a restaurant',
+  subtitle: 'Food & drink, countable/uncountable nouns (a/an, some, any), in the kitchen, much/many & quantifiers, saying numbers & in a restaurant',
   lessons: [
     // ==================== 9.1 ====================
     {
       code: '9.1',
-      title: 'Delicious recipes',
+      title: 'Food and drink',
       pages: '60-61',
       desc: 'Vocabulary (food and drink) & Grammar (countable and uncountable nouns: a/an, some, any)',
-      ican: ['talk about food and ingredients.', 'use countable and uncountable nouns with a/an, some and any.'],
+      ican: [
+        'talk about food and drink.',
+        'use countable/uncountable nouns with some/any.'
+      ],
       exercises: [
         {
-          type: 'word_classify',
-          shortTitle: 'Sanaladigan / Sanalmaydigan',
-          category: 'Grammar · countable and uncountable nouns',
-          title: '1. Sort the food and drink nouns into Countable and Uncountable.',
-          hint: 'Sanaladigan otlarni (bir, ikki deb sanash mumkin) birinchi qutiga, sanalmaydiganlarni ikkinchi qutiga joylashtiring.',
-          buckets: ['Countable (sanaladigan)', 'Uncountable (sanalmaydigan)'],
-          words: [
-            { word: 'mushroom', bucket: 0, example: true },
-            { word: 'rice', bucket: 1, example: true },
-            { word: 'lemon', bucket: 0 },
-            { word: 'honey', bucket: 1 },
-            { word: 'egg', bucket: 0 },
-            { word: 'beef', bucket: 1 },
-            { word: 'tomato', bucket: 0 },
-            { word: 'pasta', bucket: 1 },
-            { word: 'olive', bucket: 0 },
-            { word: 'yoghurt', bucket: 1 },
-            { word: 'potato', bucket: 0 },
-            { word: 'olive oil', bucket: 1 }
+          type: 'fill_blank',
+          shortTitle: 'So‘z yasash',
+          category: 'Vocabulary · food and drink',
+          title: '1. Put the letters in the right order to make the food and drink words.',
+          hint: 'Aralash harflarni to‘g‘ri tartibga keltirib, oziq-ovqat va ichimlik nomlarini yozing.',
+          items: [
+            { prompt: 'ardbe', before: '', example: 'bread', after: '' },
+            { prompt: 'maj', before: '', ans: 'jam', after: '' },
+            { prompt: 'nhyoe', before: '', ans: 'honey', after: '' },
+            { prompt: 'yguhotr', before: '', ans: ['yoghurt', 'yogurt'], after: '' },
+            { prompt: 'febe', before: '', ans: 'beef', after: '' },
+            { prompt: 'moroshums', before: '', ans: 'mushrooms', after: '' },
+            { prompt: 'ecri', before: '', ans: 'rice', after: '' },
+            { prompt: 'lmenadoe', before: '', ans: 'lemonade', after: '' },
+            { prompt: 'daals', before: '', ans: 'salad', after: '' },
+            { prompt: 'lioevs', before: '', ans: 'olives', after: '' },
+            { prompt: 'aatsp', before: '', ans: 'pasta', after: '' },
+            { prompt: 'spare', before: '', ans: 'pears', after: '' },
+            { prompt: 'kiccnhe', before: '', ans: 'chicken', after: '' },
+            { prompt: 'rosecentw', before: '', ans: 'sweetcorn', after: '' },
+            { prompt: 'loonsed', before: '', ans: 'noodles', after: '' },
+            { prompt: 'meolns', before: '', ans: 'lemons', after: '' }
           ]
         },
         {
           type: 'drag_fill',
-          shortTitle: 'Retsept masalliqlari',
+          shortTitle: 'Ta’riflar',
           category: 'Vocabulary · food and drink',
-          title: '2. Complete the recipe notes with the food words from the box.',
-          hint: 'Tepadagi taom va masalliq nomlarini mos gaplarga tortib qo‘ying.',
+          title: '2. Match the definitions to a word from exercise 1.',
+          hint: 'Har bir ta’rifga mos oziq-ovqat yoki ichimlik so‘zini qutidan tortib qo‘ying.',
           bank: [
-            { text: 'garlic', example: true },
-            'mushrooms', 'prawns', 'noodles', 'herbs', 'yoghurt', 'honey', 'lentils'
+            { text: 'olives', example: true },
+            'beef', 'bread', 'chicken', 'jam', 'lemonade', 'mushrooms',
+            'pasta', 'pears', 'rice', 'sweetcorn', 'yoghurt'
           ],
           items: [
-            { before: 'Chop two cloves of', example: 'garlic', after: 'and fry them gently in olive oil.' },
-            { before: 'I love Asian soup with soft', ans: 'noodles', after: 'and fresh vegetables.' },
-            { before: 'Add some fresh', ans: 'herbs', after: 'like basil and parsley to give the sauce more flavour.' },
-            { before: 'For a healthy breakfast, I eat natural', ans: 'yoghurt', after: 'with berries.' },
-            { before: 'If you like sweet tea, put a spoon of', ans: 'honey', after: 'in your cup instead of sugar.' },
-            { before: 'We made a warm vegetarian curry with red', ans: 'lentils', after: 'and tomatoes.' },
-            { before: 'Slice the', ans: 'mushrooms', after: 'and cook them in butter for five minutes.' },
-            { before: 'This seafood risotto has fresh', ans: 'prawns', after: 'and lemon juice in it.' }
+            { before: 'A small fruit that is black or green. You can eat them or make oil with them to use in salads or to fry food in:', example: 'olives', after: '' },
+            { before: 'A type of red meat:', ans: 'beef', after: '' },
+            { before: 'A cold drink you can buy in a shop or café:', ans: 'lemonade', after: '' },
+            { before: 'A yellow vegetable:', ans: 'sweetcorn', after: '' },
+            { before: 'You use it to make toast:', ans: 'bread', after: '' },
+            { before: 'An animal and a type of meat:', ans: 'chicken', after: '' },
+            { before: 'A popular type of food from Italy:', ans: 'pasta', after: '' },
+            { before: 'A type of food made from milk. It often contains fruit:', ans: 'yoghurt', after: '' },
+            { before: "It's made from sugar and fruit and you eat it on bread or toast:", ans: 'jam', after: '' },
+            { before: 'A type of fruit that can be green, yellow or red:', ans: 'pears', after: '' },
+            { before: 'Small vegetables that are usually brown or white:', ans: 'mushrooms', after: '' },
+            { before: 'A popular type of food that grows in India and China:', ans: 'rice', after: '' }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'Countable / Uncountable',
+          category: 'Grammar · countable and uncountable nouns',
+          title: '3. Are the nouns countable (C) or uncountable (U)?',
+          hint: 'Sanaladigan (C) va sanalmaydigan (U) otlarni tegishli guruhlarga ajrating.',
+          buckets: ['Countable (C)', 'Uncountable (U)'],
+          words: [
+            { word: 'yoghurt', bucket: 1, example: true },
+            { word: 'a lemon', bucket: 0, example: true },
+            { word: 'toast', bucket: 1 },
+            { word: 'pears', bucket: 0 },
+            { word: 'food', bucket: 1 },
+            { word: 'honey', bucket: 1 },
+            { word: 'sweetcorn', bucket: 1 },
+            { word: 'pasta', bucket: 1 },
+            { word: 'a vegetable', bucket: 0 },
+            { word: 'olives', bucket: 0 },
+            { word: 'an egg', bucket: 0 },
+            { word: 'bread', bucket: 1 },
+            { word: 'beef', bucket: 1 },
+            { word: 'drinks', bucket: 0 },
+            { word: 'mushrooms', bucket: 0 }
           ]
         },
         {
           type: 'quick_choice',
-          shortTitle: 'a / an / some / any',
-          category: 'Grammar · a/an, some, any',
-          title: '3. Complete the sentences with a, an, some or any.',
-          hint: 'Birlik sanaladigan otlar bilan a/an, darak ko‘plik va sanalmaydigan otlar bilan some, inkor va savolda any ishlating.',
-          options: ['a', 'an', 'some', 'any'],
+          shortTitle: 'a / an / -',
+          category: 'Grammar · countable and uncountable nouns',
+          title: '4. Complete the text with a/an or (-).',
+          hint: 'Birlik sanaladigan otlar oldidan a yoki an, ko‘plik va sanalmaydigan otlar oldidan (-) tanlang.',
+          options: ['a', 'an', '-'],
           items: [
-            { before: 'Can I have', example: 'an', after: 'apple from the bowl, please?' },
-            { before: 'There is', ans: 'some', after: 'fresh bread on the kitchen table.' },
-            { before: "We haven't got", ans: 'any', after: 'milk left for our coffee.' },
-            { before: 'Would you like', ans: 'a', after: 'slice of lemon in your water?' },
-            { before: 'Is there', ans: 'any', after: 'cheese in the fridge?' },
-            { before: 'I bought', ans: 'some', after: 'strawberries at the market this morning.' },
-            { before: 'She always puts', ans: 'an', after: 'onion in her tomato sauce.' },
-            { before: "I don't want", ans: 'any', after: 'sugar in my tea, thank you.' }
+            { before: "On a typical working day I'm usually in a hurry and there's only time for", example: '-', after: 'coffee' },
+            { before: 'and', ans: '-', after: 'yoghurt at home.' },
+            { before: "I'm trying to eat more", ans: '-', after: 'fruit,' },
+            { before: 'so I take', ans: 'an', after: 'apple' },
+            { before: 'or', ans: 'a', after: 'pear to eat in the car.' },
+            { before: "I work in a busy newspaper office and there isn't time for a long lunch. I get", ans: 'a', after: 'sandwich' },
+            { before: 'and', ans: 'a', after: 'bottle of water from the staff canteen and I have them at my desk.' },
+            { before: 'I try not to eat between meals, but people often bring', ans: '-', after: "cakes to work when it's their birthday," },
+            { before: 'so sometimes I have', ans: 'a', after: 'cake' },
+            { before: 'and', ans: 'a', after: 'cup of coffee.' },
+            { before: "Dinner is my main meal of the day. That's usually something like", ans: '-', after: 'chicken' },
+            { before: 'with', ans: '-', after: 'salad' },
+            { before: 'or', ans: '-', after: 'vegetables.' },
+            { before: "I don't eat after dinner, but I do occasionally have", ans: 'a', after: 'glass of milk before I go to bed because I think it helps me to sleep.' }
           ]
         },
         {
           type: 'dialogue',
-          shortTitle: 'Bozorlik suhbati',
-          category: 'Grammar · a/an, some, any in conversation',
-          title: '4. Complete the conversation about making dinner with a, an, some or any.',
-          hint: 'Har bir bo‘sh joyga a, an, some yoki any so‘zlaridan mosini yozing.',
+          shortTitle: 'some / any suhbat',
+          category: 'Grammar · some and any',
+          title: '5. Complete the conversation between Elizabeth (E) and the assistant (A) with some or any.',
+          hint: 'Har bir bo‘sh o‘ringa some yoki any so‘zini yozing.',
+          figureImg: 'assets/p61_1.jpg',
+          figureCaption: 'Page 61 · Exercise 5: At the sandwich shop',
           lines: [
-            { speaker: 'Maya', side: 'a', text: "Let's make pasta for dinner tonight. Have we got {{ex:any}} tomatoes?" },
-            { speaker: 'Liam', side: 'b', text: "Yes, we have {{1}} fresh tomatoes and {{2}} red pepper, too." },
-            { speaker: 'Maya', side: 'a', text: "Great! Is there {{3}} garlic in the cupboard?" },
-            { speaker: 'Liam', side: 'b', text: "No, there isn't {{4}} garlic, and we don't have {{5}} olive oil either." },
-            { speaker: 'Maya', side: 'a', text: "Okay, I can go to the corner shop. Do we need {{6}} onion?" },
-            { speaker: 'Liam', side: 'b', text: "Yes, please! And could you buy {{7}} parmesan cheese as well?" }
+            { speaker: 'E', side: 'a', text: 'Hi, two chicken sandwiches on brown bread, please.' },
+            { speaker: 'A', side: 'b', text: "Sorry, we don't have {{ex:any}} chicken today." },
+            { speaker: 'E', side: 'a', text: 'Do you have {{2}} beef?' },
+            { speaker: 'A', side: 'b', text: "Let me check ... Yes, there's {{3}} beef. What would you like with it?" },
+            { speaker: 'E', side: 'a', text: "I'd like {{4}} salad, please. But please don't put {{5}} tomatoes or onions in the sandwiches." },
+            { speaker: 'A', side: 'b', text: 'Anything else?' },
+            { speaker: 'E', side: 'a', text: 'Yes, can I have {{6}} mushroom soup?' },
+            { speaker: 'A', side: 'b', text: 'Of course. And would you like {{7}} drinks?' },
+            { speaker: 'E', side: 'a', text: 'Two bottles of Coke, please.' },
+            { speaker: 'A', side: 'b', text: "I'm sorry, we haven't got {{8}} cola – just water or lemonade." },
+            { speaker: 'E', side: 'a', text: 'Two bottles of lemonade then.' }
           ],
           key: {
-            1: 'some',
-            2: 'a',
-            3: 'any',
-            4: 'any',
+            2: 'any',
+            3: 'some',
+            4: 'some',
             5: 'any',
-            6: 'an',
-            7: 'some'
+            6: 'some',
+            7: 'any',
+            8: 'any'
           }
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Gap tuzish',
+          category: 'Grammar · a/an, some, any',
+          title: "6. Put the words in the right order to make sentences. Each sentence has one extra word that you don't need.",
+          hint: 'Bitta ortiqcha so‘zni chiqarib tashlab, qolgan so‘zlardan to‘g‘ri gap tuzing.',
+          items: [
+            { prompt: "like / I'd / please / some / sandwich, / a .", example: "I'd like a sandwich, please.", full: true },
+            { prompt: 'some / there / Are / noodles / any ?', ans: 'Are there any noodles?', full: true },
+            { prompt: "an / don't / eggs / We / any / have .", ans: ["We don't have any eggs.", 'We do not have any eggs.'], full: true },
+            { prompt: 'bottles of water / some / They / a / need .', ans: 'They need some bottles of water.', full: true },
+            { prompt: 'yesterday / Mark / any / made / cakes / some .', ans: ['Mark made some cakes yesterday.', 'Yesterday Mark made some cakes.'], full: true },
+            { prompt: 'there / Is / pasta / a / any ?', ans: 'Is there any pasta?', full: true },
+            { prompt: "didn't / I / some / this morning / have / breakfast / any .", ans: ["I didn't have any breakfast this morning.", 'I did not have any breakfast this morning.'], full: true }
+          ]
         }
       ]
     },
@@ -104,82 +169,142 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 9.2 ====================
     {
       code: '9.2',
-      title: 'Cooking methods',
+      title: 'In the kitchen',
       pages: '62-63',
-      desc: 'Vocabulary (in the kitchen & cooking methods) & Grammar (much, many, a lot of, quantifiers)',
-      ican: ['describe ways of cooking and kitchen equipment.', 'use much, many, a lot of, a little and a few.'],
+      desc: 'Grammar (much/many and quantifiers) & Vocabulary (in the kitchen)',
+      ican: [
+        'talk about cooking.',
+        'talk about quantifiers.'
+      ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Pishirish usullari',
-          category: 'Vocabulary · cooking methods',
-          title: '1. Match each cooking verb (1-6) with its correct meaning (a-f).',
-          hint: 'Chapdagi oshpazlik fe’lini o‘ngdagi ta’rifiga chiziq tortib bog‘lang.',
-          left: [
-            { n: 1, text: 'boil', example: true },
-            { n: 2, text: 'fry' },
-            { n: 3, text: 'roast' },
-            { n: 4, text: 'bake' },
-            { n: 5, text: 'chop' },
-            { n: 6, text: 'mix' }
+          type: 'fill_blank',
+          shortTitle: 'How much / many',
+          category: 'Grammar · much/many and quantifiers',
+          title: '1. Make present simple questions with how much / how many.',
+          hint: 'Berilgan so‘zlardan How much yoki How many bilan Present Simple savollari tuzing.',
+          items: [
+            { prompt: 'time / you / spend cooking', example: 'How much time do you spend cooking?', full: true },
+            { prompt: 'fruit / you / eat', ans: 'How much fruit do you eat?', full: true },
+            { prompt: 'eggs / you / buy each week', ans: 'How many eggs do you buy each week?', full: true },
+            { prompt: 'fruit juice / you / drink', ans: 'How much fruit juice do you drink?', full: true },
+            { prompt: 'times a week / you / have takeaway food', ans: 'How many times a week do you have takeaway food?', full: true },
+            { prompt: 'calories / be / there in a pizza', ans: 'How many calories are there in a pizza?', full: true },
+            { prompt: 'salt / you / put on your food', ans: 'How much salt do you put on your food?', full: true },
+            { prompt: 'milk / be / there in the fridge', ans: 'How much milk is there in the fridge?', full: true }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Miqdor tartibi',
+          category: 'Grammar · quantifiers',
+          title: '2. Order the amounts from small (1) to big (5).',
+          hint: 'Miqdor bildiruvchi so‘zlarni eng kichikdan eng kattagacha tartiblang.',
+          bank: [
+            { text: 'none', example: true },
+            'a lot of', 'not much / not many', 'quite a lot of', 'some'
           ],
-          right: [
-            { l: 'a', text: 'cook meat or vegetables in an oven with oil or fat' },
-            { l: 'b', text: 'cut food into small pieces with a sharp knife' },
-            { l: 'c', text: 'cook food in very hot water in a saucepan', example: true },
-            { l: 'd', text: 'combine two or more ingredients together with a spoon' },
-            { l: 'e', text: 'cook food in hot oil or butter in a frying pan' },
-            { l: 'f', text: 'cook cakes, bread or biscuits inside an oven' }
-          ],
-          key: { 1: 'c', 2: 'e', 3: 'a', 4: 'f', 5: 'b', 6: 'd' }
+          items: [
+            { before: '1 (smallest):', example: 'none', after: '' },
+            { before: '2:', ans: 'not much / not many', after: '' },
+            { before: '3:', ans: 'some', after: '' },
+            { before: '4:', ans: 'quite a lot of', after: '' },
+            { before: '5 (biggest):', ans: 'a lot of', after: '' }
+          ]
         },
         {
           type: 'circle_opt',
-          shortTitle: 'much / many / a lot of',
+          shortTitle: 'Qisqa javoblar',
           category: 'Grammar · quantifiers',
-          title: '2. Circle the correct quantifier in each sentence.',
-          hint: 'Sanaladigan ko‘plik otlar bilan many / a few, sanalmaydigan otlar bilan much / a little, ikkalasi bilan a lot of ishlatiladi.',
+          title: '3. Choose the correct answer to each question.',
+          hint: 'Har bir savolga grammatik jihatdan mos keladigan miqdor ifodasini tanlang.',
           items: [
-            { before: 'How', options: ['much', 'many'], after: 'water do you drink every day?', ans: 'much', example: true },
-            { before: 'We do not eat', options: ['much', 'many'], after: 'fast food in our family.', ans: 'much' },
-            { before: 'There are', options: ['a little', 'a few'], after: 'clean bowls in the cupboard.', ans: 'a few' },
-            { before: 'How', options: ['much', 'many'], after: 'eggs do we need for the omelette?', ans: 'many' },
-            { before: 'Just put', options: ['a little', 'a few'], after: 'salt on the potatoes, please.', ans: 'a little' },
-            { before: 'My grandmother makes', options: ['much', 'a lot of'], after: 'delicious cakes on Sundays.', ans: 'a lot of' },
-            { before: 'There are not', options: ['much', 'many'], after: 'vegetarian dishes on this menu.', ans: 'many' },
-            { before: 'Can I have', options: ['a little', 'a few'], after: 'more milk in my coffee?', ans: 'a little' }
+            { before: 'A: How much fruit do you buy each week?  B: Oh, we buy', options: ['a lot', 'a lot of'], after: 'fruit every week.', ans: 'a lot of', example: true },
+            { before: 'A: How many eggs are there in the cupboard?  B:', options: ['None', 'Not much'], after: '– I forgot to buy them.', ans: 'None' },
+            { before: 'A: How many potatoes do we need for the soup?  B:', options: ['Not many', 'Not a lot of'], after: '– just three or four.', ans: 'Not many' },
+            { before: 'A: How much money do you spend in the supermarket?  B: We spend quite', options: ['a lot', 'much'], after: '– food is very expensive.', ans: 'a lot' },
+            { before: 'A: How many recipe books do you have?  B:', options: ['Some', 'A lot of'], after: ", but not many – I don't like cooking.", ans: 'Some' },
+            { before: 'A: How much salt did you put in this soup?  B:', options: ['Not many', 'Not much'], after: '.', ans: 'Not much' },
+            { before: 'I never use', options: ['a lot', 'a lot of'], after: 'salt.', ans: 'a lot of' }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Sog‘lom ovqat maqolasi',
+          category: 'Grammar · much/many and quantifiers',
+          title: '4. Choose the correct word or phrase to complete the article.',
+          hint: 'British Heart Foundation maqolasidagi har bir bo‘sh o‘rin uchun to‘g‘ri variantni aylana ichiga oling.',
+          items: [
+            { before: 'How', options: ['many', 'much'], after: 'money does it cost to stay healthy?', ans: 'much', example: true },
+            { before: 'Food prices today mean that', options: ['some', 'much'], after: 'people in the UK are finding it difficult to buy food.', ans: 'some' },
+            { before: 'The British Heart Foundation (BHF) wants people in the UK to be healthy. They asked 2,444 people about the food they bought, and they found that', options: ['quite a lot of them', 'none'], after: "(42%) didn't have the money they needed to eat healthily.", ans: 'quite a lot of them' },
+            { before: 'Doctors say that people need to eat', options: ['not many', 'a lot of'], after: 'fruit and vegetables every day to stay healthy.', ans: 'a lot of' },
+            { before: 'The BHF spoke to adults who earn under £10,000 to find out', options: ['how many', 'how much'], after: 'of them eat fruit and vegetables regularly.', ans: 'how many' },
+            { before: 'The answer is', options: ['a lot of them', 'not many'], after: ', because fresh fruit and vegetables are expensive.', ans: 'not many' },
+            { before: 'Good food is important for good health and the BHF has', options: ['some', 'not many'], after: 'ideas for people', ans: 'some' },
+            { before: "who don't have", options: ['much', 'some'], after: "money to spend on food, or for people who just want to eat well and save money. There's a meal plan to show how two people can eat healthily for under £50 a week.", ans: 'much' },
+            { before: "You don't have to be a great cook – there are", options: ['lot of', 'a lot of'], after: 'simple recipes on the website to try.', ans: 'a lot of' },
+            { before: '', options: ['A lot of', 'None'], after: 'of the recipes use expensive ingredients', ans: 'None' },
+            { before: "and they don't take", options: ['much', 'many'], after: 'time to make.', ans: 'much' },
+            { before: 'You can visit the BHF website and see people trying', options: ['some', 'none'], after: 'of the recipes in their own homes.', ans: 'some' }
+          ]
+        },
+        {
+          type: 'quick_choice',
+          shortTitle: 'Oshxona rasmi',
+          category: 'Vocabulary · in the kitchen',
+          title: "5. Match items (a-h) in the illustration to words 1-11. Choose X for the three things which aren't in the illustration.",
+          hint: 'Oshxona rasmiga qarab a-h harflaridan mosini tanlang. Rasmda yo‘q 3 ta buyum uchun X ni tanlang.',
+          figureImg: 'assets/p63_1.jpg',
+          figureCaption: 'Page 63 · Exercise 5: Kitchen illustration (a-h)',
+          options: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'X'],
+          items: [
+            { before: 'a bowl =', example: 'c', after: '' },
+            { before: 'a food-processor =', ans: 'e', after: '' },
+            { before: 'a fork =', ans: 'X', after: '' },
+            { before: 'a frying pan =', ans: 'X', after: '' },
+            { before: 'a kettle =', ans: 'd', after: '' },
+            { before: 'a knife =', ans: 'b', after: '' },
+            { before: 'a microwave =', ans: 'h', after: '' },
+            { before: 'an oven =', ans: 'g', after: '' },
+            { before: 'a plate =', ans: 'X', after: '' },
+            { before: 'a saucepan =', ans: 'f', after: '' },
+            { before: 'a spoon =', ans: 'a', after: '' }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Oshxona anjomlari',
+          category: 'Vocabulary · in the kitchen',
+          title: '6. Circle the correct word: a, b or c.',
+          hint: 'Har bir gap mazmuniga mos keladigan oshxona buyumini tanlang.',
+          items: [
+            { stem: 'Chop the vegetables with a sharp ___.', options: ['oven', 'knife', 'bowl'], ans: 'b', example: true },
+            { stem: "Here's a ___ to eat your soup.", options: ['spoon', 'fork', 'kettle'], ans: 'a' },
+            { stem: 'Put the food on the ___ and take them to the table.', options: ['saucepans', 'kettles', 'plates'], ans: 'c' },
+            { stem: 'Boil some water in the ___.', options: ['kettle', 'frying pan', 'food-processor'], ans: 'a' },
+            { stem: 'Where are the ___ for the soup?', options: ['plates', 'forks', 'bowls'], ans: 'c' },
+            { stem: 'Food cooks very quickly in a ___.', options: ['kettle', 'microwave', 'spoon'], ans: 'b' },
+            { stem: 'Put the vegetables in the ___ and mix them.', options: ['food-processor', 'microwave', 'oven'], ans: 'a' },
+            { stem: 'You eat with a knife and ___.', options: ['bowl', 'fork', 'plate'], ans: 'b' },
+            { stem: 'Fry the eggs in that frying ___.', options: ['oven', 'bowl', 'pan'], ans: 'c' }
           ]
         },
         {
           type: 'cross_out',
-          shortTitle: 'Noto‘g‘risini o‘chiring',
-          category: 'Grammar · quantifiers accuracy',
-          title: '3. Cross out the ONE incorrect word in each sentence.',
-          hint: 'Grammatik jihatdan gapga tushmaydigan bitta so‘z ustiga bosib chizib tashlang.',
+          shortTitle: 'Noto‘g‘ri ibora',
+          category: 'Vocabulary · cooking verbs',
+          title: '7. Cross out the incorrect phrase in each group.',
+          hint: 'Ma’no jihatidan noto‘g‘ri bo‘lgan bitta ibora ustiga bosib o‘chirib tashlang.',
+          figureImg: 'assets/p63_2.jpg',
+          figureCaption: 'Page 63 · Exercise 7: Roast chicken',
           items: [
-            { before: 'I only need a', pair: ['little', 'few', 'bit of'], after: 'butter for this pan.', wrongIdx: 1, example: true },
-            { before: 'How', pair: ['many', 'much', 'a lot of'], after: 'cups of tea do you have a day?', wrongIdx: 1 },
-            { before: 'She bought a lot of', pair: ['peppers', 'carrots', 'rices'], after: 'at the supermarket.', wrongIdx: 2 },
-            { before: 'There is not', pair: ['much', 'many', 'any'], after: 'soup left in the pot.', wrongIdx: 1 },
-            { before: 'Add a few', pair: ['olives', 'slices', 'cheese'], after: 'to the top of the pizza.', wrongIdx: 2 },
-            { before: 'We have got', pair: ['a lot of', 'lots of', 'many'], after: 'flour in the kitchen.', wrongIdx: 2 },
-            { before: 'He does not eat', pair: ['much', 'many', 'any'], after: 'meat anymore.', wrongIdx: 1 }
-          ]
-        },
-        {
-          type: 'fill_blank',
-          shortTitle: 'How much / How many',
-          category: 'Grammar · How much / How many questions',
-          title: '4. Complete the questions with How much or How many.',
-          hint: 'Sanalmaydigan otlar bilan How much, sanaladigan ko‘plik otlar bilan How many yozing.',
-          items: [
-            { before: '', example: 'How many', after: 'people are coming to dinner tonight?' },
-            { before: '', ans: 'How much', after: 'sugar do you put in your baking?' },
-            { before: '', ans: 'How many', after: 'saucepan lids have we got?' },
-            { before: '', ans: 'How much', after: 'time does the chicken take to roast?' },
-            { before: '', ans: 'How many', after: 'cloves of garlic are in this recipe?' },
-            { before: '', ans: 'How much', after: 'olive oil should I pour into the frying pan?' },
-            { before: '', ans: 'How many', after: 'slices of bread would you like?' }
+            { before: '', pair: ['roast potatoes', 'roast chicken', 'roast jam'], after: '', wrongIdx: 2, example: true },
+            { before: '', pair: ['chop carrots', 'chop rice', 'chop onions'], after: '', wrongIdx: 1 },
+            { before: '', pair: ['fry lemonade', 'fry mushrooms', 'fry eggs'], after: '', wrongIdx: 0 },
+            { before: '', pair: ['bake pies', 'bake yoghurt', 'bake cakes'], after: '', wrongIdx: 1 },
+            { before: '', pair: ['mix food in a bowl', 'mix food in a food-processor', 'mix food in a fork'], after: '', wrongIdx: 2 },
+            { before: '', pair: ['boil water', 'boil butter', 'boil milk'], after: '', wrongIdx: 1 }
           ]
         }
       ]
@@ -190,62 +315,128 @@ window.ETHITH_UNIT_DATA = {
       code: '9.3',
       title: 'Vocabulary development',
       pages: '64',
-      desc: 'Vocabulary development (saying numbers: hundreds, thousands, fractions, decimals) & Unit 9 vocabulary review',
-      ican: ['say large numbers, fractions and decimals accurately.', 'review food and kitchen vocabulary.'],
+      desc: 'Vocabulary development (say numbers) & Unit 9 vocabulary review',
+      ican: [
+        'say numbers, fractions, percentages, dates and temperatures.',
+        'review food, kitchen equipment and cooking verbs.'
+      ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Sonlarni o‘qish',
-          category: 'Vocabulary · saying numbers',
-          title: '1. Match the numbers and fractions (1-6) with the way we say them (a-f).',
-          hint: 'Raqam, kasr va o‘nli sonlarni inglizcha talaffuz shakli bilan juftlang.',
-          left: [
-            { n: 1, text: '2,500', example: true },
-            { n: 2, text: '3/4' },
-            { n: 3, text: '1.5' },
-            { n: 4, text: '150,000' },
-            { n: 5, text: '2/3' },
-            { n: 6, text: '0.25' }
-          ],
-          right: [
-            { l: 'a', text: 'one point five' },
-            { l: 'b', text: 'three quarters' },
-            { l: 'c', text: 'nought point two five' },
-            { l: 'd', text: 'two thousand, five hundred', example: true },
-            { l: 'e', text: 'two thirds' },
-            { l: 'f', text: 'a hundred and fifty thousand' }
-          ],
-          key: { 1: 'd', 2: 'b', 3: 'a', 4: 'f', 5: 'e', 6: 'c' }
-        },
-        {
           type: 'fill_blank',
-          shortTitle: 'Raqam va so‘zlar',
-          category: 'Vocabulary · numbers, fractions and decimals',
-          title: '2. Write the missing word to complete each number expression.',
-          hint: 'Har bir son ifodasida yetishmayotgan inglizcha so‘zni yozing (half, quarter, point, hundred, thousand, million).',
+          shortTitle: 'Son va sanalar',
+          category: 'Vocabulary · say numbers',
+          title: '1a. Write the numbers and dates next to the words.',
+          hint: 'So‘z bilan yozilgan sonlar va sanalarni raqam/belgi shaklida yozing (masalan: 5,000,000, 3/4, 18%).',
           items: [
-            { prompt: '1/2 kg of flour =', before: 'a', example: 'half', after: 'a kilo of flour' },
-            { prompt: '2.8 litres =', before: 'two', ans: 'point', after: 'eight litres' },
-            { prompt: '1/4 of a cup =', before: 'a', ans: 'quarter', after: 'of a cup' },
-            { prompt: '600 grams =', before: 'six', ans: 'hundred', after: 'grams' },
-            { prompt: '4,000 calories =', before: 'four', ans: 'thousand', after: 'calories' },
-            { prompt: '3,000,000 people =', before: 'three', ans: 'million', after: 'people' },
-            { prompt: '1/3 of the cake =', before: 'a', ans: 'third', after: 'of the cake' }
+            { prompt: 'five million', before: '', example: '5,000,000', after: '' },
+            { prompt: 'three quarters', before: '', ans: ['3/4', '¾'], after: '' },
+            { prompt: 'the fourteenth of July', before: '', ans: ['14th July', '14 July'], after: '' },
+            { prompt: 'nineteen sixty-seven', before: '', ans: '1967', after: '' },
+            { prompt: 'three point nine', before: '', ans: '3.9', after: '' },
+            { prompt: 'eighteen per cent', before: '', ans: '18%', after: '' },
+            { prompt: 'seventy-three degrees Celsius', before: '', ans: ['73°C', '73C', '73 C'], after: '' }
           ]
         },
         {
-          type: 'quick_choice',
-          shortTitle: 'Oshxona lug‘ati',
-          category: 'Vocabulary · kitchen & food review',
-          title: '3. Choose the best word to complete each kitchen sentence.',
-          hint: 'Har bir gap mazmuniga mos oshxona buyumi yoki taom so‘zini tanlang.',
+          type: 'reading_qa',
+          shortTitle: 'Braziliya faktlari',
+          category: 'Vocabulary · say numbers',
+          title: '2a. Look at the facts and figures about Brazil. Write how we say the numbers and dates in bold.',
+          hint: 'Matndagi (a-l) raqam va sanalarning inglizcha o‘qilishini so‘zlar bilan yozing.',
+          passageTitle: 'Facts and figures about Brazil',
+          passage: [
+            "Brazil is the world's (a) 5th largest country. It covers nearly a (b) 1/2 of South America, and the coast of Brazil is (c) 7,491 km long! More than (d) 200,000,000 people live in Brazil and (e) 87% of them live in towns and cities. The capital city is Brasília, which is home to around (f) 2,700,000 people. Brazil's main language is Portuguese, but Brazil became an independent country in (g) 1822. People celebrate Independence Day on (h) 6th September, which is a national holiday.",
+            "Brazil is a popular place for foreign tourists. According to the World Tourism Organization, the number of visitors in (i) 2012 was around (j) 5.7 million. Many people go to Rio de Janeiro on the east coast. One of Rio's most famous sights is the statue, Cristo Redentor, which is (k) 30 m high, at the top of the Corcovado mountain. You can walk to the statue, but be careful in summer when Rio's average temperature is between 25°C and (l) 30°C!"
+          ],
           items: [
-            { q: 'You need a sharp ___ to chop carrots and onions.', options: ['spoon', 'knife', 'fork'], ans: 'knife' },
-            { q: 'Put the pasta into a large ___ of boiling water.', options: ['saucepan', 'plate', 'oven'], ans: 'saucepan' },
-            { q: 'Heat a little oil in a ___ before you cook the eggs.', options: ['bowl', 'frying pan', 'glass'], ans: 'frying pan' },
-            { q: 'Bake the chocolate cake in a hot ___ for 35 minutes.', options: ['fridge', 'oven', 'kettle'], ans: 'oven' },
-            { q: 'Serve the hot tomato soup in a deep ___.', options: ['bowl', 'fork', 'tray'], ans: 'bowl' },
-            { q: 'Use a wooden ___ to stir the sauce slowly.', options: ['knife', 'spoon', 'cup'], ans: 'spoon' }
+            { q: 'a) 5th', input: true, ans: ['fifth', 'a fifth'], example: true },
+            { q: 'b) 1/2', input: true, ans: ['half', 'a half'] },
+            { q: 'c) 7,491 km', input: true, ans: ['seven thousand, four hundred and ninety-one kilometres', 'seven thousand four hundred and ninety-one kilometres', 'seven thousand, four hundred and ninety-one kilometers', 'seven thousand four hundred and ninety-one kilometers'] },
+            { q: 'd) 200,000,000', input: true, ans: 'two hundred million' },
+            { q: 'e) 87%', input: true, ans: ['eighty-seven per cent', 'eighty-seven percent', 'eighty seven per cent'] },
+            { q: 'f) 2,700,000', input: true, ans: ['two million, seven hundred thousand', 'two million seven hundred thousand'] },
+            { q: 'g) 1822', input: true, ans: ['eighteen twenty-two', 'eighteen twenty two'] },
+            { q: 'h) 6th September', input: true, ans: ['the sixth of September', 'sixth of September'] },
+            { q: 'i) 2012', input: true, ans: ['twenty twelve', 'two thousand and twelve'] },
+            { q: 'j) 5.7 million', input: true, ans: 'five point seven million' },
+            { q: 'k) 30 m', input: true, ans: ['thirty metres', 'thirty meters'] },
+            { q: 'l) 30°C', input: true, ans: 'thirty degrees Celsius' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Yetishmayotgan harf',
+          category: 'Vocabulary review · food and drink',
+          title: '3. Complete the food words by adding the missing letter.',
+          hint: 'Har bir oziq-ovqat so‘zida tushib qolgan bitta harfni yozing.',
+          items: [
+            { before: '', example: 'b', after: 'eef' },
+            { before: 'b', ans: 'r', after: 'ead', width: 54 },
+            { before: 'ch', ans: 'i', after: 'cken', width: 54 },
+            { before: 'hon', ans: 'e', after: 'y', width: 54 },
+            { before: 'ja', ans: 'm', after: '', width: 54 },
+            { before: 'bottle of lemona', ans: 'd', after: 'e', width: 54 },
+            { before: '', ans: 'l', after: 'emons', width: 54 },
+            { before: 'm', ans: 'u', after: 'shrooms', width: 54 },
+            { before: 'noodl', ans: 'e', after: 's', width: 54 },
+            { before: 'oli', ans: 'v', after: 'es', width: 54 },
+            { before: 'pas', ans: 't', after: 'a', width: 54 },
+            { before: 'p', ans: 'e', after: 'ars', width: 54 },
+            { before: 'ric', ans: 'e', after: '', width: 54 },
+            { before: 'sal', ans: 'a', after: 'd', width: 54 },
+            { before: 'swe', ans: 'e', after: 'tcorn', width: 54 },
+            { before: 'yoghur', ans: 't', after: '', width: 54 }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'Oshxona va fe’llar',
+          category: 'Vocabulary review · in the kitchen',
+          title: '4. Write the words in the correct column.',
+          hint: 'So‘zlarni oshxona jihozlari va pishirish fe’llari guruhlariga ajrating.',
+          buckets: ['Kitchen equipment and utensils', 'Cooking verbs'],
+          words: [
+            { word: 'bowls', bucket: 0, example: true },
+            { word: 'bake', bucket: 1 },
+            { word: 'boil', bucket: 1 },
+            { word: 'chop', bucket: 1 },
+            { word: 'food-processor', bucket: 0 },
+            { word: 'fork', bucket: 0 },
+            { word: 'fry', bucket: 1 },
+            { word: 'frying pan', bucket: 0 },
+            { word: 'kettle', bucket: 0 },
+            { word: 'knife', bucket: 0 },
+            { word: 'microwave', bucket: 0 },
+            { word: 'mix', bucket: 1 },
+            { word: 'oven', bucket: 0 },
+            { word: 'plates', bucket: 0 },
+            { word: 'roast', bucket: 1 },
+            { word: 'saucepan', bucket: 0 },
+            { word: 'spoon', bucket: 0 }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'Son turlari',
+          category: 'Vocabulary review · numbers',
+          title: '5. Put the numbers with the correct heading.',
+          hint: 'Har bir son ifodasini tegishli toifaga (sana, o‘nli kasr, oddiy kasr, balandlik/uzunlik, katta son, foiz, harorat) joylashtiring.',
+          buckets: ['1 date', '2 decimal', '3 fraction', '4 height and length', '5 large numbers', '6 percentage', '7 temperature'],
+          words: [
+            { word: 'the twelfth of May', bucket: 0, example: true },
+            { word: 'billion', bucket: 4 },
+            { word: 'a fifth', bucket: 2 },
+            { word: 'forty metres', bucket: 3 },
+            { word: 'a half', bucket: 2 },
+            { word: 'million', bucket: 4 },
+            { word: 'minus ten degrees Celsius', bucket: 6 },
+            { word: 'nine point seven', bucket: 1 },
+            { word: 'nought/zero degrees', bucket: 6 },
+            { word: 'a quarter', bucket: 2 },
+            { word: 'six centimetres', bucket: 3 },
+            { word: 'a third', bucket: 2 },
+            { word: 'thirty-two per cent', bucket: 5 },
+            { word: 'thousand', bucket: 4 }
           ]
         }
       ]
@@ -256,78 +447,70 @@ window.ETHITH_UNIT_DATA = {
       code: '9.4',
       title: 'Speaking and writing',
       pages: '65',
-      desc: 'Speaking (in a restaurant) & Writing (asking about and recommending food)',
-      ican: ['order food and ask questions in a restaurant.', 'recommend local dishes clearly.'],
+      desc: 'Speaking (in a restaurant) & Writing (asking about and recommending a place to eat)',
+      ican: [
+        'ask about and recommend a place to eat.',
+        'order food in a restaurant.'
+      ],
       exercises: [
         {
-          type: 'word_order',
-          shortTitle: 'Restoran iboralari',
+          type: 'fill_blank',
+          shortTitle: 'Restoran savollari',
           category: 'Speaking · in a restaurant',
-          title: '1. Put the words in order to make polite restaurant phrases.',
-          hint: 'So‘zlarni to‘g‘ri tartibda bosib, restoranda ishlatiladigan muloyim gaplar tuzing.',
+          title: '2a. Complete the questions from the restaurant with Would you like, Could I, Can I or Can we.',
+          hint: 'Ofitsiant takliflari uchun Would you like, mijoz buyurtmasi uchun Could I / Can I / Can we iboralarini yozing.',
           items: [
-            { words: ['a', 'have', 'table', 'Could', 'two,', 'we', 'for', 'please?'], example: 'Could we have a table for two, please?' },
-            { words: ['to', 'Are', 'order?', 'ready', 'you'], ans: 'Are you ready to order?' },
-            { words: ['the', 'have', 'I', 'roasted', 'will', 'chicken,', 'please.'], ans: 'I will have the roasted chicken, please.' },
-            { words: ['you', 'What', 'do', 'recommend?'], ans: 'What do you recommend?' },
-            { words: ['in', 'What', 'the', 'soup?', 'is'], ans: 'What is in the soup?' },
-            { words: ['the', 'Could', 'bill,', 'we', 'have', 'please?'], ans: 'Could we have the bill, please?' },
-            { words: ['anything', 'Would', 'like', 'you', 'to', 'drink?'], ans: 'Would you like anything to drink?' }
+            { before: '', example: 'Would you like', after: 'to order lunch now?' },
+            { before: '', ans: 'Would you like', after: 'a starter?', wide: true },
+            { before: '', ans: ['Could I', 'Can I'], after: 'have the soup of the day, please?', wide: true },
+            { before: '', ans: ['Could I', 'Can I'], after: 'have a mixed salad, please?', wide: true },
+            { before: '', ans: ['Could I', 'Can I'], after: 'have the pasta with mushroom sauce?', wide: true },
+            { before: '', ans: 'Would you like', after: 'any side dishes with that?', wide: true },
+            { before: '', ans: ['Can I', 'Could I'], after: 'have some rice and some steamed vegetables?', wide: true },
+            { before: '', ans: ['And would you like', 'Would you like'], after: 'something to drink?', wide: true },
+            { before: '', ans: ['Can we', 'Could we', 'Can I', 'Could I'], after: 'have a bottle of water, please?', wide: true }
           ]
-        },
-        {
-          type: 'dialogue',
-          shortTitle: 'Restoranda buyurtma',
-          category: 'Speaking · ordering and asking about food',
-          title: '2. Complete the conversation in a restaurant with phrases from the box.',
-          hint: 'Tepadagi restoran iboralarini suhbatdagi mos bo‘sh joylarga joylashtiring.',
-          bank: [
-            { text: 'table for two', example: true },
-            'ready to order',
-            'in the house salad',
-            'do you recommend',
-            'I will have',
-            'still or sparkling',
-            'anything for dessert',
-            'the bill, please'
-          ],
-          lines: [
-            { speaker: 'Customer', side: 'a', text: 'Good evening. Could we have a {{ex:table for two}}, please?' },
-            { speaker: 'Waiter', side: 'b', text: 'Of course, follow me. Here are the menus. ... Are you {{1}} now?' },
-            { speaker: 'Customer', side: 'a', text: 'Almost. Excuse me, what is {{2}}?' },
-            { speaker: 'Waiter', side: 'b', text: 'It has grilled peppers, feta cheese, olives and fresh herbs.' },
-            { speaker: 'Customer', side: 'a', text: 'That sounds lovely. And what {{3}} for the main course?' },
-            { speaker: 'Waiter', side: 'b', text: 'The baked salmon with lemon rice is our most popular dish.' },
-            { speaker: 'Customer', side: 'a', text: 'Great, {{4}} the house salad and the baked salmon, please.' },
-            { speaker: 'Waiter', side: 'b', text: 'Certainly. Would you like water — {{5}}?' },
-            { speaker: 'Customer', side: 'a', text: 'Just still water, please.' },
-            { speaker: 'Waiter', side: 'b', text: 'Later: Would you like {{6}}?' },
-            { speaker: 'Customer', side: 'a', text: 'No, thank you. Could we just have {{7}}?' }
-          ],
-          key: {
-            1: 'ready to order',
-            2: 'in the house salad',
-            3: 'do you recommend',
-            4: 'I will have',
-            5: 'still or sparkling',
-            6: 'anything for dessert',
-            7: 'the bill, please'
-          }
         },
         {
           type: 'circle_opt',
-          shortTitle: 'Taom tavsiya qilish',
-          category: 'Writing · recommending food',
-          title: '3. Circle the best phrase to recommend or describe a dish.',
-          hint: 'Taom haqida tavsiya berish va uni tasvirlash uchun eng mos variantni tanlang.',
+          shortTitle: 'Tavsiya so‘rash',
+          category: 'Writing · asking about and recommending a place to eat',
+          title: '3a. Choose the correct options in Harriet’s email to Julia.',
+          hint: 'Xat mazmuniga mos to‘g‘ri so‘z yoki iborani aylana ichiga oling.',
           items: [
-            { stem: 'You should definitely ___ the lamb plov when you visit Tashkent.', options: ['try', 'boil', 'bill'], ans: 'a', example: true },
-            { stem: 'This dish is ___ rice, tender meat, carrots and sweet spices.', options: ['ordered by', 'made with', 'ready to'], ans: 'b' },
-            { stem: 'It ___ really delicious with a fresh tomato and onion salad.', options: ['chops', 'cooks', 'tastes'], ans: 'c' },
-            { stem: 'If you do not eat meat, I ___ the pumpkin pastries.', options: ['recommend', 'contain', 'fry'], ans: 'a' },
-            { stem: 'Be careful — the red pepper sauce is quite ___.', options: ['sparkling', 'spicy', 'boiling'], ans: 'b' },
-            { stem: 'The waiter brings the bread warm, straight from the ___.', options: ['menu', 'fork', 'oven'], ans: 'c' }
+            { before: "Hi Julia, How are you? Everything's good with me. I'm going to Bath on Sunday with James. I know you lived there and I", options: ['hope', 'want'], after: 'you can help me with something.', ans: 'hope', example: true },
+            { before: "It's James's birthday and", options: ["I'm looking", 'I look'], after: 'for a nice restaurant to have lunch.', ans: "I'm looking" },
+            { before: "What's your", options: ['favourite', 'best'], after: 'restaurant?', ans: 'favourite' },
+            { before: 'James loves Indian food. Do you know', options: ['anywhere', 'anyone'], after: 'with good Indian food?', ans: 'anywhere' },
+            { before: 'Also, where is', options: ['a good place', 'anywhere'], after: 'to eat with a nice view?', ans: 'a good place' },
+            { before: 'Are the restaurants in Bath busy on Sundays? Do I', options: ['need', 'should'], after: 'to book a table? Thanks for your help! Harriet', ans: 'need' }
           ]
+        },
+        {
+          type: 'match_lines',
+          shortTitle: 'Javob xati tartibi',
+          category: 'Writing · recommending a place to eat',
+          title: "3b. Put Julia's answers (a-g) in the right order (1-7) to answer Harriet's questions.",
+          hint: 'Juliadan kelgan javob xati jumlalarini 1 dan 7 gacha mantiqiy tartibda bog‘lang.',
+          left: [
+            { n: 1, text: '1st sentence (Greeting)', example: true },
+            { n: 2, text: '2nd sentence (Favourite restaurant)' },
+            { n: 3, text: '3rd sentence (Indian restaurant)' },
+            { n: 4, text: '4th sentence (Nice view)' },
+            { n: 5, text: '5th sentence (Recommendation)' },
+            { n: 6, text: '6th sentence (Booking a table)' },
+            { n: 7, text: '7th sentence (Closing)' }
+          ],
+          right: [
+            { l: 'a', text: "It's an upstairs room in a beautiful old building with a nice view." },
+            { l: 'b', text: 'OK, have a brilliant time and let me know how it goes!' },
+            { l: 'c', text: "Great to hear from you and I'm glad to hear you're well.", example: true },
+            { l: 'd', text: 'The waiters are really friendly, too, so I think you should go there.' },
+            { l: 'e', text: "My favourite place is the Hole in the Wall because the food is amazing, but it's quite expensive." },
+            { l: 'f', text: "There's a wonderful Indian restaurant called the Eastern Eye." },
+            { l: 'g', text: "It's popular, but you don't usually need to book because it has a lot of tables." }
+          ],
+          key: { 1: 'c', 2: 'e', 3: 'f', 4: 'a', 5: 'd', 6: 'g', 7: 'b' }
         }
       ]
     }

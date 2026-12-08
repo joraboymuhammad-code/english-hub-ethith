@@ -3,78 +3,178 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 8,
   title: 'Travel and transport',
-  subtitle: 'Holidays, past simple questions, transport, have to / should, expressions with get/take/have, at the train station & Reading: The Silent Brothers',
+  subtitle: 'Holidays, past simple questions, transport, have to/should, get/take/have expressions, at the train station, The Silent Brothers & Review (Units 7-8)',
   lessons: [
     // ==================== 8.1 ====================
     {
       code: '8.1',
-      title: 'Going places',
+      title: 'I went to ...',
       pages: '52-53',
       desc: 'Vocabulary (holidays) & Grammar (past simple questions)',
-      ican: ['talk about different types of holidays.', 'ask and answer questions in the past simple.'],
+      ican: [
+        'talk about holidays.',
+        'ask questions using the past simple.'
+      ],
       exercises: [
         {
           type: 'drag_fill',
-          shortTitle: 'Ta’til so‘zlari',
+          shortTitle: 'Ta’til mashg‘ulotlari',
           category: 'Vocabulary · holidays',
-          title: '1. Complete the sentences with the holiday words in the box.',
-          hint: 'Sayohat va ta’tilga oid so‘zlarni mos bo‘sh o‘rinlarga tortib qo‘ying.',
+          title: '1. Match the holiday phrases in the box to the descriptions.',
+          hint: 'Qutidagi ta’til iboralarini mos ta’riflar yoniga tortib qo‘ying.',
+          figureImg: 'assets/p52_2.jpg',
+          figureCaption: 'Go on a tour (Workbook p.52)',
           bank: [
-            { text: 'sightseeing', example: true }, 'city break', 'guidebook', 'souvenirs',
-            'suitcase', 'sunbathing', 'camping', 'flight'
+            { text: 'go on a tour', example: true },
+            'go sightseeing',
+            'go swimming',
+            'meet local people',
+            'stay in a hotel',
+            'trek in the mountains',
+            'visit a museum',
+            'visit an art gallery'
           ],
           items: [
-            { before: 'We spent the whole afternoon', example: 'sightseeing', after: 'around the old squares and castles.' },
-            { before: 'A weekend', ans: 'city break', after: 'in Prague is perfect if you only have three days free.' },
-            { before: 'I bought a', ans: 'guidebook', after: 'so we could read about the local museums and restaurants.' },
-            { before: 'She bought handmade ceramics as', ans: 'souvenirs', after: 'for her family.' },
-            { before: 'My', ans: 'suitcase', after: 'was too heavy, so I had to move some clothes into my backpack.' },
-            { before: 'After lunch, they relaxed on the beach', ans: 'sunbathing', after: 'and reading novels.' },
-            { before: 'We went', ans: 'camping', after: 'in the mountains and slept in a tent under the stars.' },
-            { before: 'Our morning', ans: 'flight', after: 'to Rome took just over two hours.' }
+            { before: '1. Ride a sightseeing bus with a guide around a city:', example: 'go on a tour', after: '' },
+            { before: '2. Look at famous paintings and modern art:', ans: 'visit an art gallery', after: '' },
+            { before: '3. Talk and make friends with people who live in the area:', ans: 'meet local people', after: '' },
+            { before: '4. Go on a long walk up high hills and peaks:', ans: 'trek in the mountains', after: '' },
+            { before: '5. Book a room and sleep there on holiday:', ans: 'stay in a hotel', after: '' },
+            { before: '6. Spend time in the sea or a pool:', ans: 'go swimming', after: '' },
+            { before: '7. Walk around a new city and look at famous buildings and places:', ans: 'go sightseeing', after: '' },
+            { before: '8. Learn about history by seeing old objects in a special building:', ans: 'visit a museum', after: '' }
           ]
         },
         {
-          type: 'word_order',
-          shortTitle: 'O‘tgan zamon savollari',
-          category: 'Grammar · past simple questions',
-          title: '2. Put the words in order to make past simple holiday questions.',
-          hint: 'Savol tuzishda (Wh- so‘z) + did + ega + fe’lning 1-shakli tartibini qo‘llang.',
+          type: 'circle_opt',
+          shortTitle: 'Mening ta’tilim',
+          category: 'Vocabulary · holidays',
+          title: '2. Choose the correct word/phrase to complete the text "My kind of holiday".',
+          hint: 'Matn mazmuniga mos keladigan to‘g‘ri so‘z yoki iborani aylana ichiga oling.',
+          figureImg: 'assets/p52_1.jpg',
+          figureCaption: 'My kind of holiday (Workbook p.52)',
           items: [
-            { words: ['go', 'did', 'Where', 'you', 'holiday', 'on?'], example: 'Where did you go on holiday?' },
-            { words: ['enjoy', 'Did', 'trip', 'you', 'your?'], ans: 'Did you enjoy your trip?' },
-            { words: ['stay', 'did', 'Where', 'you', 'in', 'Lisbon?'], ans: 'Where did you stay in Lisbon?' },
-            { words: ['go', 'Who', 'you', 'with', 'did?'], ans: 'Who did you go with?' },
-            { words: ['long', 'How', 'stay', 'did', 'there', 'they?'], ans: 'How long did they stay there?' },
-            { words: ['did', 'What', 'eat', 'you', 'in', 'Italy?'], ans: 'What did you eat in Italy?' }
+            { before: 'In the 1970s, travel to other countries was quite expensive and it was more typical to', options: ['stay in your own', 'go to another'], after: 'country for your holiday.', ans: 'stay in your own', example: true },
+            { before: 'My family stayed in Wales. It wasn\'t always hot, so we didn\'t', options: ['trek', 'lie'], after: 'on the beach –', ans: 'lie' },
+            { before: 'we played beach volleyball with the local kids and we', options: ['had', 'went'], after: 'swimming in the sea.', ans: 'went' },
+            { before: 'The first time I went to', options: ['another', 'my own'], after: 'country was on a school trip to Paris.', ans: 'another' },
+            { before: 'I went', options: ['with a group of friends', 'on my own'], after: 'from my history class and we had a great time, even with the teachers!', ans: 'with a group of friends' },
+            { before: 'We went', options: ['sightseeing', 'a tour'], after: '', ans: 'sightseeing' },
+            { before: 'and we', options: ['trekked', 'visited'], after: 'lots of museums and art galleries.', ans: 'visited' },
+            { before: 'Now I live in a small village, but I hardly ever', options: ['stay', 'go'], after: 'in the countryside for my holidays.', ans: 'stay' },
+            { before: 'I like going on', options: ['beach holidays', 'my own'], after: 'in the summer and on city breaks at other times of the year.', ans: 'beach holidays' },
+            { before: 'Last week I was in Prague. I rented', options: ['an apartment', 'a cheap hotel'], after: 'for a few days', ans: 'an apartment' },
+            { before: 'and looked', options: ['at', 'around'], after: 'the city.', ans: 'around' },
+            { before: 'I didn\'t have a map with me and I', options: ['got', 'went'], after: 'lost once or twice, but I had a good time.', ans: 'got' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Past simple savollar',
+          category: 'Grammar · past simple questions',
+          title: '3. Make past simple questions with the words in (brackets). Use the same verb in A and B.',
+          hint: 'A gapidagi fe’lning asosiy shaklini olib, Did + ega + fe’l tartibida savol yozing.',
+          layout: 'grid',
+          items: [
+            {
+              head: '1. A: I went to Venice last week.',
+              blanks: [
+                { speaker: 'B', before: '(you / on your own) ->', example: 'Did you go on your own?', after: '' }
+              ]
+            },
+            {
+              head: '2. A: They visited the National Art Gallery.',
+              blanks: [
+                { speaker: 'B', before: '(they / the Natural History Museum) ->', ans: 'Did they visit the Natural History Museum?', after: '', wide: true }
+              ]
+            },
+            {
+              head: '3. A: She stayed near the centre of town.',
+              blanks: [
+                { speaker: 'B', before: '(she / in an expensive hotel) ->', ans: 'Did she stay in an expensive hotel?', after: '', wide: true }
+              ]
+            },
+            {
+              head: '4. A: We took photos of the sights.',
+              blanks: [
+                { speaker: 'B', before: '(you / photos of the local people) ->', ans: 'Did you take photos of the local people?', after: '', wide: true }
+              ]
+            },
+            {
+              head: '5. A: He bought a sandwich to eat on the beach.',
+              blanks: [
+                { speaker: 'B', before: '(he / a drink) ->', ans: 'Did he buy a drink?', after: '', wide: true }
+              ]
+            },
+            {
+              head: '6. A: We had a map of the city.',
+              blanks: [
+                { speaker: 'B', before: '(you / a guidebook) ->', ans: 'Did you have a guidebook?', after: '', wide: true }
+              ]
+            },
+            {
+              head: '7. A: You passed the English exam.',
+              blanks: [
+                { speaker: 'B', before: '(I / the French exam) ->', ans: 'Did I pass the French exam?', after: '', wide: true }
+              ]
+            }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Savolni tekshiring',
+          category: 'Grammar · past simple questions accuracy',
+          title: '4. Write OK if the question is correct, or write the corrected question.',
+          hint: 'Savol to‘g‘ri bo‘lsa "OK" deb yozing, xato bo‘lsa to‘g‘rilab qayta yozing.',
+          items: [
+            { prompt: 'Did you went on holiday last year?', example: 'Did you go on holiday last year?' },
+            { prompt: 'Had your parents a good time in Budapest?', full: true, ans: 'Did your parents have a good time in Budapest?' },
+            { prompt: 'Why did Marcus get lost?', full: true, ans: ['OK', 'correct', 'Why did Marcus get lost?'] },
+            { prompt: 'How long were you spend in Gambia?', full: true, ans: 'How long did you spend in Gambia?' },
+            { prompt: 'Did she enjoy the tour of the city?', full: true, ans: ['OK', 'correct', 'Did she enjoy the tour of the city?'] },
+            { prompt: 'Did they booked the plane tickets online?', full: true, ans: 'Did they book the plane tickets online?' },
+            { prompt: 'Whereabouts in Dubai they stayed?', full: true, ans: 'Whereabouts in Dubai did they stay?' },
+            { prompt: 'Who you did go with?', full: true, ans: 'Who did you go with?' }
           ]
         },
         {
           type: 'dialogue',
-          shortTitle: 'Italiya sayohati',
-          category: 'Grammar · past simple questions & answers',
-          title: '3. Complete the conversation about a holiday in Italy. Use one or two words in each gap.',
-          hint: 'Savollarda did + fe’l, qisqa javoblarda did / didn\'t yoki be (was/were) ishlating.',
+          shortTitle: 'AQSH safari',
+          category: 'Grammar · past simple questions in dialogue',
+          title: '5a. Complete the conversation between Jeff (J) and Anna (A) with the questions from the box.',
+          hint: 'Qutidagi savollarni Jeff va Anna suhbatidagi mos o‘rinlarga joylashtiring.',
+          bank: [
+            { text: 'When did you get back from your holiday?', example: true },
+            'Did John go with you?',
+            'Did you have a good time in the USA?',
+            'did you stay in hotels?',
+            'How far did you drive?',
+            'what did you do?',
+            'what was your favourite place?'
+          ],
           lines: [
-            { speaker: 'Emma', side: 'a', text: "Welcome back, Lucas! {{ex:Did}} you have a good holiday?" },
-            { speaker: 'Lucas', side: 'b', text: "Yes, I {{1}}! It was brilliant." },
-            { speaker: 'Emma', side: 'a', text: "Where {{2}} you go?" },
-            { speaker: 'Lucas', side: 'b', text: "We went to Florence and Bologna in Italy." },
-            { speaker: 'Emma', side: 'a', text: "How did you {{3}} there? Did you fly?" },
-            { speaker: 'Lucas', side: 'b', text: "No, we {{4}}. We travelled by train through the Alps." },
-            { speaker: 'Emma', side: 'a', text: "What {{5}} the weather like?" },
-            { speaker: 'Lucas', side: 'b', text: "It {{6}} warm and sunny every single day." },
-            { speaker: 'Emma', side: 'a', text: "Did you {{7}} any souvenirs?" },
-            { speaker: 'Lucas', side: 'b', text: "Yes, I bought some olive oil and a small leather notebook." }
+            { speaker: 'Jeff', side: 'a', text: 'Hi, Anna. {{ex:When did you get back from your holiday?}}' },
+            { speaker: 'Anna', side: 'b', text: 'Last night. I\'m really tired though – it was a long flight back.' },
+            { speaker: 'Jeff', side: 'a', text: 'Oh dear. {{2}}' },
+            { speaker: 'Anna', side: 'b', text: 'Yes, I did, thanks. I had a fantastic time.' },
+            { speaker: 'Jeff', side: 'a', text: '{{3}}' },
+            { speaker: 'Anna', side: 'b', text: 'No, he didn\'t, unfortunately. He had to work, so I went with Jenny – she\'s an old friend from university.' },
+            { speaker: 'Jeff', side: 'a', text: 'Oh right. So, {{4}}' },
+            { speaker: 'Anna', side: 'b', text: 'Well, first we flew to Boston, then we rented a car and drove down the coast to Miami.' },
+            { speaker: 'Jeff', side: 'a', text: 'Really? {{5}}' },
+            { speaker: 'Anna', side: 'b', text: 'It was about 1,300 miles, I think.' },
+            { speaker: 'Jeff', side: 'a', text: 'Wow! And {{6}}' },
+            { speaker: 'Anna', side: 'b', text: 'Sometimes, but usually we went to campsites or small guest houses. It was good because we met lots of people that way.' },
+            { speaker: 'Jeff', side: 'a', text: 'So, {{7}}' },
+            { speaker: 'Anna', side: 'b', text: 'It\'s a bit difficult to say because we had a great time everywhere, but my favourite place was probably South Carolina – it was really beautiful and I loved Charleston.' }
           ],
           key: {
-            '1': 'did',
-            '2': 'did',
-            '3': ['get', 'travel'],
-            '4': "didn't",
-            '5': 'was',
-            '6': 'was',
-            '7': 'buy'
+            '2': 'Did you have a good time in the USA?',
+            '3': 'Did John go with you?',
+            '4': ['what did you do?', 'what did you do'],
+            '5': 'How far did you drive?',
+            '6': ['did you stay in hotels?', 'did you stay in hotels'],
+            '7': ['what was your favourite place?', 'what was your favourite place']
           }
         }
       ]
@@ -83,67 +183,113 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 8.2 ====================
     {
       code: '8.2',
-      title: 'Rules of the road',
+      title: 'Journeys',
       pages: '54-55',
-      desc: 'Vocabulary (transport) & Grammar (have to / don\'t have to & should / shouldn\'t)',
-      ican: ['talk about transport and road safety.', 'use have to / don\'t have to for rules and should / shouldn\'t for advice.'],
+      desc: 'Vocabulary (transport) & Grammar (have to, don\'t have to, should, shouldn\'t)',
+      ican: [
+        'talk about transport.',
+        'use have to / don\'t have to / should / shouldn\'t.'
+      ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Transport turlari',
+          type: 'reading_qa',
+          shortTitle: 'Transport rasmlari',
           category: 'Vocabulary · transport',
-          title: '1. Match the transport words 1-7 to their definitions a-g.',
-          hint: 'Transport atamalarini to‘g‘ri ta’riflarga chiziq bilan bog‘lang.',
-          left: [
-            { n: 1, text: 'ferry', example: true },
-            { n: 2, text: 'underground' },
-            { n: 3, text: 'coach' },
-            { n: 4, text: 'tram' },
-            { n: 5, text: 'cycle lane' },
-            { n: 6, text: 'traffic jam' },
-            { n: 7, text: 'seatbelt' }
+          title: '1. Read texts 1-4 and match each transport photo a-h to the right person (two photos per person).',
+          hint: '4 ta matnni o‘qing va rasmlardagi (a-h) transport turlarini tegishli odamga (Mary, Diana, Jacob, Artur) bog‘lang.',
+          figureImg: 'assets/p54_1.jpg',
+          figureCaption: 'Transport photos a-h (Workbook p.54)',
+          passageTitle: 'How do you travel?',
+          passage: [
+            '1. Mary: I work in a café in the centre of York, but I live fourteen miles away in Pocklington. There\'s a bus to York every hour, and when I first moved here I took the bus to work. Last summer I decided to get fit so I bought a bike. Now I cycle every day – it takes about an hour and it saves money.',
+            '2. Diana: My parents live in York, but I\'m at university in London. I usually go back to York once a month. I take the underground to King\'s Cross railway station and get the train there. There are regular trains to York – one every half-hour and the journey takes under two hours.',
+            '3. Jacob: I don\'t often use public transport – it\'s quite expensive and not very comfortable. York is a small city and I prefer to get around the city on foot. I like walking and it helps me to keep fit. If I go out in the evening to a restaurant or to the theatre, I usually take a taxi home.',
+            '4. Artur: I\'m from Poland and so is my girlfriend, Maggie. We work in York and only go back to Poland once or twice a year. We\'ve got a car, but we don\'t drive to Poland – we go by plane. There\'s an airport near York and there are flights to Poland three times a week.'
           ],
-          right: [
-            { l: 'a', text: 'a long line of cars moving very slowly or not moving' },
-            { l: 'b', text: 'a boat that carries passengers and vehicles across water', example: true },
-            { l: 'c', text: 'a comfortable bus used for long-distance journeys' },
-            { l: 'd', text: 'a safety strap you wear inside a car or on a plane' },
-            { l: 'e', text: 'a railway system that runs under a city' },
-            { l: 'f', text: 'an electric vehicle that runs on tracks along city streets' },
-            { l: 'g', text: 'a special part of the road painted for bicycles' }
-          ],
-          key: { 1: 'b', 2: 'e', 3: 'c', 4: 'f', 5: 'g', 6: 'a', 7: 'd' }
-        },
-        {
-          type: 'circle_opt',
-          shortTitle: 'Have to / Should',
-          category: 'Grammar · have to / don\'t have to & should / shouldn\'t',
-          title: '2. Circle the correct modal verb for each rule or piece of advice.',
-          hint: 'Qonun/majburiyat uchun have to, majburiy emaslik uchun don\'t have to, maslahat uchun should/shouldn\'t tanlang.',
           items: [
-            { before: 'In the UK, all car passengers', options: ['have to', "don't have to"], after: 'wear a seatbelt by law.', ans: 'have to', example: true },
-            { before: 'You', options: ['should', "shouldn't"], after: 'check the weather forecast before cycling in the mountains.', ans: 'should' },
-            { before: 'Children under five', options: ['have to', "don't have to"], after: 'buy a bus ticket here — they travel free.', ans: "don't have to" },
-            { before: 'Drivers', options: ['should', "shouldn't"], after: 'look at their phones while driving.', ans: "shouldn't" },
-            { before: 'Every motorbike rider', options: ['has to', "doesn't have to"], after: 'wear a helmet on public roads.', ans: 'has to' },
-            { before: 'You', options: ['should', "shouldn't"], after: 'arrive at the airport at least two hours before an international flight.', ans: 'should' },
-            { before: 'On Sundays, you', options: ['have to', "don't have to"], after: 'pay for street parking in this area.', ans: "don't have to" }
+            { q: 'Photo a (train) -> Which person mentions this?', options: ['1 Mary', '2 Diana', '3 Jacob', '4 Artur'], ans: '2 Diana' },
+            { q: 'Photo b (car) -> Which person mentions this?', options: ['1 Mary', '2 Diana', '3 Jacob', '4 Artur'], ans: '4 Artur' },
+            { q: 'Photo c (bike) -> Which person mentions this?', options: ['1 Mary', '2 Diana', '3 Jacob', '4 Artur'], ans: '1 Mary' },
+            { q: 'Photo d (plane) -> Which person mentions this?', options: ['1 Mary', '2 Diana', '3 Jacob', '4 Artur'], ans: '4 Artur' },
+            { q: 'Photo e (taxi) -> Which person mentions this?', options: ['1 Mary', '2 Diana', '3 Jacob', '4 Artur'], ans: '3 Jacob' },
+            { q: 'Photo f (on foot / walking) -> Which person mentions this?', options: ['1 Mary', '2 Diana', '3 Jacob', '4 Artur'], ans: '3 Jacob' },
+            { q: 'Photo g (underground) -> Which person mentions this?', options: ['1 Mary', '2 Diana', '3 Jacob', '4 Artur'], ans: '2 Diana' },
+            { q: 'Photo h (bus) -> Which person mentions this?', options: ['1 Mary', '2 Diana', '3 Jacob', '4 Artur'], ans: '1 Mary', example: true }
           ]
         },
         {
-          type: 'fill_blank',
-          shortTitle: 'Yo‘l qoidalari',
-          category: 'Grammar · have to / don\'t have to / should / shouldn\'t',
-          title: '3. Complete the sentences with have to, don\'t have to, should or shouldn\'t.',
-          hint: 'Majburiyat (have to), ixtiyoriylik (don\'t have to) yoki maslahat (should / shouldn\'t) yozing.',
+          type: 'circle_opt',
+          shortTitle: 'Transport test',
+          category: 'Vocabulary · transport collocations',
+          title: '2. Circle the correct answer(s). Sometimes two or more answers are correct.',
+          hint: 'Ba’zi gaplarda bir nechta variant to‘g‘ri bo‘lishi mumkin — diqqat bilan tanlang.',
           items: [
-            { before: 'You', example: 'have to', after: 'show your passport at border control.' },
-            { before: 'You', ans: 'should', after: 'use the cycle lane — it is much safer than the main road.' },
-            { before: 'Passengers', ans: ["don't have to", 'do not have to'], after: 'print their boarding pass; a mobile phone ticket is fine.' },
-            { before: 'You', ans: ["shouldn't", 'should not'], after: 'ride a bicycle at night without front and back lights.' },
-            { before: 'In England, drivers', ans: 'have to', after: 'drive on the left side of the road.' },
-            { before: 'We', ans: 'should', after: 'book the train tickets early to get a cheaper fare.' },
-            { before: 'You', ans: ["don't have to", 'do not have to'], after: 'take a taxi — the tram stops right outside our hotel.' }
+            { stem: 'I usually take the ___ to work.', options: ['train only', 'bus only', 'public transport', 'both train and bus'], ans: 'd', example: true },
+            { stem: 'Jamie missed his ___ to Paris.', options: ['underground only', 'plane only', 'train only', 'both plane and train'], ans: 'd' },
+            { stem: 'It\'s an hour from here to the town centre on ___.', options: ['bike', 'bus', 'foot'], ans: 'c' },
+            { stem: 'They got a ___ to the station.', options: ['bike', 'taxi', 'car'], ans: 'b' },
+            { stem: 'Steve never walks – he goes everywhere by ___.', options: ['car only', 'bike only', 'public transport only', 'all three (car, bike, public transport)'], ans: 'd' },
+            { stem: 'Hurry up, we don\'t want to ___.', options: ['go by our train', 'miss the train', 'get the train'], ans: 'b' },
+            { stem: 'You can travel around the city by ___.', options: ['bus only', 'plane only', 'underground only', 'both bus and underground'], ans: 'd' },
+            { stem: 'I don\'t like public transport so I never travel by ___.', options: ['taxi', 'bike', 'train'], ans: 'c' },
+            { stem: 'We missed the ___ and arrived late for work.', options: ['taxi', 'bus', 'public transport'], ans: 'b' },
+            { stem: 'Do you want to walk to the theatre or ___?', options: ['go on foot', 'miss your bus', 'get the bus'], ans: 'c' }
+          ]
+        },
+        {
+          type: 'word_order',
+          shortTitle: 'Gonkong avtobusi',
+          category: 'Grammar · have to, don\'t have to, should, shouldn\'t',
+          title: '3. Put the words in the right order to make sentences about Hong Kong bus travel.',
+          hint: 'So‘zlarni to‘g‘ri tartibda joylashtiring (should, shouldn\'t, have to, don\'t have to).',
+          items: [
+            { words: ['follow', 'the', 'bus', 'company', 'Passengers', 'rules', 'should'], example: 'Passengers should follow the bus company rules.' },
+            { words: ['the', 'bus', 'driver', 'You', 'to', 'from', 'buy', 'a', 'have', 'ticket'], ans: 'You have to buy a ticket from the bus driver.' },
+            { words: ['your', 'You', 'an', 'old', 'person', 'offer', 'seat', 'should', 'to'], ans: 'You should offer your seat to an old person.' },
+            { words: ['have', 'seat', 'You', 'to', 'book', "don't", 'a'], ans: "You don't have to book a seat." },
+            { words: ['to', 'You', 'seat', 'belts', 'have', 'the', 'use'], ans: 'You have to use the seat belts.' },
+            { words: ['eat', 'or', 'drink', 'bus', 'You', 'inside', 'the', "shouldn't"], ans: "You shouldn't eat or drink inside the bus." }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'Modal ma’nolari',
+          category: 'Grammar · meaning of have to & should',
+          title: '4. Put the sentences from exercise 3 under the right heading.',
+          hint: 'Har bir gapni ma’nosiga ko‘ra 4 guruhga ajrating (yaxshi fikr, yomon fikr, majburiy, shart emas).',
+          buckets: [
+            '1. Good idea (should)',
+            "2. Bad idea (shouldn't)",
+            '3. Necessary (have to)',
+            "4. Not necessary (don't have to)"
+          ],
+          words: [
+            { word: 'Passengers should follow the bus company rules.', bucket: 0, example: true },
+            { word: 'You should offer your seat to an old person.', bucket: 0 },
+            { word: "You shouldn't eat or drink inside the bus.", bucket: 1 },
+            { word: 'You have to buy a ticket from the bus driver.', bucket: 2 },
+            { word: 'You have to use the seat belts.', bucket: 2 },
+            { word: "You don't have to book a seat.", bucket: 3 }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Octopus kartasi',
+          category: 'Grammar · have to / don\'t have to / should / shouldn\'t',
+          title: '5. Choose the correct forms to complete the web page "Octopus Cards".',
+          hint: 'Gonkongdagi Octopus kartalari haqidagi sahifada to‘g‘ri modal fe’lni tanlang.',
+          figureImg: 'assets/p55_1.jpg',
+          figureCaption: 'Octopus Cards in Hong Kong (Workbook p.55)',
+          items: [
+            { before: 'Octopus cards are travel cards which people buy and use to travel on public transport in Hong Kong. You', options: ['have to', "don't have to"], after: 'have one to travel around; however, they are very useful.', ans: "don't have to", example: true },
+            { before: 'You', options: ['should', "shouldn't"], after: 'think about buying a card when you arrive.', ans: 'should' },
+            { before: 'They save time because you', options: ["shouldn't", "don't have to"], after: 'stand in queues or find money to buy single journey tickets.', ans: "don't have to" },
+            { before: 'You can also use them in some taxis – but you', options: ['should', "shouldn't"], after: 'always ask the taxi driver when you get into the taxi.', ans: 'should' },
+            { before: 'You', options: ['should', "shouldn't"], after: 'ask at the end of your journey.', ans: "shouldn't" },
+            { before: 'You', options: ['have to', "don't have to"], after: 'show your card to anyone when you travel.', ans: "don't have to" },
+            { before: 'You just', options: ['have to', 'should'], after: 'hold your card near a machine called an Octopus reader at the beginning and end of your journey.', ans: 'have to' },
+            { before: 'You', options: ["don't have to", "shouldn't"], after: 'lend your card to other people', ans: "shouldn't" },
+            { before: 'and you', options: ['should', "shouldn't"], after: 'tell the Octopus company if you lose your card.', ans: 'should' }
           ]
         }
       ]
@@ -154,61 +300,104 @@ window.ETHITH_UNIT_DATA = {
       code: '8.3',
       title: 'Vocabulary development',
       pages: '56',
-      desc: 'Vocabulary development (expressions with get, take and have)',
-      ican: ['use common travel expressions with get, take and have.'],
+      desc: 'Vocabulary development (expressions with get, take and have) & Unit 8 vocabulary review',
+      ican: [
+        'use expressions with get, take and have.',
+        'review holiday and transport collocations.'
+      ],
       exercises: [
         {
-          type: 'word_classify',
-          shortTitle: 'Get / Take / Have',
+          type: 'cross_out',
+          shortTitle: 'Xato birikma',
           category: 'Vocabulary · expressions with get, take and have',
-          title: '1. Sort the expressions under get, take or have.',
-          hint: 'Har bir iborani to‘g‘ri fe’l (get, take yoki have) ostiga joylashtiring.',
-          buckets: ['get', 'take', 'have'],
-          words: [
-            { word: 'lost', bucket: 0, example: true },
-            { word: 'on a bus', bucket: 0 },
-            { word: 'ready', bucket: 0 },
-            { word: 'to the airport', bucket: 0 },
-            { word: 'a taxi', bucket: 1 },
-            { word: 'photos', bucket: 1 },
-            { word: 'a long time', bucket: 1 },
-            { word: 'a break', bucket: 1 },
-            { word: 'a good time', bucket: 2 },
-            { word: 'a meal', bucket: 2 },
-            { word: 'a drink', bucket: 2 },
-            { word: 'a rest', bucket: 2 }
+          title: '1. Cross out the ONE incorrect phrase in each group.',
+          hint: 'Har bir qatordagi fe’l (have / get / take) bilan ishlatilmaydigan BITTA noto‘g‘ri iborani bosib ustidan chizing.',
+          items: [
+            { before: 'have:', pair: ['a taxi', 'a good time', 'something to eat'], after: '', wrongIdx: 0, example: true },
+            { before: 'get:', pair: ['a bus', 'a shower', 'a text message'], after: '', wrongIdx: 1 },
+            { before: 'take:', pair: ['a taxi', 'a long time', 'fun'], after: '', wrongIdx: 2 },
+            { before: 'get:', pair: ['a sleep', 'emails', 'a taxi'], after: '', wrongIdx: 0 },
+            { before: 'have:', pair: ['lunch/dinner', 'a long time', 'a sleep'], after: '', wrongIdx: 1 },
+            { before: 'take:', pair: ['a bus', 'photos', 'a text message'], after: '', wrongIdx: 2 },
+            { before: 'have:', pair: ['a long time', 'fun', 'a shower'], after: '', wrongIdx: 0 }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'To‘g‘ri ibora',
+          category: 'Vocabulary · expressions with get, take and have',
+          title: '2. Choose the correct option.',
+          hint: 'Gap mazmuniga mos keladigan to‘g‘ri so‘zni aylana ichiga oling.',
+          items: [
+            { before: 'We usually have', options: ['lunch', 'dinner'], after: 'at seven o\'clock.', ans: 'dinner', example: true },
+            { before: 'There weren\'t any buses so we took', options: ['a long time', 'a taxi'], after: 'to the station.', ans: 'a taxi' },
+            { before: 'Not many people know my mobile phone number so I don\'t get many', options: ['text messages', 'emails'], after: '.', ans: 'text messages' },
+            { before: 'We were hungry so we had', options: ['a shower', 'something to eat'], after: '.', ans: 'something to eat' },
+            { before: 'Tanya should have', options: ['a sleep', 'fun'], after: 'if she\'s tired.', ans: 'a sleep' },
+            { before: 'Did you get the', options: ['bus', 'email'], after: 'that I sent you?', ans: 'email' },
+            { before: 'We took some great', options: ['photos', 'taxis'], after: 'with our new camera.', ans: 'photos' },
+            { before: 'The train was very slow and it took a', options: ['good time', 'long time'], after: 'to get to Madrid.', ans: 'long time' },
+            { before: 'I get a', options: ['bus', 'text message'], after: 'to work every day.', ans: 'bus' }
           ]
         },
         {
           type: 'quick_choice',
-          shortTitle: 'To‘g‘ri fe’lni tanlang',
-          category: 'Vocabulary · get, take and have',
-          title: '2. Complete the travel tips with get, take or have.',
-          hint: 'Gapdagi iboraga mos ravishda get, take yoki have fe’lini tanlang.',
-          options: ['get', 'take', 'have'],
+          shortTitle: 'Ta’til turlari',
+          category: 'Vocabulary review · kinds of holiday',
+          title: '3. Complete the holiday expressions with going on, going to, going with or staying in.',
+          hint: 'Har bir ta’til iborasi oldidan qaysi fe’l + predlog kelishini tanlang.',
+          options: ['going on', 'going to', 'going with', 'staying in'],
           items: [
-            { before: 'Download an offline map so you don\'t', example: 'get', after: 'lost in the old town.' },
-            { before: 'You can', ans: 'take', after: 'a taxi from outside Terminal 2.' },
-            { before: 'After the long flight, let\'s', ans: 'have', after: 'a rest at the hotel before dinner.' },
-            { before: 'What time do we need to', ans: 'get', after: 'to the train station?' },
-            { before: 'Remember to', ans: 'take', after: 'lots of photos of the mountains!' },
-            { before: 'I hope you', ans: 'have', after: 'a wonderful time on your holiday in Greece.' },
-            { before: 'Does it', ans: 'take', after: 'a long time to travel from the port to the city centre?' }
+            { before: '', example: 'going on', after: 'a beach holiday' },
+            { before: '', ans: 'going on', after: 'a city break' },
+            { before: '', ans: 'going on', after: 'your own' },
+            { before: '', ans: ['going to', 'staying in'], after: 'another country' },
+            { before: '', ans: ['going to', 'staying in'], after: 'your own country' },
+            { before: '', ans: 'going with', after: 'a group of friends' },
+            { before: '', ans: 'going with', after: 'your family' },
+            { before: '', ans: 'staying in', after: 'the countryside' }
           ]
         },
         {
-          type: 'cross_out',
-          shortTitle: 'Xatoni o‘chiring',
-          category: 'Vocabulary · get, take and have',
-          title: '3. Tap the INCORRECT verb in each sentence to cross it out.',
-          hint: 'Iboraga mos KELMAYDIGAN fe’lni bosib ustidan chizing.',
+          type: 'drag_fill',
+          shortTitle: 'Ta’til iboralari',
+          category: 'Vocabulary review · holiday activities',
+          title: '4. Complete the phrases. Use the words in the box.',
+          hint: 'Qutidagi so‘zlarni mos ta’til iboralariga joylashtiring.',
+          bank: [
+            'around', 'lie', 'local', { text: 'lost', example: true },
+            'mountains', 'museums', 'rent', 'sea', 'sightseeing', 'stay', 'tour'
+          ],
           items: [
-            { before: 'We', pair: ['took', 'got'], after: 'hundreds of photos at the beach.', wrongIdx: 1, example: true },
-            { before: 'Let\'s', pair: ['have', 'get'], after: 'a quick meal before the ferry leaves.', wrongIdx: 1 },
-            { before: 'How did you', pair: ['get', 'have'], after: 'to the airport so fast?', wrongIdx: 1 },
-            { before: 'You should', pair: ['take', 'get'], after: 'a break every two hours on a long drive.', wrongIdx: 1 },
-            { before: 'We', pair: ['had', 'took'], after: 'a brilliant time on our city break.', wrongIdx: 1 },
-            { before: 'I', pair: ['got', 'had'], after: 'off the tram two stops too early.', wrongIdx: 1 }
+            { before: 'get', example: 'lost', after: '' },
+            { before: 'go on a', ans: 'tour', after: '' },
+            { before: 'go', ans: 'sightseeing', after: '' },
+            { before: 'go swimming in the', ans: 'sea', after: '' },
+            { before: '', ans: 'lie', after: 'on a beach' },
+            { before: 'look', ans: 'around', after: 'the town' },
+            { before: 'meet', ans: 'local', after: 'people' },
+            { before: '', ans: 'rent', after: 'an apartment' },
+            { before: '', ans: 'stay', after: 'in hotels' },
+            { before: 'trek in the', ans: 'mountains', after: '' },
+            { before: 'visit', ans: 'museums', after: 'and art galleries' }
+          ]
+        },
+        {
+          type: 'table_fill',
+          shortTitle: 'Transport jadvali',
+          category: 'Vocabulary review · transport verbs',
+          title: '5. Complete the transport table using: bike, bus, car, foot, plane, public transport, taxi, train, underground.',
+          hint: 'Jadvaldagi bosh harf ishoralariga qarab transport so‘zlarini yozing.',
+          headers: ['go by ...', 'go on ...', 'miss ...', 'take / get ...'],
+          rows: [
+            [{ example: 'bike' }, { ans: 'foot', before: '(f...)' }, { example: 'your bus' }, { example: 'a taxi' }],
+            [{ example: 'bus' }, '—', { ans: 'your train', before: '(your t...)' }, { example: 'the bus' }],
+            [{ ans: 'car', before: '(c...)' }, '—', { ans: 'your plane', before: '(your p...)' }, { ans: 'the underground', before: '(the u...)' }],
+            [{ ans: 'underground', before: '(u...)' }, '—', '—', { ans: 'the train', before: '(the t...)' }],
+            [{ ans: 'plane', before: '(pl...)' }, '—', '—', '—'],
+            [{ ans: 'public transport', before: '(p... t...)' }, '—', '—', '—'],
+            [{ ans: 'taxi', before: '(ta...)' }, '—', '—', '—'],
+            [{ ans: 'train', before: '(tr...)' }, '—', '—', '—']
           ]
         }
       ]
@@ -219,82 +408,106 @@ window.ETHITH_UNIT_DATA = {
       code: '8.4',
       title: 'Speaking and writing',
       pages: '57',
-      desc: 'Speaking (at the train station) & Writing (an email about a holiday)',
-      ican: ['buy train tickets and ask for travel information at a station.', 'write an informal email describing a holiday.'],
+      desc: 'Speaking (at the train station) & Writing (email: a perfect holiday)',
+      ican: [
+        'ask for information at the train station.',
+        'write an email about your perfect holiday using so and because.'
+      ],
       exercises: [
         {
-          type: 'dialogue',
-          shortTitle: 'Vokzalda chipta',
+          type: 'drag_fill',
+          shortTitle: 'Vokzal iboralari',
           category: 'Speaking · at the train station',
-          title: '1. Complete the conversation at the train station ticket office.',
-          hint: 'Tepadagi vokzal iboralarini suhbatdagi bo‘sh o‘rinlarga tortib qo‘ying yoki yozing.',
+          title: '1. Use the words in the box to complete the train station phrases.',
+          hint: 'Tepadagi so‘zlarni vokzalda ishlatiladigan savollarga joylashtiring.',
           bank: [
-            { text: 'return ticket', example: true }, 'next train', 'direct',
-            'change trains', 'platform', 'How much'
+            'come back', 'cost', 'help', 'next', 'platform', 'single', 'take',
+            { text: 'travel', example: true }
+          ],
+          items: [
+            { before: 'When would you like to', example: 'travel', after: '?' },
+            { before: 'When\'s the', ans: 'next', after: 'train to Perth?' },
+            { before: 'How much does a sleeper', ans: 'cost', after: '?' },
+            { before: 'Would you like a', ans: 'single', after: 'or a return?' },
+            { before: 'When would you like to', ans: 'come back', after: '?' },
+            { before: 'How long does it', ans: 'take', after: '?' },
+            { before: 'Which', ans: 'platform', after: 'does it leave from?' },
+            { before: 'How can I', ans: 'help', after: 'you?' }
+          ]
+        },
+        {
+          type: 'dialogue',
+          shortTitle: 'Chipta olish',
+          category: 'Speaking · at the train station',
+          title: '2a. Complete the conversation between Adam (A) and a ticket seller (TS).',
+          hint: 'Adamning 7 ta jumlasini chipta sotuvchisi bilan suhbatdagi to‘g‘ri joylarga qo‘ying.',
+          bank: [
+            { text: 'Hello. I want to get to Cape Town.', example: true },
+            '600 rand ... OK. Which platform does the train leave from?',
+            'Just a single, please.',
+            'OK, and how long does it take?',
+            'Right. How much is a sleeper ticket?',
+            'Thank you.',
+            "Tomorrow, if possible. When's the next train?"
           ],
           lines: [
-            { speaker: 'Passenger', side: 'a', text: "Hello. I'd like a {{ex:return ticket}} to Oxford, please." },
-            { speaker: 'Clerk', side: 'b', text: "Certainly. Are you coming back today?" },
-            { speaker: 'Passenger', side: 'a', text: "Yes, this evening. What time is the {{1}}?" },
-            { speaker: 'Clerk', side: 'b', text: "It leaves at 10.15 and arrives at 11.20." },
-            { speaker: 'Passenger', side: 'a', text: "Is it a {{2}} train, or do I have to {{3}}?" },
-            { speaker: 'Clerk', side: 'b', text: "It's direct — no need to change." },
-            { speaker: 'Passenger', side: 'a', text: "{{4}} is that, please?" },
-            { speaker: 'Clerk', side: 'b', text: "That's £24.50. Here are your tickets." },
-            { speaker: 'Passenger', side: 'a', text: "Thank you. Which {{5}} does it leave from?" },
-            { speaker: 'Clerk', side: 'b', text: "Platform 4, straight ahead through the barriers." }
+            { speaker: 'Ticket seller', side: 'a', text: 'Good morning. How can I help you?' },
+            { speaker: 'Adam', side: 'b', text: '{{ex:Hello. I want to get to Cape Town.}}' },
+            { speaker: 'Ticket seller', side: 'a', text: 'OK. When would you like to travel?' },
+            { speaker: 'Adam', side: 'b', text: '{{2}}' },
+            { speaker: 'Ticket seller', side: 'a', text: 'The next one leaves the day after tomorrow, on Tuesday at 13.09.' },
+            { speaker: 'Adam', side: 'b', text: '{{3}}' },
+            { speaker: 'Ticket seller', side: 'a', text: 'About twenty-six hours. It arrives at 15.30 on Wednesday.' },
+            { speaker: 'Adam', side: 'b', text: '{{4}}' },
+            { speaker: 'Ticket seller', side: 'a', text: 'Would you like a single or a return?' },
+            { speaker: 'Adam', side: 'b', text: '{{5}}' },
+            { speaker: 'Ticket seller', side: 'a', text: 'OK, then tourist-class tickets cost 600 rand. There aren\'t any first-class sleepers on the train.' },
+            { speaker: 'Adam', side: 'b', text: '{{6}}' },
+            { speaker: 'Ticket seller', side: 'a', text: 'It goes from that platform over there.' },
+            { speaker: 'Adam', side: 'b', text: '{{7}}' }
           ],
           key: {
-            '1': 'next train',
-            '2': 'direct',
-            '3': 'change trains',
-            '4': 'How much',
-            '5': 'platform'
+            '2': "Tomorrow, if possible. When's the next train?",
+            '3': 'OK, and how long does it take?',
+            '4': 'Right. How much is a sleeper ticket?',
+            '5': 'Just a single, please.',
+            '6': '600 rand ... OK. Which platform does the train leave from?',
+            '7': 'Thank you.'
           }
         },
         {
-          type: 'match_lines',
-          shortTitle: 'Vokzal savollari',
-          category: 'Speaking · train station information',
-          title: '2. Match the passenger questions 1-6 to the ticket clerk\'s answers a-f.',
-          hint: 'Yo‘lovchi savollarini kassir javoblariga chiziq bilan bog‘lang.',
-          left: [
-            { n: 1, text: 'Single or return?', example: true },
-            { n: 2, text: 'How long does the journey take?' },
-            { n: 3, text: 'Where do I have to change?' },
-            { n: 4, text: 'Which platform is the York train?' },
-            { n: 5, text: 'Is there a buffet car on board?' },
-            { n: 6, text: 'Can I reserve a window seat?' }
-          ],
-          right: [
-            { l: 'a', text: 'Platform 7, on the right.' },
-            { l: 'b', text: 'About one hour and forty minutes.' },
-            { l: 'c', text: 'A single to Manchester, please.', example: true },
-            { l: 'd', text: 'Yes, Coach C has hot drinks and sandwiches.' },
-            { l: 'e', text: 'At Reading — the connection is ten minutes later.' },
-            { l: 'f', text: 'Of course, seat 14A in Coach B is free.' }
-          ],
-          key: { 1: 'c', 2: 'b', 3: 'e', 4: 'a', 5: 'd', 6: 'f' }
+          type: 'quick_choice',
+          shortTitle: 'so / because',
+          category: 'Writing · email: a perfect holiday',
+          title: '3. Complete the holiday emails with so or because.',
+          hint: 'Natija bildirish uchun so (shuning uchun), sabab bildirish uchun because (chunki) tanlang.',
+          options: ['so', 'because'],
+          items: [
+            { before: 'Email 1: Thanks for your email. I\'m in Buenos Aires at the moment. It\'s fantastic! Today I looked around La Boca and went on a cycle tour of the sights. It\'s really interesting,', ans: 'so', after: 'I took lots of photos.' },
+            { before: 'We decided to stay here another week', ans: 'because', after: 'there is so much to see and do.' },
+            { before: 'Email 2: We arrived in Machu Picchu in Peru yesterday. I was tired after the journey', ans: 'because', after: 'it took five days to walk there.' },
+            { before: 'Lucian wasn\'t very well,', ans: 'so', after: 'we took a bus on the last day. It\'s amazing to think people built this 6,000 years ago!' }
+          ]
         },
         {
-          type: 'drag_fill',
-          shortTitle: 'Ta’til xati (Email)',
-          category: 'Writing · an email about a holiday',
-          title: '3. Complete Maya\'s holiday email to her friend Sam.',
-          hint: 'Ta’til haqidagi elektron xatdagi bo‘sh o‘rinlarni tepadagi so‘zlar bilan to‘ldiring.',
-          bank: [
-            { text: 'Greetings', example: true }, 'stayed', 'took', 'weather',
-            'visited', 'should', 'See you soon'
+          type: 'match_lines',
+          shortTitle: 'Sabab va natija',
+          category: 'Writing · linking with so and because',
+          title: '4. Match beginnings 1-4 to the endings of the sentences a-d.',
+          hint: 'Gap boshlarini mos sabab (because) yoki natija (so) davomi bilan bog‘lang.',
+          left: [
+            { n: 1, text: 'It was very expensive' },
+            { n: 2, text: 'We ate out a lot' },
+            { n: 3, text: 'The beaches are amazing' },
+            { n: 4, text: 'We got lost' }
           ],
-          items: [
-            { before: 'Hi Sam,', example: 'Greetings', after: 'from sunny Lisbon!' },
-            { before: 'We arrived on Friday and', ans: 'stayed', after: 'in a tiny guesthouse near the river.' },
-            { before: 'On Saturday morning we', ans: 'took', after: 'the famous yellow tram up to the old castle.' },
-            { before: 'The', ans: 'weather', after: 'was warm and bright all weekend, around 24 degrees.' },
-            { before: 'Yesterday we', ans: 'visited', after: 'a traditional bakery and ate delicious warm pastries.' },
-            { before: 'You really', ans: 'should', after: 'come here one day — you would love the music and street art.' },
-            { before: 'I bought you a small souvenir.', ans: 'See you soon', after: ', Maya' }
-          ]
+          right: [
+            { l: 'a', text: 'because we didn\'t take a map.' },
+            { l: 'b', text: 'so we went swimming every day.' },
+            { l: 'c', text: 'so we didn\'t buy it.' },
+            { l: 'd', text: 'because the local food was so good.' }
+          ],
+          key: { 1: 'c', 2: 'd', 3: 'b', 4: 'a' }
         }
       ]
     },
@@ -302,64 +515,146 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 8.5 ====================
     {
       code: '8.5',
-      title: 'Review & Reading',
+      title: 'The Silent Brothers & Review (Units 7-8)',
       pages: '58-59',
-      desc: 'Reading (The Silent Brothers) & Review: Units 7 & 8',
-      ican: ['read and understand a narrative text about travel and adventure.', 'review grammar and vocabulary from Units 7 and 8.'],
+      desc: 'Reading for pleasure (The Silent Brothers) & Review of Units 7 and 8',
+      ican: [
+        'read and understand an extract from The Silent Brothers.',
+        'review grammar, vocabulary and speaking from Units 7 and 8.'
+      ],
       exercises: [
         {
-          type: 'reading_qa',
-          shortTitle: 'The Silent Brothers',
-          category: 'Reading · The Silent Brothers',
-          title: '1. Read the story "The Silent Brothers" and answer the questions.',
-          hint: 'Hikoyani diqqat bilan o‘qing (notanish so‘zlarni marker bilan belgilashingiz mumkin) va savollarga javob bering.',
-          passageTitle: 'The Silent Brothers',
-          passage: [
-            "Two brothers, Daniel and Tomas, lived in a quiet mountain village and worked together repairing bicycles. Although they were close friends as well as brothers, they rarely spoke during the day because they understood each other without words. Neighbours called them 'the silent brothers'. One spring, they decided to take a two-week cycling holiday across the northern coast — and they made an unusual rule: they couldn't use smartphones or GPS maps during the entire trip.",
-            "On the first morning, they packed light suitcases, checked their helmets and set off early. Without GPS, they had to read paper maps and ask local people for directions. On Day 4, heavy rain forced them to stop in a small fishing port where they missed the last ferry. Instead of getting angry, they found a warm cafe, had a hot soup and met an elderly sailor who showed them a quiet coastal road that was not on their map.",
-            "For the next ten days, Daniel and Tomas followed the sailor's route past cliffs, lighthouses and empty beaches. They swam in the cold sea, slept in small family guesthouses and talked with strangers every evening. When they finally returned to their village, everyone noticed something new: the silent brothers had dozens of stories to share, and they didn't stop talking about their journey for months!"
-          ],
+          type: 'drag_fill',
+          shortTitle: 'Hikoya lug‘ati',
+          category: 'Reading for pleasure · vocabulary',
+          title: '1. Complete the sentences with words from the box before reading "The Silent Brothers".',
+          hint: 'Hikoyani o‘qishdan oldin 4 ta asosiy so‘zni ta’riflarga joylashtiring.',
+          bank: ['marry', 'quarrel', 'silent', 'will'],
           items: [
-            { q: 'What job did Daniel and Tomas do in their village?', options: ['They sailed fishing boats.', 'They repaired bicycles.', 'They ran a mountain cafe.'], ans: 'They repaired bicycles.' },
-            { q: 'Neighbours called them "the silent brothers" because they argued all the time.', options: ['True', 'False'], ans: 'False' },
-            { q: 'What rule did the brothers make for their cycling holiday?', options: ['They could only travel by ferry.', 'They had to cycle 100 kilometres every day.', "They couldn't use smartphones or GPS maps."], ans: "They couldn't use smartphones or GPS maps." },
-            { q: 'Why did they miss the last ferry on Day 4?', options: ['Because of heavy rain', 'Because a bicycle broke', 'Because they lost their tickets'], ans: 'Because of heavy rain' },
-            { q: 'Who told them about a quiet coastal road?', options: ['A bus driver', 'An elderly sailor', 'A hotel manager'], ans: 'An elderly sailor' },
-            { q: 'The brothers stayed in large luxury hotels during the trip.', options: ['True', 'False'], ans: 'False' },
-            { q: 'After the holiday, Daniel and Tomas shared many stories with their neighbours.', options: ['True', 'False'], ans: 'True' }
+            { before: 'When two people are in love, they sometimes', ans: 'marry', after: '.' },
+            { before: 'When someone dies, they leave their money to someone in their', ans: 'will', after: '.' },
+            { before: 'You can\'t hear anything when everything is', ans: 'silent', after: '.' },
+            { before: 'When people are very angry with each other, they often', ans: 'quarrel', after: '.' }
           ]
         },
         {
-          type: 'circle_opt',
-          shortTitle: 'Takrorlash (Grammatika)',
-          category: 'Review · Units 7 & 8 Grammar',
-          title: '2. Review of Units 7 & 8: Choose the correct option.',
-          hint: '7 va 8-bo‘lim grammatikasini (past simple irregular/negative/questions, have to / should) takrorlang.',
+          type: 'reading_qa',
+          shortTitle: 'The Silent Brothers',
+          category: 'Reading for pleasure · The Silent Brothers',
+          title: '2. (Ex 3 & 4) Read the extract from "The Silent Brothers" by Arnold Bennett and identify the characters.',
+          hint: 'Hikoya parchasini diqqat bilan o‘qing va har bir gap qaysi qahramon haqida ekanligini tanlang.',
+          passageTitle: 'The Silent Brothers (Arnold Bennett)',
+          passage: [
+            'It is about two brothers, John and Robert. They live in the same house but they have not said a single word to each other for ten years. Then their friend, Mr Liversage, brings a letter from their sister Mary, who died three months before.',
+            '"You are both very stupid, John and Robert, and I\'ve often said so. Nobody understands why you quarrelled like that about Annie Emery. Your life is difficult, but you\'ve also been very unkind to Annie. She\'s waited ten years already. So, John, if you marry Annie Emery, I shall give all my money to you. And Robert, if you marry her, I shall give it all to you. And you must be married in twelve months\' time. And if neither of you marry her, then I give all my money to Miss Annie Emery, businesswoman, of Duck Bank, Bursley. — Mary Ann Bott, widow"',
+            '"There. That\'s all," Liversage finished. "Let me see," said John. Liversage gave him the will and he looked at it carefully. Robert walked around the table and looked at the paper in his brother\'s hand. All three men were silent for a few minutes. Each was afraid to speak, and even afraid to look at the others.',
+            '"Well, I must go," said Liversage, standing up. "I say," said Robert. "You won\'t say anything about this to Annie, will you?" "I will say nothing," agreed Liversage. (But it was wrong of him to say this, because Annie already knew.)',
+            'The two brothers sat and thought for a long time. Ten years before, when Annie was a woman of twenty-three, without family, she started a business for herself, which was a bookshop. John was in love with her, but so was Robert. And the two men quarrelled.'
+          ],
           items: [
-            { stem: 'Where ___ you go for your summer holiday last year?', options: ['did', 'were', 'do'], ans: 'a', example: true },
-            { stem: 'She ___ to the gym yesterday because she had a cold.', options: ["didn't went", "didn't go", "wasn't go"], ans: 'b' },
-            { stem: 'Passengers ___ wear a seatbelt during take-off and landing.', options: ['have to', "don't have to", "shouldn't"], ans: 'a' },
-            { stem: 'We ___ fresh fruit and drank lots of water on the hike.', options: ['eat', 'eated', 'ate'], ans: 'c' },
-            { stem: 'You ___ leave your bag unattended at the train station.', options: ['should', "shouldn't", 'have to'], ans: 'b' },
-            { stem: 'Did they ___ the direct train from Platform 3?', options: ['catch', 'caught', 'catching'], ans: 'a' },
-            { stem: 'You ___ buy a paper map — I already have one in my backpack.', options: ['have to', "don't have to", 'should'], ans: 'b' }
+            { q: 'a. ___ had a lot of money.', options: ['Annie', 'John', 'Liversage', 'Mary', 'Robert'], ans: 'Mary' },
+            { q: 'b. ___ were in love with Annie.', options: ['Robert and John', 'John and Liversage', 'Robert and Liversage'], ans: 'Robert and John' },
+            { q: 'c. ___ is a businesswoman.', options: ['Annie', 'Mary', 'Liversage'], ans: 'Annie' },
+            { q: 'd. ___ asks ___ not to say anything.', options: ['John asks Liversage', 'Robert asks Liversage', 'Liversage asks Robert'], ans: 'Robert asks Liversage' },
+            { q: 'e. ___ thinks the brothers are stupid.', options: ['Annie', 'Liversage', 'Mary'], ans: 'Mary' },
+            { q: 'f. ___ knew about the will before the brothers read it.', options: ['Annie', 'John', 'Robert'], ans: 'Annie' }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Takrorlash (Lug‘at)',
-          category: 'Review · Units 7 & 8 Vocabulary',
-          title: '3. Review of Units 7 & 8: Complete each sentence with ONE word.',
-          hint: '7 va 8-bo‘lim so‘zlari va fe’l birikmalarini (go/do/play, borrow/lend, get/take/have, past irregular) eslang.',
+          shortTitle: 'Review: Inkor',
+          category: 'Grammar · Review Units 7 and 8',
+          title: '3. (Review Ex 1) Make the sentences negative.',
+          hint: 'Past Simple darak gaplarni inkor shaklga o‘tkazing (didn\'t + asosiy fe’l).',
           items: [
-            { before: 'I usually', example: 'do', after: 'yoga twice a week to stay flexible.' },
-            { before: 'Can I', ans: 'borrow', after: 'your guidebook for the weekend? I\'ll give it back on Monday.' },
-            { before: 'We', ans: 'took', after: 'a taxi from the station because our suitcases were very heavy.' },
-            { before: 'Last night I', ans: 'slept', after: 'for eight hours and felt great this morning.' },
-            { before: 'Please', ans: 'remind', after: 'me to check the departure time before we leave.' },
-            { before: 'They', ans: 'got', after: 'lost in the old market because they forgot their map.' },
-            { before: 'Did you', ans: 'have', after: 'a good time on your city break in Vienna?' }
+            { prompt: 'I went on holiday with my friends.', example: "I didn't go on holiday with my friends." },
+            { prompt: 'The train left at half past six.', full: true, ans: ["The train didn't leave at half past six.", 'The train did not leave at half past six.'] },
+            { prompt: 'They took a taxi to the airport.', full: true, ans: ["They didn't take a taxi to the airport.", 'They did not take a taxi to the airport.'] },
+            { prompt: 'We had an Indian meal last night.', full: true, ans: ["We didn't have an Indian meal last night.", 'We did not have an Indian meal last night.'] },
+            { prompt: 'Sally got lost in Berlin.', full: true, ans: ["Sally didn't get lost in Berlin.", 'Sally did not get lost in Berlin.'] },
+            { prompt: 'You sent me an email yesterday.', full: true, ans: ["You didn't send me an email yesterday.", 'You did not send me an email yesterday.'] },
+            { prompt: 'I read this book last week.', full: true, ans: ["I didn't read this book last week.", 'I did not read this book last week.'] },
+            { prompt: 'Sandro and Max flew to Mumbai.', full: true, ans: ["Sandro and Max didn't fly to Mumbai.", 'Sandro and Max did not fly to Mumbai.'] }
           ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Review: Suhbat',
+          category: 'Grammar · Review Units 7 and 8',
+          title: '4. (Review Ex 2) Choose the correct word/phrase to complete the conversation.',
+          hint: 'Past Simple savollari va have to / should modal fe’llarining to‘g‘ri shaklini tanlang.',
+          items: [
+            { before: 'A: Where', options: ['did you decide', 'you decided'], after: 'to go on holiday? B: To India. I bought the plane ticket last week.', ans: 'did you decide', example: true },
+            { before: 'A:', options: ['You bought', 'Did you buy'], after: 'it online?', ans: 'Did you buy' },
+            { before: 'B: Yes, I', options: ['did buy it', 'did'], after: '.', ans: 'did' },
+            { before: 'It was cheaper and I', options: ["didn't have to", "shouldn't"], after: 'go to the British Airways office – it\'s always busy.', ans: "didn't have to" },
+            { before: 'A: How', options: ['did', 'were'], after: 'you pay for it?', ans: 'did' },
+            { before: 'B: With my credit card. Now there\'s just one thing to do – I', options: ['have to', 'should'], after: 'get a new passport. How long does it take to get one?', ans: 'have to' },
+            { before: 'A: I don\'t know. You', options: ['should', "shouldn't"], after: 'phone the passport office.', ans: 'should' },
+            { before: 'B: I can do that now. The boss isn\'t here. A: Well, do it quickly. You', options: ["shouldn't", "don't have to"], after: 'use the office phone.', ans: "shouldn't" }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Review: So‘zlar',
+          category: 'Vocabulary · Review Units 7 and 8',
+          title: '5. (Review Ex 3) Complete the words in the text using the first letter clue.',
+          hint: 'Bosh harfi berilgan 7 va 8-bo‘lim so‘zlarini to‘liq yozing.',
+          items: [
+            { before: 'Newspaper and magazine articles (t...)', example: 'tell', after: 'us how to be healthy, but some of their ideas are expensive.' },
+            { before: 'You don\'t have to go to the (g...)', ans: 'gym', after: 'to get fit – you can exercise for free.', width: 95 },
+            { before: 'You can do (y...)', ans: 'yoga', after: 'at home', width: 95 },
+            { before: 'or (j...)', ans: 'jog', after: 'in the park.', width: 90 },
+            { before: 'Cycling is good for you, too – (b...)', ans: 'borrow', after: 'a bike from a friend if you don\'t have one.', width: 105 },
+            { before: 'Doing physical (j...)', ans: 'jobs', after: 'round the house is also a great way to use calories.', width: 95 },
+            { before: 'For example, stop taking the (b...)', ans: 'bus', after: 'to work,', width: 90 },
+            { before: 'get up early and go on (f...)', ans: 'foot', after: '.', width: 95 },
+            { before: 'You can take (f...)', ans: 'fruit', after: 'and vegetables to work for lunch and not spend money on expensive sandwiches.', width: 95 },
+            { before: 'And don\'t forget to (d...)', ans: 'drink', after: 'lots of water – it\'s free!', width: 95 }
+          ]
+        },
+        {
+          type: 'quick_choice',
+          shortTitle: 'Review: Kuba safari',
+          category: 'Vocabulary · Review Units 7 and 8',
+          title: '6. (Review Ex 4) Complete the information about a dance holiday in Cuba with the verbs in the box. You can use some verbs more than once.',
+          hint: 'Har bir bo‘sh joyga mos fe’lni tanlang (ba’zi fe’llar bir necha marta ishlatiladi).',
+          options: ['go', 'have', 'meet', 'stay', 'take', 'visit'],
+          items: [
+            { before: 'Do you want to', example: 'have', after: 'fun and learn to salsa? Try a dance holiday in Cuba.' },
+            { before: 'You', ans: 'stay', after: 'in a hotel in Havana and have dance lessons every day.' },
+            { before: 'It doesn\'t', ans: 'take', after: 'a long time to learn your first dance.' },
+            { before: 'In the afternoon, there\'s time to', ans: 'go', after: 'sightseeing.' },
+            { before: 'You can', ans: 'go', after: 'on an island tour,' },
+            { before: '', ans: 'visit', after: 'a museum or an art gallery –' },
+            { before: 'or just', ans: 'take', after: 'a taxi to the beach.' },
+            { before: 'In the evening you', ans: 'have', after: 'dinner with the other students' },
+            { before: 'and we take you to a salsa club where you', ans: 'meet', after: 'local people and dance all night.' }
+          ]
+        },
+        {
+          type: 'dialogue',
+          shortTitle: 'Review: Speaking',
+          category: 'Speaking · Review Units 7 and 8',
+          title: '7. (Review Ex 5) Complete the conversation with the phrases in the box.',
+          hint: 'Fikr so‘rash, bildirish, qo‘shilish va qo‘shilmaslik iboralari bilan suhbatni to‘ldiring.',
+          bank: [
+            'I agree', "I don't know", 'I think', 'Yes, but',
+            { text: 'your opinion', example: true }
+          ],
+          lines: [
+            { speaker: 'A', side: 'a', text: 'What\'s {{ex:your opinion}} of the new teacher?' },
+            { speaker: 'B', side: 'b', text: '{{2}} she gives the children too much homework.' },
+            { speaker: 'A', side: 'a', text: '{{3}} about that. Schoolwork is important.' },
+            { speaker: 'B', side: 'b', text: '{{4}} my children don\'t have any time to do sport. I want them to do well at school and be healthy.' },
+            { speaker: 'A', side: 'a', text: '{{5}} with you. Maybe we can do some sport at the weekend.' }
+          ],
+          key: {
+            '2': 'I think',
+            '3': "I don't know",
+            '4': ['Yes, but', 'yes, but'],
+            '5': 'I agree'
+          }
         }
       ]
     }

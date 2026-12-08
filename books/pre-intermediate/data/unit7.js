@@ -3,82 +3,166 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 7,
   title: 'Travel',
-  subtitle: 'Future journeys, will/might predictions, travel plans, indefinite pronouns, -ed/-ing adjectives, checking into a hotel & short notes',
+  subtitle: 'Transport, prediction (will, might), holidays, indefinite pronouns (something, anyone, etc.), -ed/-ing adjectives, checking into a hotel & short notes',
   lessons: [
     // ==================== 7.1 ====================
     {
       code: '7.1',
-      title: 'Future journeys',
+      title: 'On the move',
       pages: '46-47',
-      desc: 'Vocabulary (transport) & Grammar (prediction: will, won\'t, might, might not)',
-      ican: ['talk about transport problems and future travel trends.', 'make predictions using will, won\'t, might and might not.'],
+      desc: 'Vocabulary (transport) & Grammar (prediction: will, might)',
+      ican: [
+        'talk about transport.',
+        'make predictions.'
+      ],
       exercises: [
         {
-          type: 'drag_fill',
-          shortTitle: 'Transport so‘zlari',
+          type: 'match_lines',
+          shortTitle: 'Gap qismlarini moslang',
           category: 'Vocabulary · transport',
-          title: '1. Complete the sentences with the transport words in the box.',
-          hint: 'Tepadagi transportga oid so‘zlarni gap ma’nosiga mos bo‘sh o‘rinlarga tortib qo‘ying.',
+          title: '1. Match the two halves of the sentences.',
+          hint: 'Chap tarafdagi gap boshlanishini o‘ng tarafdagi mos davomi bilan bog‘lang.',
+          left: [
+            { n: 1, text: 'It\'s safer to cross the main', example: true },
+            { n: 2, text: 'I can only use my bus' },
+            { n: 3, text: 'Do you go to work by public' },
+            { n: 4, text: 'We bought our tickets in' },
+            { n: 5, text: 'I got caught in a huge traffic' }
+          ],
+          right: [
+            { l: 'a', text: 'advance so they were less expensive.' },
+            { l: 'b', text: 'jam on the way to work.' },
+            { l: 'c', text: 'road at the lights.', example: true },
+            { l: 'd', text: 'pass to travel in the city centre.' },
+            { l: 'e', text: 'transport or by car?' }
+          ],
+          key: { 1: 'c', 2: 'd', 3: 'e', 4: 'a', 5: 'b' }
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'So‘zlarni almashtiring',
+          category: 'Vocabulary · transport',
+          title: '2. Replace the words in [brackets] with the words in the box.',
+          hint: 'Qavs ichidagi izohlar o‘rniga qutidagi bitta aniq transport so‘zini qo‘ying.',
           bank: [
-            { text: 'commute', example: true }, 'traffic jam', 'public transport', 'fuel',
-            'pollution', 'crowded', 'delay', 'fare'
+            'convenient', 'crowded', 'fare', 'fuel',
+            { text: 'greener', example: true },
+            'pollution', 'reliable'
           ],
           items: [
-            { before: 'Every morning I', example: 'commute', after: 'from my town into the city centre by train.' },
-            { before: 'We were stuck in a huge', ans: 'traffic jam', after: 'on the motorway for over an hour.' },
-            { before: 'Taking', ans: 'public transport', after: 'like buses and trams is much greener than driving alone.' },
-            { before: 'Electric buses do not use petrol or diesel', ans: 'fuel', after: ', so they are quieter.' },
-            { before: 'Air', ans: 'pollution', after: 'in big cities drops noticeably when fewer cars enter the centre.' },
-            { before: 'The 8 a.m. underground train is always so', ans: 'crowded', after: 'that nobody can find a seat.' },
-            { before: 'Because of heavy snow, there was a two-hour', ans: 'delay', after: 'before our flight took off.' },
-            { before: 'The train', ans: 'fare', after: 'is much cheaper if you book your ticket two weeks in advance.' }
+            { before: 'Riding a bike is [better for the environment] than going by car. ->', example: 'greener', after: '' },
+            { before: 'The [dirty air] in the city centre is quite bad this morning. ->', ans: 'pollution', after: '' },
+            { before: 'The station was [full of people] because the train was late. ->', ans: 'crowded', after: '' },
+            { before: 'What [petrol or diesel] does your car use? ->', ans: 'fuel', after: '' },
+            { before: 'The bus service in my town isn\'t very [regular and efficient]. ->', ans: 'reliable', after: '' },
+            { before: 'If you live near a station, the metro is very [easy and quick to use]. ->', ans: 'convenient', after: '' },
+            { before: 'How much is the [money you pay to travel] from Paris to London by train? ->', ans: 'fare', after: '' }
           ]
         },
         {
-          type: 'circle_opt',
-          shortTitle: 'Will / Might',
-          category: 'Grammar · predictions (will, won\'t, might, might not)',
-          title: '2. Circle the best modal verb for each prediction.',
-          hint: 'Aniq ishonch bilan bashorat qilish uchun will / won\'t, ehtimollik (balki) uchun might / might not tanlang.',
+          type: 'drag_fill',
+          shortTitle: 'Moskva metrosi (3)',
+          category: 'Vocabulary · transport',
+          title: '3. Complete the article "Getting around in Moscow" with the words in the box.',
+          hint: 'Maqoladagi bo‘sh o‘rinlarni transportga oid mos so‘z va iboralar bilan to‘ldiring.',
+          figureImg: 'assets/p46_2.jpg',
+          figureCaption: 'Oxford Navigate B1 · 46-bet · Moscow Metro',
+          bank: [
+            'convenient', 'crowded', 'fare', 'greener', 'main roads',
+            'public transport', 'reliable', { text: 'traffic jams', example: true }
+          ],
           items: [
-            { before: 'I am completely sure that electric cars', options: ['will', 'might not'], after: 'become much cheaper in the next ten years.', ans: 'will', example: true },
-            { before: 'Take an umbrella — it is cloudy, so it', options: ['will definitely', 'might'], after: 'rain while we are walking to the station.', ans: 'might' },
-            { before: 'Don\'t worry, the bus runs every five minutes, so we', options: ["won't", 'will'], after: 'miss the start of the film.', ans: "won't" },
-            { before: 'Some experts think driverless taxis', options: ['might', "won't"], after: 'replace private cars in busy city centres, though nobody is certain yet.', ans: 'might' },
-            { before: 'I am not sure about Friday; I', options: ['will', 'might not'], after: 'have time to drive you to the airport.', ans: 'might not' },
-            { before: 'There is a strike on the railway tomorrow, so the roads', options: ['will', 'might not'], after: 'definitely be busier than usual.', ans: 'will' },
-            { before: 'With high-speed trains across Europe, fewer people', options: ["won't", 'might'], after: 'choose short flights in the future.', ans: 'might' }
-          ]
-        },
-        {
-          type: 'word_order',
-          shortTitle: 'Bashorat tartibi',
-          category: 'Grammar · word order with will and might',
-          title: '3. Put the words in the correct order to make predictions and questions.',
-          hint: 'Savol gaplarda Will egadan oldin keladi; probably odatda will dan keyin, won\'t dan oldin qo‘yiladi.',
-          items: [
-            { words: ['cars', 'fly', 'Will', 'in', 'the', 'future?'], example: 'Will cars fly in the future?' },
-            { words: ['probably', 'will', 'Trains', 'faster', 'become', 'much.'], ans: 'Trains will probably become much faster.' },
-            { words: ['might', 'traffic', 'be', 'later', 'There', 'heavy.'], ans: 'There might be heavy traffic later.' },
-            { words: ['need', 'in', '2050', 'People', 'won\'t', 'petrol.'], ans: "People won't need petrol in 2050." },
-            { words: ['might', 'arrive', 'The', 'not', 'on', 'ferry', 'time.'], ans: 'The ferry might not arrive on time.' },
-            { words: ['travel', 'How', 'people', 'will', 'to', 'work?'], ans: 'How will people travel to work?' }
+            { before: 'Moscow is one of the worst cities in the world for driving and drivers sit for more than twenty days a year in', example: 'traffic jams', after: 'in the Russian capital.' },
+            { before: 'The', ans: 'main roads', after: 'of the city centre are busiest during the early morning rush hour, which lasts from 8 a.m. to 11 a.m.,' },
+            { before: 'so many residents leave their cars at home and use', ans: 'public transport', after: 'instead.' },
+            { before: 'The Moscow metro is the most', ans: 'convenient', after: 'way to get around the city because it is quick, cheap and easy to use.' },
+            { before: 'Metro entrances are marked with a large red letter \'M\' and the', ans: 'fare', after: 'is cheaper if you buy a ticket for ten or twenty rides.' },
+            { before: 'Some of the stations are beautiful, such as Mayakovskaya Station, to the north of the green line. The trains are generally', ans: 'reliable', after: 'and passengers hardly ever have to wait for more than three minutes.' },
+            { before: 'However, up to nine million people a day use the metro so it can get very', ans: 'crowded', after: 'when people are travelling to and from work.' },
+            { before: 'There are also buses in Moscow, but the metro is much faster — and', ans: 'greener', after: '— than the bus.' }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Kelajak rejalari',
-          category: 'Grammar · writing predictions',
-          title: '4. Complete the predictions with will, won\'t, might or might not and the verb in (brackets).',
-          hint: 'Qavsdagi ko‘rsatmaga (sure = will/won\'t, possible = might/might not) qarab to‘liq shakl yozing.',
+          shortTitle: 'will qisqartmasi (4)',
+          category: 'Grammar · prediction (will)',
+          title: '4. Complete the conversations with the contraction of will (\'ll) + the verbs in the box.',
+          hint: 'Qutidagi fe’llar oldiga \'ll (yoki will) qo‘shib suhbatlarni to‘ldiring.',
+          tip: 'Verbs: <code>be</code> <code>have</code> <code>park</code> <code>pass</code> <code>rain</code> <code>win</code>',
+          layout: 'grid',
           items: [
-            { before: 'I am sure more people', example: 'will cycle', after: '(cycle — sure) to work when the new bike lanes open.' },
-            { before: 'It is possible that we', ans: 'might take', after: '(take — possible) the overnight ferry instead of flying.' },
-            { before: 'I am certain that petrol cars', ans: ["won't disappear", 'will not disappear'], after: '(not disappear — sure) completely next year.' },
-            { before: 'There is a chance the coach', ans: 'might not stop', after: '(not stop — possible) at the small village if nobody gets off.' },
-            { before: 'In twenty years, smart tickets on phones', ans: 'will replace', after: '(replace — sure) paper tickets everywhere.' },
-            { before: 'Perhaps scientists', ans: 'might invent', after: '(invent — possible) silent passenger planes one day.' },
-            { before: 'Do not buy that map; you', ans: ["won't need", 'will not need'], after: '(not need — sure) it because my phone has offline GPS.' }
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'A', before: 'Will you be home for dinner? — B: No, I', example: '\'ll be', after: 'late.' }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'A', before: 'My wife is taking her driving test today. — B: I\'m sure she', ans: ['\'ll pass', 'will pass'], after: '.', width: 115 }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'A', before: 'We\'re going to a party tonight. — B: I know you', ans: ['\'ll have', 'will have'], after: 'a good time.', width: 115 }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'A', before: 'What will we do if we can\'t find a parking space? — B: We', ans: ['\'ll park', 'will park'], after: 'in the car park.', width: 115 }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'A', before: 'Why have you got an umbrella? — B: Because I think it', ans: ['\'ll rain', 'will rain'], after: '.', width: 115 }
+              ]
+            },
+            {
+              head: '6',
+              blanks: [
+                { speaker: 'A', before: 'Is your team good? — B: Yes, but I don\'t think they', ans: ['\'ll win', 'will win'], after: '.', width: 115 }
+              ]
+            }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'will yoki might (6)',
+          category: 'Grammar · prediction (will, might)',
+          title: '6. Choose the correct option to complete the sentences.',
+          hint: 'Aniqroq bashorat uchun \'ll/won\'t, ehtimol (noaniq) holatlar uchun might/might not tanlang.',
+          items: [
+            { before: 'I told him it\'s my birthday next week, but I know he', options: ['might', '\'ll'], after: 'forget.', ans: '\'ll', example: true },
+            { before: 'Let\'s take a map. We', options: ['might', '\'ll'], after: 'get lost.', ans: 'might' },
+            { before: 'I\'m not sure about that film. You', options: ['might not', 'won\'t'], after: 'like it.', ans: 'might not' },
+            { before: 'The flight is too expensive. I probably', options: ['might not', 'won\'t'], after: 'have enough money.', ans: 'won\'t' },
+            { before: 'We\'re not sure how we\'re getting home. We', options: ['might', '\'ll'], after: 'take a taxi.', ans: 'might' },
+            { before: 'We invited my grandparents to the party, but I don\'t think they', options: ['might', '\'ll'], after: 'come.', ans: '\'ll' },
+            { before: 'It\'s very late. We probably', options: ['might not', 'won\'t'], after: 'arrive on time.', ans: 'won\'t' },
+            { before: 'I don\'t know what to do tonight. I', options: ['might not', 'won\'t'], after: 'go out.', ans: 'might not' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Mars One loyihasi (7)',
+          category: 'Grammar · prediction (will, might)',
+          title: '7. Complete the text "Mars One" with will or might (positive or negative) and the verbs in brackets.',
+          hint: 'Qavsdagi fe’lni matn mazmuniga ko‘ra will / will not (won\'t) yoki might / might not bilan yozing.',
+          items: [
+            { before: 'Mars One is an amazing project that is sending a group of people to live on the planet Mars. The first four astronauts', example: 'will leave', after: '(leave) Earth in April 2024 to start the 210-day journey to the Red Planet.' },
+            { before: 'They', ans: ['will not see', 'won\'t see'], after: '(not see) their family and friends again because the trip is only one way.', width: 145 },
+            { before: 'Everybody knows that the journey', ans: 'will be', after: '(be) dangerous', width: 110 },
+            { before: 'and the astronauts', ans: 'might not arrive', after: '(not arrive) on Mars safely. Let\'s hope they are lucky and they land without any problems.', width: 165 },
+            { before: 'Living on Mars will be very different from living on Earth because they', ans: 'will spend', after: '(spend) all of their time inside.', width: 130 },
+            { before: 'They', ans: ['will not meet', 'won\'t meet'], after: '(not meet) any different people for the next two years,', width: 145 },
+            { before: 'so it\'s possible they', ans: ['will feel', 'might feel'], after: '(feel) bored.', width: 125 },
+            { before: 'However, a second group of astronauts', ans: 'will join', after: '(join) the first group in 2026 so they will have more people to talk to.', width: 120 },
+            { before: 'Mars One is planning to make a reality show about the project, and the organizers are sure that everybody on Earth', ans: 'will watch', after: '(watch) the astronauts land on Mars.', width: 130 },
+            { before: 'It', ans: ['will be', 'might be'], after: '(be) interesting to see what they think about their new home and their new lives.', width: 115 }
           ]
         }
       ]
@@ -87,80 +171,115 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 7.2 ====================
     {
       code: '7.2',
-      title: 'Travel plans',
+      title: 'Getting away',
       pages: '48-49',
-      desc: 'Vocabulary (holidays) & Grammar (indefinite pronouns: someone, anyone, everyone, no one, something, everywhere, nowhere)',
-      ican: ['talk about holiday plans, accommodation and sightseeing.', 'use indefinite pronouns accurately in statements, negatives and questions.'],
+      desc: 'Vocabulary (holidays) & Grammar (something, anyone, everybody, nowhere, etc.)',
+      ican: [
+        'talk about holidays.',
+        'use something, anyone, everybody, nowhere, etc.'
+      ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Ta’til lug‘ati',
+          type: 'drag_fill',
+          shortTitle: 'Ta’til so‘zlari (1)',
           category: 'Vocabulary · holidays',
-          title: '1. Match the holiday words and phrases 1-6 to their meanings a-f.',
-          hint: 'Sayyohlik va ta’tilga oid so‘zlarni ularning aniq izohiga chiziq bilan bog‘lang.',
-          left: [
-            { n: 1, text: 'accommodation', example: true },
-            { n: 2, text: 'sightseeing' },
-            { n: 3, text: 'souvenir' },
-            { n: 4, text: 'luggage' },
-            { n: 5, text: 'book in advance' },
-            { n: 6, text: 'guidebook' }
+          title: '1. Match definitions 1-8 to words in the box.',
+          hint: 'Tepadagi ta’til so‘zlarini mos ta’riflar yoniga joylashtiring.',
+          bank: [
+            'accommodation', 'culture', { text: 'flight', example: true }, 'guidebook',
+            'insurance', 'research', 'reviews', 'souvenir'
           ],
-          right: [
-            { l: 'a', text: 'the suitcases and bags you carry when you travel' },
-            { l: 'b', text: 'visiting famous places and monuments as a tourist' },
-            { l: 'c', text: 'a place to stay, such as a hotel, hostel or holiday flat', example: true },
-            { l: 'd', text: 'reserve a ticket or room before the date you need it' },
-            { l: 'e', text: 'a book with maps and advice for visitors to a city or country' },
-            { l: 'f', text: 'a small object you buy to remember a holiday' }
-          ],
-          key: { 1: 'c', 2: 'b', 3: 'f', 4: 'a', 5: 'd', 6: 'e' }
-        },
-        {
-          type: 'quick_choice',
-          shortTitle: 'Noma’lum olmoshlar',
-          category: 'Grammar · indefinite pronouns',
-          title: '2. Complete each sentence with the correct indefinite pronoun.',
-          hint: 'Darak gaplarda some-, savol va inkor gaplarda any-, inkor ma’noli darak fe’llar bilan no-, barcha uchun every- tanlang.',
           items: [
-            { before: 'Let\'s go', example: 'somewhere', after: 'warm and sunny for our winter holiday.', options: ['somewhere', 'anywhere', 'nowhere'] },
-            { before: 'Did', ans: 'anyone', after: 'remember to pack the travel adaptor?', options: ['someone', 'anyone', 'no one'] },
-            { before: 'We looked', ans: 'everywhere', after: 'in the hotel room, but we could not find my passport.', options: ['somewhere', 'everywhere', 'nowhere'] },
-            { before: 'There is', ans: 'nothing', after: 'better than drinking fresh mint tea by the sea.', options: ['anything', 'something', 'nothing'] },
-            { before: 'I didn\'t buy', ans: 'anything', after: 'at the airport because the duty-free shops were too expensive.', options: ['something', 'anything', 'nothing'] },
-            { before: 'Almost', ans: 'everyone', after: 'on our guided tour spoke at least two languages.', options: ['everyone', 'anyone', 'no one'] },
-            { before: 'The village was so quiet at midnight that there was', ans: 'no one', after: 'in the streets.', options: ['anyone', 'someone', 'no one'] }
+            { before: 'a journey by air ->', example: 'flight', after: '' },
+            { before: 'a place to live or stay ->', ans: 'accommodation', after: '' },
+            { before: 'a thing that you buy to remind you of your holiday ->', ans: 'souvenir', after: '' },
+            { before: 'an agreement with a company that will pay your costs if you have an accident, etc. ->', ans: 'insurance', after: '' },
+            { before: 'pages full of information for tourists ->', ans: 'guidebook', after: '' },
+            { before: 'the study of something to find out more information ->', ans: 'research', after: '' },
+            { before: 'the customs and ideas of a country ->', ans: 'culture', after: '' },
+            { before: 'opinions about hotels and restaurants, etc. ->', ans: 'reviews', after: '' }
           ]
         },
         {
-          type: 'cross_out',
-          shortTitle: 'Xato olmosh',
-          category: 'Grammar · avoiding double negatives with indefinite pronouns',
-          title: '3. Tap the INCORRECT indefinite pronoun in each sentence to cross it out.',
-          hint: 'Ingliz tilida bitta gapda ikkita inkor bo‘lmaydi (didn\'t see nobody — XATO, didn\'t see anybody — TO‘G‘RI). Noto‘g‘ri shaklni ustidan chizing.',
+          type: 'drag_fill',
+          shortTitle: 'Ta’til iboralari (2)',
+          category: 'Vocabulary · holidays',
+          title: '2. Complete the phrases with the correct verbs in the box. What can you do ...?',
+          hint: 'Ta’til paytida bajariladigan ishlar uchun mos fe’llarni joylashtiring.',
+          figureImg: 'assets/p48_2.jpg',
+          figureCaption: 'Oxford Navigate B1 · 48-bet · Buying souvenirs on holiday',
+          bank: [
+            { text: 'buy', example: true }, 'experience', 'explore', 'get',
+            'go', 'lie', 'read', 'try'
+          ],
           items: [
-            { before: 'We didn\'t go', pair: ['anywhere', 'nowhere'], after: 'on Sunday because it poured with rain.', wrongIdx: 1, example: true },
-            { before: 'There wasn\'t', pair: ['nothing', 'anything'], after: 'left on the breakfast buffet at 10 a.m.', wrongIdx: 0 },
-            { before: 'I think', pair: ['someone', 'anyone'], after: 'left their green rucksack on the coach.', wrongIdx: 1 },
-            { before: 'She doesn\'t know', pair: ['nobody', 'anybody'], after: 'in Barcelona yet.', wrongIdx: 0 },
-            { before: 'Are we going', pair: ['somewhere', 'anywhere'], after: 'nice for dinner tonight?', wrongIdx: 0 },
-            { before: 'There is', pair: ['nowhere', 'anywhere'], after: 'to park near the old harbour in July.', wrongIdx: 1 }
+            { before: 'in a shop the day before you go home? ->', example: 'buy', after: 'souvenirs' },
+            { before: 'on a nice day in a hotel? ->', ans: 'lie', after: 'by the pool' },
+            { before: 'in a bank before you travel? ->', ans: 'get', after: 'foreign currency' },
+            { before: 'in a restaurant or at a street stall? ->', ans: 'try', after: 'the local food' },
+            { before: 'in the airport or on the plane? ->', ans: 'read', after: 'a guidebook' },
+            { before: 'in a very beautiful city? ->', ans: 'go', after: 'sightseeing' },
+            { before: 'at a market or a festival? ->', ans: 'experience', after: 'the local culture' },
+            { before: 'in a car you hire for a few days? ->', ans: 'explore', after: 'the area' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Onlayn ta’tillar (3)',
+          category: 'Vocabulary · holiday verb phrases',
+          title: '3. Complete the article "Online holidays" with the verb phrases.',
+          hint: 'Fe’l birikmalarini onlayn sayohat rejalashtirish haqidagi maqolaga joylashtiring.',
+          bank: [
+            'apply for a visa',
+            { text: 'book your flight', example: true },
+            'buy travel insurance',
+            'choose your accommodation',
+            'hire a car',
+            'read online reviews'
+          ],
+          items: [
+            { before: 'Technology has changed the way we do everything, especially when it comes to organizing a summer holiday. Many airlines have websites where you can', example: 'book your flight', after: 'and these companies usually offer extra services, too.' },
+            { before: 'If you are worried about losing your possessions, you can often', ans: 'buy travel insurance', after: 'from the company you fly with.' },
+            { before: 'If the place you are staying in is far from the airport, you might want to', ans: 'hire a car', after: 'to get there.' },
+            { before: 'When you have got your flight, you need to', ans: 'choose your accommodation', after: '.' },
+            { before: 'The best way to do this is to', ans: 'read online reviews', after: 'for each of the hotels you are interested in. These will give you an idea of the location and quality of the hotel.' },
+            { before: 'The internet will also tell you if you need anything special for your trip, like a visa. While it might not be possible to', ans: 'apply for a visa', after: 'online, there are websites that will tell you which documents you need and where to go to get one.' }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Sayohat kundaligi',
-          category: 'Grammar · indefinite pronouns in context',
-          title: '4. Complete the travel blog with words from the box: everyone, everywhere, no one, nothing, someone, something, somewhere.',
-          hint: 'Har bir gap ma’nosiga mos noma’lum olmoshni (someone, something, somewhere, everyone, everywhere, no one, nothing) yozing.',
+          shortTitle: 'Gumon olmoshlari (5)',
+          category: 'Grammar · something, anyone, everybody, nowhere, etc.',
+          title: '5. Complete definitions 1-8 with something, anyone, everybody, nowhere, etc. for the words in bold.',
+          hint: 'Ta’riflarga mos gumon olmoshini (somewhere, something, everywhere, everybody/everyone, nothing, anything, anybody/anyone, nobody/no one) yozing.',
           items: [
-            { before: 'Last summer we wanted to visit', example: 'somewhere', after: 'completely different from the usual beach resorts.' },
-            { before: 'A colleague told us about a peaceful valley in northern Wales where', ans: 'no one', after: 'ever seems to be in a hurry.' },
-            { before: 'As soon as we stepped off the train,', ans: 'someone', after: 'from the guesthouse met us with a warm smile.' },
-            { before: 'The green hills stretched', ans: 'everywhere', after: 'we looked, with sheep grazing beside stone walls.' },
-            { before: 'Every evening', ans: 'everyone', after: 'in the guesthouse gathered around the fireplace to share walking tips.' },
-            { before: 'On the third day, we discovered', ans: 'something', after: 'amazing: a hidden waterfall behind an old bridge.' },
-            { before: 'Honestly,', ans: 'nothing', after: 'beats fresh mountain air after a busy year in the city.' }
+            { before: 'It\'s', example: 'somewhere', after: 'you go to relax in the summer. (pool)' },
+            { before: 'It\'s how you feel when you\'ve learned', ans: 'something', after: 'quickly. (clever)', width: 135 },
+            { before: 'It\'s a thing you use on public transport to go', ans: 'everywhere', after: 'more cheaply. (bus pass)', width: 135 },
+            { before: 'It\'s an adjective for a seat where', ans: ['everybody', 'everyone'], after: 'wants to sit. (comfortable)', width: 135 },
+            { before: 'It\'s a thing you use when', ans: 'nothing', after: 'is clean. (cloth)', width: 120 },
+            { before: 'It\'s an adjective for a person who doesn\'t say', ans: 'anything', after: '. (quiet)', width: 125 },
+            { before: 'It\'s how you feel when you haven\'t got', ans: ['anybody', 'anyone'], after: 'to talk to. (lonely)', width: 125 },
+            { before: 'It\'s an adjective to describe a place where', ans: ['nobody', 'no one'], after: 'can move because there are too many people. (crowded)', width: 125 }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Krakovga sayohat (6)',
+          category: 'Grammar · something, anyone, everybody, nowhere, etc.',
+          title: '6. Choose the correct options to complete the text about Krakow.',
+          hint: 'Krakov shahri haqidagi matnda har bir gapga mos keladigan gumon olmoshini tanlang.',
+          figureImg: 'assets/p49_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 49-bet · Krakow, Poland',
+          items: [
+            { before: 'If you\'re looking for', options: ['anywhere', 'everywhere', 'somewhere'], after: 'interesting to go for your next holiday, why not try Krakow in Poland?', ans: 'somewhere', example: true },
+            { before: 'The city is more than 750 years old, and', options: ['anywhere', 'nowhere', 'somewhere'], after: 'in Poland is more historical.', ans: 'nowhere' },
+            { before: 'The most famous attractions are the Wawel Castle and the beautiful Old Town, with its enormous market place. There isn\'t', options: ['anything', 'nothing', 'something'], after: 'more relaxing than sitting in the square, enjoying a cup of coffee.', ans: 'anything' },
+            { before: 'Walking through the narrow streets of the city, you\'ll find', options: ['anything', 'everything', 'something'], after: 'old, strange or amazing around every corner.', ans: 'something' },
+            { before: 'To see', options: ['anything', 'everything', 'nothing'], after: 'in the city you need to spend at least a week there, but you should choose your time to visit carefully.', ans: 'everything' },
+            { before: '', options: ['Anybody', 'Everybody', 'Somebody'], after: 'goes to Krakow in the summer,', ans: 'Everybody' },
+            { before: 'so from June to September, you might not find', options: ['anywhere', 'everywhere', 'somewhere'], after: 'to stay.', ans: 'anywhere' },
+            { before: '', options: ['Anyone', 'No one', 'Someone'], after: 'who visits Krakow is disappointed with their holiday.', ans: 'No one' }
           ]
         }
       ]
@@ -171,54 +290,149 @@ window.ETHITH_UNIT_DATA = {
       code: '7.3',
       title: 'Vocabulary development',
       pages: '50',
-      desc: 'Vocabulary development (-ed and -ing adjectives)',
-      ican: ['distinguish clearly between -ed adjectives (feelings) and -ing adjectives (causes).', 'describe travel experiences and emotions accurately.'],
+      desc: 'Vocabulary development (-ed and -ing adjectives) & Unit 7 vocabulary review',
+      ican: [
+        'understand and use -ed and -ing adjectives.',
+        'review transport and holiday vocabulary.'
+      ],
       exercises: [
         {
           type: 'circle_opt',
-          shortTitle: '-ed yoki -ing',
+          shortTitle: '-ed yoki -ing (1)',
           category: 'Vocabulary · -ed and -ing adjectives',
-          title: '1. Circle the correct adjective (-ed or -ing) in each sentence.',
-          hint: '-ed sifatlar insonning his-tuyg‘usini (I felt tired), -ing sifatlar esa bu tuyg‘uni uyg‘otgan narsa/hodisani (a tiring flight) bildiradi.',
+          title: '1. Check the adjectives in sentences 1-8 and choose the correct -ed or -ing form.',
+          hint: 'His-tuyg‘uni boshdan kechiruvchi inson uchun -ed, sababchi narsa/voqea uchun -ing sifatini tanlang.',
           items: [
-            { before: 'After a twelve-hour flight, all the passengers felt completely', options: ['tired', 'tiring'], after: '.', ans: 'tired', example: true },
-            { before: 'Our boat trip past the glaciers in Norway was truly', options: ['amazed', 'amazing'], after: '!', ans: 'amazing' },
-            { before: 'I was really', options: ['disappointed', 'disappointing'], after: 'when the famous art museum was closed for repairs.', ans: 'disappointed' },
-            { before: 'The underground map in Tokyo looked quite', options: ['confused', 'confusing'], after: 'at first, but we soon learnt it.', ans: 'confusing' },
-            { before: 'The children are so', options: ['excited', 'exciting'], after: 'about sleeping in a tent for the first time.', ans: 'excited' },
-            { before: 'Sitting on a quiet beach listening to the waves is wonderfully', options: ['relaxed', 'relaxing'], after: '.', ans: 'relaxing' },
-            { before: 'It is really', options: ['annoyed', 'annoying'], after: 'when people talk loudly on their phones on a quiet train.', ans: 'annoying' }
+            { before: 'Paris is one of my favourite cities. The Eiffel Tower is', options: ['amazed', 'amazing'], after: '.', ans: 'amazing', example: true },
+            { before: 'I fell down the stairs. It was really', options: ['embarrassed', 'embarrassing'], after: '.', ans: 'embarrassing', example: true },
+            { before: 'The film was really', options: ['disappointed', 'disappointing'], after: '. We didn\'t really enjoy it.', ans: 'disappointing' },
+            { before: 'I\'m really', options: ['excited', 'exciting'], after: 'about my sister\'s news. She\'s getting engaged!', ans: 'excited' },
+            { before: 'There was a terrible storm last night. I was really', options: ['frightened', 'frightening'], after: '.', ans: 'frightened' },
+            { before: 'I heard some', options: ['surprised', 'surprising'], after: 'news. I didn\'t expect it.', ans: 'surprising' },
+            { before: 'My neighbour called the police. He was', options: ['worried', 'worrying'], after: 'about his son.', ans: 'worried' },
+            { before: 'You look very', options: ['relaxed', 'relaxing'], after: '. Have you been on holiday?', ans: 'relaxed' }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Sifat yasash',
-          category: 'Vocabulary · forming -ed and -ing adjectives',
-          title: '2. Complete the sentences with the -ed or -ing adjective form of the verb in (brackets).',
-          hint: 'Qavsdagi fe’ldan gap ma’nosiga mos -ed yoki -ing sifat yasab yozing.',
+          shortTitle: 'Suhbatlarda -ed/-ing (2)',
+          category: 'Vocabulary · -ed and -ing adjectives',
+          title: '2. Complete the adjectives with -ed or -ing.',
+          hint: 'Qavs ichidagi asosga -ed yoki -ing qo‘shib to‘liq sifatni yozing.',
+          layout: 'grid',
           items: [
-            { before: 'We got', example: 'bored', after: '(bore) waiting four hours at the departure gate.' },
-            { before: 'Walking across the narrow rope bridge over the canyon was', ans: 'frightening', after: '(frighten)!' },
-            { before: 'I was', ans: 'surprised', after: '(surprise) to see how cheap the local street food was.' },
-            { before: 'Climbing up to the castle in thirty-degree heat was very', ans: 'tiring', after: '(tire).' },
-            { before: 'She was', ans: 'amazed', after: '(amaze) by the colourful mosaic tiles in Samarkand.' },
-            { before: 'The museum audio guide was so', ans: 'interesting', after: '(interest) that we stayed for three hours.' },
-            { before: 'He felt', ans: 'embarrassed', after: '(embarrass) when he accidentally boarded the wrong bus.' }
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'A', before: 'Why do you always go to the swimming pool? — B: Because I find it very', example: 'relaxing', after: '.' }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'A', before: 'Why aren\'t you talking to your boyfriend? — B: Because I\'m (annoy...)', ans: 'annoyed', after: 'with him.', width: 120 }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'A', before: 'Why did your friends go to bed? — B: Because they were (tir...)', ans: 'tired', after: '.', width: 110 }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'A', before: 'Why are you watching that documentary again? — B: Because it\'s (fascinat...)', ans: 'fascinating', after: '.', width: 135 }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'A', before: 'Why did you run out of the room? — B: Because I was (embarrass...)', ans: 'embarrassed', after: '.', width: 145 }
+              ]
+            },
+            {
+              head: '6',
+              blanks: [
+                { speaker: 'A', before: 'Why are you looking at me like that? — B: Because I\'m (amaz...)', ans: 'amazed', after: 'that you passed.', width: 115 }
+              ]
+            },
+            {
+              head: '7',
+              blanks: [
+                { speaker: 'A', before: 'Why won\'t your girlfriend watch the football? — B: Because she thinks it\'s (bor...)', ans: 'boring', after: '.', width: 110 }
+              ]
+            },
+            {
+              head: '8',
+              blanks: [
+                { speaker: 'A', before: 'Why can\'t you do the homework? — B: Because I\'m (confus...)', ans: 'confused', after: '.', width: 120 }
+              ]
+            }
           ]
         },
         {
-          type: 'cross_out',
-          shortTitle: 'Xatoni toping',
-          category: 'Vocabulary · -ed and -ing accuracy',
-          title: '3. Tap the INCORRECT adjective in each sentence to cross it out.',
-          hint: 'Har bir gapda noto‘g‘ri ishlatilgan (-ed yoki -ing) sifatni bosib ustidan chizing.',
+          type: 'drag_fill',
+          shortTitle: 'Transport birikmalari (3)',
+          category: 'Vocabulary review · transport',
+          title: '3. Complete the transport words in the table.',
+          hint: 'Qutidagi so‘zlarni transport birikmalarini yakunlash uchun bo‘sh o‘rinlarga qo‘ying.',
+          bank: [
+            'advance', 'jams', 'pass', { text: 'road', example: true }, 'transport'
+          ],
           items: [
-            { before: 'The film on the plane was so', pair: ['bored', 'boring'], after: 'that I fell asleep after ten minutes.', wrongIdx: 0, example: true },
-            { before: 'We felt very', pair: ['relaxed', 'relaxing'], after: 'after a week in the mountain spa.', wrongIdx: 1 },
-            { before: 'The sudden storm during our ferry crossing was', pair: ['frightened', 'frightening'], after: '.', wrongIdx: 0 },
-            { before: 'Our tour guide was', pair: ['annoyed', 'annoying'], after: 'because two travellers arrived thirty minutes late.', wrongIdx: 1 },
-            { before: 'It was a', pair: ['disappointed', 'disappointing'], after: 'hotel — the pool was empty and the Wi-Fi failed.', wrongIdx: 0 },
-            { before: 'Are you', pair: ['interested', 'interesting'], after: 'in joining our walking tour of the old quarter?', wrongIdx: 1 }
+            { before: 'Car: main', example: 'road', after: '' },
+            { before: 'Car: traffic', ans: 'jams', after: '' },
+            { before: 'Bus / Train: bus', ans: 'pass', after: '' },
+            { before: 'Bus / Train: in', ans: 'advance', after: '' },
+            { before: 'Bus / Train: public', ans: 'transport', after: '' }
+          ]
+        },
+        {
+          type: 'match_lines',
+          shortTitle: 'Fe’l iboralari (4)',
+          category: 'Vocabulary review · holidays',
+          title: '4. Match verbs 1-7 to words a-g to make verb phrases.',
+          hint: 'Chapdagi fe’llarni o‘ngdagi mos so‘z birikmalari bilan bog‘lang.',
+          left: [
+            { n: 1, text: 'apply', example: true },
+            { n: 2, text: 'buy' },
+            { n: 3, text: 'choose' },
+            { n: 4, text: 'explore' },
+            { n: 5, text: 'go' },
+            { n: 6, text: 'lie' },
+            { n: 7, text: 'read' }
+          ],
+          right: [
+            { l: 'a', text: 'the area' },
+            { l: 'b', text: 'for a visa', example: true },
+            { l: 'c', text: 'by the pool' },
+            { l: 'd', text: 'your accommodation' },
+            { l: 'e', text: 'online reviews' },
+            { l: 'f', text: 'travel insurance' },
+            { l: 'g', text: 'sightseeing' }
+          ],
+          key: { 1: 'b', 2: 'f', 3: 'd', 4: 'a', 5: 'g', 6: 'c', 7: 'e' }
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Sifatlarni to‘ldiring (5)',
+          category: 'Vocabulary review · -ed and -ing adjectives',
+          title: '5. Complete the -ed and -ing adjectives by adding the missing vowels (write the -ed form).',
+          hint: 'Tushib qolgan unlilarni qo‘yib, har bir sifatning -ed (yoki -ing) shaklini to‘liq yozing.',
+          items: [
+            { before: '_m_zed / ing ->', example: 'amazed', after: '' },
+            { before: 'b_red / ing ->', ans: ['bored', 'boring', 'bored / ing'], after: '', width: 130 },
+            { before: 'd_s_pp__nted / ing ->', ans: ['disappointed', 'disappointing', 'disappointed / ing'], after: '', width: 150 },
+            { before: '_xc_ted / ing ->', ans: ['excited', 'exciting', 'excited / ing'], after: '', width: 130 },
+            { before: 'fr_ght_ned / ing ->', ans: ['frightened', 'frightening', 'frightened / ing'], after: '', width: 145 },
+            { before: 's_rpr_sed / ing ->', ans: ['surprised', 'surprising', 'surprised / ing'], after: '', width: 140 },
+            { before: 'w_rried / ying ->', ans: ['worried', 'worrying', 'worried / ying'], after: '', width: 135 },
+            { before: '_nn_yed / ing ->', ans: ['annoyed', 'annoying', 'annoyed / ing'], after: '', width: 135 },
+            { before: 'c_nf_sed / ing ->', ans: ['confused', 'confusing', 'confused / ing'], after: '', width: 135 },
+            { before: '_mb_rrassed / ing ->', ans: ['embarrassed', 'embarrassing', 'embarrassed / ing'], after: '', width: 150 },
+            { before: 'f_sc_nated / ing ->', ans: ['fascinated', 'fascinating', 'fascinated / ing'], after: '', width: 145 },
+            { before: 'r_l_xed / ing ->', ans: ['relaxed', 'relaxing', 'relaxed / ing'], after: '', width: 130 }
           ]
         }
       ]
@@ -230,144 +444,96 @@ window.ETHITH_UNIT_DATA = {
       title: 'Speaking and writing',
       pages: '51',
       desc: 'Speaking (checking into a hotel) & Writing (short notes and messages)',
-      ican: ['check into a hotel and ask polite questions at reception.', 'write clear, natural short notes and messages.'],
+      ican: [
+        'understand and use -ed and -ing adjectives.',
+        'check into a hotel.',
+        'write short notes and messages.'
+      ],
       exercises: [
         {
           type: 'match_lines',
-          shortTitle: 'Mehmonxonada',
+          shortTitle: 'Mehmonxona tartibi (1a)',
           category: 'Speaking · checking into a hotel',
-          title: '1. Match the receptionist\'s questions and statements 1-6 to the guest\'s replies a-f.',
-          hint: 'Mehmonxona qabulxonasidagi savol va gaplarni mehmonning mos javoblariga bog‘lang.',
+          title: '1a. Put the conversation in the right order 1-11.',
+          hint: 'Chap tarafdagi suhbat bosqichlarini (1-11) o‘ng tarafdagi mos qatorlar bilan bog‘lang.',
+          figureImg: 'assets/p51_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 51-bet · Checking into a hotel',
           left: [
-            { n: 1, text: 'Good evening. Do you have a reservation?', example: true },
-            { n: 2, text: 'Could I see your passport and credit card, please?' },
-            { n: 3, text: 'You\'re in room 408 on the fourth floor. Here\'s your key card.' },
-            { n: 4, text: 'Breakfast is served in the dining room from 7 to 10 a.m.' },
-            { n: 5, text: 'Would you like any help with your luggage?' },
-            { n: 6, text: 'Check-out is at eleven o\'clock tomorrow morning.' }
+            { n: 1, text: 'Line 1 (Opening)', example: true },
+            { n: 2, text: 'Line 2' },
+            { n: 3, text: 'Line 3' },
+            { n: 4, text: 'Line 4' },
+            { n: 5, text: 'Line 5' },
+            { n: 6, text: 'Line 6' },
+            { n: 7, text: 'Line 7' },
+            { n: 8, text: 'Line 8' },
+            { n: 9, text: 'Line 9' },
+            { n: 10, text: 'Line 10' },
+            { n: 11, text: 'Line 11 (Closing)' }
           ],
           right: [
-            { l: 'a', text: 'Great, thanks. Is breakfast included in the price?' },
-            { l: 'b', text: 'Yes, here they are. Do I need to pay now?' },
-            { l: 'c', text: 'Yes, it\'s under the name Karimov, for two nights.', example: true },
-            { l: 'd', text: 'No thanks, I only have one small backpack.' },
-            { l: 'e', text: 'Okay, could we leave our bags at reception after eleven?' },
-            { l: 'f', text: 'Thank you. Where are the lifts, please?' }
+            { l: 'a', text: 'Thanks a lot.' },
+            { l: 'b', text: 'You have to vacate your room by 10.30.' },
+            { l: 'c', text: 'OK, Ms Genieva. So that\'s a single room just for one night.' },
+            { l: 'd', text: 'Hi, I\'d like to check in, please.', example: true },
+            { l: 'e', text: 'Right. Is there anywhere I can leave my luggage tomorrow?' },
+            { l: 'f', text: 'Yeah, that\'s right.' },
+            { l: 'g', text: 'Yes, my name\'s Tatiana Genieva.' },
+            { l: 'h', text: 'Could you fill in the registration form, please?' },
+            { l: 'i', text: 'Yes, of course. Do you have a reservation?' },
+            { l: 'j', text: 'Yeah, sure. Just one question. What time is check-out?' },
+            { l: 'k', text: 'Yes, you can leave it behind reception.' }
           ],
-          key: { 1: 'c', 2: 'b', 3: 'f', 4: 'a', 5: 'd', 6: 'e' }
+          key: { 1: 'd', 2: 'i', 3: 'g', 4: 'c', 5: 'f', 6: 'h', 7: 'j', 8: 'b', 9: 'e', 10: 'k', 11: 'a' }
         },
         {
           type: 'dialogue',
-          shortTitle: 'Ro‘yxatdan o‘tish',
-          category: 'Speaking · hotel reception conversation',
-          title: '2. Complete the hotel check-in conversation with the phrases in the box.',
-          hint: 'Tepadagi mehmonxona iboralarini suhbatdagi bo‘sh joylarga tortib qo‘ying yoki yozing.',
+          shortTitle: 'Ro‘yxatdan o‘tish (2)',
+          category: 'Speaking · checking into a hotel',
+          title: '2. Complete the conversation with the phrases in the box.',
+          hint: 'Qutidagi mehmonxona iboralarini suhbatdagi bo‘sh o‘rinlarga joylashtiring.',
           bank: [
-            { text: 'booked a double room', example: true }, 'fill in this form', 'sign at the bottom',
-            'Wi-Fi password', 'What time is', 'a quiet room', 'Enjoy your stay!'
+            { text: 'Could we check in, please?', example: true },
+            'I\'ll get someone to help you with your luggage.',
+            'Is Wi-Fi available in the room?',
+            'Is there a charge for it?',
+            'What was the name again, please?'
           ],
           lines: [
-            { speaker: 'Guest', side: 'a', text: "Hello! I {{ex:booked a double room}} online under the name Sophia Adams." },
-            { speaker: 'Receptionist', side: 'b', text: "Welcome, Ms Adams! Let me check... Yes, three nights. Did you request {{1}} away from the main street?" },
-            { speaker: 'Guest', side: 'a', text: "Yes, I did! Thank you for remembering." },
-            { speaker: 'Receptionist', side: 'b', text: "Could you just {{2}} with your address and {{3}}, please?" },
-            { speaker: 'Guest', side: 'a', text: "Of course. By the way, {{4}} breakfast served?" },
-            { speaker: 'Receptionist', side: 'b', text: "From half past six until ten every morning." },
-            { speaker: 'Guest', side: 'a', text: "Lovely. And could you tell me the {{5}}?" },
-            { speaker: 'Receptionist', side: 'b', text: "It's printed right inside your key card holder. {{6}}" }
+            { speaker: 'A', side: 'a', text: 'Hi. {{ex:Could we check in, please?}}' },
+            { speaker: 'B', side: 'b', text: 'Yes, of course. What\'s the name, please?' },
+            { speaker: 'A', side: 'a', text: 'Anders. We have a reservation for four nights.' },
+            { speaker: 'B', side: 'b', text: '{{2}}' },
+            { speaker: 'A', side: 'a', text: 'Anders. That\'s A-N-D-E-R-S.' },
+            { speaker: 'B', side: 'b', text: 'Right, Mr Anders. You\'re in Room 304. Here\'s your key card.' },
+            { speaker: 'A', side: 'a', text: 'Thanks. Just a few questions. {{3}}' },
+            { speaker: 'B', side: 'b', text: 'Yes, it is.' },
+            { speaker: 'A', side: 'a', text: 'Right. {{4}}' },
+            { speaker: 'B', side: 'b', text: 'No, it\'s free of charge to all our guests.' },
+            { speaker: 'A', side: 'a', text: 'Thanks. Can you tell me where the lift is?' },
+            { speaker: 'B', side: 'b', text: 'Yes, it\'s through those doors. {{5}}' },
+            { speaker: 'A', side: 'a', text: 'Thank you.' }
           ],
           key: {
-            '1': 'a quiet room',
-            '2': 'fill in this form',
-            '3': 'sign at the bottom',
-            '4': 'What time is',
-            '5': 'Wi-Fi password',
-            '6': 'Enjoy your stay!'
+            '2': 'What was the name again, please?',
+            '3': 'Is Wi-Fi available in the room?',
+            '4': 'Is there a charge for it?',
+            '5': 'I\'ll get someone to help you with your luggage.'
           }
         },
         {
-          type: 'quick_choice',
-          shortTitle: 'Qisqa xabarlar',
+          type: 'word_order',
+          shortTitle: 'Qisqa xabarlar (3)',
           category: 'Writing · short notes and messages',
-          title: '3. Choose the most natural short note or message for each travel situation.',
-          hint: 'Har bir sayohat vaziyati uchun eng qisqa, tushunarli va tabiiy xabarni tanlang.',
+          title: '3. Put the words in the correct order to make short notes or messages.',
+          hint: 'Qisqa eslatma va xabarlarni to‘g‘ri so‘z tartibida joylashtiring.',
           items: [
-            {
-              q: 'You left your room key at reception for your friend who arrives later.',
-              options: [
-                'Hi Sam — left spare key at reception. Gone to get coffee, back at 4! Mia',
-                'Dear Mr Sam, I am writing to formally announce the location of the room key.',
-                'Receptionist has coffee at 4 o\'clock tomorrow morning.'
-              ],
-              ans: 'Hi Sam — left spare key at reception. Gone to get coffee, back at 4! Mia'
-            },
-            {
-              q: 'Your flight has been delayed by 40 minutes and you want to text your host.',
-              options: [
-                'Flight delayed 40 mins! Should reach station around 8.30. Sorry!',
-                'My aeroplane will not be flying during the next calendar year.',
-                'I am pleased to inform you that I checked out of the hotel.'
-              ],
-              ans: 'Flight delayed 40 mins! Should reach station around 8.30. Sorry!'
-            },
-            {
-              q: 'Which words are normally omitted to make a handwritten note shorter?',
-              options: [
-                'Subject pronouns and auxiliary verbs like "I have" or "It is" (e.g., "Gone to museum").',
-                'The time and meeting place.',
-                'All nouns and verbs.'
-              ],
-              ans: 'Subject pronouns and auxiliary verbs like "I have" or "It is" (e.g., "Gone to museum").'
-            },
-            {
-              q: 'You want to remind your travel partner not to forget the train tickets.',
-              options: [
-                'Don\'t forget train tickets + passports! Meet u in lobby at 7.15.',
-                'Tickets were very expensive in 1995.',
-                'Yours sincerely, please check your luggage weight.'
-              ],
-              ans: 'Don\'t forget train tickets + passports! Meet u in lobby at 7.15.'
-            },
-            {
-              q: 'What does "ASAP" mean in a short travel message?',
-              options: [
-                'As soon as possible',
-                'At seven after breakfast',
-                'All suitcases are packed'
-              ],
-              ans: 'As soon as possible'
-            },
-            {
-              q: 'You want to thank a friend who let you stay in their flat over the weekend.',
-              options: [
-                'Thanks so much for having me! Left keys on kitchen table. See u soon!',
-                'Where is the nearest luggage locker in this building?',
-                'Could I have a refund for my stay, please?'
-              ],
-              ans: 'Thanks so much for having me! Left keys on kitchen table. See u soon!'
-            }
-          ]
-        },
-        {
-          type: 'word_classify',
-          shortTitle: 'Sayohat guruhlari',
-          category: 'Vocabulary · Unit 7 travel categories',
-          title: '4. Sort the travel words into Transport, Hotel & Stay, and Sightseeing & Holidays.',
-          hint: 'Sayohatga oid so‘zlarni Transport, Mehmonxona (Hotel & Stay) va Diqqatga sazovor joylar (Sightseeing & Holidays) guruhlariga ajrating.',
-          buckets: ['Transport', 'Hotel & Stay', 'Sightseeing & Holidays'],
-          words: [
-            { word: 'ferry', bucket: 0, example: true },
-            { word: 'motorway', bucket: 0 },
-            { word: 'fare', bucket: 0 },
-            { word: 'commute', bucket: 0 },
-            { word: 'reception', bucket: 1 },
-            { word: 'key card', bucket: 1 },
-            { word: 'check-out', bucket: 1 },
-            { word: 'double room', bucket: 1 },
-            { word: 'souvenir', bucket: 2 },
-            { word: 'guidebook', bucket: 2 },
-            { word: 'sunbathe', bucket: 2 },
-            { word: 'resort', bucket: 2 }
+            { words: ['text', 'your', 'for', 'Thanks', 'feeling', 'Am', 'better', 'much'], example: 'Thanks for your text. Am feeling much better.' },
+            { words: ['work', 'Just', 'left', 'pizzas', 'me', 'Want', 'to get', 'some', 'dinner', 'for'], ans: 'Just left work. Want me to get some pizzas for dinner?' },
+            { words: ['traffic jam', 'in', 'Stuck', 'a', 'meeting', 'Will', 'late', 'be', 'for'], ans: 'Stuck in a traffic jam. Will be late for meeting.' },
+            { words: ['order', 'out', 'Lift', 'of', 'stairs', 'Use'], ans: 'Lift out of order. Use stairs.' },
+            { words: ['you', 'See', 'airport', 'at', 'Fri', 'on', '6.30', 'lands', 'at', 'Plane'], ans: 'See you at airport on Fri. Plane lands at 6.30.' },
+            { words: ['client', 'Am', 'with', 'call', 'back', 'Will', 'mins', 'in', '15'], ans: 'Am with client. Will call back in 15 mins.' }
           ]
         }
       ]

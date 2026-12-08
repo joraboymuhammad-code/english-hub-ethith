@@ -3,66 +3,164 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 6,
   title: 'The past',
-  subtitle: 'was/were, past time expressions, past simple regular verbs, verb collocations, adverbs of degree, showing interest & Reading: Stratford-upon-Avon',
+  subtitle: 'was/were, time expressions, past simple regular verbs, verb collocations, adverbs of degree, showing interest & Review (Units 5-6)',
   lessons: [
     // ==================== 6.1 ====================
     {
       code: '6.1',
-      title: 'In the past',
+      title: "Don't give up!",
       pages: '38-39',
       desc: 'Grammar (was and were) & Vocabulary (time expressions)',
-      ican: ['use was and were to talk about the past.', 'use past time expressions accurately.'],
+      ican: [
+        'use was/were to talk about the past.',
+        'use time expressions (in, last, ago).'
+      ],
       exercises: [
         {
-          type: 'quick_choice',
-          shortTitle: 'Was / Were',
+          type: 'fill_blank',
+          shortTitle: 'was / were',
           category: 'Grammar · was and were',
-          title: '1. Complete the sentences with was, wasn\'t, were or weren\'t.',
-          hint: 'I / he / she / it bilan was (wasn\'t), you / we / they bilan were (weren\'t) ishlatiladi.',
-          options: ['was', "wasn't", 'were', "weren't"],
+          title: '1. Make positive (+) or negative (-) sentences, or questions (?) using the past form of be.',
+          hint: 'Berilgan so‘zlardan was / were / wasn\'t / weren\'t yordamida darak (+), inkor (-) yoki so‘roq (?) gap tuzing.',
           items: [
-            { before: 'Albert Einstein', example: 'was', after: 'born in Germany in 1879.' },
-            { before: 'My parents', ans: 'were', after: 'at university in the 1990s.' },
-            { before: 'The museum', ans: "wasn't", after: 'open on Monday, so we went to the park instead.' },
-            { before: 'There', ans: 'were', after: 'hundreds of people at the outdoor concert last night.' },
-            { before: 'We', ans: "weren't", after: 'late for the train — we arrived ten minutes early.' },
-            { before: 'Where', ans: 'was', after: 'your grandfather born?' },
-            { before: 'The weather', ans: 'was', after: 'sunny yesterday morning, but cold in the afternoon.' }
+            { prompt: '(+) the co-founders of Microsoft / Bill Gates and Paul Allen', example: 'The co-founders of Microsoft were Bill Gates and Paul Allen.' },
+            { prompt: '(?) the restaurant / expensive', full: true, ans: 'Was the restaurant expensive?' },
+            { prompt: '(-) Harry\'s meal / very good', full: true, ans: ["Harry's meal wasn't very good.", "Harry's meal was not very good."] },
+            { prompt: '(+) I / very tired last night', full: true, ans: 'I was very tired last night.' },
+            { prompt: '(?) where / you / yesterday', full: true, ans: 'Where were you yesterday?' },
+            { prompt: '(-) we / late for work this morning', full: true, ans: ["We weren't late for work this morning.", 'We were not late for work this morning.'] },
+            { prompt: '(?) why / Vincent van Gogh / famous', full: true, ans: 'Why was Vincent van Gogh famous?' },
+            { prompt: '(-) I / born in England', full: true, ans: ["I wasn't born in England.", 'I was not born in England.'] }
           ]
         },
         {
-          type: 'drag_fill',
-          shortTitle: 'Vaqt iboralari',
-          category: 'Vocabulary · past time expressions',
-          title: '2. Complete the sentences with the past time expressions in the box.',
-          hint: 'O‘tgan zamon vaqt iboralarini (yesterday, ago, last, in, when) mos bo‘sh o‘rinlarga tortib qo‘ying.',
-          bank: [
-            { text: 'yesterday', example: true }, 'ago', 'in', 'last night',
-            'last summer', 'last week', 'when'
-          ],
+          type: 'circle_opt',
+          shortTitle: 'IKEA tarixi',
+          category: 'Grammar · was and were',
+          title: '2. Choose the correct options to complete the article "IKEA is born".',
+          hint: 'Birlik otlar uchun was/wasn\'t, ko‘plik otlar uchun were/weren\'t ni aylana ichiga oling.',
+          figureImg: 'assets/p38_1.jpg',
+          figureCaption: 'IKEA is born — Ingvar Kamprad (Workbook p.38)',
           items: [
-            { before: 'I was at the dentist at 10 a.m.', example: 'yesterday', after: '.' },
-            { before: 'The first modern Olympic Games were', ans: 'in', after: '1896.' },
-            { before: 'We were in Rome three years', ans: 'ago', after: '.' },
-            { before: 'Sorry I missed your call — I was asleep', ans: 'last night', after: '.' },
-            { before: 'My sister was on holiday in Spain', ans: 'last summer', after: '.' },
-            { before: 'Was Sam at the meeting', ans: 'last week', after: '?' },
-            { before: 'My favourite toy was a red train', ans: 'when', after: 'I was six years old.' }
+            { before: 'Ingvar Kamprad', options: ['was', 'were'], after: 'the founder of the furniture company IKEA.', ans: 'was', example: true },
+            { before: 'He', options: ['was', 'were'], after: 'born in 1926 in Sweden.', ans: 'was' },
+            { before: 'His parents', options: ["wasn't", "weren't"], after: 'rich –', ans: "weren't" },
+            { before: 'they', options: ['was', 'were'], after: 'farmers', ans: 'were' },
+            { before: 'and the family home', options: ['was', 'were'], after: 'near a small village in the south of Sweden.', ans: 'was' },
+            { before: 'Ingvar', options: ["wasn't", "weren't"], after: 'interested in farming. He started IKEA in his uncle\'s kitchen in 1943.', ans: "wasn't" },
+            { before: 'His first products', options: ['was', 'were'], after: 'pencils and other small items.', ans: 'were' },
+            { before: 'There', options: ["wasn't", "weren't"], after: 'any IKEA stores before 1958 –', ans: "weren't" },
+            { before: 'it', options: ['was', 'were'], after: 'only possible to buy things from IKEA by mail.', ans: 'was' },
+            { before: 'The first IKEA store', options: ['was', 'were'], after: 'in Sweden, but now there are stores around the world.', ans: 'was' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'IKEA savollari',
+          category: 'Grammar · was/were questions & short answers',
+          title: '3. Read the article in exercise 2 again. Complete the questions with Was or Were, then write short answers.',
+          hint: 'Savol boshiga Was yoki Were yozing va matnga qarab qisqa javob bering.',
+          figureImg: 'assets/p38_1.jpg',
+          figureCaption: 'IKEA is born (Workbook p.38)',
+          layout: 'grid',
+          items: [
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'Q', before: '', example: 'Was', after: 'Ingvar Kamprad born in Sweden?' },
+                { speaker: 'A', before: '', example: 'Yes, he was.', after: '' }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'Q', before: '', ans: 'Were', after: 'his parents rich?', width: 80 },
+                { speaker: 'A', before: '', ans: ["No, they weren't.", 'No, they were not.'], after: '', wide: true }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'Q', before: '', ans: 'Were', after: 'they farmers?', width: 80 },
+                { speaker: 'A', before: '', ans: 'Yes, they were.', after: '', wide: true }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'Q', before: '', ans: 'Was', after: 'Ingvar interested in farming?', width: 80 },
+                { speaker: 'A', before: '', ans: ["No, he wasn't.", 'No, he was not.'], after: '', wide: true }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'Q', before: '', ans: 'Was', after: 'IKEA furniture on sale in 1950?', width: 80 },
+                { speaker: 'A', before: '', ans: 'Yes, it was.', after: '', wide: true }
+              ]
+            }
           ]
         },
         {
           type: 'word_order',
-          shortTitle: 'Savol tuzish',
-          category: 'Grammar · questions with was / were',
-          title: '3. Put the words in order to make past questions with was and were.',
-          hint: 'Savol so‘zi (Where/Who/Why) + was/were + ega tartibiga rioya qiling.',
+          shortTitle: 'So‘z tartibi',
+          category: 'Vocabulary · time expressions',
+          title: '6. Put the words in the right order to make sentences.',
+          hint: 'So‘zlarni to‘g‘ri tartibda joylashtirib o‘tgan zamon gaplarini tuzing.',
           items: [
-            { words: ['born', 'Where', 'your', 'mother', 'was?'], example: 'Where was your mother born?' },
-            { words: ['you', 'at', 'Were', 'home', 'yesterday', 'evening?'], ans: 'Were you at home yesterday evening?' },
-            { words: ['film', 'good', 'the', 'Was', 'last', 'night?'], ans: 'Was the film good last night?' },
-            { words: ['favourite', 'was', 'Who', 'teacher', 'your?'], ans: 'Who was your favourite teacher?' },
-            { words: ['shops', 'open', 'the', 'Were', 'on', 'Sunday?'], ans: 'Were the shops open on Sunday?' },
-            { words: ['late', 'Why', 'they', 'were', 'this', 'morning?'], ans: 'Why were they late this morning?' }
+            { words: ['her', 'Jackie', 'in', 'hour', 'ago', 'was', 'office', 'an', 'half'], example: 'Jackie was in her office half an hour ago.' },
+            { words: ['in', 'London', 'Olympics', 'The', '2012', 'were', 'last'], ans: 'The last London Olympics were in 2012.' },
+            { words: ['There', 'night', 'was', 'match', 'an', 'last', 'football', 'important'], ans: 'There was an important football match last night.' },
+            { words: ['year', 'Spain', 'We', 'in', 'were', 'last'], ans: 'We were in Spain last year.' },
+            { words: ['morning', 'was', 'tired', 'I', 'this', 'very'], ans: 'I was very tired this morning.' },
+            { words: ['Albert', 'Einstein', 'nineteenth', 'in', 'century', 'born', 'the', 'was'], ans: 'Albert Einstein was born in the nineteenth century.' },
+            { words: ['a', 'staff', 'meeting', 'few', 'There', 'days', 'was', 'ago', 'a'], ans: 'There was a staff meeting a few days ago.' },
+            { words: ['in', 'hospital', 'She', 'two', 'ago', 'was', 'months'], ans: 'She was in hospital two months ago.' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Vaqt tartibi',
+          category: 'Vocabulary · time expressions',
+          title: '7. Look at the events in exercise 6. Put them in order, with the most recent event first (NOW -> oldest).',
+          hint: 'Voqealarni eng yaqin vaqtdan (NOW) eng eski vaqtgacha ketma-ket joylashtiring.',
+          bank: [
+            { text: 'Jackie was in her office half an hour ago.', example: true },
+            'I was very tired this morning.',
+            'There was an important football match last night.',
+            'There was a staff meeting a few days ago.',
+            'She was in hospital two months ago.',
+            'We were in Spain last year.',
+            'The last London Olympics were in 2012.',
+            'Albert Einstein was born in the nineteenth century.'
+          ],
+          items: [
+            { before: 'NOW (most recent) ->', example: 'Jackie was in her office half an hour ago.', after: '' },
+            { before: '2nd most recent ->', ans: 'I was very tired this morning.', after: '' },
+            { before: '3rd ->', ans: 'There was an important football match last night.', after: '' },
+            { before: '4th ->', ans: 'There was a staff meeting a few days ago.', after: '' },
+            { before: '5th ->', ans: 'She was in hospital two months ago.', after: '' },
+            { before: '6th ->', ans: 'We were in Spain last year.', after: '' },
+            { before: '7th ->', ans: 'The last London Olympics were in 2012.', after: '' },
+            { before: '8th (oldest) ->', ans: 'Albert Einstein was born in the nineteenth century.', after: '' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'in / last / ago',
+          category: 'Vocabulary · time expressions',
+          title: '8. Complete the text "Family History". Use the word/phrase/date in (brackets) and add in, last or ago.',
+          hint: 'Qavs ichidagi so‘zga in, last yoki ago qo‘shib to‘g‘ri vaqt iborasini yozing.',
+          items: [
+            { before: 'My father-in-law, Glen, was a police officer, but he retired', example: 'in 2006', after: '(2006).' },
+            { before: 'Now he enjoys researching his family history.', ans: ['Last month', 'last month'], after: '(month) he was in York and this week he\'s in Cambridge.', width: 135 },
+            { before: '', ans: ['Two years ago', 'two years ago'], after: '(two years), he was in Wales.', width: 145 },
+            { before: 'He was there because', ans: ['in the 19th century', 'in the nineteenth century'], after: '(the 19th century) his grandparents were farmers in Wales.', width: 175 },
+            { before: 'It was', ans: 'a long time ago', after: '(a long time), but the farm is there today!', width: 155 },
+            { before: '', ans: ['Last year', 'last year'], after: '(year) he was in Canada –', width: 120 },
+            { before: 'Glen\'s aunt moved to Canada', ans: 'in 1935', after: '(1935) and Glen has some cousins in Toronto.', width: 110 },
+            { before: 'He was really happy to meet them when he was there', ans: 'in the summer', after: '(the summer).', width: 145 },
+            { before: 'My husband and I were at Glen\'s house', ans: 'last night', after: '(night) and he showed us his photos of Wales and Canada.', width: 125 }
           ]
         }
       ]
@@ -71,74 +169,176 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 6.2 ====================
     {
       code: '6.2',
-      title: 'Great events',
+      title: 'Stories',
       pages: '40-41',
-      desc: 'Grammar (past simple regular verbs) & Vocabulary (common verb collocations)',
-      ican: ['use regular past simple verbs to describe past events.', 'use common verb collocations for life events.'],
+      desc: 'Grammar (past simple regular verbs) & Vocabulary (common regular verb collocations)',
+      ican: [
+        'use regular verbs to talk about what happened in the past.',
+        'use common collocations.'
+      ],
       exercises: [
         {
-          type: 'fill_blank',
-          shortTitle: 'To‘g‘ri fe’llar',
+          type: 'table_fill',
+          shortTitle: 'Past simple shakli',
           category: 'Grammar · past simple regular verbs',
-          title: '1. Complete the sentences with the past simple form of the regular verb in (brackets).',
-          hint: 'To‘g‘ri fe’llarga -ed, -d yoki -ied qo‘shing (study -> studied, stop -> stopped).',
+          title: '1. Write the past simple for each of the verbs.',
+          hint: 'Jadvaldagi to‘g‘ri fe’llarning Past Simple (-ed / -d / -ied) shaklini yozing.',
+          headers: ['Infinitive', 'Past simple', 'Infinitive', 'Past simple'],
+          rows: [
+            ['1 carry', { example: 'carried' }, '7 look', { ans: 'looked' }],
+            ['2 close', { ans: 'closed' }, '8 love', { ans: 'loved' }],
+            ['3 collect', { ans: 'collected' }, '9 play', { ans: 'played' }],
+            ['4 copy', { ans: 'copied' }, '10 relax', { ans: 'relaxed' }],
+            ['5 earn', { ans: 'earned' }, '11 return', { ans: 'returned' }],
+            ['6 enjoy', { ans: 'enjoyed' }, '12 try', { ans: 'tried' }]
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Bankomat tarixi',
+          category: 'Grammar · past simple regular verbs',
+          title: '2. Complete the article "The story of the cashpoint". Use the past simple of the verbs in (brackets).',
+          hint: 'Qavs ichidagi fe’llarni Past Simple shaklida yozing.',
+          figureImg: 'assets/p40_1.jpg',
+          figureCaption: 'The story of the cashpoint (Workbook p.40)',
           items: [
-            { before: 'Marie Curie', example: 'studied', after: '(study) physics and mathematics in Paris.' },
-            { before: 'The Apollo 11 spacecraft', ans: 'landed', after: '(land) on the Moon in July 1969.' },
-            { before: 'My grandparents', ans: 'lived', after: '(live) in a small cottage near the coast.' },
-            { before: 'The train', ans: 'stopped', after: '(stop) at every small station on the way.' },
-            { before: 'We', ans: 'visited', after: '(visit) the national museum during our trip.' },
-            { before: 'Elena', ans: 'decided', after: '(decide) to start her own design studio in 2021.' },
-            { before: 'They', ans: 'planned', after: '(plan) the festival for six months before it opened.' },
-            { before: 'My brother', ans: 'carried', after: '(carry) the heavy boxes up three flights of stairs.' }
+            { before: 'There weren\'t any cash machines (sometimes called \'cashpoints\') until the 1960s. When people', example: 'wanted', after: '(want) to take out money from their bank,' },
+            { before: 'they usually', ans: 'visited', after: '(visit) the bank', width: 105 },
+            { before: 'and', ans: 'waited', after: '(wait) in a line to speak to one of the bank workers.', width: 105 },
+            { before: 'Banks', ans: 'opened', after: '(open) during the week and on Saturday mornings.', width: 105 },
+            { before: 'This was a problem if you', ans: 'needed', after: '(need) money at any other time.', width: 105 },
+            { before: 'John Shepherd-Barron', ans: 'studied', after: '(study) at the University of Cambridge', width: 110 },
+            { before: 'and he', ans: 'worked', after: '(work) for De La Rue, a company that made banknotes for different countries.', width: 105 },
+            { before: 'One day, John', ans: 'arrived', after: '(arrive) at his bank, but it was closed and he couldn\'t get any money.', width: 105 },
+            { before: 'He', ans: 'noticed', after: '(notice) the vending machines', width: 105 },
+            { before: 'that people', ans: 'used', after: '(use) to buy drinks and food', width: 95 },
+            { before: 'and he', ans: 'decided', after: '(decide) that it was possible to have a \'money vending machine\'.', width: 110 },
+            { before: 'He', ans: 'talked', after: '(talk) to Barclays – a British bank –', width: 105 },
+            { before: 'and they', ans: 'liked', after: '(like) his idea. That was in 1965. Today there are over two million cash machines around the world.', width: 100 }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Fe’l tanlab yozish',
+          category: 'Grammar · past simple verbs',
+          title: '3. Choose one word from each group to complete the sentence and write it in the past simple.',
+          hint: 'Har bir gap tepasidagi 3 ta fe’ldan mosini tanlab, Past Simple shaklida yozing.',
+          items: [
+            { prompt: 'live / look / close:', before: 'I', example: 'lived', after: 'in Bangladesh when I was a child.' },
+            { prompt: 'change / believe / prepare:', before: 'The Lobi people of ancient Ghana', ans: 'believed', after: 'snake money helped them to stay safe.', width: 115 },
+            { prompt: 'watch / listen / enjoy:', before: 'We', ans: 'listened', after: 'to the radio when we were in the car.', width: 115 },
+            { prompt: 'start / practise / collect:', before: 'Sally', ans: 'started', after: 'her new job last week.', width: 110 },
+            { prompt: 'copy / hurry / carry:', before: 'Sam', ans: 'carried', after: 'the shopping to his car.', width: 110 },
+            { prompt: 'retire / return / turn:', before: 'Dan doesn\'t work now – he', ans: 'retired', after: 'when he was sixty-five.', width: 110 },
+            { prompt: 'use / turn / pay:', before: 'In the past, people', ans: 'paid', after: 'for things with salt.', width: 100 }
+          ]
+        },
+        {
+          type: 'cross_out',
+          shortTitle: '-ed talaffuzi',
+          category: 'Pronunciation · -ed ending in past simple verbs',
+          title: '4a. Cross out the verb which doesn\'t have the same -ed sound.',
+          hint: 'Har bir qatordagi -ed qo‘shimchasi boshqacha talaffuz qilinadigan fe’lni bosib ustidan chizing.',
+          items: [
+            { before: '/d/:', pair: ['changed', 'returned', 'started'], after: '', wrongIdx: 2, example: true },
+            { before: '/t/:', pair: ['called', 'looked', 'thanked'], after: '', wrongIdx: 0 },
+            { before: '/ɪd/:', pair: ['collected', 'finished', 'included'], after: '', wrongIdx: 1 },
+            { before: '/t/:', pair: ['worked', 'liked', 'posted'], after: '', wrongIdx: 2 },
+            { before: '/d/:', pair: ['believed', 'noticed', 'prepared'], after: '', wrongIdx: 1 },
+            { before: '/ɪd/:', pair: ['wanted', 'needed', 'used'], after: '', wrongIdx: 2 },
+            { before: '/d/:', pair: ['waited', 'received', 'moved'], after: '', wrongIdx: 0 },
+            { before: '/ɪd/:', pair: ['responded', 'watched', 'shouted'], after: '', wrongIdx: 1 },
+            { before: '/t/:', pair: ['noticed', 'practised', 'turned'], after: '', wrongIdx: 2 }
           ]
         },
         {
           type: 'match_lines',
           shortTitle: 'Fe’l birikmalari',
-          category: 'Vocabulary · common verb collocations',
-          title: '2. Match the verbs 1-7 to the nouns/phrases a-g to form common collocations.',
-          hint: 'Hayotiy voqealarni bildiruvchi fe’l birikmalarini chiziq bilan birlashtiring.',
+          category: 'Vocabulary · common regular verb collocations',
+          title: '5. Match the beginnings 1-8 and endings a-h of the collocations.',
+          hint: 'Fe’llarni mos ot yoki iboralar bilan chiziq orqali bog‘lang.',
+          figures: [
+            { src: 'assets/p41_1.jpg', caption: 'Preparing a meal (Workbook p.41)' },
+            { src: 'assets/p41_2.jpg', caption: 'Moving house (Workbook p.41)' }
+          ],
           left: [
-            { n: 1, text: 'get', example: true },
-            { n: 2, text: 'move' },
-            { n: 3, text: 'pass' },
-            { n: 4, text: 'start' },
-            { n: 5, text: 'leave' },
-            { n: 6, text: 'go to' },
-            { n: 7, text: 'have' }
+            { n: 1, text: 'prepare a', example: true },
+            { n: 2, text: 'receive an' },
+            { n: 3, text: 'move' },
+            { n: 4, text: 'post a' },
+            { n: 5, text: 'shout at' },
+            { n: 6, text: 'visit a' },
+            { n: 7, text: 'enter a' },
+            { n: 8, text: 'wait' }
           ],
           right: [
-            { l: 'a', text: 'house' },
-            { l: 'b', text: 'married', example: true },
-            { l: 'c', text: 'a business' },
-            { l: 'd', text: 'university' },
-            { l: 'e', text: 'an exam' },
-            { l: 'f', text: 'a baby' },
-            { l: 'g', text: 'school' }
+            { l: 'a', text: 'for a long time' },
+            { l: 'b', text: 'competition' },
+            { l: 'c', text: 'relative' },
+            { l: 'd', text: 'house' },
+            { l: 'e', text: 'email' },
+            { l: 'f', text: 'letter' },
+            { l: 'g', text: 'meal', example: true },
+            { l: 'h', text: 'someone' }
           ],
-          key: { 1: 'b', 2: 'a', 3: 'e', 4: 'c', 5: 'g', 6: 'd', 7: 'f' }
+          key: { 1: 'g', 2: 'e', 3: 'd', 4: 'f', 5: 'h', 6: 'c', 7: 'b', 8: 'a' }
         },
         {
-          type: 'word_classify',
-          shortTitle: 'Imlo qoidalari',
-          category: 'Grammar · past simple -ed spelling',
-          title: '3. Sort the verbs into the correct past simple spelling group.',
-          hint: 'Har bir fe’lning o‘tgan zamon imlo qoidasini tanlang: +ed, +d yoki y -> ied / undosh ikkilanishi.',
-          buckets: ['+ -ed (worked)', '+ -d (lived)', '-ied / double consonant'],
-          words: [
-            { word: 'watch', bucket: 0, example: true },
-            { word: 'finish', bucket: 0 },
-            { word: 'start', bucket: 0 },
-            { word: 'arrive', bucket: 1 },
-            { word: 'decide', bucket: 1 },
-            { word: 'change', bucket: 1 },
-            { word: 'marry', bucket: 2 },
-            { word: 'try', bucket: 2 },
-            { word: 'stop', bucket: 2 },
-            { word: 'plan', bucket: 2 },
-            { word: 'travel', bucket: 2 },
-            { word: 'play', bucket: 0 }
+          type: 'fill_blank',
+          shortTitle: 'Suhbatda birikmalar',
+          category: 'Vocabulary · verb collocations in past simple',
+          title: '6. Complete the conversations with a collocation from exercise 5. Use the past simple form.',
+          hint: '5-mashqdagi birikmalarni Past Simple shaklida suhbatlarga joylashtiring.',
+          layout: 'grid',
+          items: [
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'A', before: 'Does Molly still live in Manchester? B: No, she', example: 'moved house', after: 'last year. She lives in Birmingham now.' }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'A', before: 'You\'re late again, Mary. B: I know, I\'m sorry. There were no buses this morning – I', ans: 'waited for a long time', after: ', then I decided to walk.', wide: true }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'A', before: 'How was your birthday? B: Great! We stayed at home and Daniel', ans: 'prepared a meal', after: '. It was very nice.', wide: true }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'A', before: 'Tony', ans: 'entered a competition', after: 'for a new car last week. B: Really? I hope he wins!', wide: true }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'A', before: 'How\'s Rim? B: She\'s fine. I', ans: 'received an email', after: 'from her yesterday. She\'s living in Saudi Arabia now.', wide: true }
+              ]
+            },
+            {
+              head: '6',
+              blanks: [
+                { speaker: 'A', before: 'I can\'t remember the last time I', ans: 'shouted at someone', after: '. B: I can! It was a few weeks ago when Jamie showed you his pet snake.', wide: true }
+              ]
+            },
+            {
+              head: '7',
+              blanks: [
+                { speaker: 'A', before: 'How long does it take for a postcard to get from here to Australia? B: About seven days, I think. My cousin', ans: 'posted a letter', after: 'to me from Sydney last week and it arrived here yesterday.', wide: true }
+              ]
+            },
+            {
+              head: '8',
+              blanks: [
+                { speaker: 'A', before: 'When was the last time you', ans: 'visited a relative', after: '? B: Two months ago – all of my family live in Poland.', wide: true }
+              ]
+            }
           ]
         }
       ]
@@ -149,52 +349,100 @@ window.ETHITH_UNIT_DATA = {
       code: '6.3',
       title: 'Vocabulary development',
       pages: '42',
-      desc: 'Vocabulary development (adverbs of degree: very, really, quite, a bit)',
-      ican: ['use adverbs of degree (very, really, quite, a bit) to modify adjectives.'],
+      desc: 'Vocabulary development (adverbs of degree) & Unit 6 vocabulary review',
+      ican: [
+        'use adverbs of degree (a bit, quite, very, really).',
+        'review time expressions and common regular verb collocations.'
+      ],
       exercises: [
         {
-          type: 'circle_opt',
+          type: 'fill_blank',
           shortTitle: 'Daraja ravishlari',
           category: 'Vocabulary · adverbs of degree',
-          title: '1. Choose the best adverb of degree for each sentence.',
-          hint: 'very/really kuchli daraja, quite o‘rtacha daraja, a bit esa asosan salbiy sifatlar (a bit cold, a bit tired) bilan keladi.',
+          title: '1. Put the adverbs of degree in (brackets) into the sentences.',
+          hint: 'Qavs ichidagi daraja ravishini (very, quite, really, a bit) sifatdan OLDIN qo‘yib gapni qayta yozing.',
           items: [
-            { stem: 'It was -5 degrees outside, so we were ___ cold.', options: ['a bit', 'really', 'not very'], ans: 'b', example: true },
-            { stem: 'I liked the exhibition, although it was ___ crowded near the entrance.', options: ['a bit', 'very much', 'enough'], ans: 'a' },
-            { stem: 'The hotel was ___ good — not amazing, but clean and comfortable.', options: ['quite', 'a bit', 'too'], ans: 'a' },
-            { stem: 'Thank you so much! That presentation was ___ interesting.', options: ['a bit', 'very', 'slightly'], ans: 'b' },
-            { stem: 'After walking for four hours, we felt ___ tired.', options: ['a bit', 'hardly', 'none'], ans: 'a' },
-            { stem: 'The tickets were ___ expensive — they cost over £200 each!', options: ['a bit', 'quite', 'extremely'], ans: 'c' }
+            { prompt: 'There are a lot of old buildings in the city. (very)', example: 'There are a lot of very old buildings in the city.' },
+            { prompt: 'It\'s common to see tourists in my town. (quite)', full: true, ans: "It's quite common to see tourists in my town." },
+            { prompt: 'The palace that we visited was interesting. (really)', full: true, ans: 'The palace that we visited was really interesting.' },
+            { prompt: 'The tour guide\'s talk was boring. (a bit)', full: true, ans: "The tour guide's talk was a bit boring." },
+            { prompt: 'The people in the hotel were unfriendly. (very)', full: true, ans: 'The people in the hotel were very unfriendly.' },
+            { prompt: 'The seats on the bus were uncomfortable. (a bit)', full: true, ans: 'The seats on the bus were a bit uncomfortable.' },
+            { prompt: 'It\'s cold here in winter. (really)', full: true, ans: "It's really cold here in winter." },
+            { prompt: 'It\'s expensive to have a holiday in England. (quite)', full: true, ans: "It's quite expensive to have a holiday in England." }
           ]
         },
         {
-          type: 'word_order',
-          shortTitle: 'Ravish o‘rni',
-          category: 'Vocabulary · adverbs of degree word order',
-          title: '2. Put the words in the correct order.',
-          hint: 'Daraja ravishi (very, really, quite, a bit) odatda sifatdan OLDIN keladi.',
-          items: [
-            { words: ['was', 'The', 'really', 'concert', 'exciting.'], example: 'The concert was really exciting.' },
-            { words: ['a', 'was', 'It', 'bit', 'cold', 'yesterday.'], ans: 'It was a bit cold yesterday.' },
-            { words: ['very', 'museum', 'The', 'old', 'is.'], ans: 'The museum is very old.' },
-            { words: ['quite', 'a', 'was', 'That', 'long', 'journey.'], ans: 'That was quite a long journey.' },
-            { words: ['tired', 'felt', 'really', 'We', 'after', 'work.'], ans: 'We felt really tired after work.' },
-            { words: ['noisy', 'a', 'restaurant', 'The', 'was', 'bit.'], ans: 'The restaurant was a bit noisy.' }
-          ]
-        },
-        {
-          type: 'cross_out',
-          shortTitle: 'Mos kelmaydigan so‘z',
+          type: 'circle_opt',
+          shortTitle: 'To‘g‘ri daraja',
           category: 'Vocabulary · adverbs of degree',
-          title: '3. Tap the word that does NOT fit naturally in each sentence.',
-          hint: 'Ma’no yoki grammatika jihatidan gapga tushmaydigan ravishni bosib ustidan chizing.',
+          title: '2. Choose the best options to complete the sentences.',
+          hint: 'Gapning umumiy ma’nosiga mos keladigan daraja ravishini tanlang (a bit salbiy sifatlar bilan ishlatiladi).',
           items: [
-            { before: 'The birthday cake was', pair: ['really', 'very', 'a bit'], after: 'delicious!', wrongIdx: 2, example: true },
-            { before: 'The street was', pair: ['a bit', 'really', 'much'], after: 'noisy at night.', wrongIdx: 2 },
-            { before: 'We had a', pair: ['very', 'really', 'a bit'], after: 'wonderful holiday in Wales.', wrongIdx: 2 },
-            { before: 'The test was', pair: ['quite', 'a bit', 'very much'], after: 'difficult for me.', wrongIdx: 2 },
-            { before: 'She is a', pair: ['really', 'very', 'a bit'], after: 'talented painter.', wrongIdx: 2 },
-            { before: 'I was', pair: ['quite', 'very', 'lot'], after: 'surprised by the news.', wrongIdx: 2 }
+            { before: 'The museum was', options: ['a bit', 'very'], after: 'boring, but it was OK – I saw some interesting things there.', ans: 'a bit', example: true },
+            { before: 'His French is', options: ['a bit', 'quite'], after: 'good, but he doesn\'t understand everything.', ans: 'quite' },
+            { before: 'I think tourism is', options: ['really', 'a bit'], after: 'important for our town.', ans: 'really' },
+            { before: 'Steve Jobs, the founder of Apple computers, was a', options: ['a bit', 'very'], after: 'successful businessman.', ans: 'very' },
+            { before: 'The tickets for the art exhibition were', options: ['a bit', 'quite'], after: 'cheap.', ans: 'quite' },
+            { before: 'I like my new boss. She\'s', options: ['very', 'quite'], after: 'friendly.', ans: 'very' },
+            { before: 'It\'s', options: ['really', 'a bit'], after: 'hot today – the temperature is 39°C.', ans: 'really' },
+            { before: 'We were', options: ['a bit', 'really'], after: 'late – we arrived five minutes after the start of the film.', ans: 'a bit' }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'in / last / ago',
+          category: 'Vocabulary review · time expressions',
+          title: '4. Write the time expressions in the correct column: in, last or ago.',
+          hint: 'Vaqt iboralarini in, last yoki ago ustunlariga to‘g‘ri ajrating.',
+          buckets: ['in ...', 'last ...', '... ago'],
+          words: [
+            { word: 'the sixteenth century', bucket: 0, example: true },
+            { word: '1974', bucket: 0 },
+            { word: '2011', bucket: 0 },
+            { word: 'a long time', bucket: 2 },
+            { word: 'night', bucket: 1 },
+            { word: 'the summer', bucket: 0 },
+            { word: 'three months', bucket: 2 },
+            { word: 'two weeks', bucket: 2 },
+            { word: 'week', bucket: 1 },
+            { word: 'year', bucket: 1 }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Birikmalar takrori',
+          category: 'Vocabulary review · collocations',
+          title: '5. Complete the collocations. Use words/phrases from the box.',
+          hint: 'Fe’llarga mos keladigan ot va iboralarni qutidan tortib qo‘ying.',
+          bank: [
+            { text: 'a competition', example: true },
+            'an email', 'house', 'a letter', 'a long time',
+            'a meal', 'a relative', 'someone'
+          ],
+          items: [
+            { before: 'enter', example: 'a competition', after: '' },
+            { before: 'move', ans: 'house', after: '' },
+            { before: 'post', ans: 'a letter', after: '' },
+            { before: 'prepare', ans: 'a meal', after: '' },
+            { before: 'receive', ans: 'an email', after: '' },
+            { before: 'shout at', ans: 'someone', after: '' },
+            { before: 'visit', ans: 'a relative', after: '' },
+            { before: 'wait', ans: 'a long time', after: '' }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'Kuchli -> Kuchsiz',
+          category: 'Vocabulary review · adverbs of degree',
+          title: '6. Put the sentences in the right level from strong (100%) to weak (0%).',
+          hint: 'Gaplarni daraja ravishining kuchiga qarab eng kuchlidan eng kuchsizga ajrating.',
+          buckets: ['1. Strongest (very / really)', '2. Medium (quite)', '3. Weakest (a bit)'],
+          words: [
+            { word: "It's very expensive.", bucket: 0 },
+            { word: "It's really boring.", bucket: 0 },
+            { word: "It's quite hot.", bucket: 1 },
+            { word: "It's a bit cold.", bucket: 2 }
           ]
         }
       ]
@@ -205,116 +453,90 @@ window.ETHITH_UNIT_DATA = {
       code: '6.4',
       title: 'Speaking and writing',
       pages: '43',
-      desc: 'Speaking (showing interest as a listener) & Writing (a tweet or text)',
-      ican: ['show interest and respond to good and bad news.', 'write short tweets and text messages.'],
+      desc: 'Speaking (showing interest as a listener) & Writing (write a tweet or a text message)',
+      ican: [
+        'show interest as a listener.',
+        'write a tweet or a text message.'
+      ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Qiziqish bildirish',
+          type: 'drag_fill',
+          shortTitle: 'Yangilik turlari',
           category: 'Speaking · showing interest as a listener',
-          title: '1. Match the news 1-6 to the best listener response a-f.',
-          hint: 'Yaxshi va yomon xabarlarga eng mos tinglovchi javobini chiziq bilan bog‘lang.',
-          left: [
-            { n: 1, text: 'I passed my driving test this morning!', example: true },
-            { n: 2, text: 'I missed the last bus and walked home in the rain.' },
-            { n: 3, text: 'We won two free tickets to Paris!' },
-            { n: 4, text: 'My phone fell in the water and stopped working.' },
-            { n: 5, text: 'My sister had a baby boy last night.' },
-            { n: 6, text: 'The concert was cancelled because of the storm.' }
-          ],
-          right: [
-            { l: 'a', text: 'Oh no! Poor you!' },
-            { l: 'b', text: 'Lucky you! When are you going?' },
-            { l: 'c', text: 'Really? That\'s brilliant! Congratulations!', example: true },
-            { l: 'd', text: 'What a pity! You waited months for it.' },
-            { l: 'e', text: 'How terrible! Did you lose your photos?' },
-            { l: 'f', text: 'That\'s wonderful news! What\'s his name?' }
-          ],
-          key: { 1: 'c', 2: 'a', 3: 'b', 4: 'e', 5: 'f', 6: 'd' }
-        },
-        {
-          type: 'dialogue',
-          shortTitle: 'Suhbatni to‘ldiring',
-          category: 'Speaking · showing interest',
-          title: '2. Complete the conversation with the listener expressions in the box.',
-          hint: 'Tepadagi qiziqish bildiruvchi iboralarni suhbatdagi bo‘sh o‘rinlarga qo‘ying.',
-          bank: [
-            { text: 'Really?', example: true }, 'Sounds great!', 'Oh no!',
-            'What happened?', 'Poor you!', 'That\'s amazing!'
-          ],
-          lines: [
-            { speaker: 'Ben', side: 'a', text: "Guess what! I visited Edinburgh Castle at the weekend." },
-            { speaker: 'Sara', side: 'b', text: "{{ex:Really?}} How was it?" },
-            { speaker: 'Ben', side: 'a', text: "The views were incredible and we watched a live historic show." },
-            { speaker: 'Sara', side: 'b', text: "{{1}} I'd love to go there one day." },
-            { speaker: 'Ben', side: 'a', text: "Then on Sunday morning, something went wrong at the station." },
-            { speaker: 'Sara', side: 'b', text: "{{2}} {{3}}" },
-            { speaker: 'Ben', side: 'a', text: "Our train was delayed by three hours and my phone battery died." },
-            { speaker: 'Sara', side: 'b', text: "{{4}} What a long wait!" },
-            { speaker: 'Ben', side: 'a', text: "Yes, but the train company refunded our tickets completely." },
-            { speaker: 'Sara', side: 'b', text: "{{5}} At least it ended well!" }
-          ],
-          key: {
-            '1': 'Sounds great!',
-            '2': 'Oh no!',
-            '3': 'What happened?',
-            '4': 'Poor you!',
-            '5': "That's amazing!"
-          }
+          title: '1. Read the sentences in each group. Match good news, bad news or interesting news to each group.',
+          hint: 'Har bir guruhdagi xabarlarga mos sarlavhani (good news, bad news, interesting news) qo‘ying.',
+          bank: ['bad news', 'interesting news', 'good news'],
+          items: [
+            { before: 'Column 1 ("The train is late again. / My boss is really angry with me. / Mark\'s grandfather died last week.") ->', ans: 'bad news', after: '' },
+            { before: 'Column 2 ("I\'m starting a salsa class tomorrow. / Tom had an interview yesterday. / There\'s a Turkish film on TV tonight.") ->', ans: 'interesting news', after: '' },
+            { before: 'Column 3 ("It\'s my daughter\'s wedding next week. / Emma passed her driving test! / It\'s stopped raining – we can go to the beach!") ->', ans: 'good news', after: '' }
+          ]
         },
         {
           type: 'quick_choice',
-          shortTitle: 'SMS va Tvitlar',
-          category: 'Writing · a tweet or text',
-          title: '3. Choose the best short text message or tweet for each situation.',
-          hint: 'Har bir vaziyatga eng mos qisqa SMS yoki tvit matnini tanlang.',
+          shortTitle: 'Javob iboralari',
+          category: 'Speaking · showing interest as a listener',
+          title: '2a. Read the phrases. Are they responses to good news, bad news or interesting news?',
+          hint: 'Har bir munosabat iborasi qaysi turdagi xabarga javob ekanligini tanlang.',
+          options: ['good news', 'bad news', 'interesting news'],
           items: [
-            {
-              q: 'You arrived safely at the hotel and want to tell your friend quickly.',
-              options: [
-                'Just arrived at hotel! Room is lovely. Text u later!',
-                'I am writing to inform you that my arrival at the hotel has been completed.',
-                'Dear Sir or Madam, the hotel is situated near the station.'
-              ],
-              ans: 'Just arrived at hotel! Room is lovely. Text u later!'
-            },
-            {
-              q: 'You are posting a short tweet about a fantastic history museum you visited today.',
-              options: [
-                'Visited the City Museum today — really amazing exhibition! #history #weekend',
-                'Could you please send me the opening hours of the City Museum?',
-                'The City Museum was closed so I stayed at home.'
-              ],
-              ans: 'Visited the City Museum today — really amazing exhibition! #history #weekend'
-            },
-            {
-              q: 'Your bus is stuck in traffic and you will be 15 minutes late to meet Alex.',
-              options: [
-                'Sorry, stuck in traffic! Be there in 15 mins.',
-                'Traffic was quite heavy in the nineteenth century.',
-                'Great to see you yesterday! Had a brilliant time.'
-              ],
-              ans: 'Sorry, stuck in traffic! Be there in 15 mins.'
-            },
-            {
-              q: 'Which shortened phrase is common in informal texts and tweets?',
-              options: [
-                'See u at 7!',
-                'I shall observe you at seven o\'clock.',
-                'Yours faithfully, Tom.'
-              ],
-              ans: 'See u at 7!'
-            },
-            {
-              q: 'Which sentence drops the subject pronoun naturally like a real tweet?',
-              options: [
-                'Having coffee by the river before the guided tour starts!',
-                'Coffee by the river before is starting guided tour.',
-                'The guided tour was tomorrow morning.'
-              ],
-              ans: 'Having coffee by the river before the guided tour starts!'
-            }
+            { before: "That's awful! ->", example: 'bad news', after: '' },
+            { before: 'What a nightmare! ->', ans: 'bad news', after: '' },
+            { before: 'Really? ->', ans: 'interesting news', after: '' },
+            { before: "That's great! ->", ans: 'good news', after: '' },
+            { before: "That's terrible! ->", ans: 'bad news', after: '' },
+            { before: "That's amazing! ->", ans: 'interesting news', after: '' },
+            { before: 'Poor you! ->', ans: 'bad news', after: '' },
+            { before: "That's brilliant! ->", ans: 'good news', after: '' },
+            { before: 'Oh no! ->', ans: 'bad news', after: '' }
           ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Suhbatga javob',
+          category: 'Speaking · showing interest as a listener',
+          title: '3a. Choose the best way to complete the conversations.',
+          hint: 'Suhbatdoshning xabariga eng mos javobni tanlang.',
+          items: [
+            { stem: 'A: My interview went really well. They offered me the job. B: ___', options: ["That's brilliant!", 'Really?'], ans: 'a', example: true },
+            { stem: 'A: Julia and Mark are getting married. B: ___', options: ["That's great!", "That's awful!"], ans: 'a' },
+            { stem: 'A: Our new neighbours moved into the house next door yesterday. B: ___', options: ['Really?', "That's amazing!"], ans: 'a' },
+            { stem: "A: I've got a cold. B: ___", options: ["That's amazing!", 'Poor you!'], ans: 'b' },
+            { stem: 'A: The bus is late again. B: ___', options: ['Oh no!', "That's brilliant!"], ans: 'a' },
+            { stem: 'A: Our holiday was terrible! The hotel was awful, the people were really unfriendly and it rained every day so we couldn\'t go to the beach. B: ___', options: ['What a nightmare!', 'Really?'], ans: 'a' },
+            { stem: 'A: My grandfather is 102 years old today. B: ___', options: ["That's terrible!", "That's amazing!"], ans: 'b' },
+            { stem: 'A: Ken is really unhappy. The company he worked for closed last week and now he\'s unemployed. B: ___', options: ["That's brilliant!", "That's awful!"], ans: 'b' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Tvitlarni to‘ldirish',
+          category: 'Writing · write a tweet or a text message',
+          title: '4a. Put the missing words in the tweets to make full sentences.',
+          hint: 'Qisqa tvitlardagi tushib qolgan so‘zlarni (I, Does, I\'m, Is, I\'ve, It was) qo‘shib to‘liq gap yozing.',
+          items: [
+            { prompt: 'Want to go to Istanbul in April. Anyone know a good hotel there?', full: true, ans: 'I want to go to Istanbul in April. Does anyone know a good hotel there?' },
+            { prompt: 'Watching a great programme about famous singers. Anyone else watching it?', full: true, ans: ["I'm watching a great programme about famous singers. Is anyone else watching it?", 'I am watching a great programme about famous singers. Is anyone else watching it?'] },
+            { prompt: 'Just waited an hour for the bus! So boring!', full: true, ans: ["I've just waited an hour for the bus! It was so boring!", 'I just waited an hour for the bus! It was so boring!'] }
+          ]
+        },
+        {
+          type: 'match_lines',
+          shortTitle: 'Tvit javoblari',
+          category: 'Writing · matching tweet replies',
+          title: '4b. Match tweets 1-3 to replies a-c.',
+          hint: 'Har bir tvitga mos keladigan javob xabarini chiziq bilan bog‘lang.',
+          left: [
+            { n: 1, text: 'Want to go to Istanbul in April. Anyone know a good hotel there?' },
+            { n: 2, text: 'Watching a great programme about famous singers. Anyone else watching it?' },
+            { n: 3, text: 'Just waited an hour for the bus! So boring!' }
+          ],
+          right: [
+            { l: 'a', text: 'Poor you! Home now? Want to meet for coffee later?' },
+            { l: 'b', text: 'Really?! Only watched 5 minutes. Awful!' },
+            { l: 'c', text: 'Try Hotel Empress Zoe. Went there last year. Really beautiful.' }
+          ],
+          key: { 1: 'c', 2: 'b', 3: 'a' }
         }
       ]
     },
@@ -322,68 +544,171 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 6.5 ====================
     {
       code: '6.5',
-      title: 'Review & Reading',
+      title: 'Stratford-upon-Avon & Review (Units 5-6)',
       pages: '44-45',
-      desc: 'Reading (A guided tour of Stratford-upon-Avon) & Review: Units 5 & 6',
-      ican: ['read and understand a tourist guide about a historic town.', 'review grammar and vocabulary from Units 5 and 6.'],
+      desc: 'A guided tour of Stratford-upon-Avon & Review of Units 5 and 6',
+      ican: [
+        'understand information about William Shakespeare and Stratford-upon-Avon.',
+        'review grammar, vocabulary and speaking from Units 5 and 6.'
+      ],
       exercises: [
         {
-          type: 'reading_qa',
-          shortTitle: 'Stratford-upon-Avon',
-          category: 'Reading · A guided tour of Stratford-upon-Avon',
-          title: '1. Read the guide to Stratford-upon-Avon and answer the questions.',
-          hint: 'Matnni diqqat bilan o‘qing (yangi so‘zlarni marker bilan belgilashingiz mumkin) va savollarga to‘g‘ri javob bering.',
-          passageTitle: 'A guided tour of Stratford-upon-Avon',
-          passage: [
-            "Stratford-upon-Avon is a small market town in central England, about 160 kilometres north-west of London. Millions of tourists visit it every year because it was the birthplace of the famous playwright William Shakespeare. Shakespeare was born there in April 1564, and he lived in the town for much of his life.",
-            "Most guided walking tours start on Henley Street at Shakespeare's Birthplace, a sixteenth-century wooden house where his family lived and worked. Inside, guides dressed in Tudor clothes talk about everyday life in the 1500s. From there, visitors walk ten minutes through the historic centre to Shakespeare's Schoolroom, where the young writer studied Latin and literature.",
-            "After lunch, the tour continues down to the Royal Shakespeare Theatre beside the River Avon. Visitors can watch a play in the evening or take a relaxing thirty-minute boat trip along the river. Just outside the town centre is Anne Hathaway's Cottage, the charming farmhouse with a colourful garden where Shakespeare's wife lived before they married in 1582."
+          type: 'drag_fill',
+          shortTitle: 'Shekspir',
+          category: 'Reading · William Shakespeare',
+          title: '1. Complete the text about William Shakespeare using the words in the box.',
+          hint: 'Qutidagi so‘zlarni Uilyam Shekspir haqidagi matnga joylashtiring.',
+          figureImg: 'assets/p44_2.jpg',
+          figureCaption: 'William Shakespeare (Workbook p.44)',
+          bank: [
+            '1616', 'films', 'plays', 'town', { text: 'writer', example: true }
           ],
           items: [
-            { q: 'Stratford-upon-Avon is about 160 kilometres north-west of London.', options: ['True', 'False'], ans: 'True' },
-            { q: 'William Shakespeare was born in Stratford-upon-Avon in 1582.', options: ['True', 'False'], ans: 'False' },
-            { q: 'Where do most guided walking tours begin?', options: ['At the Royal Shakespeare Theatre', "At Shakespeare's Birthplace on Henley Street", "At Anne Hathaway's Cottage"], ans: "At Shakespeare's Birthplace on Henley Street" },
-            { q: 'Guides inside Shakespeare\'s Birthplace wear modern uniforms.', options: ['True', 'False'], ans: 'False' },
-            { q: 'How long is the boat trip along the River Avon?', options: ['Ten minutes', 'Thirty minutes', 'Two hours'], ans: 'Thirty minutes' },
-            { q: 'Who lived at Anne Hathaway\'s Cottage before 1582?', options: ["Shakespeare's sister", "Shakespeare's teacher", "Shakespeare's wife"], ans: "Shakespeare's wife" },
-            { q: 'Visitors can see a play at the Royal Shakespeare Theatre in the evening.', options: ['True', 'False'], ans: 'True' }
-          ]
-        },
-        {
-          type: 'circle_opt',
-          shortTitle: 'Takrorlash (Grammatika)',
-          category: 'Review · Units 5 & 6 Grammar',
-          title: '2. Review of Units 5 & 6: Circle the correct grammar option.',
-          hint: '5 va 6-bo‘lim grammatikasini (can/could, present continuous, was/were, past simple regular, ravishlar) takrorlang.',
-          items: [
-            { before: 'Look! Mark', options: ['wears', 'is wearing'], after: 'his new leather boots today.', ans: 'is wearing', example: true },
-            { before: 'My parents', options: ["wasn't", "weren't"], after: 'at home when the parcel arrived.', ans: "weren't" },
-            { before: 'In 1995, people', options: ["can't", "couldn't"], after: 'buy train tickets on a smartphone.', ans: "couldn't" },
-            { before: 'She', options: ['studied', 'studyed'], after: 'architecture in Milan for four years.', ans: 'studied' },
-            { before: 'Our tour guide spoke very', options: ['clear', 'clearly'], after: 'so everyone understood.', ans: 'clearly' },
-            { before: 'Where', options: ['was', 'were'], after: 'you last Saturday afternoon?', ans: 'were' },
-            { before: 'The castle', options: ['opened', 'is opening'], after: 'to the public in 1962.', ans: 'opened' }
+            { before: 'William Shakespeare was a famous English poet,', example: 'writer', after: 'and actor who lived 400 years ago.' },
+            { before: 'During his life he wrote many', ans: 'plays', after: 'and they are still popular today –' },
+            { before: 'some of them are now', ans: 'films', after: '.' },
+            { before: 'Shakespeare was born in the small English', ans: 'town', after: 'of Stratford-upon-Avon' },
+            { before: 'and he died there in', ans: '1616', after: 'when he was fifty-two years old.' }
           ]
         },
         {
           type: 'drag_fill',
-          shortTitle: 'Takrorlash (Lug‘at)',
-          category: 'Review · Units 5 & 6 Vocabulary',
-          title: '3. Review of Units 5 & 6: Complete the sentences with the words in the box.',
-          hint: '5 va 6-bo‘lim so‘zlarini mos gaplarga tortib qo‘ying.',
+          shortTitle: 'Stratford joylari',
+          category: 'Vocabulary · Stratford-upon-Avon map',
+          title: '2. Match the places in Stratford-upon-Avon to the definitions.',
+          hint: 'Har bir ta’rifga mos joy nomini tanlab qo‘ying.',
           bank: [
-            { text: 'receipt', example: true }, 'scarf', 'discount', 'married',
-            'quite', 'ago', 'really'
+            { text: "Shakespeare's birthplace", example: true },
+            'Royal Shakespeare Theatre',
+            'the Grammar School',
+            'Bancroft Gardens',
+            'tourist information centre',
+            "Nash's House"
           ],
           items: [
-            { before: 'Always keep the', example: 'receipt', after: 'when you buy electronics.' },
-            { before: 'It is freezing outside — put on your wool', ans: 'scarf', after: 'and gloves.' },
-            { before: 'The museum gives a 20%', ans: 'discount', after: 'for students and seniors.' },
-            { before: 'My uncle and aunt got', ans: 'married', after: 'in a small town near Bath.' },
-            { before: 'We moved to this neighbourhood five years', ans: 'ago', after: '.' },
-            { before: 'The walking tour was', ans: 'quite', after: 'long, about two hours, so wear comfortable shoes.' },
-            { before: 'Thank you for the gift — it is', ans: 'really', after: 'thoughtful of you!' }
+            { before: 'The place where Shakespeare was born:', example: "Shakespeare's birthplace", after: '' },
+            { before: 'A place where you can watch a play:', ans: 'Royal Shakespeare Theatre', after: '' },
+            { before: 'A place where children go to learn:', ans: 'the Grammar School', after: '' },
+            { before: 'A place where you can sit outside and relax:', ans: 'Bancroft Gardens', after: '' },
+            { before: 'A place where visitors to Stratford-upon-Avon can find information:', ans: 'tourist information centre', after: '' },
+            { before: 'A house where someone called Nash lived:', ans: "Nash's House", after: '' }
           ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Review: Grammatika',
+          category: 'Grammar · Review Units 5 and 6',
+          title: '3. (Review Ex 1) Choose the correct form.',
+          hint: '5 va 6-bo‘lim grammatikasiga (can/could, present simple/continuous) qarab to‘g‘ri shaklni tanlang.',
+          items: [
+            { before: 'Martine is at the newsagent\'s. She', options: ['buys', "'s buying"], after: 'a newspaper.', ans: "'s buying", example: true },
+            { before: '', options: ['Could', 'Can'], after: 'you drive when you were seventeen?', ans: 'Could' },
+            { before: 'I\'m sorry I', options: ["couldn't", "can't"], after: 'phone you yesterday. I didn\'t have my phone.', ans: "couldn't" },
+            { before: 'Jim\'s car is at the garage so he', options: ['takes', "'s taking"], after: 'the bus to town today.', ans: "'s taking" },
+            { before: 'I can\'t talk to you now – I', options: ["'m working", 'work'], after: '.', ans: "'m working" },
+            { before: 'You', options: ['can', 'could'], after: 'use credit cards in most shops now.', ans: 'can' },
+            { before: 'We', options: ["don't usually pay", "'m not usually paying"], after: 'for things with cash.', ans: "don't usually pay" },
+            { before: 'A: Mark\'s in the kitchen. B: What', options: ['does he cook', 'is he cooking'], after: '?', ans: 'is he cooking' },
+            { before: 'Tanya was busy and she couldn\'t', options: ['to go', 'go'], after: 'to the meeting.', ans: 'go' },
+            { before: 'My children', options: ["don't like", "aren't liking"], after: 'their new teacher.', ans: "don't like" }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Internetdan oldin',
+          category: 'Grammar · Review Units 5 and 6',
+          title: '4. (Review Ex 2) Complete the article "Before the internet" with the past simple form of the verbs in (brackets). Use contractions where possible.',
+          hint: 'Qavs ichidagi fe’llarni Past Simple shaklida (qisqartmalar bilan: wasn\'t, weren\'t) yozing.',
+          items: [
+            { before: 'It\'s difficult to believe that just over twenty years ago the internet', example: "wasn't", after: '(not be) here for us to use.' },
+            { before: 'When the internet started there', ans: ["weren't", 'were not'], after: '(not be) many people with home computers –', width: 105 },
+            { before: 'most people', ans: 'used', after: '(use) internet cafés to go online and check their emails or to play games', width: 95 },
+            { before: 'and the cafés', ans: 'were', after: '(be) quite expensive to use.', width: 95 },
+            { before: 'Today the internet plays an important part in our lives. Life', ans: 'was', after: '(be) very different for our parents.', width: 90 },
+            { before: 'They', ans: 'walked', after: '(walk) into shops to do their shopping,', width: 100 },
+            { before: 'they', ans: 'looked', after: '(look) for information in books to find the answers to their questions,', width: 100 },
+            { before: 'they', ans: 'chatted', after: '(chat) to friends in the street or on the phone', width: 105 },
+            { before: 'and they', ans: 'played', after: '(play) games at home with their families.', width: 100 },
+            { before: '', ans: 'Were', after: '(be) things better in the past or are they better now?', width: 90 }
+          ]
+        },
+        {
+          type: 'dialogue',
+          shortTitle: 'Review: Lug‘at 1',
+          category: 'Vocabulary · Review Units 5 and 6',
+          title: '5. (Review Ex 3) Complete the mini conversations with words from the box.',
+          hint: 'Tepadagi 12 ta so‘zni 6 ta qisqa suhbatdagi bo‘sh joylarga joylashtiring.',
+          bank: [
+            "baker's", 'bit', 'blue', 'discount', 'glasses', 'gloves',
+            { text: 'money', example: true }, 'really', 'return', 'sales', 'shoes', 'top'
+          ],
+          lines: [
+            { speaker: '1 A', side: 'a', text: 'How much {{ex:money}} do you spend on clothes?' },
+            { speaker: '1 B', side: 'b', text: 'I don\'t spend a lot – I usually buy my clothes in the {{2}}.' },
+            { speaker: '2 A', side: 'a', text: 'This red dress is {{3}} nice.' },
+            { speaker: '2 B', side: 'b', text: 'I prefer the {{4}} one.' },
+            { speaker: '3 A', side: 'a', text: 'I bought these designer {{5}} online, but I can\'t walk in them.' },
+            { speaker: '3 B', side: 'b', text: 'Can you {{6}} them and get your money back?' },
+            { speaker: '4 A', side: 'a', text: 'I like the {{7}} you\'re wearing.' },
+            { speaker: '4 B', side: 'b', text: 'Thanks – I bought it last week. It was cheap because I got a 40% {{8}}.' },
+            { speaker: '5 A', side: 'a', text: 'My hands are a {{9}} cold.' },
+            { speaker: '5 B', side: 'b', text: 'Why don\'t you wear your {{10}}?' },
+            { speaker: '6 A', side: 'a', text: 'Is that a {{11}} over there? I need to buy some bread.' },
+            { speaker: '6 B', side: 'b', text: 'I don\'t know. I can\'t see what the sign says without my {{12}}.' }
+          ],
+          key: {
+            '2': 'sales',
+            '3': 'really',
+            '4': 'blue',
+            '5': 'shoes',
+            '6': 'return',
+            '7': 'top',
+            '8': 'discount',
+            '9': 'bit',
+            '10': 'gloves',
+            '11': "baker's",
+            '12': 'glasses'
+          }
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Review: Lug‘at 2',
+          category: 'Vocabulary · Review Units 5 and 6',
+          title: '6. (Review Ex 4) Choose the correct options.',
+          hint: 'Har bir gapdagi to‘g‘ri ibora, ravish yoki predlogni tanlang.',
+          items: [
+            { before: 'We moved', options: ['house', 'the house'], after: 'last year.', ans: 'house' },
+            { before: 'Did you', options: ['wait the bus', 'wait for the bus'], after: 'for a long time?', ans: 'wait for the bus' },
+            { before: 'I retired', options: ['long time ago', 'a long time ago'], after: '.', ans: 'a long time ago' },
+            { before: 'The hotel is', options: ['a bit nice', 'very nice'], after: '.', ans: 'very nice' },
+            { before: 'Julia works very', options: ['hard', 'hardly'], after: '.', ans: 'hard' },
+            { before: 'Ian drives', options: ['dangerous', 'dangerously'], after: '.', ans: 'dangerously' },
+            { before: 'Did you', options: ['post', 'enter'], after: 'my letter yesterday?', ans: 'post' },
+            { before: 'Were you at university', options: ['last', 'in'], after: '2005?', ans: 'in' }
+          ]
+        },
+        {
+          type: 'dialogue',
+          shortTitle: 'Review: Speaking',
+          category: 'Speaking · Review Units 5 and 6',
+          title: '7. (Review Ex 5) Complete the conversation with words from the box.',
+          hint: 'Do‘kondagi suhbatni qutidagi so‘zlar bilan to‘ldiring.',
+          bank: [
+            'changing rooms', { text: 'help', example: true }, 'looking', 'need', 'try'
+          ],
+          lines: [
+            { speaker: 'A', side: 'a', text: 'Can I {{ex:help}} you?' },
+            { speaker: 'B', side: 'b', text: 'No, thanks. I\'m just {{2}}.' },
+            { speaker: 'A', side: 'a', text: 'Well, just ask if you {{3}} anything.' },
+            { speaker: 'B', side: 'b', text: 'Excuse me. Can I {{4}} this suit on, please?' },
+            { speaker: 'A', side: 'a', text: 'Yes, of course. The {{5}} are over there.' }
+          ],
+          key: {
+            '2': 'looking',
+            '3': 'need',
+            '4': 'try',
+            '5': 'changing rooms'
+          }
         }
       ]
     }

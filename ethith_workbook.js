@@ -66,8 +66,8 @@
       subtitle: "Ability, obligation, permission & possibility · Vocabulary: Challenges and success",
       available: true,
       lessons: [
-        { code: "3.1", title: "3.1 The balance of life", desc: "Grammar (Ability), Vocabulary (Challenges and success)", pages: [18, 19], active: true },
-        { code: "3.2", title: "3.2 Survival skills", desc: "Grammar (Obligation, permission and possibility), Vocabulary (Work skills)", pages: [20, 21], active: true },
+        { code: "3.1", title: "3.1 Challenges", desc: "Grammar (Ability), Vocabulary (Challenges and success)", pages: [18, 19], active: true },
+        { code: "3.2", title: "3.2 Faking it?", desc: "Grammar (Obligation, permission and possibility), Vocabulary (Work skills)", pages: [20, 21], active: true },
         { code: "3.3", title: "3.3 Vocabulary development", desc: "Compound adjectives", pages: [22], active: true },
         { code: "3.4", title: "3.4 Speaking and writing", desc: "Practical instructions, writing an opinion paragraph", pages: [23], active: true }
       ]
@@ -79,7 +79,7 @@
       available: true,
       lessons: [
         { code: "4.1", title: "4.1 Living on water", desc: "Grammar (will/be going to for predictions), Vocabulary (Living on water)", pages: [24, 25], active: true },
-        { code: "4.2", title: "4.2 Into the wilderness", desc: "Grammar (Probability), Vocabulary (The natural world)", pages: [26, 27], active: true },
+        { code: "4.2", title: "4.2 Forest bathing", desc: "Grammar (Probability), Vocabulary (The natural world)", pages: [26, 27], active: true },
         { code: "4.3", title: "4.3 Vocabulary development", desc: "Idiomatic phrases about places", pages: [28], active: true },
         { code: "4.4", title: "4.4 Speaking and writing", desc: "Enquiries, avoiding repetition", pages: [29, 30], active: true },
         { code: "4.5", title: "4.5 Review: Units 3 & 4", desc: "Grammar and vocabulary review", pages: [31], active: true }
@@ -91,48 +91,48 @@
       subtitle: "-ing form and infinitive with to, present perfect simple vs past simple",
       available: true,
       lessons: [
-        { code: "5.1", title: "5.1 Going to the movies", desc: "Grammar (-ing form and infinitive with to), Vocabulary (Going to the movies)", pages: [32, 33], active: true },
-        { code: "5.2", title: "5.2 Video games", desc: "Grammar (Present perfect simple and past simple), Vocabulary (Video games)", pages: [34, 35], active: true },
+        { code: "5.1", title: "5.1 Universally popular?", desc: "Grammar (-ing form and infinitive with to), Vocabulary (Going to the movies)", pages: [32, 33], active: true },
+        { code: "5.2", title: "5.2 Mosquito smasher!", desc: "Grammar (Present perfect simple and past simple), Vocabulary (Video games)", pages: [34, 35], active: true },
         { code: "5.3", title: "5.3 Vocabulary development", desc: "Extreme adjectives", pages: [36], active: true },
         { code: "5.4", title: "5.4 Speaking and writing", desc: "Comparing and recommending, film review", pages: [37], active: true }
       ]
     },
     {
       unit: 6,
-      title: "Unit 6: Natural World",
-      subtitle: "Grammar: passive forms, cause and effect · Vocabulary: extreme weather, natural phenomena",
+      title: "Unit 6: In control?",
+      subtitle: "Defining & non-defining relative clauses, present perfect simple & continuous · Vocabulary: Machines, roads & weather",
       available: true,
       lessons: [
-        { code: "6.1", title: "6.1 Wild weather", desc: "Vocabulary (Extreme weather), Grammar (Passive forms)", pages: [2038, 2039], active: true },
-        { code: "6.2", title: "6.2 Close encounters", desc: "Grammar (Cause and effect), Vocabulary (Animals and humans)", pages: [2040, 2041], active: true },
-        { code: "6.3", title: "6.3 Vocabulary development", desc: "Easily confused words & idioms", pages: [2042], active: true },
-        { code: "6.4", title: "6.4 Speaking and writing", desc: "Discussion, discursive essay", pages: [2043, 2044], active: true },
-        { code: "6.5", title: "6.5 Review: Units 5 & 6", desc: "Grammar and vocabulary review", pages: [2045], active: true }
+        { code: "6.1", title: "6.1 Man and machine", desc: "Vocabulary (Machines, roads & driving), Grammar (Relative clauses)", pages: [38, 39], active: true },
+        { code: "6.2", title: "6.2 Controlling the weather?", desc: "Grammar (Present perfect simple & continuous), Vocabulary (Climate & weather)", pages: [40, 41], active: true },
+        { code: "6.3", title: "6.3 Vocabulary development", desc: "Adjective suffixes (-able, -al, -ful, -ic, -ive, -ous)", pages: [42], active: true },
+        { code: "6.4", title: "6.4 Speaking and writing", desc: "Changing the subject, professional email", pages: [43], active: true },
+        { code: "6.5", title: "6.5 Review & Reading", desc: "Reading for pleasure & Review: Units 5 & 6", pages: [44, 45], active: true }
       ]
     },
     {
       unit: 7,
-      title: "Unit 7: Rules",
-      subtitle: "Grammar: obligation, necessity and permission, modals of deduction · Vocabulary: crimes and the law, truth and lies",
+      title: "Unit 7: Ambitions",
+      subtitle: "used to & would, question tags · Vocabulary: Working conditions, high achievers & career collocations",
       available: true,
       lessons: [
-        { code: "7.1", title: "7.1 Finders keepers?", desc: "Vocabulary (Crimes and the law), Grammar (Obligation, necessity and permission)", pages: [2046, 2047], active: true },
-        { code: "7.2", title: "7.2 You have to laugh", desc: "Vocabulary (Truth and lies), Grammar (Modals of deduction)", pages: [2048, 2049], active: true },
-        { code: "7.3", title: "7.3 Vocabulary development", desc: "Prefixes (self-, multi-, inter-)", pages: [2050], active: true },
-        { code: "7.4", title: "7.4 Speaking and writing", desc: "Moral dilemmas, a formal letter of complaint", pages: [2051], active: true }
+        { code: "7.1", title: "7.1 Good prospects", desc: "Vocabulary (Working conditions), Grammar (used to and would)", pages: [46, 47], active: true },
+        { code: "7.2", title: "7.2 Ask an expert", desc: "Vocabulary (High achievers), Grammar (Question tags)", pages: [48, 49], active: true },
+        { code: "7.3", title: "7.3 Vocabulary development", desc: "Collocations (make, take, do, set)", pages: [50], active: true },
+        { code: "7.4", title: "7.4 Speaking and writing", desc: "Clarification in interviews, application email", pages: [51], active: true }
       ]
     },
     {
       unit: 8,
-      title: "Unit 8: Old and new",
-      subtitle: "Grammar: relative clauses, participle clauses · Vocabulary: historic buildings and architecture, smart technology",
+      title: "Unit 8: Choices",
+      subtitle: "Real & unreal conditionals · Vocabulary: Happiness, society, personality & prefixes",
       available: true,
       lessons: [
-        { code: "8.1", title: "8.1 A building of its time", desc: "Vocabulary (Historic architecture), Grammar (Defining and non-defining relative clauses)", pages: [2052, 2053], active: true },
-        { code: "8.2", title: "8.2 Smart ideas", desc: "Vocabulary (Compound adjectives), Grammar (Participle clauses)", pages: [2054, 2055], active: true },
-        { code: "8.3", title: "8.3 Vocabulary development", desc: "Compound nouns and prepositions", pages: [2056], active: true },
-        { code: "8.4", title: "8.4 Speaking and writing", desc: "Giving reasons and recommendations, critical review", pages: [2057, 2058], active: true },
-        { code: "8.5", title: "8.5 Review: Units 7 & 8", desc: "Grammar and vocabulary review", pages: [2059], active: true }
+        { code: "8.1", title: "8.1 World happiness report", desc: "Vocabulary (Happiness & society), Grammar (Real conditionals)", pages: [52, 53], active: true },
+        { code: "8.2", title: "8.2 What makes a hero?", desc: "Vocabulary (Personality & behaviour), Grammar (Unreal conditionals)", pages: [54, 55], active: true },
+        { code: "8.3", title: "8.3 Vocabulary development", desc: "Prefixes (re-, over-, under-, mis-, dis-)", pages: [56], active: true },
+        { code: "8.4", title: "8.4 Speaking and writing", desc: "Giving a talk, balanced opinion essay", pages: [57], active: true },
+        { code: "8.5", title: "8.5 Review & Reading", desc: "Reading for pleasure & Review: Units 7 & 8", pages: [58, 59], active: true }
       ]
     },
     {
@@ -141,7 +141,7 @@
       subtitle: "Comparison, deduction & speculation · Vocabulary: Physical appearance",
       available: true,
       lessons: [
-        { code: "9.1", title: "9.1 Physical appearance", desc: "Grammar (Comparison), Vocabulary (Physical appearance)", pages: [60, 61], active: true },
+        { code: "9.1", title: "9.1 Real beauty?", desc: "Grammar (Comparison), Vocabulary (Physical appearance)", pages: [60, 61], active: true },
         { code: "9.2", title: "9.2 Paintings", desc: "Grammar (Deduction and speculation), Vocabulary (Paintings)", pages: [62, 63], active: true },
         { code: "9.3", title: "9.3 Vocabulary development", desc: "Phrasal verbs", pages: [64], active: true },
         { code: "9.4", title: "9.4 Speaking and writing", desc: "Making complaints, online discussions", pages: [65], active: true }
@@ -153,7 +153,7 @@
       subtitle: "Passives, articles · Vocabulary: Business & competitive sport",
       available: true,
       lessons: [
-        { code: "10.1", title: "10.1 Business", desc: "Grammar (Passives), Vocabulary (Business)", pages: [66, 67], active: true },
+        { code: "10.1", title: "10.1 Crowd-funding", desc: "Grammar (Passives), Vocabulary (Business)", pages: [66, 67], active: true },
         { code: "10.2", title: "10.2 Competitive sport", desc: "Grammar (Using articles: a/an, the, -), Vocabulary (Competitive sport)", pages: [68, 69], active: true },
         { code: "10.3", title: "10.3 Vocabulary development", desc: "Phrases with take and have", pages: [70], active: true },
         { code: "10.4", title: "10.4 Speaking and writing", desc: "Making recommendations, changes and differences", pages: [71, 72], active: true },
@@ -166,8 +166,8 @@
       subtitle: "Unreal past conditionals, should/shouldn't have · Vocabulary: Crime",
       available: true,
       lessons: [
-        { code: "11.1", title: "11.1 Crime", desc: "Grammar (Unreal past conditional), Vocabulary (Crime)", pages: [74, 75], active: true },
-        { code: "11.2", title: "11.2 Social media behaviour", desc: "Grammar (should/shouldn't have), Vocabulary (Behaviour on social media)", pages: [76, 77], active: true },
+        { code: "11.1", title: "11.1 Outlaws", desc: "Grammar (Unreal past conditional), Vocabulary (Crime)", pages: [74, 75], active: true },
+        { code: "11.2", title: "11.2 I should never have clicked 'send'!", desc: "Grammar (should/shouldn't have), Vocabulary (Behaviour on social media)", pages: [76, 77], active: true },
         { code: "11.3", title: "11.3 Vocabulary development", desc: "Words with multiple meanings", pages: [78], active: true },
         { code: "11.4", title: "11.4 Speaking and writing", desc: "Decisions, apologizing", pages: [79], active: true }
       ]
@@ -179,7 +179,7 @@
       available: true,
       lessons: [
         { code: "12.1", title: "12.1 Advertising", desc: "Grammar (Reported speech), Vocabulary (Advertising)", pages: [80, 81], active: true },
-        { code: "12.2", title: "12.2 Persuading people", desc: "Grammar (Reported questions), Vocabulary (Persuading people)", pages: [82, 83], active: true },
+        { code: "12.2", title: "12.2 How to persuade and influence people", desc: "Grammar (Reported questions), Vocabulary (Persuading people)", pages: [82, 83], active: true },
         { code: "12.3", title: "12.3 Vocabulary development", desc: "Dependent prepositions", pages: [84], active: true },
         { code: "12.4", title: "12.4 Speaking and writing", desc: "Agreeing and disagreeing, advantages and disadvantages essay", pages: [85, 86], active: true },
         { code: "12.5", title: "12.5 Review: Units 11 & 12", desc: "Grammar and vocabulary review", pages: [87], active: true }
@@ -177465,7 +177465,8 @@
     var base = WB._getBaseAppUrl();
     var isA2 = (bookLevel === 'a2');
     var isB1Pre = (bookLevel === 'b1_pre');
-    var folder = isB1Pre ? 'books/pre-intermediate/' : (isA2 ? 'books/elementary/' : 'books/beginner/');
+    var isB1 = (bookLevel === 'b1');
+    var folder = isB1 ? 'books/intermediate/' : (isB1Pre ? 'books/pre-intermediate/' : (isA2 ? 'books/elementary/' : 'books/beginner/'));
     var codeStr = String(lessonCode || (unitNum + '.1')).trim();
     var url = '';
     if (codeStr.indexOf('unit_test_') === 0 || codeStr.indexOf('progress_test_') === 0) {
@@ -177474,7 +177475,7 @@
       url = base + folder + (isProg ? 'progress-test-' : 'unit-test-') + num + '.html';
       WB.copyShareableUrl(url, 'Interaktiv test silkasi nusxalandi!');
     } else {
-      var mapped = (!isA2 && !isB1Pre && codeStr === '7.5') ? '7.4' : codeStr;
+      var mapped = (!isA2 && !isB1Pre && !isB1 && codeStr === '7.5') ? '7.4' : codeStr;
       url = base + folder + 'unit-' + (parseInt(unitNum, 10) || 1) + '.html?lesson=' + encodeURIComponent(mapped);
       WB.copyShareableUrl(url, 'Mavzu silkasi nusxalandi!');
     }
@@ -177795,13 +177796,14 @@
       primaryColor = '#ea580c';
       gradient = 'linear-gradient(135deg, #ea580c, #c2410c)';
       shadowColor = 'rgba(234,88,12,0.35)';
-    } else if (bookLevel === 'a1' || bookLevel === 'a2' || bookLevel === 'b1_pre') {
+    } else if (bookLevel === 'a1' || bookLevel === 'a2' || bookLevel === 'b1_pre' || bookLevel === 'b1') {
       var isA2Row = (bookLevel === 'a2');
       var isB1PreRow = (bookLevel === 'b1_pre');
-      openFnName = isB1PreRow ? 'openLessonB1Pre' : (isA2Row ? 'openLessonA2' : 'openLessonA1');
-      primaryColor = isB1PreRow ? '#7c3aed' : (isA2Row ? '#0284c7' : '#059669');
-      gradient = isB1PreRow ? 'linear-gradient(135deg, #7c3aed, #8b5cf6)' : (isA2Row ? 'linear-gradient(135deg, #0284c7, #0ea5e9)' : 'linear-gradient(135deg, #059669, #10b981)');
-      shadowColor = isB1PreRow ? 'rgba(139,92,246,0.35)' : (isA2Row ? 'rgba(2,132,199,0.35)' : 'rgba(16,185,129,0.35)');
+      var isB1Row = (bookLevel === 'b1');
+      openFnName = isB1Row ? 'openLesson' : (isB1PreRow ? 'openLessonB1Pre' : (isA2Row ? 'openLessonA2' : 'openLessonA1'));
+      primaryColor = isB1Row ? '#2563eb' : (isB1PreRow ? '#7c3aed' : (isA2Row ? '#0284c7' : '#059669'));
+      gradient = isB1Row ? 'linear-gradient(135deg, #0284c7, #2563eb)' : (isB1PreRow ? 'linear-gradient(135deg, #7c3aed, #8b5cf6)' : (isA2Row ? 'linear-gradient(135deg, #0284c7, #0ea5e9)' : 'linear-gradient(135deg, #059669, #10b981)'));
+      shadowColor = isB1Row ? 'rgba(37,99,235,0.35)' : (isB1PreRow ? 'rgba(139,92,246,0.35)' : (isA2Row ? 'rgba(2,132,199,0.35)' : 'rgba(16,185,129,0.35)'));
 
       // Dedicated Zero-Emoji Interactive Book Row (Beginner A1 & Elementary A2) with Direct Shareable Link Button
       var copyBtnHtml = '<button type="button" title="Mavzu silkasini nusxalash" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.copyInteractiveLessonLink(\'' + bookLevel + '\', ' + unitNum + ', \'' + les.code + '\');" ' +
@@ -178252,7 +178254,8 @@
     var isA1 = (bookLevel === 'a1');
     var isA2 = (bookLevel === 'a2');
     var isB1Pre = (bookLevel === 'b1_pre');
-    var isInteractive = (isA1 || isA2 || isB1Pre);
+    var isB1 = (bookLevel === 'b1');
+    var isInteractive = (isA1 || isA2 || isB1Pre || isB1);
     var totalSlots = isProgress ? (isA1 ? 3 : 4) : (isA1 ? 10 : 12);
 
     var levelLabel = (bookLevel === 'b1') ? 'Intermediate B1+' :
@@ -178348,7 +178351,7 @@
           var testKeyParam = bookLevel + '_' + (isProgress ? 'progress_' : 'unit_') + slotNum;
           var bHtml = '<div style="display:flex;flex-direction:column;gap:8px;">' +
             '<div style="display:flex;gap:8px;">' +
-              '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="flex:1;background:' + (isB1Pre ? 'linear-gradient(135deg,#7c3aed,#8b5cf6)' : isA2 ? 'linear-gradient(135deg,#0284c7,#0ea5e9)' : 'linear-gradient(135deg,#059669,#10b981)') + ';color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 15px ' + (isB1Pre ? 'rgba(139,92,246,0.35)' : isA2 ? 'rgba(2,132,199,0.35)' : 'rgba(16,185,129,0.35)') + ';">' +
+              '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="flex:1;background:' + (isB1 ? 'linear-gradient(135deg,#0284c7,#2563eb)' : isB1Pre ? 'linear-gradient(135deg,#7c3aed,#8b5cf6)' : isA2 ? 'linear-gradient(135deg,#0284c7,#0ea5e9)' : 'linear-gradient(135deg,#059669,#10b981)') + ';color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 15px ' + (isB1 ? 'rgba(37,99,235,0.35)' : isB1Pre ? 'rgba(139,92,246,0.35)' : isA2 ? 'rgba(2,132,199,0.35)' : 'rgba(16,185,129,0.35)') + ';">' +
                 (isInteractive ? (WB._a1Svg('play', 14) + ' Testni Ishlash (Interaktiv)') : ('🚀 Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')')) +
               '</button>' +
               '<button type="button" class="eth-cur-copy-link-btn" data-testkey="' + testKeyParam + '" title="To‘g‘ridan-to‘g‘ri test silkasini nusxalash" style="flex:none;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' +
@@ -178562,9 +178565,9 @@
         e.stopPropagation();
         var tKey = btn.getAttribute('data-testkey') || '';
         if (!tKey) return;
-        var interM = tKey.match(/^(a1|a2|b1_pre)_(unit|progress)_(\d+)$/i);
+        var interM = tKey.match(/^(a1|a2|b1_pre|b1)_(unit|progress)_(\d+)$/i);
         var link = interM
-          ? (WB._getBaseAppUrl() + (interM[1].toLowerCase() === 'b1_pre' ? 'books/pre-intermediate/' : interM[1].toLowerCase() === 'a2' ? 'books/elementary/' : 'books/beginner/') + (interM[2].toLowerCase() === 'progress' ? 'progress-test-' : 'unit-test-') + interM[3] + '.html')
+          ? (WB._getBaseAppUrl() + (interM[1].toLowerCase() === 'b1' ? 'books/intermediate/' : interM[1].toLowerCase() === 'b1_pre' ? 'books/pre-intermediate/' : interM[1].toLowerCase() === 'a2' ? 'books/elementary/' : 'books/beginner/') + (interM[2].toLowerCase() === 'progress' ? 'progress-test-' : 'unit-test-') + interM[3] + '.html')
           : (WB._getBaseAppUrl() + 'index.html?openTest=' + encodeURIComponent(tKey));
         WB.copyShareableUrl(link, 'Test silkasi nusxalandi! O‘quvchilarga yuborishingiz mumkin.');
       };
@@ -178718,7 +178721,7 @@
     });
   };
 
-    // 1A. Intermediate (B1+) Units Catalog View
+    // 1A. Intermediate (B1+) Units Catalog View (Zero-Emoji Interactive HTML Edition)
   WB._activeTabB1 = WB._activeTabB1 || 'mavzular';
 
   function renderUnitsCatalog(container) {
@@ -178729,21 +178732,21 @@
       '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px;background:linear-gradient(135deg,rgba(14,165,233,0.14),rgba(30,58,138,0.25));border:1px solid rgba(56,189,248,0.35);padding:22px 26px;border-radius:20px;backdrop-filter:blur(10px);box-shadow:0 12px 35px rgba(0,0,0,0.4);">' +
         '<div>' +
           '<div style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;font-size:11px;font-weight:900;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">' +
-            '📘 Oxford Navigate B1+' +
+            WB._a1Svg('book', 13) + ' Oxford Navigate Intermediate B1+ · Interaktiv Kitob' +
           '</div>' +
-          '<h1 style="font-size:26px;font-weight:900;margin:0 0 6px;color:#ffffff">Intermediate (B1+) Darslik Dasturi</h1>' +
+          '<h1 style="font-size:26px;font-weight:900;margin:0 0 6px;color:#ffffff">Intermediate (B1+) Interaktiv Darslik</h1>' +
           '<p style="font-size:14px;color:#cbd5e1;margin:0;max-width:680px;line-height:1.5;">' +
-            'Rasmiy mavzular, interaktiv workbook mashqlari, unit testlar va progress testlar tizimi.' +
+            'Har bir unit alohida interaktiv HTML darslik: 4 rangli marker, drag-and-drop, chizib ulash, to‘g‘ridan-to‘g‘ri silka, 12 ta unit test va 4 ta progress test.' +
           '</p>' +
         '</div>' +
         '<div style="display:flex;gap:10px;align-items:center;">' +
           '<div style="background:rgba(15,23,42,0.7);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:10px 18px;text-align:center;">' +
-            '<div style="font-size:20px;font-weight:900;color:#0ea5e9;">12</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#38bdf8;">12</div>' +
             '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Jami Unitlar</div>' +
           '</div>' +
           '<div style="background:rgba(15,23,42,0.7);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:10px 18px;text-align:center;">' +
-            '<div style="font-size:20px;font-weight:900;color:#10b981;">113</div>' +
-            '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Kitob Sahifalari</div>' +
+            '<div style="font-size:20px;font-weight:900;color:#10b981;">54</div>' +
+            '<div style="font-size:11px;font-weight:700;color:#94a3b8;">Interaktiv Bo‘lim</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -178753,17 +178756,17 @@
 
     // 3 Section Tabs: Mavzular | Unit Testlar | Progress Testlar
     h += '<div class="eth-wb-tabs-bar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:24px;background:rgba(15,23,42,0.65);padding:6px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);">' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="mavzular" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="mavzular" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'mavzular' ? 'background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;box-shadow:0 4px 15px rgba(2,132,199,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📚 Mavzular (12 Unit)' +
+        WB._a1Svg('layers', 15) + ' Mavzular (12 Unit)' +
       '</button>' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="unit_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="unit_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'unit_tests' ? 'background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;box-shadow:0 4px 15px rgba(2,132,199,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📝 Unit Testlar' +
+        WB._a1Svg('fileText', 15) + ' Unit Testlar' +
       '</button>' +
-      '<button type="button" class="eth-wb-subtab-btn" data-tab="progress_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;' +
+      '<button type="button" class="eth-wb-subtab-btn" data-tab="progress_tests" style="flex:1;min-width:140px;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:7px;' +
         (curTab === 'progress_tests' ? 'background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;box-shadow:0 4px 15px rgba(2,132,199,0.4);' : 'background:transparent;color:#94a3b8;') + '">' +
-        '📈 Progress Testlar' +
+        WB._a1Svg('chart', 15) + ' Progress Testlar' +
       '</button>' +
     '</div>';
 
@@ -178772,16 +178775,16 @@
       h += '<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:18px;">';
       WB.units.forEach(function(u) {
         var isAvail = u.available;
-        h += '<div class="eth-wb-unit-card" style="background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;position:relative;display:flex;flex-direction:column;justify-content:space-between;transition:all 0.25s ease;">' +
+        h += '<div class="eth-wb-unit-card" style="background:var(--card);border:1.5px solid ' + (isAvail ? '#2563eb' : 'var(--line)') + ';border-radius:18px;padding:20px;position:relative;display:flex;flex-direction:column;justify-content:space-between;transition:all 0.25s ease;box-shadow:' + (isAvail ? '0 12px 30px -10px rgba(37,99,235,0.25)' : 'none') + ';">' +
           '<div>' +
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
-              '<span style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:#0284c7;background:rgba(2,132,199,0.14);padding:3px 10px;border-radius:8px;">UNIT ' + u.unit + '</span>' +
-              '<span style="font-size:11px;font-weight:800;color:#94a3b8;display:inline-flex;align-items:center;gap:4px;">' +
-                '📖 ' + (u.lessons ? u.lessons.length : 0) + ' mavzu' +
+              '<span style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:#38bdf8;background:rgba(2,132,199,0.16);padding:3px 10px;border-radius:8px;">UNIT ' + u.unit + '</span>' +
+              '<span style="font-size:11px;font-weight:800;color:#94a3b8;display:inline-flex;align-items:center;gap:5px;">' +
+                WB._a1Svg('book', 13) + ' ' + (u.lessons ? u.lessons.length : 0) + ' bo‘lim' +
               '</span>' +
             '</div>' +
-            '<h3 style="font-size:18px;font-weight:800;margin:0 0 6px;color:var(--text);">' + u.title + '</h3>' +
-            '<p style="font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.4;">' + u.subtitle + '</p>';
+            '<h3 style="font-size:17px;font-weight:900;margin:0 0 6px;color:var(--text);line-height:1.35;">' + u.title + '</h3>' +
+            '<p style="font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.45;">' + u.subtitle + '</p>';
 
         if (u.lessons && u.lessons.length > 0) {
           h += '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">';
@@ -179456,13 +179459,14 @@
       bookLevel: bookLevel
     };
 
-    // Launch Full Interactive HTML Book, Unit Tests & Progress Tests for Beginner (A1), Elementary (A2), and Pre-Intermediate (B1)
-    if (isA1 || isA2 || isB1Pre) {
+    // Launch Full Interactive HTML Book, Unit Tests & Progress Tests for Beginner (A1), Elementary (A2), Pre-Intermediate (B1), and Intermediate (B1+)
+    var isB1Inter = (!isA1 && !isA2 && !isB1Pre && !isB2);
+    if (isA1 || isA2 || isB1Pre || isB1Inter) {
       var codeStr = String(lessonCode || (unitNum + '.1'));
       var verQ = '&v=' + encodeURIComponent(window.ETHITH_BUILD_VERSION || Date.now());
-      var folder = isB1Pre ? 'books/pre-intermediate/' : (isA2 ? 'books/elementary/' : 'books/beginner/');
-      var maxU = (isA2 || isB1Pre) ? 12 : 10;
-      var maxP = (isA2 || isB1Pre) ? 4 : 3;
+      var folder = isB1Inter ? 'books/intermediate/' : (isB1Pre ? 'books/pre-intermediate/' : (isA2 ? 'books/elementary/' : 'books/beginner/'));
+      var maxU = (isA2 || isB1Pre || isB1Inter) ? 12 : 10;
+      var maxP = (isA2 || isB1Pre || isB1Inter) ? 4 : 3;
       var interIframeUrl = null;
       if (codeStr.indexOf('progress_test_') !== -1) {
         var ptNum = parseInt(codeStr.replace(/[^0-9]/g, ''), 10) || 1;

@@ -3,94 +3,150 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 3,
   title: 'Going up, going down',
-  subtitle: 'Movement, past simple, adjectives for feelings, past continuous, adverbs of manner & telling a story',
+  subtitle: 'Movement verbs & prepositions, past simple, adjectives for feelings, past continuous, adverbs of manner, telling a story & describing an event',
   lessons: [
     // ==================== 3.1 ====================
     {
       code: '3.1',
-      title: 'Going up',
+      title: 'The man who fell to Earth',
       pages: '18-19',
       desc: 'Vocabulary (movement) & Grammar (past simple)',
       ican: [
-        'use verbs and prepositions of movement to describe journeys and adventures.',
-        'use regular and irregular past simple forms in positive, negative and question sentences.'
+        'describe movement.',
+        'talk about the past (1).'
       ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Harakat fe‘llari',
-          category: 'Vocabulary · movement verbs and prepositions',
-          title: '1. Match movement phrases 1-7 to the matching situations a-g.',
-          hint: 'Harakat fe‘llari va predloglarini ularning aniq vaziyati bilan bog‘lang.',
-          left: [
-            { n: 1, text: 'climb up', example: true },
-            { n: 2, text: 'dive into' },
-            { n: 3, text: 'take off' },
-            { n: 4, text: 'fall off' },
-            { n: 5, text: 'walk through' },
-            { n: 6, text: 'jump over' },
-            { n: 7, text: 'land on' }
+          type: 'drag_fill',
+          shortTitle: 'Harakat fe‘llari (1)',
+          category: 'Vocabulary · movement',
+          title: '1. Match definitions 1-9 to verbs in the box.',
+          hint: 'Har bir ta‘rifga mos harakat fe‘lini qutidan tanlab joylashtiring.',
+          bank: [
+            { text: 'fall', example: true },
+            'climb',
+            'dive',
+            'drop',
+            'jump',
+            'land',
+            'lift',
+            'rise',
+            'take off'
           ],
-          right: [
-            { l: 'a', text: 'a cold mountain lake from a wooden pier' },
-            { l: 'b', text: 'a low garden fence to fetch a football' },
-            { l: 'c', text: 'a steep ladder onto the roof', example: true },
-            { l: 'd', text: 'the runway smoothly in a passenger plane' },
-            { l: 'e', text: 'from the airport and rise into the clouds' },
-            { l: 'f', text: 'a bicycle while turning a wet corner' },
-            { l: 'g', text: 'a quiet forest path to reach the cabin' }
-          ],
-          key: { 1: 'c', 2: 'a', 3: 'e', 4: 'f', 5: 'g', 6: 'b', 7: 'd' }
+          items: [
+            { before: 'drop down towards the ground ->', example: 'fall', after: '' },
+            { before: 'move upwards ->', ans: 'rise', after: '' },
+            { before: 'come down from the air ->', ans: 'land', after: '' },
+            { before: 'leave the ground and start flying ->', ans: 'take off', after: '' },
+            { before: 'move higher using your hands and feet ->', ans: 'climb', after: '' },
+            { before: 'let something fall ->', ans: 'drop', after: '' },
+            { before: 'move something up to a higher position ->', ans: 'lift', after: '' },
+            { before: 'jump into the water with your arms and head first ->', ans: 'dive', after: '' },
+            { before: 'move quickly into the air by pushing yourself up with your legs and feet ->', ans: 'jump', after: '' }
+          ]
         },
         {
-          type: 'word_classify',
-          shortTitle: 'Past Simple shakllari',
-          category: 'Grammar · regular and irregular past simple verbs',
-          title: '2. Classify the past simple verbs into regular and irregular groups.',
-          hint: 'O‘tgan zamon fe‘llarini to‘g‘ri (-ed) va noto‘g‘ri (irregular) guruhlarga ajrating.',
-          buckets: ['Regular (-ed)', 'Irregular (Noto‘g‘ri)'],
-          words: [
-            { word: 'climbed', bucket: 0, example: true },
-            { word: 'flew', bucket: 1 },
-            { word: 'landed', bucket: 0 },
-            { word: 'rose', bucket: 1 },
-            { word: 'dropped', bucket: 0 },
-            { word: 'fell', bucket: 1 },
-            { word: 'jumped', bucket: 0 },
-            { word: 'sank', bucket: 1 },
-            { word: 'crossed', bucket: 0 },
-            { word: 'broke', bucket: 1 }
+          type: 'circle_opt',
+          shortTitle: 'Yo‘nalish predloglari (2)',
+          category: 'Vocabulary · movement',
+          title: '2. Choose the correct option to complete the sentences.',
+          hint: 'Harakat yo‘nalishini to‘g‘ri ifodalovchi predlog yoki iborani aylana ichiga oling.',
+          items: [
+            { before: "The wall wasn't very high, so my brother jumped", options: ['along', 'over', 'towards'], after: 'it.', ans: 'over', example: true },
+            { before: 'Walk', options: ['backwards', 'forward', 'towards'], after: 'the main square and the restaurant is on the left.', ans: 'towards' },
+            { before: 'We all got', options: ['out of', 'over', 'through'], after: 'the car when we arrived.', ans: 'out of' },
+            { before: 'I went', options: ['along', 'into', 'round and round'], after: 'the room and sat down opposite the interviewer.', ans: 'into' },
+            { before: "It's quicker to go", options: ['forward', 'out of', 'through'], after: "the park, if it's open.", ans: 'through' },
+            { before: "They couldn't turn the car around, so they had to drive", options: ['backwards', 'forwards', 'towards'], after: 'down the track.', ans: 'backwards' },
+            { before: "She can't decide what to do. She keeps going", options: ['into', 'round and round', 'out of'], after: 'in circles.', ans: 'round and round' },
+            { before: 'They went for a pleasant walk', options: ['along', 'into', 'through'], after: 'the path by the river.', ans: 'along' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Qishloqda xavfsizlik (3)',
+          category: 'Vocabulary · movement',
+          title: '3. Complete the information sheet "HOW TO STAY SAFE IN THE COUNTRY: BULLS" with the prepositions in the box.',
+          hint: 'Buqalar bor dalada xavfsizlik qoidalari matnini harakat predloglari bilan to‘ldiring.',
+          figureImg: 'assets/p18_2.jpg',
+          figureCaption: 'Oxford Navigate B1 · 18-bet · How to stay safe in the country: Bulls',
+          bank: [
+            { text: 'into', example: true },
+            'along',
+            'backwards',
+            'forward',
+            'out of',
+            'over',
+            'through',
+            'towards'
+          ],
+          items: [
+            { before: 'In general, try to keep away from bulls if you can. If you have to go', example: 'into', after: 'a field where there is a bull, you need to be careful.' },
+            { before: 'Stay', ans: 'along', after: 'the side of the field by the wall' },
+            { before: "and don't try to run", ans: 'through', after: 'the middle.' },
+            { before: "If the bull is looking at you, stop walking and don't move", ans: 'forward', after: 'until it looks away again.' },
+            { before: 'If it starts making a noise and touching the ground with its foot, you need to get', ans: 'out of', after: 'the field as soon as possible.' },
+            { before: 'Slowly walk', ans: 'backwards', after: ',' },
+            { before: 'and then climb', ans: 'over', after: 'the nearest wall.' },
+            { before: 'Then, if the bull comes', ans: 'towards', after: 'you, you will already be safe.' }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Parvoz hikoyasi',
-          category: 'Grammar · past simple in context',
-          title: '3. Complete the story about a stratospheric balloon jump using the past simple of the verbs in brackets.',
-          hint: 'Qavs ichidagi fe‘llarni Past Simple shaklida yozing (tasdiq yoki inkor).',
+          shortTitle: 'Past simple gaplar (4)',
+          category: 'Grammar · past simple',
+          title: '4. Write sentences in the past simple using the words in brackets.',
+          hint: 'Har bir gapni o‘tgan oddiy zamonga (past simple) o‘tkazing va qavsdagi vaqt iborasini qo‘shib to‘liq yozing.',
           items: [
-            { before: 'In October 2012, Felix Baumgartner', example: 'rose', after: '(rise) 39 kilometres above Earth inside a special capsule.' },
-            { before: 'A giant helium balloon', ans: ['carried'], after: '(carry) him slowly into the stratosphere.', width: 105 },
-            { before: 'When he opened the capsule door, he', ans: ['stood'], after: '(stand) on a tiny step outside.', width: 100 },
-            { before: 'He', ans: ['did not hesitate', "didn't hesitate"], after: '(not hesitate) for long before jumping into space.', width: 145 },
-            { before: 'During the fall, he', ans: ['broke'], after: '(break) the sound barrier without an aircraft.', width: 100 },
-            { before: 'After four minutes, his parachute', ans: ['opened'], after: '(open) safely above New Mexico.', width: 105 },
-            { before: 'Millions of viewers', ans: ['watched'], after: '(watch) live as he landed on his feet.', width: 105 }
+            { prompt: 'The plane from Madrid lands at 22.40. (night)', example: 'The plane from Madrid landed at 22.40 last night.', full: true },
+            { prompt: 'The sun rises every morning. (two hours)', ans: 'The sun rose two hours ago.', full: true },
+            { prompt: 'Do you go on holiday every year? (the summer)', ans: 'Did you go on holiday in the summer?', full: true },
+            { prompt: 'We have a family meal every weekend. (day before yesterday)', ans: 'We had a family meal the day before yesterday.', full: true },
+            { prompt: "I don't climb trees. (I was young)", ans: "I didn't climb trees when I was young.", full: true },
+            { prompt: 'My friends go clubbing. (three days)', ans: 'My friends went clubbing three days ago.', full: true },
+            { prompt: 'Do you spend time with relatives? (other day)', ans: 'Did you spend time with relatives the other day?', full: true },
+            { prompt: "We don't do housework during the week. (Tuesday)", ans: ["We didn't do housework on Tuesday.", "We didn't do housework last Tuesday."], full: true }
           ]
         },
         {
-          type: 'word_order',
-          shortTitle: 'Past Simple savollari',
-          category: 'Grammar · past simple questions and negatives',
-          title: '4. Put the words in the correct order to make past simple sentences and questions.',
-          hint: 'Past Simple savollarida Did + ega + fe‘lning asosiy shakli ishlatilishiga e‘tibor bering.',
+          type: 'circle_opt',
+          shortTitle: 'Qo‘shimcha bo‘g‘in (5a)',
+          category: 'Grammar & Pronunciation · regular past verbs',
+          title: '5a. Choose the regular past simple form which has an extra syllable (/id/) when you say the words.',
+          hint: 'Oxiri -t yoki -d tovushi bilan tugagan fe‘llarga -ed qo‘shilganda bitta qo‘shimcha bo‘g‘in (/id/) talaffuz qilinadi.',
           items: [
-            { words: ['the', 'did', 'When', 'flight', 'off', 'take'], example: 'When did the flight take off?' },
-            { words: ['did', 'Where', 'land', 'the', 'balloon'], ans: 'Where did the balloon land?' },
-            { words: ['mountain', 'They', 'not', 'did', 'climb', 'the'], ans: 'They did not climb the mountain.' },
-            { words: ['you', 'Did', 'afraid', 'feel', 'at', 'the', 'top'], ans: 'Did you feel afraid at the top?' },
-            { words: ['hours', 'took', 'It', 'three', 'to', 'reach', 'the', 'summit'], ans: 'It took three hours to reach the summit.' },
-            { words: ['fall', 'How', 'fast', 'did', 'he'], ans: 'How fast did he fall?' }
+            { before: 'Line 1:', options: ['dived', 'dropped', 'jumped', 'landed'], after: '', ans: 'landed', example: true },
+            { before: 'Line 2:', options: ['booked', 'climbed', 'lifted', 'walked'], after: '', ans: 'lifted' },
+            { before: 'Line 3:', options: ['arrived', 'travelled', 'turned', 'wanted'], after: '', ans: 'wanted' },
+            { before: 'Line 4:', options: ['asked', 'looked', 'waited', 'worked'], after: '', ans: 'waited' },
+            { before: 'Line 5:', options: ['called', 'painted', 'played', 'listened'], after: '', ans: 'painted' },
+            { before: 'Line 6:', options: ['danced', 'helped', 'started', 'watched'], after: '', ans: 'started' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Yuriy Gagarin (6)',
+          category: 'Grammar · past simple',
+          title: '6. Complete the article "The first man in space" with the correct past simple form of the verbs in brackets.',
+          hint: 'Qavs ichidagi to‘g‘ri va noto‘g‘ri fe‘llarni past simple zamonida (bo‘lishli yoki inkor) yozing.',
+          figureImg: 'assets/p19_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 19-bet · The first man in space (Yuri Gagarin)',
+          items: [
+            { before: 'On 12th April 1961, Yuri Gagarin', example: 'became', after: '(become) the first man to travel into outer space.' },
+            { before: 'At 6.07 a.m. he', ans: 'took off', after: '(take off) in his spacecraft, Vostok 1,', width: 115 },
+            { before: 'and then he', ans: 'flew', after: '(fly) once around the Earth.', width: 95 },
+            { before: 'Nearly two hours later, he', ans: 'parachuted', after: '(parachute) down towards the ground,', width: 130 },
+            { before: 'but he', ans: ["didn't land", 'did not land'], after: '(not land) in the right place.', width: 135 },
+            { before: 'He', ans: 'finished', after: '(finish) his trip in a field 280 km away.', width: 115 },
+            { before: 'A farmer and his daughter', ans: 'saw', after: '(see) him land,', width: 90 },
+            { before: 'and at first they', ans: 'were', after: '(be) very frightened.', width: 95 },
+            { before: 'Gagarin was a hero when he', ans: 'returned', after: '(return) to Earth,', width: 115 },
+            { before: 'but he', ans: ["didn't retire", 'did not retire'], after: '(not retire) from work.', width: 135 },
+            { before: 'Instead, he', ans: ['travelled', 'traveled'], after: '(travel) around the world telling his story.', width: 125 },
+            { before: 'After that, he', ans: 'worked', after: '(work) for the Russian Air Force', width: 110 },
+            { before: 'and he', ans: 'helped', after: '(help) to test new planes.', width: 110 },
+            { before: "Unfortunately, one of Gagarin's planes", ans: 'crashed', after: '(crash) on 27th March 1968', width: 115 },
+            { before: 'and he', ans: 'died', after: '(die) in the accident at the age of 34.', width: 95 }
           ]
         }
       ]
@@ -99,108 +155,122 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 3.2 ====================
     {
       code: '3.2',
-      title: 'What were you doing?',
+      title: "Going up ... One man's lift nightmare",
       pages: '20-21',
       desc: 'Vocabulary (adjectives for describing feelings) & Grammar (past simple and past continuous)',
       ican: [
-        'use a wide range of adjectives to describe emotional reactions.',
-        'combine the past continuous and past simple to narrate background events and interruptions.'
+        'talk about feelings.',
+        'talk about the past (2).'
       ],
       exercises: [
         {
-          type: 'drag_fill',
-          shortTitle: 'His-tuyg‘ular',
+          type: 'fill_blank',
+          shortTitle: 'His-tuyg‘ular (1a)',
           category: 'Vocabulary · adjectives for describing feelings',
-          title: '1. Complete the sentences with the feelings adjectives in the box.',
-          hint: 'Har bir vaziyatga mos keladigan his-tuyg‘u sifatini qutidan tanlang.',
-          bank: [
-            { text: 'relieved', example: true },
-            'anxious', 'embarrassed', 'exhausted', 'guilty', 'lonely', 'disappointed'
-          ],
+          title: '1a. Complete the sentences with words in the box.',
+          hint: 'Qutidagi his-tuyg‘u sifatlaridan har bir vaziyatga mosini yozing (3 ta so‘z ortiqcha).',
+          tip: 'Box: angry | anxious | calm | confused | disappointed | embarrassed | excited | exhausted | guilty | lonely | nervous | pleased | scared | stressed',
+          figureImg: 'assets/p20_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 20-bet · His-tuyg‘ularni ifodalovchi sifatlar',
           items: [
-            { before: 'We were really', example: 'relieved', after: 'when the airline finally found our lost suitcases.' },
-            { before: 'Nadia felt', after: 'before her driving test, so she couldn’t eat breakfast.', ans: 'anxious' },
-            { before: 'I was so', after: 'when I called my new boss by the wrong name!', ans: 'embarrassed' },
-            { before: 'After hiking eighteen kilometres in the hills, everyone felt completely', after: '.', ans: 'exhausted' },
-            { before: 'He felt', after: 'because he forgot to reply to his mother’s birthday message.', ans: 'guilty' },
-            { before: 'During her first month in a foreign city, she sometimes felt', after: 'at weekends.', ans: 'lonely' },
-            { before: 'The fans were', after: 'when heavy rain forced the organisers to cancel the concert.', ans: 'disappointed' }
+            { before: "We're", example: 'excited', after: "because we're going on holiday tomorrow." },
+            { before: 'My mother was', ans: 'angry', after: 'because we were late for dinner.', width: 120 },
+            { before: "I'm", ans: 'embarrassed', after: "because I don't remember your name.", width: 145 },
+            { before: 'He felt', ans: 'guilty', after: 'because he made his little sister cry.', width: 120 },
+            { before: "They're", ans: 'nervous', after: "because they've got an exam tomorrow.", width: 125 },
+            { before: 'My cousin is', ans: 'disappointed', after: 'because he failed his driving test again.', width: 145 },
+            { before: 'My sister is', ans: 'confused', after: "because she can't understand the instructions.", width: 130 },
+            { before: 'I feel', ans: 'calm', after: 'because I did yoga this morning.', width: 110 },
+            { before: "She's", ans: 'lonely', after: "because she hasn't got any friends.", width: 120 },
+            { before: 'He feels', ans: 'anxious', after: "because it's late and his daughter isn't home.", width: 125 },
+            { before: "I'm", ans: 'pleased', after: 'because my job interview went well.', width: 125 }
           ]
         },
         {
-          type: 'circle_opt',
-          shortTitle: 'Past Simple vs Continuous',
-          category: 'Grammar · past simple vs past continuous',
-          title: '2. Circle the correct verb form in each sentence.',
-          hint: 'Davom etib turgan fon harakati uchun Past Continuous, uni bo‘lib qo‘ygan qisqa harakat uchun Past Simple tanlang.',
-          items: [
-            { before: 'I', options: ['walked', 'was walking'], after: 'home from work when it suddenly began to snow.', ans: 'was walking', example: true },
-            { before: 'While we were having dinner, the lights', options: ['went', 'were going'], after: 'out across the street.', ans: 'went' },
-            { before: 'What', options: ['did you do', 'were you doing'], after: 'at eight o’clock yesterday evening?', ans: 'were you doing' },
-            { before: 'She dropped her phone while she', options: ['ran', 'was running'], after: 'to catch the tram.', ans: 'was running' },
-            { before: 'The sun', options: ['shone', 'was shining'], after: 'and birds were singing when we woke up.', ans: 'was shining' },
-            { before: 'When the fire alarm rang, the students', options: ['left', 'were leaving'], after: 'the building immediately.', ans: 'left' },
-            { before: 'I didn’t hear the doorbell because I', options: ['listened', 'was listening'], after: 'to music with headphones.', ans: 'was listening' }
+          type: 'word_classify',
+          shortTitle: 'Bo‘g‘in soni (1b)',
+          category: 'Vocabulary · adjectives for describing feelings',
+          title: '1b. Put the adjectives from exercise 1a into the correct syllable-count columns.',
+          hint: 'His-tuyg‘u sifatlarini bo‘g‘inlar soniga qarab (1, 2, 3 yoki 4 bo‘g‘in) mos ustunlarga joylashtiring.',
+          buckets: [
+            'One syllable (1 bo‘g‘in)',
+            'Two syllables (2 bo‘g‘in)',
+            'Three syllables (3 bo‘g‘in)',
+            'Four syllables (4 bo‘g‘in)'
+          ],
+          words: [
+            { word: 'angry', bucket: 1, example: true },
+            { word: 'calm', bucket: 0 },
+            { word: 'pleased', bucket: 0 },
+            { word: 'scared', bucket: 0 },
+            { word: 'stressed', bucket: 0 },
+            { word: 'anxious', bucket: 1 },
+            { word: 'confused', bucket: 1 },
+            { word: 'guilty', bucket: 1 },
+            { word: 'lonely', bucket: 1 },
+            { word: 'nervous', bucket: 1 },
+            { word: 'embarrassed', bucket: 2 },
+            { word: 'excited', bucket: 2 },
+            { word: 'exhausted', bucket: 2 },
+            { word: 'disappointed', bucket: 3 }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Ikki zamon farqi',
-          category: 'Grammar · combining past continuous and past simple',
-          title: '3. Complete each sentence with the past continuous or past simple form of the verbs in brackets.',
-          hint: 'Har bir gapda qavs ichidagi ikkita fe‘lni mos o‘tgan zamon shaklida yozing.',
+          shortTitle: 'Past continuous (3)',
+          category: 'Grammar · past continuous',
+          title: '3. Complete the sentences with the past continuous form of the verb in brackets.',
+          hint: 'Qavs ichidagi fe‘llarni past continuous (was/were + verb-ing) shaklida yozing.',
           items: [
+            { before: 'It', example: 'was raining', after: '(rain) when we left the house.' },
+            { before: 'The children', ans: 'were sleeping', after: '(sleep) when we got home.', width: 145 },
+            { before: "My partner didn't call because his mobile phone", ans: ["wasn't working", 'was not working'], after: '(not work).', width: 155 },
             {
               blanks: [
-                { before: 'While Tariq', example: 'was driving', after: '(drive) to the airport, he' },
-                { before: '', example: 'saw', after: '(see) a rainbow.' }
+                { before: 'What', ans: 'were', after: 'you', width: 85 },
+                { before: '', ans: 'talking', after: '(talk) about when I came in?', width: 115 }
               ]
             },
-            {
-              blanks: [
-                { before: 'We', ans: ['were waiting'], after: '(wait) at the bus stop when an old school friend', width: 120 },
-                { before: '', ans: ['walked'], after: '(walk) past.', width: 95 }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'Maya', ans: ['hurt'], after: '(hurt) her ankle while she', width: 90 },
-                { before: '', ans: ['was skiing'], after: '(ski) in Austria.', width: 115 }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'As I', ans: ['was carrying'], after: '(carry) the shopping upstairs, the paper bag', width: 120 },
-                { before: '', ans: ['broke', 'ripped', 'tore'], after: '(break).', width: 90 }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'They', ans: ['were talking'], after: '(talk) quietly in the library when a phone', width: 120 },
-                { before: '', ans: ['rang'], after: '(ring) loudly.', width: 90 }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'When the taxi', ans: ['arrived'], after: '(arrive), I', width: 100 },
-                { before: '', ans: ['was still packing', 'was packing'], after: '(pack) my suitcase.', width: 130 }
-              ]
-            }
+            { before: 'Who', ans: 'was driving', after: '(drive) when the accident happened?', width: 135 },
+            { before: 'You', ans: ["weren't watching", 'were not watching'], after: '(not watch) the TV so I turned it off.', width: 165 },
+            { before: 'I', ans: 'was living', after: '(live) in Paris when I met my husband.', width: 125 },
+            { before: 'We', ans: 'were dancing', after: '(dance) when the lights went out.', width: 145 }
           ]
         },
         {
-          type: 'cross_out',
-          shortTitle: 'Xato shakl',
-          category: 'Grammar · past narrative error check',
-          title: '4. Cross out the INCORRECT word or verb form in each sentence.',
-          hint: 'O‘tgan zamon hikoyasidagi noto‘g‘ri so‘z yoki fe‘l shaklini ustiga bosib o‘chiring.',
+          type: 'fill_blank',
+          shortTitle: 'When bilan gaplar (4)',
+          category: 'Grammar · past simple and past continuous',
+          title: '4. Write sentences with when. Use the past simple and the past continuous.',
+          hint: 'Berilgan so‘zlardan when bog‘lovchisi yordamida past simple va past continuous zamonlarida to‘liq gaplar tuzing.',
           items: [
-            { before: 'She was reading a book', pair: ['when', 'while', 'before'], after: 'the power cut happened.', wrongIdx: 1, example: true },
-            { before: 'They', pair: ['were', 'was', 'had been'], after: 'cycling along the river at 6 p.m.', wrongIdx: 1 },
-            { before: 'I', pair: ['was knowing', 'knew', 'realized'], after: 'the answer immediately.', wrongIdx: 0 },
-            { before: 'He broke his glasses while he', pair: ['was playing', 'played', 'were playing'], after: 'basketball.', wrongIdx: 2 },
-            { before: 'What were you', pair: ['doing', 'making', 'do'], after: 'when the storm started?', wrongIdx: 2 },
-            { before: 'We felt', pair: ['pleased', 'relieved', 'embarrassing'], after: 'after passing the final exam.', wrongIdx: 2 }
+            { prompt: 'I / drop a glass / I / do the washing up', example: 'I dropped a glass when I was doing the washing up.', full: true },
+            { prompt: 'we / study in the library / the fire / start', ans: 'We were studying in the library when the fire started.', full: true },
+            { prompt: 'my partner / break his leg / he / play football', ans: 'My partner broke his leg when he was playing football.', full: true },
+            { prompt: 'a thief / take my bag / I / sit in the park', ans: 'A thief took my bag when I was sitting in the park.', full: true },
+            { prompt: 'you / come out of the supermarket / I / see you', ans: 'You were coming out of the supermarket when I saw you.', full: true },
+            { prompt: 'my friends / wait outside the cinema / I / arrive', ans: 'My friends were waiting outside the cinema when I arrived.', full: true }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Garden Chair Pilot (5)',
+          category: 'Grammar · past simple and past continuous',
+          title: '5. Complete the article "Garden Chair Pilot" with the past simple or past continuous form of the verb in brackets.',
+          hint: 'Davomli fon harakati uchun past continuous, qisqa tugallangan voqea uchun past simple ishlating.',
+          figureImg: 'assets/p21_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 21-bet · Garden Chair Pilot (Larry Walters)',
+          items: [
+            { before: 'When Larry Walters was a teenager, he', example: 'saw', after: '(see) some balloons' },
+            { before: 'while he', ans: 'was doing', after: '(do) the shopping one day.', width: 125 },
+            { before: 'He', ans: 'thought', after: '(think) about using them to fly,', width: 115 },
+            { before: 'but he', ans: ["didn't try", 'did not try'], after: '(not try) the idea until twenty years later.', width: 125 },
+            { before: 'He', ans: 'asked', after: '(ask) his girlfriend and a friend to tie 45 balloons to a garden chair', width: 105 },
+            { before: 'which he', ans: 'was sitting', after: '(sit) in.', width: 130 },
+            { before: 'Then, they', ans: 'filled', after: '(fill) the balloons with helium.', width: 105 },
+            { before: 'Immediately, Larry', ans: 'rose', after: '(rise) to a height of 3,600 m and he was very frightened.', width: 100 },
+            { before: 'Then he noticed that the chair', ans: 'was going', after: '(go) towards Los Angeles Airport.', width: 125 },
+            { before: 'Fortunately, he', ans: 'came', after: '(come) down three-quarters of an hour later — before he reached the airport.', width: 100 }
           ]
         }
       ]
@@ -211,78 +281,88 @@ window.ETHITH_UNIT_DATA = {
       code: '3.3',
       title: 'Vocabulary development',
       pages: '22',
-      desc: 'Vocabulary development (adverbs of manner)',
+      desc: 'Adverbs of manner & Unit 3 vocabulary review',
       ican: [
-        'form regular and irregular adverbs of manner from adjectives accurately.',
-        'distinguish between adjectives and adverbs of manner in natural sentences.'
+        'understand and use adverbs of manner.'
       ],
       exercises: [
         {
-          type: 'word_classify',
-          shortTitle: 'Ravish turlari',
-          category: 'Vocabulary · regular and irregular adverbs of manner',
-          title: '1. Classify the adverbs of manner into regular (-ly / -ily) and irregular forms.',
-          hint: 'Holat ravishlarini -ly/-ily qo‘shimchali to‘g‘ri va noto‘g‘ri shakllarga ajrating.',
-          buckets: ['Regular (-ly / -ily)', 'Irregular (Noto‘g‘ri)'],
-          words: [
-            { word: 'carefully', bucket: 0, example: true },
-            { word: 'well', bucket: 1 },
-            { word: 'politely', bucket: 0 },
-            { word: 'fast', bucket: 1 },
-            { word: 'easily', bucket: 0 },
-            { word: 'hard', bucket: 1 },
-            { word: 'quietly', bucket: 0 },
-            { word: 'late', bucket: 1 },
-            { word: 'angrily', bucket: 0 },
-            { word: 'quickly', bucket: 0 }
+          type: 'fill_blank',
+          shortTitle: 'Fe‘l + ravish (1)',
+          category: 'Vocabulary · adverbs of manner',
+          title: '1. Rewrite the sentences with verb + adverb.',
+          hint: 'Sifat + ot o‘rniga fe‘l + ravish (adverb of manner) shaklida gapni qaytadan yozing.',
+          figureImg: 'assets/p22_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 22-bet · Adverbs of manner',
+          items: [
+            { prompt: "They're bad tennis players.", example: 'They play tennis badly.', full: true },
+            { prompt: "He's a slow reader.", ans: 'He reads slowly.', full: true },
+            { prompt: "We're healthy eaters.", ans: 'We eat healthily.', full: true },
+            { prompt: 'My mother is a fast walker.', ans: 'My mother walks fast.', full: true },
+            { prompt: "I'm a careful driver.", ans: 'I drive carefully.', full: true },
+            { prompt: "You're a good cook.", ans: 'You cook well.', full: true },
+            { prompt: 'My partner is a hard worker.', ans: 'My partner works hard.', full: true },
+            { prompt: 'My brother is a smart dresser.', ans: 'My brother dresses smartly.', full: true }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Ravish yasash',
-          category: 'Vocabulary · forming adverbs of manner',
-          title: '2. Complete each sentence with the correct adverb of manner formed from the adjective in brackets.',
-          hint: 'Qavs ichidagi sifatdan to‘g‘ri holat ravishi yasang (ba‘zilari noto‘g‘ri shaklda bo‘ladi).',
+          shortTitle: 'Ravish yasash (2)',
+          category: 'Vocabulary · adverbs of manner',
+          title: '2. Complete the sentences with the adverb form of the adjectives in the box.',
+          hint: 'Qutidagi sifatlardan ravish (-ly / -ily) yasab bo‘sh o‘rinlarga yozing.',
+          tip: 'Box: beautiful | easy | fluent | polite | quick | quiet | regular',
           items: [
-            { before: 'Please read the safety instructions', example: 'carefully', after: '(careful) before you start.' },
-            { before: 'Our guide spoke English very', ans: ['well'], after: '(good) and answered every question.', width: 95 },
-            { before: 'She solved the logic puzzle', ans: ['easily'], after: '(easy) in under two minutes.', width: 100 },
-            { before: 'The train was travelling too', ans: ['fast'], after: '(fast) for us to read the station signs.', width: 95 },
-            { before: 'The waiter smiled and asked', ans: ['politely'], after: '(polite) if we wanted dessert.', width: 105 },
-            { before: 'Everyone worked', ans: ['hard'], after: '(hard) to finish the exhibition on schedule.', width: 95 },
-            { before: 'A group of teenagers were chatting', ans: ['noisily'], after: '(noisy) at the back of the bus.', width: 105 },
-            { before: 'The pilot spoke', ans: ['calmly'], after: '(calm) to the passengers during the turbulence.', width: 100 }
+            { before: 'My sister goes on business', example: 'regularly', after: ". She's hardly ever at home." },
+            { before: 'Can you talk', ans: 'quietly', after: ", please? I'm trying to read.", width: 115 },
+            { before: 'I used my GPS, so I found your house', ans: 'easily', after: '.', width: 110 },
+            { before: 'That girl has a lovely voice. She sings', ans: 'beautifully', after: '.', width: 130 },
+            { before: 'My partner lived in Berlin when he was young, so he speaks German', ans: 'fluently', after: '.', width: 115 },
+            { before: 'Walk', ans: 'quickly', after: "! We're going to be late!", width: 115 },
+            { before: 'She smiled', ans: 'politely', after: "when I said hello, but I don't think she recognized me.", width: 115 }
           ]
         },
         {
-          type: 'circle_opt',
-          shortTitle: 'Sifat yoki ravish',
-          category: 'Vocabulary · adjective vs adverb of manner',
-          title: '3. Circle the correct word (adjective or adverb) in each sentence.',
-          hint: 'Otga ta‘rif bersa sifat, harakatning qanday bajarilganini bildirsa ravish tanlang.',
-          items: [
-            { before: 'My colleague speaks three languages', options: ['fluent', 'fluently'], after: '.', ans: 'fluently', example: true },
-            { before: 'It was a very', options: ['quiet', 'quietly'], after: 'evening by the lake.', ans: 'quiet' },
-            { before: 'He opened the bedroom door', options: ['slow', 'slowly'], after: 'so he wouldn’t wake the baby.', ans: 'slowly' },
-            { before: 'The weather changed', options: ['sudden', 'suddenly'], after: 'just after midday.', ans: 'suddenly' },
-            { before: 'You look', options: ['happy', 'happily'], after: 'today! Did you hear some good news?', ans: 'happy' },
-            { before: 'She plays the piano remarkably', options: ['good', 'well'], after: 'for a beginner.', ans: 'well' },
-            { before: 'The exam was', options: ['surprising', 'surprisingly'], after: 'straightforward.', ans: 'surprisingly' }
+          type: 'table_fill',
+          shortTitle: 'Yuqoriga / Pastga (3)',
+          category: 'Vocabulary review · movement',
+          title: '3. Complete the table with the headings in the box: going up or going down.',
+          hint: 'Har bir harakat fe‘llari guruhi uchun mos sarlavhani (going up yoki going down) yozing.',
+          headers: ['#', 'Movement verbs', 'Correct heading'],
+          rows: [
+            ['1', 'climb, jump, lift, rise, take off', { ans: 'going up' }],
+            ['2', 'dive, drop, fall, jump, land', { ans: 'going down' }]
           ]
         },
         {
-          type: 'quick_choice',
-          shortTitle: 'Mos ravish',
-          category: 'Vocabulary · adverbs of manner in context',
-          title: '4. Choose the best adverb of manner to complete each sentence.',
-          hint: 'Gapning umumiy ma‘nosiga eng mos keladigan ravishni tanlang.',
-          items: [
-            { before: 'Because the ice was thin, the hikers crossed the bridge', after: '.', options: ['carefully', 'angrily'], example: 'carefully' },
-            { before: 'I missed the start of the film because I arrived', after: '.', options: ['early', 'late'], ans: 'late' },
-            { before: 'She checked the address', after: 'so she wouldn’t get lost.', options: ['carefully', 'lazily'], ans: 'carefully' },
-            { before: 'The crowd cheered', after: 'when the runner crossed the finish line.', options: ['loudly', 'quietly'], ans: 'loudly' },
-            { before: 'He explained the problem', after: 'so everybody understood.', options: ['clearly', 'rudely'], ans: 'clearly' },
-            { before: 'The rescue dog ran', after: 'across the snow towards the lost skier.', options: ['fast', 'slowly'], ans: 'fast' }
+          type: 'word_classify',
+          shortTitle: 'Ijobiy / Salbiy tuyg‘u (4)',
+          category: 'Vocabulary review · feelings',
+          title: '4. Complete the table with the adjectives in the box (Positive feelings vs Negative feelings).',
+          hint: 'Berilgan his-tuyg‘u sifatlarini ijobiy (Positive) va salbiy (Negative) guruhlarga ajrating.',
+          buckets: ['Positive feelings (Ijobiy)', 'Negative feelings (Salbiy)'],
+          words: [
+            { word: 'excited', bucket: 0, example: true },
+            { word: 'anxious', bucket: 1 },
+            { word: 'embarrassed', bucket: 1 },
+            { word: 'lonely', bucket: 1 },
+            { word: 'pleased', bucket: 0 },
+            { word: 'scared', bucket: 1 }
+          ]
+        },
+        {
+          type: 'table_fill',
+          shortTitle: 'Sifat va ravish (5)',
+          category: 'Vocabulary review · adverbs of manner',
+          title: '5. Complete the adjective and adverb table below.',
+          hint: 'Jadvaldagi yetishmayotgan sifat (Adjective) yoki ravish (Adverb) shaklini yozing.',
+          headers: ['#', 'Adjective', 'Adverb'],
+          rows: [
+            ['1', 'angry', { example: 'angrily' }],
+            ['2', { ans: 'nice' }, 'nicely'],
+            ['3', 'easy', { ans: 'easily' }],
+            ['4', { ans: 'fast' }, 'fast'],
+            ['5', 'polite', { ans: 'politely' }]
           ]
         }
       ]
@@ -293,107 +373,72 @@ window.ETHITH_UNIT_DATA = {
       code: '3.4',
       title: 'Speaking and writing',
       pages: '23',
-      desc: 'Speaking (telling and responding to a story) & Writing (an email describing an event)',
+      desc: 'Telling and responding to a story & email (1): describing an event',
       ican: [
-        'tell a short personal anecdote clearly and react naturally to someone else’s story.',
-        'structure an informal email describing an event using clear time sequencers.'
+        'understand and use adverbs of manner.',
+        'tell and respond to a story.',
+        'write an informal email describing an event.'
       ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Hikoyaga munosabat',
-          category: 'Speaking · responding to a story',
-          title: '1. Match story moments 1-6 to the most natural listener responses a-f.',
-          hint: 'Hikoyadagi voqealarga eng tabiiy tinglovchi munosabatini moslang.',
-          left: [
-            { n: 1, text: 'I accidentally walked into the wrong conference room during a speech!', example: true },
-            { n: 2, text: 'In the end, the taxi driver returned my wallet with everything inside.' },
-            { n: 3, text: 'Guess what? I won two free return flights to Iceland!' },
-            { n: 4, text: 'Our ferry broke down in the middle of a storm for three hours.' },
-            { n: 5, text: 'I got to the airport and realized my passport was still on my desk.' },
-            { n: 6, text: 'While I was walking down the street, I bumped into my favourite actor.' }
-          ],
-          right: [
-            { l: 'a', text: 'What a relief! You were so lucky.' },
-            { l: 'b', text: 'Oh no! That sounds terrifying!' },
-            { l: 'c', text: 'How embarrassing! What did you do?', example: true },
-            { l: 'd', text: 'No way! Did you ask for a photo?' },
-            { l: 'e', text: 'You’re joking! That’s amazing news!' },
-            { l: 'f', text: 'Poor you! Did you miss your flight?' }
-          ],
-          key: { 1: 'c', 2: 'a', 3: 'e', 4: 'b', 5: 'f', 6: 'd' }
-        },
-        {
           type: 'dialogue',
-          shortTitle: 'Voqea aytib berish',
+          shortTitle: 'Hikoya aytish (1a)',
           category: 'Speaking · telling and responding to a story',
-          title: '2. Complete the conversation between Hannah and Omar.',
-          hint: 'Hikoya aytish va unga munosabat bildirish iboralari bilan suhbatni to‘ldiring.',
+          title: '1a. Complete Conversations 1 and 2 with the words and phrases in the box.',
+          hint: 'Qutidagi hikoya boshlash va munosabat bildirish iboralarini ikki suhbatdagi bo‘sh o‘rinlarga joylashtiring.',
+          figureImg: 'assets/p23_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 23-bet · Qumga botib qolgan mashina (Conversation 1)',
           bank: [
-            { text: 'happened', example: true },
-            'joking', 'While', 'Suddenly', 'awful', 'Luckily', 'relief', 'end'
+            { text: 'We had a bad experience', example: true },
+            'A funny thing happened',
+            'anyway',
+            'I was so angry',
+            'It was all OK in the end',
+            'Oh no',
+            'We were so pleased',
+            'what happened',
+            "You're joking"
           ],
           lines: [
-            { speaker: 'Hannah', side: 'a', text: 'You won’t believe what {{ex:happened}} to me on Saturday!' },
-            { speaker: 'Omar', side: 'b', text: 'Go on, tell me!' },
-            { speaker: 'Hannah', side: 'a', text: 'Well, I was hiking in the hills with my dog. {{2}} I was taking a photo of the view, my backpack rolled down a steep slope!' },
-            { speaker: 'Omar', side: 'b', text: 'Oh no! You’re {{3}}! Were your keys and phone inside?' },
-            { speaker: 'Hannah', side: 'a', text: 'Yes, everything! {{4}}, dark clouds covered the sky and it started raining heavily.' },
-            { speaker: 'Omar', side: 'b', text: 'That sounds {{5}}! What did you do next?' },
-            { speaker: 'Hannah', side: 'a', text: '{{6}}, two mountain cyclists heard me shouting and helped climb down to get the bag.' },
-            { speaker: 'Omar', side: 'b', text: 'What a {{7}}! Was your phone still working?' },
-            { speaker: 'Hannah', side: 'a', text: 'Yes! In the {{8}}, everything was dry and we all laughed about it over hot tea.' }
+            { speaker: 'Conv 1 · A', side: 'a', text: '{{ex:We had a bad experience}} when we were on holiday a few years ago. We hired a car and went exploring on the coast.' },
+            { speaker: 'Conv 1 · B', side: 'b', text: 'Where were you?' },
+            { speaker: 'Conv 1 · A', side: 'a', text: 'In the Canary Islands — in Fuerteventura, to be exact. So, {{2}}, we were in this hired car and we decided to leave the main road. We were driving in some sand when, suddenly, the car got stuck.' },
+            { speaker: 'Conv 1 · B', side: 'b', text: '{{3}}!' },
+            { speaker: 'Conv 1 · A', side: 'a', text: "That's what I thought. {{4}} with my husband — he went right when I said left, and suddenly, we were lost and stuck." },
+            { speaker: 'Conv 1 · B', side: 'b', text: 'So, what did you do?' },
+            { speaker: 'Conv 1 · A', side: 'a', text: 'We walked about five kilometres to the nearest road, and then we got a taxi back to our hotel, where we called for help. {{5}}, but it cost us €250 to get the car out of the sand!' },
+            { speaker: 'Conv 2 · A', side: 'a', text: '{{6}} last weekend when we went for a walk. We parked our car in a pretty little village and walked over the mountains to the next village. We were hoping to get a bus back to our car.' },
+            { speaker: 'Conv 2 · B', side: 'b', text: 'So, {{7}}?' },
+            { speaker: 'Conv 2 · A', side: 'a', text: "We asked in a café about the buses, but there weren't any." },
+            { speaker: 'Conv 2 · B', side: 'b', text: '{{8}}!' },
+            { speaker: 'Conv 2 · A', side: 'a', text: "No, it's true. The café was full, so we left and started looking for a place to have lunch. We were walking along the road when a woman stopped her car and told us to get in." },
+            { speaker: 'Conv 2 · B', side: 'b', text: 'Why did she do that?' },
+            { speaker: 'Conv 2 · A', side: 'a', text: 'She heard us ask about the buses in the café, so she knew where we wanted to go. You see, she was working in the village where our car was, and so she took us there on the way to work. {{9}}!' }
           ],
           key: {
-            2: 'While',
-            3: 'joking',
-            4: 'Suddenly',
-            5: 'awful',
-            6: 'Luckily',
-            7: 'relief',
-            8: 'end'
+            '2': 'anyway',
+            '3': ['Oh no', 'oh no'],
+            '4': 'I was so angry',
+            '5': ['It was all OK in the end', 'it was all OK in the end'],
+            '6': ['A funny thing happened', 'a funny thing happened'],
+            '7': 'what happened',
+            '8': ["You're joking", "you're joking"],
+            '9': 'We were so pleased'
           }
         },
         {
-          type: 'drag_fill',
-          shortTitle: 'Voqea haqida email',
-          category: 'Writing · time sequencers in an email',
-          title: '3. Complete the email describing a surprise birthday evening with the linkers in the box.',
-          hint: 'Voqealar ketma-ketligini bildiruvchi bog‘lovchilarni to‘g‘ri o‘ringa qo‘ying.',
-          bank: [
-            { text: 'First', example: true },
-            'Then', 'While', 'Suddenly', 'After that', 'Finally', 'Luckily'
-          ],
+          type: 'circle_opt',
+          shortTitle: 'Email: voqea tasviri (2)',
+          category: 'Writing · email (1): describing an event',
+          title: '2. Choose the correct options to complete the email.',
+          hint: 'Voqealar ketma-ketligini bildiruvchi vaqt bog‘lovchilaridan to‘g‘risini aylana ichiga oling.',
           items: [
-            { before: 'Hi Elena, I must tell you about Marco’s surprise party!', example: 'First', after: ', we decorated the café while he was at work.' },
-            { before: '', after: ', his sister texted him to say she needed help carrying some boxes.', ans: 'Then' },
-            { before: '', after: 'we were waiting in the dark behind the tables, nobody made a sound.', ans: 'While' },
-            { before: '', after: ', the front door opened and everyone jumped up shouting "Surprise!"', ans: 'Suddenly' },
-            { before: '', after: ', we ate homemade pizza and watched a funny slideshow of his childhood photos.', ans: 'After that' },
-            { before: 'I nearly dropped the birthday cake on the stairs!', after: ', Marco’s cousin caught the box just in time.', ans: 'Luckily' },
-            { before: '', after: ', at midnight, Marco gave a short speech saying it was his best birthday ever.', ans: 'Finally' }
-          ]
-        },
-        {
-          type: 'reading_qa',
-          shortTitle: 'Emailni o‘qish',
-          category: 'Reading · an email describing an event',
-          title: '4. Read Daniel’s email about a memorable train journey and answer the questions.',
-          hint: 'Emailni diqqat bilan o‘qing va savollarga to‘g‘ri javob bering.',
-          passageTitle: 'Subject: An Unforgettable Night on the Highland Train',
-          passage: [
-            'Hi Samira, Hope you are having a great week! I wanted to tell you about an unexpected adventure I had while travelling back from Inverness last Friday. I boarded the evening train at six o’clock, looking forward to reading my novel and getting home by half past nine. For the first hour, everything went smoothly and the snowy hills outside looked magical.',
-            'Suddenly, just after we passed a tiny mountain village, the train slowed down and stopped completely. Ten minutes later, the guard announced calmly that heavy snow had blocked the track ahead and a snowplough was coming from the next town. At first, a few passengers looked anxious because they had connecting buses to catch, and there was no mobile signal in the valley.',
-            'However, the train staff handled the delay brilliantly. They opened the buffet car and handed out free hot chocolate and sandwiches to everyone. Soon, strangers were chatting warmly and sharing snacks. A Scottish folk musician who was sitting in our carriage even took out his violin and played traditional tunes for half an hour! By the time the track cleared two hours later, nobody felt annoyed any more. It turned out to be the friendliest train journey I have ever taken. Write soon, Daniel.'
-          ],
-          items: [
-            { q: 'Daniel caught the evening train from Inverness at six o’clock.', options: ['True', 'False'], ans: 'True', example: true },
-            { q: 'The train stopped because of an engine failure.', options: ['True', 'False'], ans: 'False' },
-            { q: 'Passengers had strong mobile phone signal in the mountain valley.', options: ['True', 'False'], ans: 'False' },
-            { q: 'The train staff gave passengers free hot drinks and sandwiches.', options: ['True', 'False'], ans: 'True' },
-            { q: 'A musician entertained people in Daniel’s carriage with his violin.', options: ['True', 'False'], ans: 'True' },
-            { q: 'How long did the passengers wait before the track cleared? (two words)', input: true, ans: ['two hours', '2 hours'] },
-            { q: 'What had blocked the railway track ahead? (two words)', input: true, ans: ['heavy snow', 'snow'] }
+            { before: 'Hi John, It was great to hear from you. Yes, thanks, I had a great time visiting my family. The best day was when we all went for a walk together. We started walking at midday and', options: ['a short time later', 'finally', 'while'], after: ', something really funny happened.', ans: 'a short time later', example: true },
+            { before: 'We were walking along by the side of a river,', options: ['after a few minutes', 'then', 'when'], after: 'my brother decided to try and jump across it.', ans: 'when' },
+            { before: '', options: ['Suddenly', 'To begin with', 'While'], after: ', we saw him run towards the river, so we all stopped to watch him. Unfortunately, the river was wider than he thought and he landed right in the middle.', ans: 'Suddenly' },
+            { before: '', options: ['At first', 'But after', 'Half an hour later'], after: ", we didn't say anything,", ans: 'At first' },
+            { before: '', options: ['at last', 'but then', 'next'], after: 'my brother started laughing. That made the rest of us laugh, too.', ans: 'but then' },
+            { before: '', options: ['At first', 'When', 'In the end'], after: ", my sister went to help him get out of the river. As you can imagine, he was very wet! Anyway, I'll call you soon to see when I can show you the photos. Love, Jane", ans: 'In the end' }
           ]
         }
       ]

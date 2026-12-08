@@ -3,69 +3,165 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 2,
   title: 'Inside outside',
-  subtitle: 'Street life, present simple vs continuous, household objects, relative clauses, phrases with on, directions & Chemical Secret',
+  subtitle: 'Street life, present simple & continuous, identifying relative clauses, household objects, phrases with on, directions, text messages & Units 1-2 Review',
   lessons: [
     // ==================== 2.1 ====================
     {
       code: '2.1',
-      title: 'City streets',
+      title: 'Street life',
       pages: '10-11',
       desc: 'Vocabulary (street life) & Grammar (present simple and present continuous)',
       ican: [
-        'describe lively city streets, markets and urban spaces.',
-        'choose accurately between the present simple and the present continuous, including state verbs.'
+        'talk about where I live.',
+        'talk about the present.'
       ],
       exercises: [
         {
-          type: 'drag_fill',
-          shortTitle: 'Ko‘cha hayoti',
-          category: 'Vocabulary · street life',
-          title: '1. Complete the description of a city square with the words in the box.',
-          hint: 'Shahar ko‘chalari va maydoniga oid so‘zlarni bo‘sh joylarga joylashtiring.',
-          bank: [
-            { text: 'pedestrian', example: true },
-            'pavement', 'stalls', 'performer', 'statue', 'souvenirs', 'crowds'
-          ],
-          items: [
-            { before: 'The old town centre is now a', example: 'pedestrian', after: 'area, so no cars are allowed.' },
-            { before: 'Small café tables line the wide', after: 'outside the historic bakery.', ans: 'pavement' },
-            { before: 'Every Saturday, local farmers set up', after: 'selling fresh fruit, honey and flowers.', ans: 'stalls' },
-            { before: 'A talented street', after: 'is juggling fire rings near the fountain.', ans: 'performer' },
-            { before: 'Tourists always stop to take photos beside the bronze', after: 'of the famous poet.', ans: 'statue' },
-            { before: 'In the narrow lanes, small shops sell handmade pottery and', after: '.', ans: 'souvenirs' },
-            { before: 'Large', after: 'gather in the square during the evening music festival.', ans: 'crowds' }
-          ]
-        },
-        {
           type: 'circle_opt',
-          shortTitle: 'Simple vs Continuous',
-          category: 'Grammar · present simple vs present continuous',
-          title: '2. Circle the correct verb form in each sentence.',
-          hint: 'Doimiy odatlar va holat fe‘llari uchun Present Simple, hozir yoki vaqtincha davom etayotgan ishlar uchun Present Continuous tanlang.',
+          shortTitle: 'Shahar sifatlari (1)',
+          category: 'Vocabulary · street life',
+          title: '1. Choose the correct option to complete the sentences.',
+          hint: 'Har bir gap mazmuniga mos sifatni aylana ichiga oling.',
           items: [
-            { before: 'Look! That street artist', options: ['paints', 'is painting'], after: 'a huge portrait on the pavement.', ans: 'is painting', example: true },
-            { before: 'The street cleaners', options: ['start', 'are starting'], after: 'work at five o’clock every morning.', ans: 'start' },
-            { before: 'Excuse me, I', options: ['look', 'am looking'], after: 'for the craft market. Is it near here?', ans: 'am looking' },
-            { before: 'My brother', options: ['knows', 'is knowing'], after: 'every shortcut in this neighbourhood.', ans: 'knows' },
-            { before: 'At the moment, the city council', options: ['repairs', 'is repairing'], after: 'the main bridge.', ans: 'is repairing' },
-            { before: 'I', options: ['prefer', 'am preferring'], after: 'quiet side streets to noisy avenues.', ans: 'prefer' },
-            { before: 'Normally she takes the tram, but this week she', options: ['cycles', 'is cycling'], after: 'to the office.', ans: 'is cycling' }
+            { before: "Ellis Island isn't", options: ['dirty', 'huge', 'safe'], after: "but there's an important statue on it.", ans: 'huge', example: true },
+            { before: 'The bus is', options: ['crowded', 'dull', 'safe'], after: '. There are a lot of passengers.', ans: 'crowded' },
+            { before: "It's a", options: ['dirty', 'dull', 'lively'], after: 'market. There are a lot of stalls.', ans: 'lively' },
+            { before: 'The beach is', options: ['crowded', 'huge', 'safe'], after: '. You can swim in the sea.', ans: 'safe' },
+            { before: 'The park is', options: ['dirty', 'huge', 'lively'], after: ". There's a lot of rubbish.", ans: 'dirty' },
+            { before: "It's a", options: ['crowded', 'dull', 'lively'], after: "area. There's nothing to do.", ans: 'dull' }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Shahar xati',
-          category: 'Grammar · present tenses in context',
-          title: '3. Complete the postcard with the present simple or present continuous form of the verbs in brackets.',
-          hint: 'Qavs ichidagi fe‘lni kontekstga qarab Present Simple yoki Present Continuous shaklida yozing.',
+          shortTitle: 'Qo‘shma otlar (2)',
+          category: 'Vocabulary · street life',
+          title: '2. Match words in column A to words in column B to make compound nouns. Then match them to definitions 1-7.',
+          hint: 'A va B ustunlaridan qo‘shma otlar yasang va 1-7 ta‘riflarga mosini yozing.',
+          tip: 'A: street (x2) | parking | souvenir | pavement | market | pedestrian   +   B: area | cleaner | artist | performer | place | space | seller',
           items: [
-            { before: 'Hi Maya! I', example: 'am sitting', after: '(sit) at a rooftop café in Lisbon right now.' },
-            { before: 'Below me, a yellow tram', ans: ['is climbing', "'s climbing"], after: '(climb) the steep hill slowly.', width: 120 },
-            { before: 'Usually I', ans: ['get'], after: '(get) tired in big cities, but Lisbon feels very relaxed.', width: 90 },
-            { before: 'At the moment, local musicians', ans: ['are playing'], after: '(play) traditional music in the square.', width: 120 },
-            { before: 'Everyone here', ans: ['seems'], after: '(seem) really friendly and helpful.', width: 100 },
-            { before: 'Every morning we', ans: ['walk'], after: '(walk) down to the river for coffee.', width: 95 },
-            { before: 'I', ans: ['do not want', "don't want"], after: '(not want) this holiday to end!', width: 130 }
+            { before: 'A person who picks up the rubbish:', example: 'street cleaner', after: '' },
+            { before: "A place where cars can't go:", ans: 'pedestrian area', after: '', width: 165 },
+            { before: 'A person who has a stall with things for tourists:', ans: 'souvenir seller', after: '', width: 165 },
+            { before: 'A place where there are a lot of stalls:', ans: ['market place', 'marketplace'], after: '', width: 155 },
+            { before: 'A person who draws pictures on the street:', ans: 'pavement artist', after: '', width: 165 },
+            { before: 'A place where you can leave your car:', ans: 'parking space', after: '', width: 155 },
+            { before: 'A person who acts or sings outside:', ans: 'street performer', after: '', width: 170 }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Marrakech maydoni (3)',
+          category: 'Vocabulary · street life',
+          title: '3. Complete the article "Famous city squares: Djemaa el Fna" with the words in exercises 1 and 2.',
+          hint: 'Marokashdagi mashhur maydon haqidagi maqolani 1 va 2-mashq so‘zlari bilan to‘ldiring.',
+          bank: [
+            { text: 'lively', example: true },
+            'pedestrian area',
+            'market place',
+            'stalls',
+            'street performers',
+            'souvenir sellers',
+            'huge',
+            'crowded',
+            'safe',
+            'dirty',
+            'rubbish',
+            'street cleaners'
+          ],
+          items: [
+            { before: 'Djemaa el Fna is a', example: 'lively', after: 'square full of energy in the centre of Marrakech in Morocco.' },
+            { before: 'This is a', ans: 'pedestrian area', after: 'with no cars, so the best way to go there is on foot.' },
+            { before: 'During the day, the square is a', ans: 'market place', after: 'where people go shopping.' },
+            { before: 'There are all kinds of', ans: 'stalls', after: ', selling everything from carpets to spices.' },
+            { before: 'You can see', ans: 'street performers', after: ', such as dancers and story tellers,' },
+            { before: 'and you can buy presents to take home from the', ans: 'souvenir sellers', after: '.' },
+            { before: 'The market fills all the narrow streets around the square, so it is absolutely', ans: 'huge', after: '.' },
+            { before: 'The busiest time of day is late afternoon when the market is very', ans: 'crowded', after: '.' },
+            { before: 'The square is quite', ans: 'safe', after: 'as there are police officers on every corner.' },
+            { before: 'At the end of the evening, the square is very', ans: 'dirty', after: '' },
+            { before: 'and there is a lot of', ans: 'rubbish', after: 'on the streets.' },
+            { before: "In the early morning, it's time for the", ans: 'street cleaners', after: 'to start work and prepare the square for the next day.' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Present continuous (5a)',
+          category: 'Grammar · present simple and present continuous',
+          title: '5a. Complete the sentences with the present continuous form of the verbs in the box. Use contractions where possible.',
+          hint: 'Qutidagi fe‘llarni present continuous zamonida (imkon qadar qisqartma shaklida: \'m, \'s, \'re, isn\'t, aren\'t) yozing.',
+          tip: 'Box: celebrate | do | not feel | have | run | not talk | wait | not watch',
+          items: [
+            { before: "We're tired. We", example: "'re having", after: 'an early night.' },
+            { before: 'My husband is late for work. He', ans: ["'s running", 'is running'], after: 'out of the door.', width: 130 },
+            { before: 'You can turn the TV off. I', ans: ["'m not watching", 'am not watching'], after: 'it.', width: 155 },
+            { before: 'Your dog is hungry. It', ans: ["'s waiting", 'is waiting'], after: 'by the cupboard.', width: 130 },
+            { before: 'Can you help me? I', ans: ["'m doing", 'am doing'], after: 'my English homework.', width: 125 },
+            { before: 'My sisters are angry. They', ans: ["aren't talking", 'are not talking', "'re not talking"], after: 'to each other.', width: 150 },
+            { before: 'Robert is in bed. He', ans: ["isn't feeling", 'is not feeling', "'s not feeling"], after: 'very well.', width: 145 },
+            { before: 'My grandfather is 80 today. We', ans: ["'re celebrating", 'are celebrating'], after: 'his birthday with him.', width: 155 }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Zamon tanlash (6)',
+          category: 'Grammar · present simple and present continuous',
+          title: '6. Choose the correct options to complete the conversations.',
+          hint: 'Odatiy ishlar va holat fe‘llari (want, like, know, need) uchun present simple, ayni paytdagi harakat uchun present continuous tanlang.',
+          items: [
+            { before: '1 A: Where', options: ['do you go', 'are you going'], after: '?', ans: 'are you going', example: true },
+            { before: '1 B: To the shops.', options: ['Do you want', 'Are you wanting'], after: 'anything?', ans: 'Do you want' },
+            { before: '2 A:', options: ['Do you listen', 'Are you listening'], after: 'to the radio at the moment?', ans: 'Are you listening' },
+            { before: '2 B: Yes, I', options: ['like', "'m liking"], after: 'this programme.', ans: 'like' },
+            { before: '3 A: What', options: ['do you do', 'are you doing'], after: 'on Saturday evenings?', ans: 'do you do' },
+            { before: '3 B: I usually', options: ['go', "'m going"], after: 'out.', ans: 'go' },
+            { before: '4 A: What time', options: ['does the market open', 'is the market opening'], after: '?', ans: 'does the market open' },
+            { before: '4 B: I', options: ["don't know", "'m not knowing"], after: ', sorry.', ans: "don't know" },
+            { before: '5 A:', options: ['Does your partner', 'Is your partner'], after: 'working today?', ans: 'Is your partner' },
+            { before: '5 B: No, he', options: ["doesn't work", "isn't working"], after: 'on Fridays.', ans: "doesn't work" },
+            { before: '6 A:', options: ['Do you have', 'Are you having'], after: 'fun?', ans: 'Are you having' },
+            { before: '6 B: Yes, I', options: ['have', "'m having"], after: 'a great time.', ans: "'m having" },
+            { before: '7 A:', options: ['Do I need', 'Am I needing'], after: 'an umbrella?', ans: 'Do I need' },
+            { before: '7 B: No, it', options: ["doesn't rain", "isn't raining"], after: '.', ans: "isn't raining" },
+            { before: '8 A:', options: ['Is our team winning', 'Does our team win'], after: '?', ans: 'Is our team winning' },
+            { before: '8 B: No, they', options: ['play', "'re playing"], after: 'really badly today.', ans: "'re playing" }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Vaqt iboralari (7)',
+          category: 'Grammar · present simple and present continuous',
+          title: '7. Rewrite the sentences with the correct time expression in brackets.',
+          hint: 'Gapning zamoniga qarab qavsdagi ikkita vaqt iborasidan to‘g‘risini tanlang va gapni qaytadan yozing.',
+          items: [
+            { prompt: 'I make a to-do list. (never / nowadays)', example: 'I never make a to-do list.', full: true },
+            { prompt: 'My parents have a family meal. (every Sunday / now)', ans: ['My parents have a family meal every Sunday.', 'Every Sunday my parents have a family meal.'], full: true },
+            { prompt: "We're eating healthy food. (usually / these days)", ans: ["We're eating healthy food these days.", "These days we're eating healthy food."], full: true },
+            { prompt: 'My partner is doing some work. (occasionally / at the moment)', ans: ['My partner is doing some work at the moment.', 'At the moment my partner is doing some work.'], full: true },
+            { prompt: 'Luca goes to bed late. (always / now)', ans: 'Luca always goes to bed late.', full: true },
+            { prompt: "I'm chatting with friends online. (often / right now)", ans: ["I'm chatting with friends online right now.", "Right now I'm chatting with friends online."], full: true }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'La Rambla (8)',
+          category: 'Grammar · present simple and present continuous',
+          title: '8. Complete the article "Fabulous La Rambla" with the correct present simple or present continuous form of the verbs in brackets.',
+          hint: 'Barselonadagi La Rambla ko‘chasi haqidagi maqolada qavsdagi fe‘llarni to‘g‘ri zamonga qo‘ying.',
+          figureImg: 'assets/p11_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 11-bet · La Rambla va Kolumb haykali, Barselona',
+          items: [
+            { before: 'One of the most famous streets in the world is La Rambla in Barcelona, Spain. La Rambla', example: 'starts', after: '(start) in the Plaça de Catalunya, a huge square in the centre of the city,' },
+            { before: 'and', ans: 'finishes', after: '(finish) at the statue of Christopher Columbus in the port.', width: 115 },
+            { before: 'The street', ans: 'has', after: '(have) a central pedestrian area', width: 90 },
+            { before: 'and it', ans: 'gets', after: '(get) very crowded at the weekend.', width: 90 },
+            { before: 'Today is a typical day in La Rambla and the street is full of tourists. Some people', ans: ['are sitting', "'re sitting"], after: '(sit) at pavement cafés', width: 130 },
+            { before: 'and others', ans: ['are watching', "'re watching"], after: '(watch) the street performers.', width: 135 },
+            { before: 'A local woman', ans: ['is buying', "'s buying"], after: '(buy) some flowers from a stall', width: 125 },
+            { before: 'and an American tourist', ans: ['is looking', "'s looking"], after: "(look) at postcards at a souvenir seller's.", width: 130 },
+            { before: 'He', ans: 'wants', after: '(want) to write to his friends back home.', width: 105 },
+            { before: 'Most people', ans: 'like', after: '(like) going to La Rambla because there is so much to do and see there,', width: 100 },
+            { before: 'and it', ans: ['is becoming', "'s becoming"], after: '(become) one of the most important parts of Barcelona.', width: 140 },
+            { before: 'These days more tourists', ans: ['are spending', "'re spending"], after: '(spend) time there than ever before.', width: 140 }
           ]
         }
       ]
@@ -74,90 +170,162 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 2.2 ====================
     {
       code: '2.2',
-      title: 'In the home',
+      title: 'Home life',
       pages: '12-13',
-      desc: 'Vocabulary (household objects) & Grammar (identifying relative clauses)',
+      desc: 'Grammar (identifying relative clauses) & Vocabulary (household objects)',
       ican: [
-        'name everyday household objects and furniture accurately.',
-        'define people, things and places using who, which, that and where.'
+        'identify things and people.',
+        'talk about things in my home.'
       ],
       exercises: [
         {
-          type: 'word_classify',
-          shortTitle: 'Uy jihozlari',
+          type: 'circle_opt',
+          shortTitle: 'Igloo qurish (1)',
+          category: 'Grammar · identifying relative clauses',
+          title: '1. Choose the correct options to complete the article "Making igloos".',
+          hint: 'Odamlar uchun who/that, joylar uchun where, narsalar uchun which/that nisbiy olmoshlaridan to‘g‘risini tanlang.',
+          figureImg: 'assets/p12_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 12-bet · Making igloos (Inuit uyi)',
+          items: [
+            { before: 'The Inuit are a group of people', options: ['that', 'where', 'which'], after: 'live north of the Arctic Circle.', ans: 'that', example: true },
+            { before: 'Nunavut is the name of the area', options: ['where', 'which', 'who'], after: 'they live in Canada.', ans: 'where' },
+            { before: 'It is a place', options: ['where', 'which', 'who'], after: 'the temperature often goes down to -40°C. The Inuit sometimes build igloos to protect themselves from the cold when they are hunting animals.', ans: 'where' },
+            { before: 'An igloo is a round house', options: ['that', 'where', 'who'], after: 'is made out of snow.', ans: 'that' },
+            { before: 'There are Inuits', options: ['where', 'which', 'who'], after: 'can build an igloo in less than an hour.', ans: 'who' },
+            { before: 'They use snow', options: ['where', 'which', 'who'], after: 'is very hard, and they cut it into squares. Inside an igloo, it can be 16°C when it is well below freezing outside.', ans: 'which' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Ta‘riflar (2a)',
+          category: 'Grammar · identifying relative clauses',
+          title: '2a. Complete the definitions with where, which or who. Then match them to the words in the box.',
+          hint: 'Har bir gapda avval where / which / who so‘zini, so‘ng qutidagi mos so‘zni yozing.',
+          tip: 'Box: ball | dentist | DVD | garage | kitchen | neighbour | picture | police officer',
+          items: [
+            {
+              blanks: [
+                { before: "It's a person", example: 'who', after: 'lives in the house next to you. ->' },
+                { before: '', example: 'neighbour', after: '' }
+              ]
+            },
+            {
+              blanks: [
+                { before: "It's the place", ans: 'where', after: 'you keep your car. ->', width: 90 },
+                { before: '', ans: 'garage', after: '', width: 120 }
+              ]
+            },
+            {
+              blanks: [
+                { before: "It's a thing", ans: ['which', 'that'], after: 'you put on the wall. ->', width: 90 },
+                { before: '', ans: 'picture', after: '', width: 120 }
+              ]
+            },
+            {
+              blanks: [
+                { before: "It's a thing", ans: ['which', 'that'], after: "you watch when there's nothing on TV. ->", width: 90 },
+                { before: '', ans: 'DVD', after: '', width: 100 }
+              ]
+            },
+            {
+              blanks: [
+                { before: "It's the person", ans: ['who', 'that'], after: 'looks after your teeth. ->', width: 90 },
+                { before: '', ans: 'dentist', after: '', width: 120 }
+              ]
+            },
+            {
+              blanks: [
+                { before: "It's a thing", ans: ['which', 'that'], after: 'you use to do sport. ->', width: 90 },
+                { before: '', ans: 'ball', after: '', width: 100 }
+              ]
+            },
+            {
+              blanks: [
+                { before: "It's the place", ans: 'where', after: 'you make lunch. ->', width: 90 },
+                { before: '', ans: 'kitchen', after: '', width: 120 }
+              ]
+            },
+            {
+              blanks: [
+                { before: "It's a person", ans: ['who', 'that'], after: 'keeps you safe. ->', width: 90 },
+                { before: '', ans: 'police officer', after: '', width: 140 }
+              ]
+            }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Gaplarni birlashtirish (3)',
+          category: 'Grammar · identifying relative clauses',
+          title: '3. Join the two sentences to make one sentence. Use where, which or who.',
+          hint: 'Ikki gapni where, which yoki who yordamida bitta gapga birlashtiring.',
+          items: [
+            { prompt: "They're shoes. I wear them to go running.", before: "They're the shoes", example: 'which I wear to go running.', after: '' },
+            { prompt: "That's a phone. I use it for work.", before: "That's the phone", ans: ['which I use for work', 'that I use for work'], after: '.', wide: true },
+            { prompt: "He's a mechanic. He repairs my car.", before: "He's the mechanic", ans: ['who repairs my car', 'that repairs my car'], after: '.', wide: true },
+            { prompt: "That's a chair. My grandfather always sits there.", before: "That's the chair", ans: 'where my grandfather always sits', after: '.', wide: true },
+            { prompt: "She's a hairdresser. She cuts my hair.", before: "She's the hairdresser", ans: ['who cuts my hair', 'that cuts my hair'], after: '.', wide: true },
+            { prompt: "That's a bus. It goes to the city centre.", before: "That's the bus", ans: ['which goes to the city centre', 'that goes to the city centre'], after: '.', wide: true },
+            { prompt: "That's a supermarket. We do our shopping there.", before: "That's the supermarket", ans: 'where we do our shopping', after: '.', wide: true }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Uy jihozlari (5)',
           category: 'Vocabulary · household objects',
-          title: '1. Put each household object into the room where you usually find it.',
-          hint: 'Uy jihozlarini odatda qaysi xonada turishiga qarab uch guruhga ajrating.',
-          buckets: ['Kitchen (Oshxona)', 'Living room (Mehmonxona)', 'Bathroom (Hammom)'],
-          words: [
-            { word: 'dishwasher', bucket: 0, example: true },
-            { word: 'armchair', bucket: 1 },
-            { word: 'towel', bucket: 2 },
-            { word: 'microwave', bucket: 0 },
-            { word: 'carpet', bucket: 1 },
-            { word: 'washbasin', bucket: 2 },
-            { word: 'saucepan', bucket: 0 },
-            { word: 'bookshelf', bucket: 1 },
-            { word: 'shower curtain', bucket: 2 },
-            { word: 'kettle', bucket: 0 }
+          title: '5. Match words in box A to words in box B to make household objects. Then complete the sentences.',
+          hint: 'A va B qutisidagi so‘zlarni birlashtirib uy jihozlari nomlarini hosil qiling va gaplarni to‘ldiring.',
+          tip: 'A: chest | dish | dustpan | microwave | satellite | wash   +   B: basin | and brush | of drawers | oven | TV | washer',
+          items: [
+            { before: 'A', example: 'dishwasher', after: 'is a machine that cleans dirty plates and glasses.' },
+            { before: 'A', ans: 'dustpan and brush', after: 'are things that you use to clean the floor with.', width: 185 },
+            { before: 'The place where you usually clean your teeth is the', ans: ['wash basin', 'washbasin'], after: '.', width: 145 },
+            { before: 'A machine where you can make food hot again is a', ans: 'microwave oven', after: '.', width: 165 },
+            { before: '', ans: ['Satellite TV', 'satellite TV'], after: 'lets people watch programmes from all over the world.', width: 145 },
+            { before: 'The place where you keep some of your clothes is a', ans: 'chest of drawers', after: '.', width: 170 }
           ]
         },
         {
-          type: 'quick_choice',
-          shortTitle: 'Nisbiy olmoshlar',
-          category: 'Grammar · who, which and where',
-          title: '2. Complete each sentence with who, which or where.',
-          hint: 'Odamlar uchun who, narsalar uchun which, joylar uchun where tanlang.',
-          options: ['who', 'which', 'where'],
-          items: [
-            { before: 'A kettle is an appliance', after: 'boils water quickly for tea.', example: 'which' },
-            { before: 'An architect is a person', after: 'designs houses and public buildings.', ans: 'who' },
-            { before: 'The utility room is the place', after: 'we keep the washing machine.', ans: 'where' },
-            { before: 'That is the wooden table', after: 'my grandfather built fifty years ago.', ans: 'which' },
-            { before: 'Do you know the neighbour', after: 'lives in the flat upstairs?', ans: 'who' },
-            { before: 'Is this the shop', after: 'you bought those colourful cushions?', ans: 'where' },
-            { before: 'A duvet is a warm cover', after: 'people put on their bed in winter.', ans: 'which' }
+          type: 'table_fill',
+          shortTitle: 'Suratdagi buyumlar (6)',
+          category: 'Vocabulary · household objects',
+          title: '6. Look at the photos (1-8) and write the name of each household object.',
+          hint: '1-8 raqamli suratlardagi uy buyumlarining inglizcha nomlarini yozing (krossvord so‘zlari).',
+          figureImg: 'assets/p13_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 13-bet · Uy buyumlari (1-8)',
+          headers: ['Photo #', 'Clue', 'Household object'],
+          rows: [
+            ['1', 'Floor covering (6 letters)', { ans: 'carpet' }],
+            ['2', 'Bathroom glass (6 letters)', { ans: 'mirror' }],
+            ['3', 'Kitchen appliance for cooking (6 letters)', { ans: 'cooker' }],
+            ['4', 'Bed linen on the line (5 letters)', { ans: 'sheet' }],
+            ['5', 'Used to dry yourself (5 letters)', { ans: 'towel' }],
+            ['6', 'Used for wiping spills (5 letters)', { ans: 'cloth' }],
+            ['7', 'Cupboard for hanging clothes (8 letters)', { ans: 'wardrobe' }],
+            ['8', 'Warm bed cover (5 letters)', { ans: 'duvet' }]
           ]
         },
         {
-          type: 'match_lines',
-          shortTitle: 'Ta‘riflar',
-          category: 'Grammar · defining relative clauses',
-          title: '3. Match sentence beginnings 1-7 to endings a-g.',
-          hint: 'Bosh gaplarni nisbiy ergash gaplar bilan mantiqan moslang.',
-          left: [
-            { n: 1, text: 'A chest of drawers is a piece of furniture', example: true },
-            { n: 2, text: 'A landlord is a person' },
-            { n: 3, text: 'A balcony is an outside area' },
-            { n: 4, text: 'A vacuum cleaner is a machine' },
-            { n: 5, text: 'A flatmate is someone' },
-            { n: 6, text: 'A hallway is the narrow space' },
-            { n: 7, text: 'A bedside lamp is a small light' }
+          type: 'drag_fill',
+          shortTitle: 'Jihozlarni qo‘llash (7)',
+          category: 'Vocabulary · household objects',
+          title: '7. Complete the sentences with some of the words in exercises 5 and 6.',
+          hint: '5 va 6-mashqdagi uy buyumlari nomlarini gaplardagi bo‘sh o‘rinlarga joylashtiring.',
+          bank: [
+            { text: 'mirror', example: true },
+            'carpet',
+            'towel',
+            'wardrobe',
+            'dustpan and brush',
+            'dishwasher'
           ],
-          right: [
-            { l: 'a', text: 'who owns a house or flat and rents it to others.' },
-            { l: 'b', text: 'that removes dust from carpets and floors.' },
-            { l: 'c', text: 'where you can store folded clothes.', example: true },
-            { l: 'd', text: 'which stands next to your bed for reading.' },
-            { l: 'e', text: 'who shares an apartment and household bills with you.' },
-            { l: 'f', text: 'where you leave your coat and shoes when you enter.' },
-            { l: 'g', text: 'where you can sit outside on an upper floor.' }
-          ],
-          key: { 1: 'c', 2: 'a', 3: 'g', 4: 'b', 5: 'e', 6: 'f', 7: 'd' }
-        },
-        {
-          type: 'word_order',
-          shortTitle: 'Ergash gaplar',
-          category: 'Grammar · relative clause word order',
-          title: '4. Put the words in the correct order to make sentences with relative clauses.',
-          hint: 'Nisbiy olmosh (who, which, that, where) o‘zi ta‘riflayotgan otdan darhol keyin kelishiga diqqat qiling.',
           items: [
-            { words: ['a', 'is', 'This', 'room', 'quiet', 'where', 'work', 'I'], example: 'This is a quiet room where I work.' },
-            { words: ['the', 'is', 'Who', 'woman', 'who', 'painted', 'door', 'the'], ans: 'Who is the woman who painted the door?' },
-            { words: ['need', 'I', 'a', 'desk', 'which', 'has', 'drawers', 'big'], ans: 'I need a desk which has big drawers.' },
-            { words: ['the', 'That', 'is', 'village', 'where', 'up', 'grew', 'she'], ans: 'That is the village where she grew up.' },
-            { words: ['sofa', 'The', 'that', 'bought', 'we', 'comfortable', 'is', 'very'], ans: 'The sofa that we bought is very comfortable.' },
-            { words: ['friend', 'a', 'have', 'I', 'who', 'repairs', 'clocks', 'old'], ans: 'I have a friend who repairs old clocks.' }
+            { before: 'Your hair looks awful. Look in the', example: 'mirror', after: '!' },
+            { before: 'The', ans: 'carpet', after: 'is dirty because of your shoes. Please take them off.' },
+            { before: 'I want to have a shower. Can I borrow a', ans: 'towel', after: '?' },
+            { before: 'Your shirts are clean. Please hang them up in the', ans: 'wardrobe', after: '.' },
+            { before: 'I dropped my toast. Where can I find a', ans: 'dustpan and brush', after: '?' },
+            { before: 'The meal was delicious. Let me put the plates in the', ans: 'dishwasher', after: 'for you.' }
           ]
         }
       ]
@@ -168,70 +336,115 @@ window.ETHITH_UNIT_DATA = {
       code: '2.3',
       title: 'Vocabulary development',
       pages: '14',
-      desc: 'Vocabulary development (phrases with on)',
+      desc: 'Phrases with on & Unit 2 vocabulary review',
       ican: [
-        'understand and use common fixed prepositional phrases with on accurately.'
+        'use phrases with on.'
       ],
       exercises: [
         {
           type: 'match_lines',
-          shortTitle: 'On iboralari',
+          shortTitle: 'On iboralari (1)',
           category: 'Vocabulary · phrases with on',
-          title: '1. Match phrases with on (1-7) to their meanings (a-g).',
-          hint: 'On predlogi bilan keladigan turg‘un iboralarni ularning ma‘nosi bilan bog‘lang.',
+          title: '1. Match definitions 1-8 to phrases with on in the box.',
+          hint: 'Har bir ta‘rifni unga mos "on ..." iborasi bilan bog‘lang.',
           left: [
-            { n: 1, text: 'on time', example: true },
-            { n: 2, text: 'on foot' },
-            { n: 3, text: 'on business' },
-            { n: 4, text: 'on the way' },
-            { n: 5, text: 'on holiday' },
-            { n: 6, text: 'on the internet' },
-            { n: 7, text: 'on the left' }
+            { n: 1, text: 'online', example: true },
+            { n: 2, text: 'during the journey' },
+            { n: 3, text: "opposite direction to 'on the right'" },
+            { n: 4, text: 'at the beach' },
+            { n: 5, text: 'you can watch it on the television' },
+            { n: 6, text: 'not late' },
+            { n: 7, text: 'on the metro, on a bus or on a tram' },
+            { n: 8, text: 'doing work activities' }
           ],
           right: [
-            { l: 'a', text: 'walking instead of using transport' },
-            { l: 'b', text: 'travelling for work, not pleasure' },
-            { l: 'c', text: 'neither early nor late, at the arranged hour', example: true },
-            { l: 'd', text: 'online, using websites or apps' },
-            { l: 'e', text: 'travelling towards a destination' },
-            { l: 'f', text: 'located on the left-hand side' },
-            { l: 'g', text: 'taking a break away from work or study' }
+            { l: 'a', text: 'on the way' },
+            { l: 'b', text: 'on holiday' },
+            { l: 'c', text: 'on time' },
+            { l: 'd', text: 'on business' },
+            { l: 'e', text: 'on the internet', example: true },
+            { l: 'f', text: 'on the left' },
+            { l: 'g', text: 'on TV' },
+            { l: 'h', text: 'on public transport' }
           ],
-          key: { 1: 'c', 2: 'a', 3: 'b', 4: 'e', 5: 'g', 6: 'd', 7: 'f' }
+          key: { 1: 'e', 2: 'a', 3: 'f', 4: 'b', 5: 'g', 6: 'c', 7: 'h', 8: 'd' }
         },
         {
           type: 'drag_fill',
-          shortTitle: 'Kontekstda on',
-          category: 'Vocabulary · phrases with on in context',
-          title: '2. Complete the sentences with the phrases in the box.',
-          hint: 'Har bir gap mazmuniga mos keladigan on iborasini joylashtiring.',
+          shortTitle: 'Suhbatlarda on (2)',
+          category: 'Vocabulary · phrases with on',
+          title: '2. Complete the conversations with the phrases with on in exercise 1.',
+          hint: '1-mashqdagi "on ..." iboralarini suhbatlarga to‘g‘ri joylashtiring.',
           bank: [
-            { text: 'on the internet', example: true },
-            'on time', 'on business', 'on foot', 'on the way', 'on holiday', 'on TV'
+            { text: 'on the way', example: true },
+            'on business',
+            'on the left',
+            'on public transport',
+            'on holiday'
           ],
           items: [
-            { before: 'I found a great second-hand bookcase', example: 'on the internet', after: 'for only thirty pounds.' },
-            { before: 'In Switzerland, trains almost always depart exactly', after: '.', ans: 'on time' },
-            { before: 'My manager is flying to Frankfurt', after: 'to meet a new client.', ans: 'on business' },
-            { before: 'The museum is only ten minutes away, so let’s go', after: '.', ans: 'on foot' },
-            { before: 'Could you buy some milk', after: 'home from work?', ans: 'on the way' },
-            { before: 'Our neighbours are', after: 'in Greece for two weeks, so we are watering their plants.', ans: 'on holiday' },
-            { before: 'There is a fascinating documentary about eco-cities', after: 'at nine tonight.', ans: 'on TV' }
+            { before: 'A: Can you buy some bread', example: 'on the way', after: 'home? — B: Yes, of course. No problem.' },
+            { before: "A: Where's your partner? — B: He's away", ans: 'on business', after: '. He has an important meeting in Brussels.' },
+            { before: 'A: How do I get to your house? — B: Walk down Princess Street towards the church and it is', ans: 'on the left', after: '.' },
+            { before: "A: Do you want to go by car? — B: No. Let's go", ans: 'on public transport', after: ". It's quicker." },
+            { before: "A: Aren't your parents at home? — B: No, they're", ans: 'on holiday', after: 'in Majorca.' }
           ]
         },
         {
-          type: 'circle_opt',
-          shortTitle: 'To‘g‘ri ibora',
-          category: 'Vocabulary · choosing phrases with on',
-          title: '3. Choose the correct option to complete each sentence.',
-          hint: 'Gap ma‘nosiga to‘liq mos keladigan on iborasini tanlang.',
+          type: 'word_classify',
+          shortTitle: 'Shahar lug‘ati (3)',
+          category: 'Vocabulary review · street life',
+          title: '3. Complete the table with the words in the box.',
+          hint: 'Shahar hayotiga oid so‘zlarni uchta toifaga ajrating: sifatlar, ko‘chadagi odamlar, ko‘chadagi joylar/narsalar.',
+          buckets: [
+            'Adjectives to describe your town',
+            'People in the street',
+            'Places and things in the street'
+          ],
+          words: [
+            { word: 'crowded', bucket: 0, example: true },
+            { word: 'safe', bucket: 0 },
+            { word: 'pavement artist', bucket: 1 },
+            { word: 'street performer', bucket: 1 },
+            { word: 'market place', bucket: 2 },
+            { word: 'statue', bucket: 2 }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Mind map (4)',
+          category: 'Vocabulary review · household objects',
+          title: '4. Complete the household objects mind map with the headings in the box.',
+          hint: 'Har bir uy buyumlari guruhiga mos sarlavhani (xona yoki vazifasi bo‘yicha) joylashtiring.',
+          bank: [
+            { text: 'things in the bedroom', example: true },
+            'things in the kitchen',
+            'things in the bathroom',
+            'things in the sitting room',
+            'things to clean with',
+            'things to light when it gets dark'
+          ],
           items: [
-            { stem: 'Walk past the post office and the library is ___.', options: ['on the left', 'on the way', 'on foot'], ans: 'a', example: true },
-            { stem: 'I bought these winter boots ___ because they were half price.', options: ['on time', 'on sale', 'on business'], ans: 'b' },
-            { stem: 'Sorry I missed your call — I was ___ to the airport.', options: ['on holiday', 'on the way', 'on TV'], ans: 'b' },
-            { stem: 'Do you usually book your hotel rooms ___?', options: ['on the internet', 'on the left', 'on foot'], ans: 'a' },
-            { stem: 'He doesn’t own a car; he prefers exploring the town ___.', options: ['on time', 'on business', 'on foot'], ans: 'c' },
-            { stem: 'Please arrive ___ because the lecture starts at nine sharp.', options: ['on time', 'on holiday', 'on the left'], ans: 'a' }
+            { before: 'chest of drawers, duvet, wardrobe, sheet ->', example: 'things in the bedroom', after: '' },
+            { before: 'dishwasher, cooker, microwave oven, pan ->', ans: 'things in the kitchen', after: '' },
+            { before: 'mirror, tap, towel, washbasin ->', ans: 'things in the bathroom', after: '' },
+            { before: 'carpet, rug, satellite TV ->', ans: 'things in the sitting room', after: '' },
+            { before: 'cloth, dustpan and brush ->', ans: 'things to clean with', after: '' },
+            { before: 'candle ->', ans: 'things to light when it gets dark', after: '' }
+          ]
+        },
+        {
+          type: 'table_fill',
+          shortTitle: 'On jadvali (5)',
+          category: 'Vocabulary review · phrases with on',
+          title: '5. Complete the table with the phrases in the box.',
+          hint: 'Qutidagi ibora va ta‘riflarni jadvalga joylashtiring: on business | on the way | positioned on the right-hand side.',
+          headers: ['Phrases with on', 'Definition'],
+          rows: [
+            ['on the internet', { example: 'checking news and information on the computer' }],
+            [{ ans: 'on business' }, 'for work reasons'],
+            ['on the right', { ans: 'positioned on the right-hand side' }],
+            [{ ans: 'on the way' }, 'travelling towards']
           ]
         }
       ]
@@ -242,72 +455,99 @@ window.ETHITH_UNIT_DATA = {
       code: '2.4',
       title: 'Speaking and writing',
       pages: '15',
-      desc: 'Speaking (asking for and giving directions) & Writing (text messages)',
+      desc: 'Asking for and giving directions & writing text messages',
       ican: [
-        'ask politely for directions and follow clear route instructions in a town.',
-        'write and understand short, informal text messages using natural ellipsis.'
+        'use phrases with on.',
+        'ask for and give directions.',
+        'write text messages.'
       ],
       exercises: [
         {
-          type: 'dialogue',
-          shortTitle: 'Yo‘l so‘rash',
+          type: 'quick_choice',
+          shortTitle: 'Yo‘l so‘rash tartibi (1a)',
           category: 'Speaking · asking for and giving directions',
-          title: '1. Complete the conversation between a visitor and a local resident.',
-          hint: 'Yo‘l so‘rash va tushuntirish iboralari yordamida suhbatni to‘ldiring.',
-          bank: [
-            { text: 'straight', example: true },
-            'second', 'past', 'corner', 'opposite', 'left', 'far', 'welcome'
-          ],
-          lines: [
-            { speaker: 'Visitor', side: 'a', text: 'Excuse me, could you tell me the way to the Science Museum?' },
-            { speaker: 'Local', side: 'b', text: 'Of course! Go {{ex:straight}} on down this road until you reach the traffic lights.' },
-            { speaker: 'Visitor', side: 'a', text: 'Okay, straight on to the lights.' },
-            { speaker: 'Local', side: 'b', text: 'Then take the {{2}} turning on the right into Castle Street.' },
-            { speaker: 'Visitor', side: 'a', text: 'Right into Castle Street. Is it {{3}} from there?' },
-            { speaker: 'Local', side: 'b', text: 'No, not at all. Walk {{4}} the cinema and keep going for two minutes.' },
-            { speaker: 'Visitor', side: 'a', text: 'And where exactly is the entrance?' },
-            { speaker: 'Local', side: 'b', text: 'You’ll see a big bookshop on the {{5}}. Turn {{6}} there, and the museum is right {{7}} the park.' },
-            { speaker: 'Visitor', side: 'a', text: 'That’s really clear. Thank you so much!' },
-            { speaker: 'Local', side: 'b', text: 'You’re {{8}}. Enjoy your visit!' }
-          ],
-          key: {
-            2: 'second',
-            3: 'far',
-            4: 'past',
-            5: 'corner',
-            6: 'left',
-            7: 'opposite',
-            8: 'welcome'
-          }
-        },
-        {
-          type: 'word_order',
-          shortTitle: 'Yo‘nalish berish',
-          category: 'Speaking · polite direction questions & instructions',
-          title: '2. Put the words in the correct order to ask for and give directions.',
-          hint: 'Xushmuomala savollar va aniq ko‘rsatma gaplarini to‘g‘ri tartibda tuzing.',
+          title: '1a. Put the conversation in the right order (1-7).',
+          hint: 'Shaharning markaziy binosiga (town hall) yo‘l so‘rash suhbatini 1 dan 7 gacha mantiqiy tartibda raqamlang.',
+          options: ['1', '2', '3', '4', '5', '6', '7'],
           items: [
-            { words: ['is', 'me,', 'Excuse', 'station', 'where', 'the'], example: 'Excuse me, where is the station?' },
-            { words: ['tell', 'you', 'Could', 'the', 'way', 'me', 'to', 'the', 'museum'], ans: 'Could you tell me the way to the museum?' },
-            { words: ['the', 'Take', 'first', 'the', 'turning', 'on', 'left'], ans: 'Take the first turning on the left.' },
-            { words: ['the', 'Go', 'bridge', 'across', 'turn', 'and', 'right'], ans: 'Go across the bridge and turn right.' },
-            { words: ['between', 'is', 'The', 'bank', 'the', 'café', 'and', 'the', 'hotel'], ans: 'The bank is between the café and the hotel.' },
-            { words: ['miss', 'can’t', 'You', 'it'], ans: 'You can’t miss it.' }
+            { before: 'Can you show us on the map? ->', ans: '3', after: '' },
+            { before: 'Thanks. ->', ans: '7', after: '' },
+            { before: "That's right. It takes about ten minutes. ->", ans: '6', after: '' },
+            { before: 'Please could you tell us how to get to the town hall? ->', example: '1', after: '' },
+            { before: "Yes, here it is. You can't miss it. ->", ans: '4', after: '' },
+            { before: 'Yes, go straight down here, cross the road at the lights and take the second left. ->', ans: '2', after: '' },
+            { before: "OK, so it's down here and second left after the lights? ->", ans: '5', after: '' }
           ]
         },
         {
-          type: 'fill_blank',
-          shortTitle: 'SMS xabarlar',
-          category: 'Writing · informal text messages',
-          title: '3. Complete the missing words in these everyday text messages.',
-          hint: 'Qisqa SMS xabarlardagi tushib qolgan so‘zlarni yozing (delay, meet, outside, grab, sorry, see).',
+          type: 'circle_opt',
+          shortTitle: 'Oshxonaga yo‘l (2)',
+          category: 'Speaking · asking for and giving directions',
+          title: '2. Choose the correct option to complete the conversation.',
+          hint: 'Binoda yo‘l so‘rash va tushuntirishda to‘g‘ri so‘zni aylana ichiga oling.',
+          figureImg: 'assets/p15_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 15-bet · Ofisda yo‘l so‘rash',
           items: [
-            { before: 'Hi Amir!', example: 'Sorry', after: 'I’m running 10 mins late — bus stuck in traffic.' },
-            { before: 'No worries! Shall we', ans: ['meet'], after: 'at the café at 6.15 instead?', width: 90 },
-            { before: 'Perfect. Wait for me', ans: ['outside'], after: 'the main entrance if you arrive first.', width: 95 },
-            { before: 'Just landed! Slight', ans: ['delay'], after: 'at baggage claim, heading to the train now.', width: 90 },
-            { before: 'On my way home. Need me to', ans: ['grab', 'get', 'buy'], after: 'anything from the supermarket?', width: 90 },
-            { before: 'Yes please — bread and tomatoes! Thanks a lot,', ans: ['see'], after: 'you soon.', width: 85 }
+            { before: 'A: Erm, I', options: ['look', "'m looking"], after: 'for the canteen.', ans: "'m looking", example: true },
+            { before: "B: Yes, it's", options: ['on', 'in'], after: 'the ground floor.', ans: 'on' },
+            { before: 'A: Is it', options: ['far', 'further'], after: '?', ans: 'far' },
+            { before: "B: No, not really. It's five minutes'", options: ['walk', 'walking'], after: 'from here.', ans: 'walk' },
+            { before: 'A: How do I get there? — B: Go along the corridor, and', options: ['take', 'turn'], after: 'right at the end.', ans: 'turn' },
+            { before: 'Go down the', options: ['stair', 'stairs'], after: '', ans: 'stairs' },
+            { before: "and you'll", options: ['see', 'watch'], after: 'the canteen in front of you.', ans: 'see' },
+            { before: 'A: OK, so', options: ["it's", "there's"], after: "along here, right and down the stairs? — B: That's right. — A: Thanks.", ans: "it's" }
+          ]
+        },
+        {
+          type: 'dialogue',
+          shortTitle: 'Yo‘nalish iboralari (3)',
+          category: 'Speaking · asking for and giving directions',
+          title: '3. Complete the conversation with the phrases in the box.',
+          hint: 'Qutidagi yo‘l tushuntirish iboralarini suhbatdagi bo‘sh o‘rinlarga joylashtiring.',
+          bank: [
+            { text: 'is this the right way', example: true },
+            'a lot',
+            'I need to go',
+            'on the left',
+            'that right',
+            'the first right',
+            'through the doors',
+            'until you reach'
+          ],
+          lines: [
+            { speaker: 'A', side: 'a', text: 'Excuse me, {{ex:is this the right way}} to the bathroom?' },
+            { speaker: 'B', side: 'b', text: 'Yes, keep going {{2}} the double doors. Go {{3}} and take {{4}}.' },
+            { speaker: 'A', side: 'a', text: 'So {{5}} through the double doors and turn right. Is {{6}}?' },
+            { speaker: 'B', side: 'b', text: "Yes. It's the door {{7}}." },
+            { speaker: 'A', side: 'a', text: 'Thanks {{8}}.' }
+          ],
+          key: {
+            '2': 'until you reach',
+            '3': 'through the doors',
+            '4': 'the first right',
+            '5': 'I need to go',
+            '6': 'that right',
+            '7': 'on the left',
+            '8': 'a lot'
+          }
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'SMS qisqartmalari (4)',
+          category: 'Writing · text messages',
+          title: '4. Rewrite the text messages using abbreviations.',
+          hint: 'SMS yozishmalardagi qisqartmalardan foydalaning: r u, CU, luv / x, Gr8, Sry, asap, Pls, u, Thnx.',
+          tip: 'SMS abbreviations: are you -> r u | See you -> CU | Love -> luv / x | Great -> Gr8 | Sorry -> Sry | as soon as possible -> asap | Please -> Pls | you -> u | Thanks -> Thnx',
+          items: [
+            { before: 'Msg 1: Hi! Where (are you)', ans: ['r u', 'ru'], after: '? Am waiting outside cinema.', width: 85 },
+            { before: 'Msg 1: (See you)', ans: ['CU', 'cu', 'c u'], after: 'soon?', width: 85 },
+            { before: 'Msg 1: (Love)', ans: ['Luv', 'luv', 'x', 'xx'], after: 'Rachel.', width: 85 },
+            { before: 'Msg 2: (Great!)', ans: ['Gr8!', 'Gr8', 'gr8'], after: '', width: 85 },
+            { before: 'Msg 2: (Sorry)', ans: ['Sry', 'sry'], after: "I'm late.", width: 85 },
+            { before: 'Msg 2: Be there (as soon as possible)', ans: ['asap', 'ASAP'], after: '.', width: 95 },
+            { before: 'Msg 2: (Please)', ans: ['Pls', 'pls', 'plz'], after: 'could', width: 85 },
+            { before: 'Msg 2: could (you)', ans: ['u', 'U'], after: 'get tickets?', width: 70 },
+            { before: 'Msg 2: (Thanks!)', ans: ['Thnx!', 'Thnx', 'Thx', 'Thx!'], after: '', width: 90 }
           ]
         }
       ]
@@ -316,69 +556,174 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 2.5 ====================
     {
       code: '2.5',
-      title: 'Review & Reading',
+      title: 'Reading for pleasure & Review: Units 1-2',
       pages: '16-17',
-      desc: 'Reading (Chemical Secret - Pollution) & Review of Units 1 and 2',
+      desc: 'Reading ("Chemical Secret") & Grammar, Vocabulary and Speaking Review (Units 1 and 2)',
       ican: [
-        'read and understand a longer graded story extract about industrial pollution and ethical choices.',
-        'review key grammar and vocabulary from Units 1 and 2.'
+        'read a short story extract and order events.',
+        'review grammar, vocabulary and speaking from Units 1 and 2.'
       ],
       exercises: [
         {
-          type: 'reading_qa',
-          shortTitle: 'Chemical Secret',
-          category: 'Reading · Chemical Secret - Pollution',
-          title: '1. Read the adapted extract about pollution and answer the questions.',
-          hint: 'Matnni diqqat bilan o‘qing, True/False belgilang va oxirgi ikki savolga qisqa javob yozing.',
-          passageTitle: 'Chemical Secret: The Hidden Cost of Industrial Pollution',
-          passage: [
-            'John Duncan was a biologist who badly needed work to support his two young children, Christine and Andrew. When a large chemical company offered him a well-paid job at a new paint factory near the river estuary, John accepted immediately. For the first time in years, his family could afford a comfortable house with a garden, and John felt proud of the modern laboratory where he tested paint samples every day.',
-            'However, a few months after production began, John noticed a worrying problem. The process that made the company’s bright new paint also produced a small amount of toxic chemical waste. Instead of paying for an expensive treatment system to clean the waste, the factory manager, David Wilson, ordered workers to pump it straight through an underground pipe into the river at night.',
-            'John collected water samples from the estuary and ran careful tests in his lab. The results shocked him: even tiny amounts of the chemical could poison river fish and eventually harm local residents who ate seafood or swam near the coast. When John showed his report to David Wilson, the manager refused to stop production. He reminded John that the factory provided hundreds of local jobs and warned him that speaking to the press would destroy his career.',
-            'In the years that followed, strange illnesses began to appear in the coastal town, and fishermen noticed that fewer fish returned to the estuary each spring. John realized that staying silent to protect his salary had come at a terrible price. His story has become a classic reminder of why strict environmental laws and honest scientific reporting are essential to keep our rivers and cities safe.'
-          ],
+          type: 'quick_choice',
+          shortTitle: 'Ifloslanish turi (1)',
+          category: 'Reading for pleasure · Pollution',
+          title: '1. Look at the photo. What kind of pollution does it show?',
+          hint: 'Suratga qarab qanday ifloslanish turi tasvirlanganini tanlang.',
+          figureImg: 'assets/p16_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 16-bet · Pollution',
           items: [
-            { q: 'John Duncan worked as a biologist before joining the paint factory.', options: ['True', 'False'], ans: 'True', example: true },
-            { q: 'John accepted the job mainly because he wanted to live in a big city.', options: ['True', 'False'], ans: 'False' },
-            { q: 'The factory cleaned all of its toxic waste before releasing it.', options: ['True', 'False'], ans: 'False' },
-            { q: 'David Wilson was willing to stop factory production after seeing John’s test results.', options: ['True', 'False'], ans: 'False' },
-            { q: 'Local fishermen later noticed a drop in the number of fish in the estuary.', options: ['True', 'False'], ans: 'True' },
-            { q: 'The story suggests that environmental laws and honest reporting protect communities.', options: ['True', 'False'], ans: 'True' },
-            { q: 'What did the factory pump into the river at night? (two words)', input: true, ans: ['chemical waste', 'toxic waste', 'toxic chemical waste'] },
-            { q: 'What is the name of the factory manager who ignored John’s warning?', input: true, ans: ['David Wilson', 'Wilson'] }
+            {
+              q: 'What kind of pollution does the photo show?',
+              options: ['air pollution', 'noise pollution', 'water pollution', 'land pollution'],
+              ans: 'water pollution'
+            }
           ]
         },
         {
-          type: 'circle_opt',
-          shortTitle: 'Takrorlash 1-2',
-          category: 'Review · Units 1 and 2 grammar',
-          title: '2. Choose the correct option to review grammar from Units 1 and 2.',
-          hint: '1 va 2-bo‘lim grammatikasini (savollar, Present Simple/Continuous, nisbiy olmoshlar) tekshiring.',
+          type: 'reading_qa',
+          shortTitle: 'Chemical Secret (2-3)',
+          category: 'Reading for pleasure · Chemical Secret',
+          title: '2 & 3. Read the extract from "Chemical Secret" and put the summary events in the correct order (1-7).',
+          hint: 'Hikoya parchasini diqqat bilan o‘qing va pastdagi 7 ta voqeani 1 dan 7 gacha bo‘lib o‘tish tartibiga qarab raqamlang.',
+          passageTitle: 'Chemical Secret — The report',
+          passage: [
+            "The story so far: John Duncan starts working in a factory. A few months later, he writes a report for his boss, David Wilson. Wilson calls John into his office to talk to him.",
+            "'I've read your report,' Wilson began. Then he stopped. 'Not very good, is it?'",
+            "'What?' John stared at him in surprise.",
+            "Wilson smiled. 'No, no, don't worry — I don't mean the report is bad, of course not. You've worked very hard, and done your job well. What I mean is, I don't like the ideas at the end of the report.'",
+            "'What's wrong with them?'",
+            "'They're too expensive.' The two men stared at each other for a moment, and John felt cold and sick in his stomach. Wilson smiled, but it wasn't the kind of smile that John liked.",
+            "'Look, John,' he said. 'Your report says that we should build some new machines to clean up the waste products before they go into the river, right? And those machines will cost two million pounds! Where do you think we can find all that? Money doesn't grow on trees, you know!'",
+            "'No, of course not.' John's mouth was dry. He took a drink of water, and felt his hand shaking. 'But we're selling a lot of new paint. We're making millions of pounds every month from that, aren't we?'",
+            "'We're doing very well, yes,' said Wilson. 'But if we spend two million pounds to build these new machines, the paint will have to cost more, and we won't sell so much.'",
+            "'But — we've got to do it,' said John. 'These waste products are much more dangerous than I'd thought. Didn't you read that in my report? When I put the chemicals in rats' drinking water, some of the baby rats were born without eyes and ears. One didn't have any legs, and one had six.' He shivered. 'And some were born without legs when they drank only two parts per million. We can't put those chemicals in the river.'"
+          ],
           items: [
-            { stem: 'How often ___ your flatmate cook dinner?', options: ['is', 'does', 'do'], ans: 'b', example: true },
-            { stem: 'Who ___ you that funny text message earlier?', options: ['sent', 'did send', 'was send'], ans: 'a' },
-            { stem: 'We ___ late for our morning English class.', options: ['are hardly ever', 'hardly ever are', 'hardly are ever'], ans: 'a' },
-            { stem: 'Be quiet, please! The baby ___ in the next room.', options: ['sleeps', 'sleep', 'is sleeping'], ans: 'c' },
-            { stem: 'I ___ what this street sign means.', options: ["am not understanding", "don't understand", "not understand"], ans: 'b' },
-            { stem: 'That’s the coffee shop ___ I met my best friend.', options: ['which', 'who', 'where'], ans: 'c' },
-            { stem: 'A neighbour is a person ___ lives near your house.', options: ['which', 'who', 'where'], ans: 'b' },
-            { stem: 'They travel to Germany twice a year ___ business.', options: ['in', 'at', 'on'], ans: 'c' }
+            { q: "John arrives in David Wilson's office.", options: ['1', '2', '3', '4', '5', '6', '7'], ans: '3' },
+            { q: 'David Wilson reads the report.', options: ['1', '2', '3', '4', '5', '6', '7'], ans: '2' },
+            { q: "John says he's worried about the effects of the waste products.", options: ['1', '2', '3', '4', '5', '6', '7'], ans: '7' },
+            { q: "Wilson says he doesn't like the conclusions in the report.", options: ['1', '2', '3', '4', '5', '6', '7'], ans: '4' },
+            { q: 'John does experiments to find out the effects of the waste products on rats and writes a report.', options: ['1', '2', '3', '4', '5', '6', '7'], ans: '1', example: true },
+            { q: "Wilson says he doesn't want to build new machines to clean up the waste products.", options: ['1', '2', '3', '4', '5', '6', '7'], ans: '5' },
+            { q: 'John gets very nervous and drinks water.', options: ['1', '2', '3', '4', '5', '6', '7'], ans: '6' }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Yakuniy mashq',
-          category: 'Review · Units 1 and 2 in context',
-          title: '3. Complete the short article with ONE word in each gap.',
-          hint: 'Matndagi bo‘sh joylarga bittadan mos so‘z yozing (for, on, is, where, who, do).',
+          shortTitle: 'Review: 1 so‘z (1)',
+          category: 'Grammar review · Units 1-2',
+          title: 'Review 1. Complete the sentences with one word only.',
+          hint: 'Har bir bo‘sh o‘ringa faqat bitta mos so‘z yozing.',
           items: [
-            { before: 'Every Sunday morning, I go', example: 'for', after: 'a long walk through the old market.' },
-            { before: 'I love walking', ans: ['on'], after: 'foot because you notice details you miss in a car.', width: 80 },
-            { before: 'Right now, a talented musician', ans: ['is'], after: 'playing the violin beside the stone fountain.', width: 80 },
-            { before: 'Near the square, there is a small bakery', ans: ['where'], after: 'they sell warm cinnamon rolls.', width: 95 },
-            { before: 'The woman', ans: ['who', 'that'], after: 'runs the bakery always greets customers with a smile.', width: 90 },
-            { before: 'I usually buy a loaf of bread', ans: ['on'], after: 'the way back to my flat.', width: 80 },
-            { before: 'What', ans: ['do'], after: 'you normally do on a relaxing Sunday morning?', width: 80 }
+            { before: 'She usually goes clubbing with some friends', example: 'who', after: 'love dancing.' },
+            { before: 'I do exercise', ans: 'once', after: 'or twice a week.', width: 95 },
+            { before: 'What', ans: 'kind', after: 'of car do you drive?', width: 95 },
+            { before: "He's driving", ans: 'at', after: "the moment so he can't talk on the phone.", width: 80 },
+            { before: 'My parents go on a trip', ans: 'every', after: 'month.', width: 95 },
+            { before: 'How', ans: 'often', after: 'do you have a family meal?', width: 95 }
+          ]
+        },
+        {
+          type: 'circle_opt',
+          shortTitle: 'Review: Nil sayohati (2)',
+          category: 'Grammar review · Units 1-2',
+          title: 'Review 2. Choose the correct options to complete the advert "Why not take a trip down the Nile?".',
+          hint: 'Nil daryosi bo‘ylab sayohat reklamasida present simple yoki present continuous shaklidan to‘g‘risini tanlang.',
+          items: [
+            { before: '', options: ['Do you make', 'Are you making'], after: 'plans now for your next summer holiday?', ans: 'Are you making', example: true },
+            { before: 'If you', options: ['want', 'are wanting'], after: 'a trip with a difference, why not try a cruise down the River Nile?', ans: 'want' },
+            { before: 'Our boat', options: ['leaves', 'is leaving'], after: 'from Luxor every Monday morning', ans: 'leaves' },
+            { before: 'and we', options: ["don't arrive", "aren't arriving"], after: 'at our first stop until the next day.', ans: "don't arrive" },
+            { before: 'The trip', options: ['lasts', 'is lasting'], after: 'for seven nights', ans: 'lasts' },
+            { before: 'and right now we', options: ['offer', 'are offering'], after: 'a special price.', ans: 'are offering' },
+            { before: 'Just think what the guests', options: ['do', 'are doing'], after: 'right now!', ans: 'are doing' },
+            { before: 'If you', options: ['look', 'are looking'], after: "for a little adventure in your life, a Nile cruise is the trip for you. You're sure to have a lot of fun!", ans: 'are looking' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Review: Ta‘riflar (3)',
+          category: 'Vocabulary review · Units 1-2',
+          title: 'Review 3. Match definitions 1-8 to words and phrases in the box.',
+          hint: 'Har bir inglizcha ta‘rifga mos keluvchi so‘z yoki iborani qutidan tanlab joylashtiring.',
+          bank: [
+            { text: 'towel', example: true },
+            'have a lie-in',
+            'stall',
+            'do aerobics',
+            'dishwasher',
+            'lively',
+            'do housework',
+            'go out for a meal'
+          ],
+          items: [
+            { before: 'a thing you use to dry yourself ->', example: 'towel', after: '' },
+            { before: 'get up late ->', ans: 'have a lie-in', after: '' },
+            { before: 'a shop with an open front ->', ans: 'stall', after: '' },
+            { before: 'do exercise to music ->', ans: 'do aerobics', after: '' },
+            { before: 'a machine that cleans plates, glasses, etc. ->', ans: 'dishwasher', after: '' },
+            { before: 'very exciting ->', ans: 'lively', after: '' },
+            { before: 'clean the flat ->', ans: 'do housework', after: '' },
+            { before: 'have dinner in a restaurant ->', ans: 'go out for a meal', after: '' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Review: Shanxay (4)',
+          category: 'Vocabulary review · Units 1-2',
+          title: 'Review 4. Complete the words in the text about Shanghai.',
+          hint: 'Boshlang‘ich harflariga qarab to‘liq so‘zni yozing (masalan: cr... -> crowded).',
+          items: [
+            { before: "One of the largest cities in the world is Shanghai in China. The city is on the River Yangtze on the east coast and it's absolutely", example: 'huge', after: '— more than 23 million people live there.' },
+            { before: 'Houses are expensive because the city is so (cr...)', ans: 'crowded', after: ', and most people live in very small flats.', width: 120 },
+            { before: "There isn't much room inside, so families don't often (st...)", ans: 'stay', after: 'in when they have free time.', width: 95 },
+            { before: 'In the evenings, they go and sit outside: the adults on chairs and the children on a (r...)', ans: 'rug', after: '.', width: 90 },
+            { before: 'Here they play (ch...)', ans: 'chess', after: 'together, tell stories', width: 100 },
+            { before: 'or just (ch...)', ans: 'chat', after: 'with their friends.', width: 95 },
+            { before: "In the summer, it's too hot to go to bed so nobody has an (e...)", ans: 'early', after: 'night.', width: 100 }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Review: Iboralar (5)',
+          category: 'Vocabulary review · Units 1-2',
+          title: 'Review 5. Match words from A to words from B to form phrases. Then complete the sentences.',
+          hint: 'A va B qutisidan hosil qilingan iboralarni gaplardagi bo‘sh o‘rinlarga joylashtiring.',
+          bank: [
+            { text: 'on holiday', example: true },
+            'on public transport',
+            'have a dream',
+            'make a promise',
+            'on time',
+            'take a photograph'
+          ],
+          items: [
+            { before: "My neighbours aren't at home. They're", example: 'on holiday', after: '.' },
+            { before: "I can't get to work", ans: 'on public transport', after: '. I have to take my car.' },
+            { before: 'I often', ans: 'have a dream', after: 'about the house where I lived as a child.' },
+            { before: 'When you get married you have to', ans: 'make a promise', after: 'to look after your partner.' },
+            { before: "You're always late. You're never", ans: 'on time', after: '.' },
+            { before: "We can't show you our hotel because we didn't", ans: 'take a photograph', after: 'of it.' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Review: Suhbatlar (6)',
+          category: 'Speaking review · Units 1-2',
+          title: 'Review 6. Complete the conversations with the phrases in the box.',
+          hint: 'Qutidagi suhbat iboralarini 1-4 suhbatlarga joylashtiring.',
+          bank: [
+            { text: 'I prefer', example: true },
+            'Go straight down',
+            "it's five minutes' walk",
+            "I'm really"
+          ],
+          items: [
+            { before: "A: What's your favourite season — summer or winter? — B:", example: 'I prefer', after: 'summer to winter.' },
+            { before: 'A: Please could you tell me how to get to the sports centre? — B: Sure.', ans: 'Go straight down', after: 'the road and turn left.' },
+            { before: 'A: Is it far to the park? — B: No,', ans: "it's five minutes' walk", after: 'from here.' },
+            { before: 'A: Which sport do you like best? — B:', ans: "I'm really", after: 'into basketball.' }
           ]
         }
       ]

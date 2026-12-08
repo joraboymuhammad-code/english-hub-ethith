@@ -1091,3 +1091,170 @@ body.dark-mode .rstat-chip.blank { color: #fbbf24; }
 body.dark-mode .rev-pill.user-wrong { color: #fda4af; }
 body.dark-mode .rev-pill.user-blank { color: #fde68a; }
 body.dark-mode .rev-pill.corr { color: #6ee7b7; }
+
+/* ==================== 4 DISTINCT OXFORD BOOK LEVEL IDENTITIES ==================== */
+/* Beginner A1: Fresh Emerald & Mint */
+body.level-a1 {
+  --bg: #effaf5;
+  --bg-grad-1: rgba(16, 185, 129, 0.16);
+  --bg-grad-2: rgba(20, 184, 166, 0.13);
+  --primary: #10b981;
+  --primary-dark: #047857;
+  --accent: #0d9488;
+}
+body.level-a1 .ex-card { border-top: 4px solid #10b981; }
+body.level-a1 .row-num { background: linear-gradient(135deg, #10b981, #0d9488); border-radius: 50%; }
+body.level-a1 .level-pill { background: rgba(16, 185, 129, 0.16); color: #047857; }
+body.level-a1.dark-mode { --bg: #071712; --surface: #0e241d; --surface-soft: #14332a; }
+body.level-a1.dark-mode .level-pill { color: #34d399; }
+
+/* Elementary A2: Crisp Ocean Sky & Cobalt Explorer */
+body.level-a2 {
+  --bg: #eef6ff;
+  --bg-grad-1: rgba(2, 132, 199, 0.16);
+  --bg-grad-2: rgba(56, 189, 248, 0.14);
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --accent: #0284c7;
+}
+body.level-a2 .lesson-hero { border-radius: 22px; }
+body.level-a2 .ex-card { border-radius: 22px; border-left: 5px solid #0284c7; }
+body.level-a2 .row-num { background: linear-gradient(135deg, #0284c7, #0ea5e9); border-radius: 10px; }
+body.level-a2 .level-pill { background: rgba(2, 132, 199, 0.15); color: #0369a1; }
+body.level-a2 .step-pill.active { border-color: #0284c7; box-shadow: 0 8px 22px rgba(2, 132, 199, 0.18); }
+body.level-a2.dark-mode { --bg: #081324; --surface: #10203a; --surface-soft: #172c4d; }
+body.level-a2.dark-mode .level-pill { color: #38bdf8; }
+
+/* Pre-Intermediate B1: Modern Violet & Indigo Studio */
+body.level-b1_pre {
+  --bg: #f5f3ff;
+  --bg-grad-1: rgba(124, 58, 237, 0.15);
+  --bg-grad-2: rgba(219, 39, 119, 0.11);
+  --primary: #7c3aed;
+  --primary-dark: #6d28d9;
+  --accent: #7c3aed;
+}
+body.level-b1_pre .ex-card { border-radius: 24px; border-top: 4px solid #7c3aed; box-shadow: 0 20px 50px rgba(109, 40, 217, 0.09); }
+body.level-b1_pre .row-num { background: linear-gradient(135deg, #7c3aed, #db2777); border-radius: 9px; }
+body.level-b1_pre .level-pill { background: rgba(124, 58, 237, 0.15); color: #6d28d9; }
+body.level-b1_pre .step-pill.active { border-color: #7c3aed; box-shadow: 0 8px 22px rgba(124, 58, 237, 0.18); }
+body.level-b1_pre.dark-mode { --bg: #120d24; --surface: #1b1436; --surface-soft: #251c47; }
+body.level-b1_pre.dark-mode .level-pill { color: #c4b5fd; }
+
+/* Intermediate B1+: Executive Navy & Warm Gold Academic */
+body.level-b1 {
+  --bg: #f8f6f1;
+  --bg-grad-1: rgba(30, 58, 138, 0.11);
+  --bg-grad-2: rgba(217, 119, 6, 0.13);
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --accent: #b45309;
+}
+body.level-b1 .topbar { border-bottom: 2px solid rgba(217, 119, 6, 0.28); }
+body.level-b1 .ex-card { border-radius: 20px; border-top: 4px solid #d97706; border-bottom: 2px solid rgba(30, 58, 138, 0.12); }
+body.level-b1 .row-num { background: linear-gradient(135deg, #1e3a8a, #d97706); border-radius: 8px; }
+body.level-b1 .level-pill { background: rgba(217, 119, 6, 0.16); color: #92400e; }
+body.level-b1 .step-pill.active { border-color: #d97706; box-shadow: 0 8px 22px rgba(217, 119, 6, 0.18); }
+body.level-b1.dark-mode { --bg: #0c1220; --surface: #151e32; --surface-soft: #1d2842; }
+body.level-b1.dark-mode .level-pill { color: #fbbf24; }
+
+/* ==================== REAL BOOK FIGURE GALLERY & LIGHTBOX ==================== */
+.ex-figures-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.ex-figures-strip.single {
+  grid-template-columns: 1fr;
+}
+.ex-figure-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-sm);
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ex-figure-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.ex-figure-card img {
+  width: 100%;
+  max-height: 290px;
+  object-fit: contain;
+  background: #ffffff;
+  display: block;
+}
+.ex-figure-cap {
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+}
+.ex-figure-zoom-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.eb-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+.eb-lightbox.open { display: flex; }
+.eb-lightbox img {
+  max-width: min(96vw, 1080px);
+  max-height: 90vh;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  object-fit: contain;
+}
+
+/* ==================== INTERACTIVE TABLE FILL ==================== */
+.table-fill-wrap {
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+.table-fill {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+.table-fill th {
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1.5px solid var(--border);
+}
+.table-fill td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  vertical-align: middle;
+}
+.table-fill tr:last-child td { border-bottom: none; }
+.table-fill .inline-gap-input { width: 100%; min-width: 110px; max-width: 240px; text-align: left; margin: 0; }

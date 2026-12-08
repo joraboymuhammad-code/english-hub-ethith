@@ -3,96 +3,145 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 11,
   title: 'Working together',
-  subtitle: 'Verb + noun collocations, going to for plans and intentions, technology, infinitive of purpose, making adjectives stronger & offering to do something',
+  subtitle: 'Community spirit, verb + noun collocations, going to for plans & intentions, technology, infinitive of purpose, strong adjectives, making offers & writing a notice',
   lessons: [
     // ==================== 11.1 ====================
     {
       code: '11.1',
-      title: 'Future intentions',
+      title: 'Community spirit',
       pages: '74-75',
       desc: 'Vocabulary (verb + noun collocations) & Grammar (going to for plans and intentions)',
-      ican: ['use common verb + noun collocations for work and projects.', 'talk about future plans and intentions using going to.'],
+      ican: [
+        'use going to for plans and intentions.',
+        'use verb + noun collocations.'
+      ],
       exercises: [
         {
           type: 'match_lines',
           shortTitle: 'Fe’l + ot birikmalari',
           category: 'Vocabulary · verb + noun collocations',
-          title: '1. Match each verb (1-6) with the correct noun phrase (a-f).',
-          hint: 'Chapdagi fe’lni o‘ngdagi mos ot iborasi bilan bog‘lang.',
+          title: '1. Match the verbs (1-4) to the phrases (a-d) to make the community collocations.',
+          hint: 'Chap tarafdagi fe’llarni o‘ng tarafdagi mos so‘z birikmalari bilan chiziq orqali bog‘lang.',
+          figureImg: 'assets/p74_2.jpg',
+          figureCaption: 'Page 74 · Exercise 1: give a present to someone',
           left: [
-            { n: 1, text: 'organize', example: true },
-            { n: 2, text: 'raise' },
-            { n: 3, text: 'give' },
-            { n: 4, text: 'attend' },
-            { n: 5, text: 'join' },
-            { n: 6, text: 'write' }
+            { n: 1, text: 'give', example: true },
+            { n: 2, text: 'visit' },
+            { n: 3, text: 'teach' },
+            { n: 4, text: 'help' }
           ],
           right: [
-            { l: 'a', text: 'a short report for the manager' },
-            { l: 'b', text: 'money for a local charity' },
-            { l: 'c', text: 'a community event', example: true },
-            { l: 'd', text: 'a meeting with the design team' },
-            { l: 'e', text: 'a presentation to the class' },
-            { l: 'f', text: 'a volunteer club' }
+            { l: 'a', text: 'someone to drive' },
+            { l: 'b', text: 'a present to someone', example: true },
+            { l: 'c', text: 'someone with their homework' },
+            { l: 'd', text: 'someone in hospital' }
           ],
-          key: { 1: 'c', 2: 'b', 3: 'e', 4: 'd', 5: 'f', 6: 'a' }
+          key: { 1: 'b', 2: 'd', 3: 'a', 4: 'c' }
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Going to rejalari',
-          category: 'Grammar · going to positive and negative',
-          title: '2. Complete the sentences with the correct form of be going to and the verb in (brackets).',
-          hint: 'am/is/are + (not) going to + fe’l shaklini yozing (qisqartma ham to‘g‘ri qabul qilinadi).',
+          shortTitle: 'Birikmani toping',
+          category: 'Vocabulary · verb + noun collocations',
+          title: '2. Look at the sentences. Find and write the verb + noun collocation.',
+          hint: 'Har bir gap ichidan fe’l + ot birikmasini ajratib yozing.',
           items: [
-            { prompt: '(start)', before: 'We', example: 'are going to start', after: 'a recycling project at school next month.' },
-            { prompt: '(organize)', before: 'Farida', ans: ["is going to organize", "'s going to organize"], after: 'a charity book sale on Saturday.' },
-            { prompt: '(not / work)', before: 'I', ans: ["am not going to work", "'m not going to work"], after: 'this weekend because I need a rest.' },
-            { prompt: '(join)', before: 'David and Sam', ans: ["are going to join", "'re going to join"], after: 'the university photography club.' },
-            { prompt: '(not / buy)', before: 'She', ans: ["is not going to buy", "isn't going to buy", "'s not going to buy"], after: 'a new laptop until next year.' },
-            { prompt: '(give)', before: 'Our team leader', ans: ["is going to give", "'s going to give"], after: 'a presentation on Monday morning.' },
-            { prompt: '(not / attend)', before: 'They', ans: ["are not going to attend", "aren't going to attend", "'re not going to attend"], after: 'the conference in Berlin.' }
+            { prompt: "It isn't always easy to look after a child on your own.", example: 'look after a child', full: true },
+            { prompt: 'We should plant a tree in the garden.', ans: 'plant a tree', full: true },
+            { prompt: 'Shall I make some sandwiches for the picnic?', ans: ['make some sandwiches', 'make sandwiches'], full: true },
+            { prompt: 'Does Joe know how to repair a bike?', ans: 'repair a bike', full: true },
+            { prompt: 'How can we improve the town?', ans: 'improve the town', full: true },
+            { prompt: 'It took three days to paint the room.', ans: 'paint the room', full: true },
+            { prompt: 'Mark wants to organize a party for his parents.', ans: 'organize a party', full: true }
           ]
         },
         {
-          type: 'word_order',
-          shortTitle: 'Going to savollar',
-          category: 'Grammar · going to questions',
-          title: '3. Put the words in order to make questions with going to.',
-          hint: 'Savol so‘zi (bo‘lsa) + am/is/are + ega + going to + fe’l tartibida joylashtiring.',
-          items: [
-            { words: ['you', 'What', 'do', 'to', 'are', 'going', 'tomorrow?'], example: 'What are you going to do tomorrow?' },
-            { words: ['to', 'Are', 'join', 'going', 'they', 'the', 'team?'], ans: 'Are they going to join the team?' },
-            { words: ['going', 'Where', 'she', 'is', 'to', 'study', 'next', 'year?'], ans: 'Where is she going to study next year?' },
-            { words: ['raise', 'How', 'money', 'are', 'to', 'going', 'we?'], ans: 'How are we going to raise money?' },
-            { words: ['start', 'the', 'When', 'is', 'meeting', 'going', 'to?'], ans: 'When is the meeting going to start?' },
-            { words: ['going', 'Is', 'write', 'he', 'to', 'the', 'report', 'tonight?'], ans: 'Is he going to write the report tonight?' },
-            { words: ['you', 'invite', 'Who', 'are', 'going', 'to', 'to', 'the', 'event?'], ans: 'Who are you going to invite to the event?' }
-          ]
-        },
-        {
-          type: 'dialogue',
-          shortTitle: 'Loyiha suhbati',
-          category: 'Grammar · going to in conversation',
-          title: '4. Complete the conversation about a charity fun run using going to forms.',
-          hint: 'Qavs ichidagi ko‘rsatmalarga qarab going to ning kerakli shaklini yozing.',
-          lines: [
-            { speaker: 'Ben', side: 'a', text: 'Have you heard? Our office {{ex:is going to organize}} (organize) a 5 km charity fun run!' },
-            { speaker: 'Amina', side: 'b', text: 'That is great! When {{1}} (it / be)?' },
-            { speaker: 'Ben', side: 'a', text: 'We {{2}} (hold) it on the last Sunday of May in Central Park.' },
-            { speaker: 'Amina', side: 'b', text: '{{3}} (you / run) in it, Ben?' },
-            { speaker: 'Ben', side: 'a', text: 'Yes, I am! I {{4}} (train) three times a week from tomorrow.' },
-            { speaker: 'Amina', side: 'b', text: 'What about Leo? {{5}} (he / take part) too?' },
-            { speaker: 'Ben', side: 'a', text: 'No, he hurt his knee, so he {{6}} (not / run). Instead, he {{7}} (help) hand out water at the finish line.' }
+          type: 'drag_fill',
+          shortTitle: 'Pay It Forward matni',
+          category: 'Vocabulary · verb + noun collocations',
+          title: '3. Complete the collocations in the text ("The best way to help!") with verbs from the box.',
+          hint: 'Qutidagi fe’llarni matndagi mos bo‘sh joylarga tortib qo‘ying.',
+          figureImg: 'assets/p74_1.jpg',
+          figureCaption: 'Page 74 · Exercise 3: The best way to help!',
+          bank: [
+            { text: 'give', example: true },
+            'help', 'improve', 'look after', 'make', 'organize',
+            'plant', 'repair', 'teach', 'visit'
           ],
-          key: {
-            1: 'is it going to be',
-            2: ['are going to hold', "'re going to hold"],
-            3: 'Are you going to run',
-            4: ['am going to train', "'m going to train"],
-            5: 'Is he going to take part',
-            6: ["isn't going to run", 'is not going to run', "'s not going to run"],
-            7: ['is going to help', "'s going to help"]
-          }
+          items: [
+            { before: "It's easy to", example: 'give', after: 'money to charity, but why not think about doing something good for others?' },
+            { before: "In Catherine Ryan Hyde's book, Pay It Forward, the main character is Trevor, a boy with an idea to", ans: 'improve', after: "the world by helping people. He thinks that when someone does a good thing for you, you shouldn't do a good thing for them. Instead, you should 'pay it forward' and do a good thing for three more people." },
+            { before: "The story shows us how to make changes with little things. So how can you 'pay a good thing forward'? Why not:", ans: 'help', after: 'someone with their shopping?' },
+            { before: 'Why not:', ans: 'visit', after: 'an elderly neighbour and talk to them?' },
+            { before: 'Why not:', ans: 'look after', after: "a neighbour's dog and take it for a walk?" },
+            { before: 'Why not:', ans: 'make', after: 'a cake to sell for charity?' },
+            { before: 'Why not:', ans: 'organize', after: 'an event for people in your area, like a party or a sports day?' },
+            { before: 'Why not:', ans: 'teach', after: 'someone to read?' },
+            { before: 'Why not:', ans: 'repair', after: 'broken furniture and give it to someone who needs it?' },
+            { before: 'Why not:', ans: 'plant', after: 'some flowers in your area?' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'going to gaplar',
+          category: 'Grammar · going to for plans and intentions',
+          title: '4. Complete the sentences with the correct form of going to. Use the verb in (brackets).',
+          hint: 'Ega va qavs ichidagi fe’lga qarab am/is/are (not) going to + fe’l shaklini yozing.',
+          items: [
+            { before: 'We', example: "'re going to organize", after: 'a basketball competition. (organize)' },
+            { before: 'Some of the students', ans: ['are going to play', "'re going to play"], after: 'a game. (play)', wide: true },
+            { before: 'We', ans: ["aren't going to sell", 'are not going to sell'], after: 'tickets for the event. (not sell)', wide: true },
+            { before: 'I', ans: ["'m going to ask", 'am going to ask'], after: 'people to give money to charity. (ask)', wide: true },
+            { before: 'You', ans: ["aren't going to have", 'are not going to have'], after: 'time to watch the competition. (not have)', wide: true },
+            { before: 'You and Tony', ans: ['are going to make', "'re going to make"], after: 'sandwiches and drinks to sell. (make)', wide: true },
+            { before: 'Ahmed', ans: ['is going to design', "'s going to design"], after: 'a poster. (design)', wide: true },
+            { before: 'Sandy', ans: ["isn't going to help", 'is not going to help'], after: "– she's on holiday. (not help)", wide: true },
+            { before: 'I', ans: ["'m not going to do", 'am not going to do'], after: "this again – it's too much work! (not do)", wide: true }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'going to savollar',
+          category: 'Grammar · going to for plans and intentions',
+          title: '5. Make questions with going to.',
+          hint: 'Berilgan so‘zlardan going to bilan to‘liq so‘roq gaplar tuzing.',
+          items: [
+            { prompt: 'what time / the party / start', example: 'What time is the party going to start?', full: true },
+            { prompt: 'what / you / wear for your interview', ans: 'What are you going to wear for your interview?', full: true },
+            { prompt: 'Andy / meet / us at the airport', ans: 'Is Andy going to meet us at the airport?', full: true },
+            { prompt: 'what colour / we / paint / the bathroom', ans: 'What colour are we going to paint the bathroom?', full: true },
+            { prompt: 'your children / go / to university', ans: 'Are your children going to go to university?', full: true },
+            { prompt: 'how / Alice / travel / to Nairobi', ans: 'How is Alice going to travel to Nairobi?', full: true },
+            { prompt: 'you / learn Arabic / when you move to Bahrain', ans: 'Are you going to learn Arabic when you move to Bahrain?', full: true },
+            { prompt: 'Maria / buy / the cinema tickets online', ans: 'Is Maria going to buy the cinema tickets online?', full: true }
+          ]
+        },
+        {
+          type: 'match_lines',
+          shortTitle: 'Savol va javoblar',
+          category: 'Grammar · going to questions and answers',
+          title: '6. Match the questions from exercise 5 (1-8) with the correct answers (a-h).',
+          hint: 'Chap tarafdagi savollarni o‘ng tarafdagi mos javoblar bilan bog‘lang.',
+          left: [
+            { n: 1, text: 'What time is the party going to start?', example: true },
+            { n: 2, text: 'Are you going to learn Arabic when you move to Bahrain?' },
+            { n: 3, text: 'What colour are we going to paint the bathroom?' },
+            { n: 4, text: 'How is Alice going to travel to Nairobi?' },
+            { n: 5, text: 'Are your children going to go to university?' },
+            { n: 6, text: 'Is Andy going to meet us at the airport?' },
+            { n: 7, text: 'Is Maria going to buy the cinema tickets online?' },
+            { n: 8, text: 'What are you going to wear for your interview?' }
+          ],
+          right: [
+            { l: 'a', text: 'Well, I like blue and white.' },
+            { l: 'b', text: 'The invitation says half past nine.', example: true },
+            { l: 'c', text: "No, they aren't. They're going to look for jobs." },
+            { l: 'd', text: 'Yes, I am.' },
+            { l: 'e', text: "I'm going to buy a new dress tomorrow." },
+            { l: 'f', text: "I think she's going to take the train." },
+            { l: 'g', text: "Yes, she is. She's going to pay for them with her credit card." },
+            { l: 'h', text: "No, he isn't. We have to get a taxi to the hotel." }
+          ],
+          key: { 1: 'b', 2: 'd', 3: 'a', 4: 'f', 5: 'c', 6: 'h', 7: 'g', 8: 'e' }
         }
       ]
     },
@@ -100,86 +149,163 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 11.2 ====================
     {
       code: '11.2',
-      title: 'Technology today',
+      title: 'Challenges',
       pages: '76-77',
-      desc: 'Vocabulary (technology) & Grammar (infinitive of purpose: to + verb)',
-      ican: ['talk about everyday technology and digital devices.', 'explain why we do things using the infinitive of purpose (to + verb).'],
+      desc: 'Vocabulary (technology & website/email addresses) & Grammar (infinitive of purpose)',
+      ican: [
+        'talk about technology.',
+        'say why I do things / use the infinitive of purpose.'
+      ],
       exercises: [
         {
-          type: 'drag_fill',
-          shortTitle: 'Texnologiya so‘zlari',
+          type: 'fill_blank',
+          shortTitle: 'Texnologiya krossvordi',
           category: 'Vocabulary · technology',
-          title: '1. Complete the sentences with the technology words from the box.',
-          hint: 'Tepadagi texnologiyaga oid so‘zlarni mos gaplarga tortib joylashtiring.',
+          title: '1. Complete the technology words from the crossword clues.',
+          hint: 'Har bir ta’rifga mos texnologiya atamasini yozing.',
+          figureImg: 'assets/p76_1.jpg',
+          figureCaption: 'Page 76 · Exercise 1: Technology crossword',
+          items: [
+            { prompt: '(Across 1) A place on the internet where you can find information about a subject:', before: '', example: 'website', after: '' },
+            { prompt: '(Down 2) A mobile phone that can make phone calls and connect to the internet:', before: '', ans: 'smartphone', after: '' },
+            { prompt: '(Across 3) Small computer programmes for a mobile phone or a tablet:', before: '', ans: 'apps', after: '' },
+            { prompt: '(Across 4) Short for Global Positioning System:', before: '', ans: 'GPS', after: '' },
+            { prompt: '(Down 5) A short piece of writing sent from one mobile phone to another:', before: '', ans: 'text', after: '' },
+            { prompt: '(Across 6) A small computer – you use it by touching the screen:', before: '', ans: ['tablets', 'tablet'], after: '' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Technology Firsts',
+          category: 'Vocabulary · technology',
+          title: '2. Complete the paragraphs ("Technology Firsts") with five words from exercise 1.',
+          hint: 'Texnologiya tarixi haqidagi qisqa faktlarga mos so‘zlarni qutidan tortib qo‘ying.',
           bank: [
-            { text: 'password', example: true },
-            'download', 'upload', 'stream', 'charge', 'touchscreen', 'wifi', 'app'
+            { text: 'website', example: true },
+            'GPS', 'smartphone', 'tablets', 'text'
           ],
           items: [
-            { before: 'Choose a strong', example: 'password', after: 'with letters and numbers to protect your account.' },
-            { before: 'I need to', ans: 'charge', after: 'my phone because the battery is only at 5%.' },
-            { before: 'You can', ans: 'download', after: 'the city map onto your phone before you travel.' },
-            { before: 'This café offers free', ans: 'wifi', after: ', so many students work on their laptops here.' },
-            { before: 'We usually', ans: 'stream', after: 'films and documentaries online on Friday nights.' },
-            { before: 'My new tablet has a very bright', ans: 'touchscreen', after: 'that is easy to read outdoors.' },
-            { before: 'I use a language', ans: 'app', after: 'for ten minutes every morning on the bus.' },
-            { before: 'After the trip, she decided to', ans: 'upload', after: 'her best photos to the shared folder.' }
+            { before: 'The first', example: 'website', after: 'was at CERN – the European Organization for Nuclear Research. Its address is http://info.cern.ch/hypertext/WWW/TheProject.html.' },
+            { before: 'The 1992 IBM Simon Personal Communicator was the first', ans: 'smartphone', after: '. It was 20 cm long and weighed 0.5 kg. You could make phone calls with a Simon and send and receive emails.' },
+            { before: 'In 1992, Neil Papworth, a 22-year-old engineer, sent the first', ans: 'text', after: ". It read 'Merry Christmas'." },
+            { before: 'Nowadays, many people use a', ans: 'GPS', after: "instead of maps when they're travelling. The American government developed it in the 1970s, but you couldn't buy it until the 1980s." },
+            { before: 'Computer companies designed the first', ans: 'tablets', after: "in the 20th century, but they didn't really become popular until after 2007. This was when technology improved so mobile computers could do more and were easier to use." }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Sayt va email o‘qish',
+          category: 'Vocabulary · website and email addresses',
+          title: '3a. Write how you say the website and email addresses. Use words from the box.',
+          hint: 'Belgilarni inglizcha so‘zlar bilan yozing: at (@), dash (-), dot (.), forward slash (/), underscore (_).',
+          tip: 'Box: at · dash · dot · forward slash · underscore',
+          items: [
+            { prompt: 'www.nelsonmandela.org', example: 'www dot nelson mandela dot org', full: true },
+            { prompt: 'anton@russorest.com', ans: 'anton at russorest dot com', full: true },
+            { prompt: 'www.bbc.co.uk/news', ans: ['www dot bbc dot co dot uk forward slash news', 'w w w dot bbc dot co dot uk forward slash news'], full: true },
+            { prompt: 'joel_kubi@mailbox.com', ans: 'joel underscore kubi at mailbox dot com', full: true },
+            { prompt: 'www.whitehouse.gov/', ans: ['www dot whitehouse dot gov forward slash', 'w w w dot whitehouse dot gov forward slash'], full: true },
+            { prompt: 'mark-derby@mailbox.au', ans: ['mark dash derby at mailbox dot au', 'mark dash derby at mailbox dot a u'], full: true }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'My smartphone',
+          category: 'Grammar · infinitive of purpose',
+          title: '4. Complete the text ("My smartphone") using the infinitive form (to + verb) of verbs from the box.',
+          hint: 'Qutidagi fe’llardan maqsad infinitivi (to + fe’l) yasab yozing.',
+          figureImg: 'assets/p77_1.jpg',
+          figureCaption: 'Page 77 · Exercise 4: My smartphone',
+          tip: 'Box: explain · find · look · organize · read · sell · show · teach',
+          items: [
+            { before: 'I always carry my smartphone with me and I use it', example: 'to organize', after: 'my life.' },
+            { before: 'I work for a software company that designs apps', ans: 'to sell', after: 'to universities.' },
+            { before: 'The universities buy them', ans: 'to teach', after: 'their online courses. This means I have to go to a lot of meetings, so I use my smartphone as a diary – it tells me where I need to be at different times of the day.' },
+            { before: 'And when I visit universities', ans: 'to show', after: 'people our new software apps, the GPS app on my smartphone shows me how to get there.' },
+            { before: 'If I am going to arrive somewhere late, I can call', ans: 'to explain', after: '.' },
+            { before: 'Sometimes I travel to Europe or North America and I take my smartphone with me', ans: 'to look', after: 'at travel websites' },
+            { before: 'and', ans: 'to find', after: 'information about flights and hotels,' },
+            { before: 'and also', ans: 'to read', after: "emails from my office. My father says it's just an expensive phone, but I say it's my personal assistant!" }
           ]
         },
         {
           type: 'match_lines',
-          shortTitle: 'Maqsad infinitivi',
+          shortTitle: 'Why ...? -> To ...',
           category: 'Grammar · infinitive of purpose',
-          title: '2. Match each action (1-6) with its purpose (a-f).',
-          hint: 'Chapdagi harakatni o‘ngdagi maqsadi (to + fe’l) bilan chiziq tortib bog‘lang.',
+          title: '5. Match questions 1-8 to answers a-h.',
+          hint: 'Why ...? savollarini maqsad bildiruvchi (To ...) javoblarga bog‘lang.',
           left: [
-            { n: 1, text: 'I use my smartphone', example: true },
-            { n: 2, text: 'She went to the electronics shop' },
-            { n: 3, text: 'We created a group chat' },
-            { n: 4, text: 'He wears noise-cancelling headphones' },
-            { n: 5, text: 'I set an alarm on my watch' },
-            { n: 6, text: 'They use cloud storage' }
+            { n: 1, text: 'Why do you play tennis?', example: true },
+            { n: 2, text: 'Why do they shop online?' },
+            { n: 3, text: 'Why are they going to the market?' },
+            { n: 4, text: 'Why did you phone me?' },
+            { n: 5, text: 'Why did she join the army?' },
+            { n: 6, text: 'Why is he going to the airport?' },
+            { n: 7, text: 'Why are you learning Chinese?' },
+            { n: 8, text: 'Why are we stopping here?' }
           ],
           right: [
-            { l: 'a', text: 'to focus better in a noisy office.' },
-            { l: 'b', text: 'to save copies of all their important files.' },
-            { l: 'c', text: 'to check my emails and messages.', example: true },
-            { l: 'd', text: 'to wake up early for the train.' },
-            { l: 'e', text: 'to buy a new charger for her laptop.' },
-            { l: 'f', text: 'to share updates about the team project.' }
+            { l: 'a', text: 'To meet his sister.' },
+            { l: 'b', text: 'To get a job in China.' },
+            { l: 'c', text: 'To save time and money.' },
+            { l: 'd', text: 'To help her country.' },
+            { l: 'e', text: 'To buy fruit.' },
+            { l: 'f', text: 'To keep fit.', example: true },
+            { l: 'g', text: 'To buy more petrol.' },
+            { l: 'h', text: 'To tell you about my holiday.' }
           ],
-          key: { 1: 'c', 2: 'e', 3: 'f', 4: 'a', 5: 'd', 6: 'b' }
+          key: { 1: 'f', 2: 'c', 3: 'e', 4: 'h', 5: 'd', 6: 'a', 7: 'b', 8: 'g' }
         },
         {
           type: 'fill_blank',
-          shortTitle: 'to + fe’l yozish',
-          category: 'Grammar · infinitive of purpose (to + verb)',
-          title: '3. Complete each sentence with to + the correct verb from the brackets.',
-          hint: 'Maqsad bildirish uchun to + fe’lning 1-shaklini yozing (masalan: to learn, to find).',
+          shortTitle: 'going to + maqsad',
+          category: 'Grammar · going to & infinitive of purpose',
+          title: '6. Complete the sentences and questions with the verbs in (brackets). Use the correct form of going to for one verb and the infinitive of purpose for the other.',
+          hint: 'Birinchi bo‘shliqqa going to shaklini, ikkinchisiga to + fe’l (maqsad) shaklini yozing.',
           items: [
-            { prompt: '(check)', before: 'I opened the weather app', example: 'to check', after: 'the forecast for the weekend.' },
-            { prompt: '(find)', before: 'We used GPS navigation', ans: 'to find', after: 'the quickest route to the airport.' },
-            { prompt: '(learn)', before: 'Many people watch online tutorials', ans: 'to learn', after: 'new coding skills.' },
-            { prompt: '(send)', before: 'Click this blue button', ans: 'to send', after: 'your application form.' },
-            { prompt: '(save)', before: 'Turn down the screen brightness', ans: 'to save', after: 'battery power.' },
-            { prompt: '(listen)', before: 'I put on my earbuds', ans: 'to listen', after: 'to an English podcast.' },
-            { prompt: '(take)', before: 'She brought a small tripod', ans: 'to take', after: 'clearer night photos.' }
-          ]
-        },
-        {
-          type: 'cross_out',
-          shortTitle: 'Xato so‘zni o‘chiring',
-          category: 'Grammar · infinitive of purpose accuracy',
-          title: '4. Cross out the ONE incorrect word in each sentence.',
-          hint: 'Maqsad infinitivi (to + verb) qoidasiga zid bo‘lgan noto‘g‘ri so‘zni ustiga bosib chizib tashlang.',
-          items: [
-            { before: 'I bought a new webcam', pair: ['to', 'for', 'in order to'], after: 'join video calls at work.', wrongIdx: 1, example: true },
-            { before: 'He went online to', pair: ['buying', 'book', 'reserve'], after: 'two train tickets.', wrongIdx: 0 },
-            { before: 'She uses a notebook', pair: ['to', 'in order to', 'for'], after: 'plan her daily tasks.', wrongIdx: 2 },
-            { before: 'We called IT support to', pair: ['fix', 'fixing', 'solve'], after: 'the printer problem.', wrongIdx: 1 },
-            { before: 'Press the red icon to', pair: ['stop', 'pause', 'ending'], after: 'the recording.', wrongIdx: 2 },
-            { before: 'I turned off notifications', pair: ['for', 'to', 'in order to'], after: 'finish my essay on time.', wrongIdx: 0 },
-            { before: 'They use solar panels to', pair: ['produce', 'generating', 'create'], after: 'clean electricity.', wrongIdx: 1 }
+            {
+              blanks: [
+                { before: 'We', example: "'re going to leave", after: 'home at 7 a.m. tomorrow' },
+                { before: '', example: 'to take', after: 'the train to Istanbul. (leave / take)' }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'He', ans: ["'s going to get", 'is going to get'], after: 'a part-time job', wide: true },
+                { before: '', ans: 'to earn', after: 'some money. (get / earn)' }
+              ]
+            },
+            {
+              blanks: [
+                { before: '', ans: 'Are', after: 'you', width: 70 },
+                { before: '', ans: 'going to buy', after: 'a new suit', wide: true },
+                { before: '', ans: 'to wear', after: 'for your interview? (buy / wear)' }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'The presidents of the two countries', ans: 'are going to meet', after: 'next week', wide: true },
+                { before: '', ans: 'to talk about', after: 'the future. (meet / talk about)' }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'I', ans: ["'m going to ask", 'am going to ask'], after: 'my brother', wide: true },
+                { before: '', ans: 'to lend', after: 'me his car tomorrow. (ask / lend)' }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'She', ans: ["'s going to use", 'is going to use'], after: 'my laptop', wide: true },
+                { before: '', ans: 'to write', after: 'an email to the university. (use / write)' }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'We', ans: ["'re going to make", 'are going to make'], after: 'some sandwiches', wide: true },
+                { before: '', ans: 'to take', after: 'with us to the beach. (make / take)' }
+              ]
+            }
           ]
         }
       ]
@@ -190,58 +316,120 @@ window.ETHITH_UNIT_DATA = {
       code: '11.3',
       title: 'Vocabulary development',
       pages: '78',
-      desc: 'Vocabulary development (making adjectives stronger: very, really, quite, extremely, absolutely)',
-      ican: ['distinguish between normal and extreme adjectives.', 'use modifiers like very, really, quite, extremely and absolutely accurately.'],
+      desc: 'Vocabulary development (making adjectives stronger) & Unit 11 vocabulary review',
+      ican: [
+        'make adjectives stronger using strong adjectives and very/really.',
+        'review community collocations and technology vocabulary.'
+      ],
       exercises: [
         {
           type: 'word_classify',
-          shortTitle: 'Oddiy va kuchli sifatlar',
-          category: 'Vocabulary · normal vs extreme adjectives',
-          title: '1. Sort the adjectives into Normal adjectives (use with very/extremely) or Extreme adjectives (use with absolutely).',
-          hint: 'Oddiy sifatlarni (good, tired...) birinchi qutiga, kuchli/ekstremal sifatlarni (fantastic, exhausted...) ikkinchi qutiga joylashtiring.',
-          buckets: ['Normal (very / extremely)', 'Extreme (absolutely)'],
-          words: [
-            { word: 'good', bucket: 0, example: true },
-            { word: 'fantastic', bucket: 1, example: true },
-            { word: 'tired', bucket: 0 },
-            { word: 'exhausted', bucket: 1 },
-            { word: 'cold', bucket: 0 },
-            { word: 'freezing', bucket: 1 },
-            { word: 'big', bucket: 0 },
-            { word: 'enormous', bucket: 1 },
-            { word: 'hungry', bucket: 0 },
-            { word: 'starving', bucket: 1 }
-          ]
-        },
-        {
-          type: 'circle_opt',
-          shortTitle: 'very / absolutely / quite',
-          category: 'Vocabulary · adjective modifiers',
-          title: '2. Circle the correct modifier in each sentence.',
-          hint: 'Oddiy sifatlar bilan very / extremely / quite, ekstremal sifatlar bilan esa absolutely (yoki really) ishlatiladi.',
-          items: [
-            { before: 'After walking 20 kilometres, I was', options: ['very', 'absolutely'], after: 'exhausted.', ans: 'absolutely', example: true },
-            { before: 'The instructions were', options: ['extremely', 'absolutely'], after: 'clear and easy to follow.', ans: 'extremely' },
-            { before: 'That new science museum is', options: ['very', 'absolutely'], after: 'fascinating!', ans: 'absolutely' },
-            { before: 'It is', options: ['quite', 'absolutely'], after: 'warm today, so you do not need a heavy jacket.', ans: 'quite' },
-            { before: 'We did not eat lunch, so by 7 p.m. we were', options: ['very', 'absolutely'], after: 'starving.', ans: 'absolutely' },
-            { before: 'Our new office is', options: ['extremely', 'absolutely'], after: 'busy on Monday mornings.', ans: 'extremely' },
-            { before: 'The view from the top of the tower was', options: ['very', 'absolutely'], after: 'amazing.', ans: 'absolutely' }
-          ]
-        },
-        {
-          type: 'quick_choice',
-          shortTitle: 'Kuchaytiruvchilar tanlovi',
+          shortTitle: 'Kuchli sifatlar',
           category: 'Vocabulary · making adjectives stronger',
-          title: '3. Choose the best option to complete each sentence.',
-          hint: 'Sifat kuchiga mos ravishda eng to‘g‘ri iborani tanlang.',
+          title: '1. Write the strong adjectives in the correct place.',
+          hint: 'Har bir kuchli sifatni o‘z ma’nosiga mos guruhga joylashtiring.',
+          buckets: ['1. very nice', '2. very good', '3. very bad', '4. very cold'],
+          words: [
+            { word: 'beautiful', bucket: 0, example: true },
+            { word: 'awful', bucket: 2 },
+            { word: 'brilliant', bucket: 1 },
+            { word: 'excellent', bucket: 1 },
+            { word: 'fantastic', bucket: 1 },
+            { word: 'freezing', bucket: 3 },
+            { word: 'lovely', bucket: 0 },
+            { word: 'terrible', bucket: 2 },
+            { word: 'wonderful', bucket: 1 }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Oyga qo‘nish matni',
+          category: 'Vocabulary · making adjectives stronger',
+          title: '2. Replace the normal adjectives in (brackets) with a strong adjective from the box.',
+          hint: 'Qavs ichidagi oddiy sifatlar o‘rniga mos kuchli sifatni tortib qo‘ying.',
+          bank: [
+            { text: 'tiny', example: true },
+            'crucial', 'delighted', 'great', 'huge'
+          ],
           items: [
-            { q: 'The team worked all night and felt ___ the next morning.', options: ['very exhausted', 'absolutely exhausted', 'extremely freezing'], ans: 'absolutely exhausted' },
-            { q: 'This smartwatch is ___ useful when I go running.', options: ['absolutely', 'very', 'enormous'], ans: 'very' },
-            { q: 'We loved the concert — the musicians were ___!', options: ['absolutely brilliant', 'very brilliant', 'extremely starving'], ans: 'absolutely brilliant' },
-            { q: 'The meeting was ___ interesting, although it was a little long.', options: ['absolutely', 'quite', 'freezing'], ans: 'quite' },
-            { q: 'Which modifier can be used with BOTH normal and extreme adjectives?', options: ['very', 'really', 'absolutely'], ans: 'really' },
-            { q: 'Outside it is minus 20 degrees — it is ___!', options: ['very freezing', 'extremely boiling', 'absolutely freezing'], ans: 'absolutely freezing' }
+            { before: 'On 21st July 1969, over 500 million people watched American astronauts land on the moon. The two men who left their spaceship to walk on the moon looked (very small) =', example: 'tiny', after: ',' },
+            { before: 'but this was a (very big) =', ans: 'huge', after: 'event in the history of space travel.' },
+            { before: 'Everyone at NASA was (very happy) =', ans: 'delighted', after: '.' },
+            { before: "The moon landing wasn't just a (very good) =", ans: 'great', after: 'result for the astronauts,' },
+            { before: 'but for all of the people who worked at NASA and who were (very important) =', ans: 'crucial', after: 'to the success of the moon landing.' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'very yoki really',
+          category: 'Vocabulary · very and really',
+          title: "3. Rewrite the sentences with very. If very isn't possible, use really.",
+          hint: 'Oddiy sifatlar bilan very, kuchli sifatlar bilan (brilliant, terrible, huge) faqat really ishlatiladi.',
+          items: [
+            { prompt: 'Janine is a nice person.', example: 'Janine is a very nice person.', full: true },
+            { prompt: 'His exam results were brilliant.', example: 'His exam results were really brilliant.', full: true },
+            { prompt: 'Our neighbours are unfriendly.', ans: 'Our neighbours are very unfriendly.', full: true },
+            { prompt: 'Your dog is noisy.', ans: 'Your dog is very noisy.', full: true },
+            { prompt: 'The singer was terrible.', ans: 'The singer was really terrible.', full: true },
+            { prompt: "We made a huge cake for John's birthday.", ans: "We made a really huge cake for John's birthday.", full: true },
+            { prompt: "The letter wasn't important.", ans: ["The letter wasn't very important.", 'The letter was not very important.'], full: true }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Fe’l + ot takrorlash',
+          category: 'Vocabulary review · verb + noun collocations',
+          title: '4. Complete the verb + noun collocations with verbs from the box.',
+          hint: 'Qutidagi fe’llardan mosini har bir ibora boshiga yozing (teach ikki marta ishlatiladi).',
+          tip: 'Box: help · improve · look after · make · organize · plant · repair · teach (x2) · visit',
+          items: [
+            { before: '', example: 'help', after: 'someone with something, e.g. their homework' },
+            { before: '', ans: 'improve', after: 'somewhere, e.g. your area or your workplace' },
+            { before: '', ans: 'look after', after: 'someone or something, e.g. a pet or a child' },
+            { before: '', ans: 'make', after: 'something for someone, e.g. a cake' },
+            { before: '', ans: 'organize', after: 'something, e.g. an event' },
+            { before: '', ans: 'plant', after: 'something, e.g. a tree' },
+            { before: '', ans: 'repair', after: 'something, e.g. a bike, broken furniture' },
+            { before: '', ans: 'teach', after: 'someone something, e.g. a language' },
+            { before: '', ans: 'teach', after: 'someone to do something, e.g. to drive' },
+            { before: '', ans: 'visit', after: 'someone, e.g. a neighbour, someone in hospital' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Texnologiya takrorlash',
+          category: 'Vocabulary review · technology',
+          title: '5. Complete the sentences with words from the box.',
+          hint: 'Texnologiya so‘zlarini mos gaplarga tortib qo‘ying.',
+          bank: [
+            { text: 'A GPS', example: true },
+            'A tablet', 'A text', 'An app', 'a smartphone', 'websites'
+          ],
+          items: [
+            { before: '', example: 'A GPS', after: 'helps you to find a place and not get lost.' },
+            { before: 'You can make phone calls and go online with', ans: 'a smartphone', after: '.' },
+            { before: '', ans: 'An app', after: 'is a small programme you can download on to a smartphone or a computer.' },
+            { before: 'There are millions of', ans: 'websites', after: 'on the internet where you can find information out about almost anything.' },
+            { before: '', ans: 'A text', after: 'is a message that you write and send from one mobile phone to another.' },
+            { before: '', ans: 'A tablet', after: 'is a small mobile computer.' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Email belgilari',
+          category: 'Vocabulary review · symbols',
+          title: '6. Write the words next to the symbols.',
+          hint: 'Har bir belgining inglizcha nomini qutidan tortib qo‘ying.',
+          bank: [
+            { text: 'at', example: true },
+            'dash', 'dot', 'forward slash', 'underscore'
+          ],
+          items: [
+            { before: '@ =', example: 'at', after: '' },
+            { before: '_ =', ans: 'underscore', after: '' },
+            { before: '/ =', ans: 'forward slash', after: '' },
+            { before: '. =', ans: 'dot', after: '' },
+            { before: '- =', ans: 'dash', after: '' }
           ]
         }
       ]
@@ -253,79 +441,131 @@ window.ETHITH_UNIT_DATA = {
       title: 'Speaking and writing',
       pages: '79',
       desc: 'Speaking (offering to do something) & Writing (a notice)',
-      ican: ['make polite offers to help and respond naturally.', 'write a clear, well-organized public notice.'],
+      ican: [
+        'make adjectives stronger.',
+        'offer to do something.',
+        'write a formal/informal notice.'
+      ],
       exercises: [
         {
           type: 'word_order',
           shortTitle: 'Yordam taklif qilish',
           category: 'Speaking · offering to do something',
-          title: '1. Put the words in order to make offers and polite responses.',
-          hint: 'So‘zlarni to‘g‘ri tartibda joylashtirib, yordam taklif qilish va javob berish iboralarini tuzing.',
+          title: '1. Put the words in the right order to make offers.',
+          hint: 'So‘zlarni ketma-ket bosib yordam taklif qilish gaplarini tuzing.',
           items: [
-            { words: ['open', 'Shall', 'window?', 'the', 'I'], example: 'Shall I open the window?' },
-            { words: ['carry', 'me', 'Would', 'like', 'to', 'you', 'that', 'box?'], ans: 'Would you like me to carry that box?' },
-            { words: ['make', 'coffee.', 'some', 'will', 'I'], ans: 'I will make some coffee.' },
-            { words: ['of', 'very', 'That', 'is', 'kind', 'you.'], ans: 'That is very kind of you.' },
-            { words: ['print', 'the', 'Shall', 'notes?', 'I'], ans: 'Shall I print the notes?' },
-            { words: ['fine,', 'am', 'No,', 'I', 'thanks.'], ans: 'No, I am fine, thanks.' },
-            { words: ['help', 'Can', 'with', 'I', 'you', 'that?'], ans: 'Can I help you with that?' }
+            { words: ['I', 'a', 'text', 'send', 'Shall', 'him'], example: 'Shall I send him a text?' },
+            { words: ['I', 'a', 'lift', 'you', 'Why', "don't", 'give'], ans: "Why don't I give you a lift?" },
+            { words: ['help', 'you', "I'll", 'for', 'to', 'look', 'them'], ans: "I'll help you to look for them." },
+            { words: ['help', 'Let', 'you', 'me', 'it', 'with'], ans: 'Let me help you with it.' },
+            { words: ['like', 'me', 'to', 'show', 'you', 'Would', 'you'], ans: 'Would you like me to show you?' },
+            { words: ['Shall', 'phone', 'for', 'I', 'a', 'pizza'], ans: 'Shall I phone for a pizza?' }
           ]
+        },
+        {
+          type: 'match_lines',
+          shortTitle: 'Vaziyat va taklif',
+          category: 'Speaking · offering to do something',
+          title: '2. Match these situations (1-6) to the offers from exercise 1 (a-f).',
+          hint: 'Har bir muammoli vaziyatga eng mos yordam taklifini bog‘lang.',
+          left: [
+            { n: 1, text: 'I forgot to tell Patric about the meeting.', example: true },
+            { n: 2, text: "I can't find the key to the games cupboard." },
+            { n: 3, text: 'I need to get to the youth club before seven.' },
+            { n: 4, text: "I don't know how to use this printer." },
+            { n: 5, text: "I'm too tired to cook tonight." },
+            { n: 6, text: 'This box of sports equipment is very heavy.' }
+          ],
+          right: [
+            { l: 'a', text: 'Shall I phone for a pizza?' },
+            { l: 'b', text: 'Shall I send him a text?', example: true },
+            { l: 'c', text: 'Would you like me to show you?' },
+            { l: 'd', text: "I'll help you to look for it." },
+            { l: 'e', text: 'Let me help you with it.' },
+            { l: 'f', text: "Why don't I give you a lift?" }
+          ],
+          key: { 1: 'b', 2: 'd', 3: 'f', 4: 'c', 5: 'a', 6: 'e' }
         },
         {
           type: 'dialogue',
-          shortTitle: 'Seminarga tayyorgarlik',
-          category: 'Speaking · making and responding to offers',
-          title: '2. Complete the dialogue about preparing for a workshop with phrases from the box.',
-          hint: 'Tepadagi yordam taklif qilish iboralarini suhbatdagi mos joylarga qo‘ying.',
+          shortTitle: 'Sayohat suhbati',
+          category: 'Speaking · offering to do something',
+          title: '3a. Complete the conversation about the youth club trip with the offers from the list.',
+          hint: 'Tepadagi taklif iboralarini suhbatdagi bo‘sh o‘rinlarga joylashtiring.',
           bank: [
-            { text: 'Shall I', example: true },
-            'Yes, please',
-            'Would you like me to',
-            'very kind of you',
-            'I will',
-            'Can I help you',
-            'No, thanks',
-            'Let me'
+            { text: 'Shall I write that down?', example: true },
+            "I'll email the design to you when it's ready.",
+            'Let me help you.',
+            'Shall I make a drink?',
+            "Why don't I do that?",
+            'Would you like me to print the posters?'
           ],
           lines: [
-            { speaker: 'Nora', side: 'a', text: 'The room is almost ready for the workshop. {{ex:Shall I}} turn on the projector?' },
-            { speaker: 'Tim', side: 'b', text: '{{1}}, that would be great. The remote is on the front desk.' },
-            { speaker: 'Nora', side: 'a', text: '{{2}} set up the chairs in a circle too?' },
-            { speaker: 'Tim', side: 'b', text: 'That is {{3}}! We need about twenty chairs.' },
-            { speaker: 'Nora', side: 'a', text: 'No problem. {{4}} put the handouts on every seat after that.' },
-            { speaker: 'Tim', side: 'b', text: 'Wait — those boxes of water bottles look heavy. {{5}} carry them in?' },
-            { speaker: 'Nora', side: 'a', text: '{{6}}, I can manage this one, it is quite light.' },
-            { speaker: 'Tim', side: 'b', text: 'At least {{7}} hold the door open for you!' }
+            { speaker: 'A', side: 'a', text: 'This is the list of the things for the youth club trip to the coast.' },
+            { speaker: 'B', side: 'b', text: "OK, this looks fine, but we'll need some sports equipment, too, so we can play football and volleyball on the beach. {{ex:Shall I write that down?}}" },
+            { speaker: 'A', side: 'a', text: "Good idea. Use my pen. Right, let's go through the list. First, we'll need to organize a bus to take everyone there." },
+            { speaker: 'C', side: 'b', text: "{{2}} I've got more time than you and I can phone the bus company this afternoon." },
+            { speaker: 'A', side: 'a', text: "Perfect. Now what about a poster to tell everyone about the trip? I can write the text, but I'm not very good at art." },
+            { speaker: 'C', side: 'b', text: '{{3}} We can design the poster together on my new tablet.' },
+            { speaker: 'A', side: 'a', text: 'Thanks, Carlos.' },
+            { speaker: 'B', side: 'b', text: '{{4}} I can use the printer at the university.' },
+            { speaker: 'A', side: 'a', text: "OK. {{5}} Now, what's next?" },
+            { speaker: 'C', side: 'b', text: "It looks like it's going to be a long evening. {{6}}" },
+            { speaker: 'B', side: 'b', text: "Oh, I'd love a coffee." }
           ],
           key: {
-            1: 'Yes, please',
-            2: 'Would you like me to',
-            3: 'very kind of you',
-            4: 'I will',
-            5: 'Can I help you',
-            6: 'No, thanks',
-            7: 'Let me'
+            2: "Why don't I do that?",
+            3: 'Let me help you.',
+            4: 'Would you like me to print the posters?',
+            5: "I'll email the design to you when it's ready.",
+            6: 'Shall I make a drink?'
           }
         },
         {
-          type: 'drag_fill',
-          shortTitle: 'E’lon yozish',
-          category: 'Writing · writing a notice',
-          title: '3. Complete the community notice with the key headings and words from the box.',
-          hint: 'Tepadagi e’lon so‘zlarini matndagi mos bo‘sh joylarga joylashtiring.',
-          bank: [
-            { text: 'Volunteers', example: true },
-            'Date', 'Venue', 'free', 'Bring', 'Refreshments', 'Contact'
-          ],
-          items: [
-            { before: 'PARK CLEAN-UP DAY:', example: 'Volunteers', after: 'needed to help tidy Greenhill Park!' },
-            { before: '', ans: 'Date', after: 'and Time: Saturday 18th May, 9:30 a.m. to 1:00 p.m.' },
-            { before: '', ans: 'Venue', after: ': Meet at the North Gate car park beside the lake.' },
-            { before: 'Participation is completely', ans: 'free', after: ', and everyone of all ages is welcome.' },
-            { before: 'What to', ans: 'Bring', after: ': Please wear comfortable shoes and gardening gloves.' },
-            { before: '', ans: 'Refreshments', after: ': Hot tea, juice and sandwiches will be provided at noon.' },
-            { before: '', ans: 'Contact', after: ': Email greenhill.team@example.org or call 020 7946 0821 to sign up.' }
+          type: 'word_classify',
+          shortTitle: 'Rasmiy / Norasmiy e’lon',
+          category: 'Writing · a notice',
+          title: '4a. Read the lines from two notices. Which are formal (F) and which informal (I)?',
+          hint: 'E’lon jumlalarini norasmiy (I) va rasmiy (F) uslublarga ajrating.',
+          buckets: ['Informal (I)', 'Formal (F)'],
+          words: [
+            { word: 'Come to Room 5 on Friday at 1 p.m.!', bucket: 0, example: true },
+            { word: 'Would you like to live close to the university with a friendly group of people?', bucket: 1 },
+            { word: 'Join the office chess club.', bucket: 0 },
+            { word: 'We are looking for a fourth person to share a student house.', bucket: 1 },
+            { word: 'If you are interested, call Naomi Brandon on 08952 727445.', bucket: 1 },
+            { word: 'Want to do something different at lunchtimes and make new friends?', bucket: 0 },
+            { word: 'Wanted: chess players', bucket: 0 },
+            { word: 'Do you need a cheap room to rent for next year?', bucket: 1 }
           ]
+        },
+        {
+          type: 'match_lines',
+          shortTitle: 'E’lonlarni tartiblash',
+          category: 'Writing · a notice',
+          title: '4b. Put the lines of Notice 1 (chess club: 1-4) and Notice 2 (student house: 5-8) in a suitable order.',
+          hint: 'Ikkala e’lonning satrlarini mantiqiy tartibda (1-4 shaxmat klubi, 5-8 talabalar uyi) bog‘lang.',
+          left: [
+            { n: 1, text: 'Notice 1 (Chess club) – Line 1 (Title)', example: true },
+            { n: 2, text: 'Notice 1 (Chess club) – Line 2 (Question)' },
+            { n: 3, text: 'Notice 1 (Chess club) – Line 3 (Action)' },
+            { n: 4, text: 'Notice 1 (Chess club) – Line 4 (Time & Place)' },
+            { n: 5, text: 'Notice 2 (Student house) – Line 1 (Opening question)' },
+            { n: 6, text: 'Notice 2 (Student house) – Line 2 (Second question)' },
+            { n: 7, text: 'Notice 2 (Student house) – Line 3 (Details)' },
+            { n: 8, text: 'Notice 2 (Student house) – Line 4 (Contact)' }
+          ],
+          right: [
+            { l: 'a', text: 'Come to Room 5 on Friday at 1 p.m.!' },
+            { l: 'b', text: 'Would you like to live close to the university with a friendly group of people?' },
+            { l: 'c', text: 'Join the office chess club.' },
+            { l: 'd', text: 'We are looking for a fourth person to share a student house.' },
+            { l: 'e', text: 'If you are interested, call Naomi Brandon on 08952 727445.' },
+            { l: 'f', text: 'Want to do something different at lunchtimes and make new friends?' },
+            { l: 'g', text: 'Wanted: chess players', example: true },
+            { l: 'h', text: 'Do you need a cheap room to rent for next year?' }
+          ],
+          key: { 1: 'g', 2: 'f', 3: 'c', 4: 'a', 5: 'h', 6: 'b', 7: 'd', 8: 'e' }
         }
       ]
     }

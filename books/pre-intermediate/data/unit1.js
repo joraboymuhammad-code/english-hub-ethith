@@ -3,130 +3,176 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 1,
   title: 'Time',
-  subtitle: 'Daily life, question forms, free-time activities, present simple & adverbs of frequency, nouns/verbs with the same form & weather',
+  subtitle: 'Daily life, question forms, free-time activities, present simple & adverbs of frequency, nouns/verbs with the same form, weather & likes/dislikes',
   lessons: [
     // ==================== 1.1 ====================
     {
       code: '1.1',
-      title: 'Making time',
+      title: 'Do you live in the past, present or future?',
       pages: '4-5',
       desc: 'Vocabulary (daily life) & Grammar (question forms)',
       ican: [
-        'talk about daily routines and everyday lifestyle habits.',
-        'ask accurate questions in the present and past simple using auxiliaries and question words.'
+        'talk about my daily life.',
+        'ask questions.'
       ],
       exercises: [
         {
           type: 'match_lines',
-          shortTitle: 'Kundalik ishlar',
+          shortTitle: 'Vaziyatlar (1)',
           category: 'Vocabulary · daily life',
-          title: '1. Match verbs 1-8 to phrases a-h to make daily life expressions.',
-          hint: 'Har bir fe‘lni unga mos keladigan kundalik faoliyat iborasi bilan bog‘lang.',
+          title: '1. What do you do? Match situations 1-8 to verb phrases a-h.',
+          hint: 'Chap tarafdagi 1-8 vaziyatlarni o‘ng tarafdagi mos kundalik harakat iboralari (a-h) bilan bog‘lang.',
           left: [
-            { n: 1, text: 'spend', example: true },
-            { n: 2, text: 'have' },
-            { n: 3, text: 'do' },
-            { n: 4, text: 'make' },
-            { n: 5, text: 'chat' },
-            { n: 6, text: 'stay' },
-            { n: 7, text: 'go out' },
-            { n: 8, text: 'check' }
+            { n: 1, text: 'You need a holiday.', example: true },
+            { n: 2, text: 'You go to a party.' },
+            { n: 3, text: "It's raining." },
+            { n: 4, text: 'Your boss arrives.' },
+            { n: 5, text: "You're bored." },
+            { n: 6, text: "It's your cousin's birthday." },
+            { n: 7, text: "You're ill." },
+            { n: 8, text: 'You have a busy weekend.' }
           ],
           right: [
-            { l: 'a', text: 'in on a Friday evening' },
-            { l: 'b', text: 'with friends online' },
-            { l: 'c', text: 'time with relatives', example: true },
-            { l: 'd', text: 'a to-do list for the week' },
-            { l: 'e', text: 'for a meal at a restaurant' },
-            { l: 'f', text: 'your emails before breakfast' },
-            { l: 'g', text: 'a lie-in on Sunday morning' },
-            { l: 'h', text: 'some exercise after work' }
+            { l: 'a', text: 'spend time with relatives' },
+            { l: 'b', text: 'do some work' },
+            { l: 'c', text: "eat healthy food and you'll feel better" },
+            { l: 'd', text: 'have fun' },
+            { l: 'e', text: 'make a to-do list' },
+            { l: 'f', text: 'stay in' },
+            { l: 'g', text: 'go on a trip', example: true },
+            { l: 'h', text: 'chat with friends online' }
           ],
-          key: { 1: 'c', 2: 'g', 3: 'h', 4: 'd', 5: 'b', 6: 'a', 7: 'e', 8: 'f' }
+          key: { 1: 'g', 2: 'd', 3: 'f', 4: 'b', 5: 'h', 6: 'a', 7: 'c', 8: 'e' }
         },
         {
-          type: 'word_order',
-          shortTitle: 'Savol tartibi',
-          category: 'Grammar · question forms',
-          title: '2. Put the words in the correct order to make questions.',
-          hint: 'So‘roq so‘zi + yordamchi fe‘l + ega + asosiy fe‘l tartibiga e‘tibor bering.',
+          type: 'quick_choice',
+          shortTitle: 'Rejalar ro‘yxati (2)',
+          category: 'Vocabulary · daily life',
+          title: '2. Complete the to-do list with the correct verbs.',
+          hint: 'Shanba va yakshanba kunlari qilinadigan ishlar ro‘yxatini mos fe‘l (do, go, have, make) bilan to‘ldiring.',
+          options: ['do', 'go', 'have', 'make'],
           items: [
-            { words: ['do', 'time', 'get', 'What', 'up', 'you'], example: 'What time do you get up?' },
-            { words: ['spend', 'you', 'How', 'do', 'weekends', 'your'], ans: 'How do you spend your weekends?' },
-            { words: ['have', 'yesterday', 'Did', 'a', 'lunch', 'you', 'good'], ans: 'Did you have a good lunch yesterday?' },
-            { words: ['often', 'does', 'How', 'exercise', 'brother', 'your', 'do'], ans: 'How often does your brother do exercise?' },
-            { words: ['you', 'Are', 'doing', 'anything', 'tonight', 'special'], ans: 'Are you doing anything special tonight?' },
-            { words: ['live', 'with', 'you', 'Who', 'do'], ans: 'Who do you live with?' },
-            { words: ['last', 'Where', 'go', 'you', 'did', 'summer'], ans: 'Where did you go last summer?' }
+            { before: 'SATURDAY:', example: 'do', after: 'housework' },
+            { before: 'SATURDAY:', ans: 'do', after: 'the shopping (buy something for lunch!)' },
+            { before: 'SATURDAY:', ans: 'do', after: 'some exercise (football 3 p.m.)' },
+            { before: 'SATURDAY: Go dancing —', ans: 'have', after: 'a good time!' },
+            { before: 'SATURDAY:', ans: 'go', after: 'to bed late' },
+            { before: 'SUNDAY:', ans: 'have', after: 'a lie-in!' },
+            { before: 'SUNDAY:', ans: 'have', after: 'a family meal' },
+            { before: 'SUNDAY:', ans: 'make', after: 'future plans (holiday with family this year?)' },
+            { before: 'SUNDAY:', ans: 'do', after: 'English homework' },
+            { before: 'SUNDAY:', ans: 'have', after: 'an early night' }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Sog‘lom hayot (3)',
+          category: 'Vocabulary · daily life',
+          title: '3. Match verbs in A to phrases in B to make verb phrases. Then complete the information sheet.',
+          hint: 'A va B qutisidan tuzilgan iboralarni "Top Tips for Staying Healthy" varaqasidagi bo‘sh o‘rinlarga joylashtiring.',
+          figureImg: 'assets/p4_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 4-bet · Top Tips for Staying Healthy',
+          bank: [
+            { text: 'Eat healthy food', example: true },
+            'go shopping',
+            'Do some exercise',
+            'stay in',
+            'Have an early night',
+            'go to bed late',
+            'Spend time with relatives',
+            'have a good time'
+          ],
+          items: [
+            { before: 'Tip 1:', example: 'Eat healthy food', after: '' },
+            { before: 'Doctors say we need to have seven pieces of fruit and vegetables every day. When you can,', ans: 'go shopping', after: 'at a market and buy apples and tomatoes that are fresh.' },
+            { before: 'Tip 2:', ans: ['Do some exercise', 'do some exercise'], after: '' },
+            { before: "Doctors say the sun is good for us and we need to go out and walk or play sport. Don't", ans: 'stay in', after: "all day in front of the TV — it's bad for you." },
+            { before: 'Tip 3:', ans: ['Have an early night', 'have an early night'], after: '' },
+            { before: "Doctors say that we need eight hours' sleep every night. Don't", ans: 'go to bed late', after: 'when you need to get up early in the morning.' },
+            { before: 'Tip 4:', ans: ['Spend time with relatives', 'spend time with relatives'], after: 'and friends' },
+            { before: 'Doctors say that happy people live for a long time. Go out and', ans: 'have a good time', after: "two or three times every week. It isn't good for you to be always on your own." }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'So‘roq so‘zlari (4a)',
+          category: 'Grammar · question forms',
+          title: '4a. Complete the conversations with the question words in the box.',
+          hint: 'Qutidagi so‘roq so‘zlarini har bir suhbatning javobiga mos ravishda bo‘sh o‘ringa joylashtiring.',
+          bank: [
+            { text: 'What time', example: true },
+            'How many',
+            'How much',
+            'How often',
+            'What kind',
+            'When',
+            'Where',
+            'Who'
+          ],
+          items: [
+            { before: 'A:', example: 'What time', after: 'do you get up during the week? — B: At half past seven.' },
+            { before: 'A:', ans: 'Who', after: 'is the first person you see every morning? — B: My brother. He gets up at the same time as me.' },
+            { before: 'A:', ans: 'Where', after: 'do you have breakfast? — B: In the kitchen.' },
+            { before: 'A:', ans: 'How much', after: 'coffee do you drink? — B: I have three or four cups a day.' },
+            { before: 'A:', ans: 'When', after: "do you stop for lunch? — B: From one o'clock until two." },
+            { before: 'A:', ans: 'How often', after: 'do you eat in a restaurant? — B: About twice a month.' },
+            { before: 'A:', ans: 'How many', after: 'good friends do you have? — B: A lot. I have a lot of good friends.' },
+            { before: 'A:', ans: 'What kind', after: 'of car do you drive? — B: I drive a Mini.' }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Savol tuzish',
-          category: 'Grammar · auxiliary verbs in questions',
-          title: '3. Complete the mini conversations with one word in each gap.',
-          hint: 'Savollarni mos yordamchi fe‘l (do, does, did, are, is) yoki so‘roq so‘zi bilan to‘ldiring.',
-          layout: 'grid',
+          shortTitle: 'So‘z kiritish (5a)',
+          category: 'Grammar · question forms',
+          title: '5a. Insert the word in brackets in the correct place in the sentences.',
+          hint: 'Qavs ichidagi so‘zni savolning to‘g‘ri joyiga qo‘yib, butun savolni qaytadan yozing.',
           items: [
-            {
-              head: '1',
-              blanks: [
-                { speaker: 'A', before: 'How much time', example: 'do', after: 'you spend commuting?' },
-                { speaker: 'B', before: 'About forty minutes', ans: ['each', 'every', 'a'], after: 'morning.', width: 80 }
-              ]
-            },
-            {
-              head: '2',
-              blanks: [
-                { speaker: 'A', before: '', ans: ['Did'], after: 'you have an early night yesterday?', width: 75 },
-                { speaker: 'B', before: 'No, I', ans: ["didn't", 'did not'], after: '. I stayed up until midnight.', width: 85 }
-              ]
-            },
-            {
-              head: '3',
-              blanks: [
-                { speaker: 'A', before: 'What', ans: ['does'], after: 'your sister do in the evenings?', width: 80 },
-                { speaker: 'B', before: 'She usually', ans: ['goes'], after: 'to a dance class.', width: 80 }
-              ]
-            },
-            {
-              head: '4',
-              blanks: [
-                { speaker: 'A', before: '', ans: ['Are'], after: 'you good at managing your time?', width: 75 },
-                { speaker: 'B', before: 'Yes, I', ans: ['am'], after: '. I always write a to-do list.', width: 75 }
-              ]
-            },
-            {
-              head: '5',
-              blanks: [
-                { speaker: 'A', before: '', ans: ['Who'], after: 'cooks dinner in your house?', width: 75 },
-                { speaker: 'B', before: 'My husband', ans: ['does'], after: '. He loves cooking.', width: 80 }
-              ]
-            },
-            {
-              head: '6',
-              blanks: [
-                { speaker: 'A', before: 'Where', ans: ['did'], after: 'they go out for a meal last night?', width: 75 },
-                { speaker: 'B', before: 'They', ans: ['went'], after: 'to a small Italian place near the station.', width: 85 }
-              ]
-            }
+            { prompt: 'When your birthday? (is)', example: 'When is your birthday?', full: true },
+            { prompt: 'Who you chat with online? (do)', ans: 'Who do you chat with online?', full: true },
+            { prompt: 'What kind films do you like? (of)', ans: 'What kind of films do you like?', full: true },
+            { prompt: 'Are busy right now? (you)', ans: 'Are you busy right now?', full: true },
+            { prompt: 'How do you spend time with relatives? (often)', ans: 'How often do you spend time with relatives?', full: true },
+            { prompt: 'How many did you sleep last night? (hours)', ans: 'How many hours did you sleep last night?', full: true },
+            { prompt: 'Where you from? (are)', ans: 'Where are you from?', full: true },
+            { prompt: 'You go shopping yesterday? (did)', ans: 'Did you go shopping yesterday?', full: true }
           ]
         },
         {
-          type: 'circle_opt',
-          shortTitle: 'To‘g‘ri savol',
-          category: 'Grammar · question forms in context',
-          title: '4. Circle the correct option in each question.',
-          hint: 'Zamon va egaga qarab savol shaklini to‘g‘ri tanlang.',
-          items: [
-            { before: 'How many hours a night', options: ['do you sleep', 'are you sleep'], after: 'during the week?', ans: 'do you sleep', example: true },
-            { before: 'Why', options: ['did you arrived', 'did you arrive'], after: 'late for the meeting this morning?', ans: 'did you arrive' },
-            { before: '', options: ['Does your boss', 'Is your boss'], after: 'often work on Saturdays?', ans: 'Does your boss' },
-            { before: 'Who', options: ['did call', 'called'], after: 'you while you were on the train?', ans: 'called' },
-            { before: 'What kind of music', options: ['you listen to', 'do you listen to'], after: 'when you study?', ans: 'do you listen to' },
-            { before: '', options: ['Were you', 'Did you'], after: 'tired after the long flight?', ans: 'Were you' },
-            { before: 'Which bus', options: ['takes', 'does take'], after: 'you directly to the city centre?', ans: 'takes' }
-          ]
+          type: 'dialogue',
+          shortTitle: 'Tennis suhbati (6)',
+          category: 'Grammar · question forms',
+          title: '6. Complete the questions in the conversation with question words and the verbs in brackets.',
+          hint: 'Suhbatdagi bo‘sh o‘rinlarni qavsdagi fe‘l va kerakli so‘roq so‘zi yordamida to‘ldiring.',
+          figureImg: 'assets/p5_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 5-bet · Sally va Laila tennis mashg‘ulotidan keyin',
+          lines: [
+            { speaker: 'Sally', side: 'a', text: "Hi. It's nice to meet you. {{ex:Are you}} (be) new?" },
+            { speaker: 'Laila', side: 'b', text: "Yes, I am. My name's Laila." },
+            { speaker: 'Sally', side: 'a', text: "I'm Sally. {{2}} (have) fun tonight?" },
+            { speaker: 'Laila', side: 'b', text: 'Yes, I did. It was a great class.' },
+            { speaker: 'Sally', side: 'a', text: '{{3}} (start) playing tennis?' },
+            { speaker: 'Laila', side: 'b', text: 'Years ago. I was about ten, I think.' },
+            { speaker: 'Sally', side: 'a', text: '{{4}} (be) good at it?' },
+            { speaker: 'Laila', side: 'b', text: 'Well ... I won some competitions last year.' },
+            { speaker: 'Sally', side: 'a', text: 'How {{5}} (win)?' },
+            { speaker: 'Laila', side: 'b', text: 'Three or four.' },
+            { speaker: 'Sally', side: 'a', text: 'Congratulations! Laila, {{6}} (live) near here?' },
+            { speaker: 'Laila', side: 'b', text: 'No, I live in the town centre.' },
+            { speaker: 'Sally', side: 'a', text: 'Me, too. {{7}} (get) here today?' },
+            { speaker: 'Laila', side: 'b', text: 'I came by bus.' },
+            { speaker: 'Sally', side: 'a', text: 'This is my car. {{8}} (want) to go home together?' },
+            { speaker: 'Laila', side: 'b', text: 'Yes! Thanks a lot.' },
+            { speaker: 'Sally', side: 'a', text: 'No problem.' }
+          ],
+          key: {
+            '2': 'Did you have',
+            '3': 'When did you start',
+            '4': 'Are you',
+            '5': 'many did you win',
+            '6': 'do you live',
+            '7': 'How did you get',
+            '8': 'Do you want'
+          }
         }
       ]
     },
@@ -134,83 +180,131 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 1.2 ====================
     {
       code: '1.2',
-      title: 'Modern life',
+      title: 'Free time',
       pages: '6-7',
-      desc: 'Vocabulary (free-time activities) & Grammar (present simple and adverbs of frequency)',
+      desc: 'Grammar (present simple and adverbs of frequency) & Vocabulary (free-time activities)',
       ican: [
-        'use play, go and do accurately with free-time activities.',
-        'describe habits using the present simple and adverbs of frequency in the right position.'
+        'talk about how often I do things.',
+        'talk about my free time.'
       ],
       exercises: [
         {
-          type: 'word_classify',
-          shortTitle: 'Bo‘sh vaqt fe‘llari',
-          category: 'Vocabulary · play, go and do',
-          title: '1. Put each free-time activity into the correct verb group.',
-          hint: 'Sport va hordiq turlarini play, go yoki do guruhiga to‘g‘ri ajrating.',
-          buckets: ['play', 'go', 'do'],
-          words: [
-            { word: 'computer games', bucket: 0, example: true },
-            { word: 'cycling', bucket: 1 },
-            { word: 'aerobics', bucket: 2 },
-            { word: 'board games', bucket: 0 },
-            { word: 'clubbing', bucket: 1 },
-            { word: 'yoga', bucket: 2 },
-            { word: 'tennis', bucket: 0 },
-            { word: 'for a walk', bucket: 1 },
-            { word: 'puzzles', bucket: 2 },
-            { word: 'swimming', bucket: 1 }
+          type: 'word_order',
+          shortTitle: 'Gap tartibi (1a)',
+          category: 'Grammar · present simple and adverbs of frequency',
+          title: '1a. Put the words in the right order to make sentences.',
+          hint: 'Chastota ravishlari (often, usually, hardly ever) va vaqt iboralarining gapdagi to‘g‘ri o‘rniga e‘tibor bering.',
+          items: [
+            { words: ['often', 'coffee', 'for', 'go', 'They', 'out', 'a'], example: 'They often go out for a coffee.' },
+            { words: ['goes', 'My', 'and', 'running', 'then', 'every', 'girlfriend', 'now'], ans: 'My girlfriend goes running every now and then.' },
+            { words: ["don't", 'the', 'usually', 'We', 'camping', 'in', 'go', 'summer'], ans: "We don't usually go camping in the summer." },
+            { words: ['best', 'aerobics', 'a', 'friend', 'My', 'twice', 'week', 'or', 'does', 'once'], ans: 'My best friend does aerobics once or twice a week.' },
+            { words: ['ever', 'games', 'I', 'play', 'hardly', 'computer'], ans: 'I hardly ever play computer games.' },
+            { words: ['family', 'often', 'My', 'future', "don't", 'plans', 'make'], ans: "My family don't often make future plans." }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Ma‘nodosh gaplar (2)',
+          category: 'Grammar · adverbs of frequency',
+          title: '2. Complete the second sentence so that it means the same as the first. Replace the CAPITALS with the adverbs and expressions in the box.',
+          hint: 'Qutidagi ravishlar yordamida birinchi gap bilan bir xil ma‘noli ikkinchi gapni to‘ldiring.',
+          tip: 'Box: always | every now and then | most days | once or twice a year | rarely',
+          items: [
+            { prompt: 'My partner does exercise after work EVERY DAY.', before: 'My partner', example: 'always does exercise', after: 'after work.' },
+            { prompt: 'They HARDLY EVER have a lie-in because they have two small children.', before: 'They', ans: 'rarely have a lie-in', after: 'because they have two small children.', wide: true },
+            { prompt: 'My sister NEARLY ALWAYS goes on Facebook before she has breakfast.', before: '', ans: ['Most days my sister goes on Facebook', 'My sister goes on Facebook most days'], after: 'before she has breakfast.', wide: true },
+            { prompt: 'My parents go on holiday IN JANUARY AND JULY OR ONLY IN JULY.', before: 'My parents', ans: 'go on holiday once or twice a year', after: '.', wide: true },
+            { prompt: 'We OCCASIONALLY go clubbing with a big group of friends.', before: '', ans: ['Every now and then we go clubbing', 'We go clubbing every now and then'], after: 'with a big group of friends.', wide: true }
           ]
         },
         {
           type: 'drag_fill',
-          shortTitle: 'Zamonaviy hayot',
-          category: 'Vocabulary · free-time activities',
-          title: '2. Complete the sentences with the words in the box.',
-          hint: 'Bo‘sh vaqt va zamonaviy hayot haqidagi gaplarni so‘zlar qutisidan to‘ldiring.',
+          shortTitle: 'Olimpiya sportchisi (3)',
+          category: 'Grammar · present simple and adverbs of frequency',
+          title: '3. Complete the article "A week in the life of an Olympic athlete" with the verb phrases and adverbs.',
+          hint: 'Olimpiya sportchisining haftalik tartibi haqidagi maqolani qutidagi ravish va fe‘l birikmalari bilan to‘ldiring.',
           bank: [
-            { text: 'social', example: true },
-            'screen', 'hobby', 'outdoors', 'membership', 'relax', 'active'
+            { text: 'hardly ever have a lie-in', example: true },
+            'is never',
+            'always eat healthily',
+            'nearly always go',
+            'sometimes watch videos',
+            'occasionally spend time with relatives',
+            'often chat with friends online',
+            'are usually'
           ],
           items: [
-            { before: 'Many teenagers spend two hours a day on', example: 'social', after: 'media.' },
-            { before: 'Doctors advise us to limit our', after: 'time before going to sleep.', ans: 'screen' },
-            { before: 'Layla took up pottery as a creative', after: 'last autumn.', ans: 'hobby' },
-            { before: 'Because I work in an office all week, I love spending Sunday', after: 'in the hills.', ans: 'outdoors' },
-            { before: 'I cancelled my gym', after: 'because I prefer running in the park.', ans: 'membership' },
-            { before: 'Listening to classical guitar helps me', after: 'after a stressful day.', ans: 'relax' },
-            { before: 'My grandfather is 78, but he stays very', after: 'by swimming three times a week.', ans: 'active' }
+            { before: 'Olympic athletes have to look after their health if they want to be the best. In the morning, they', example: 'hardly ever have a lie-in', after: 'because they have a lot of things to do —' },
+            { before: 'a sports star', ans: 'is never', after: 'bored!' },
+            { before: 'In general, athletes', ans: 'always eat healthily', after: 'and they start the day with a big breakfast with lots of carbohydrates and protein.' },
+            { before: 'They', ans: 'nearly always go', after: 'training in the morning and again in the evening.' },
+            { before: 'After training, they', ans: 'sometimes watch videos', after: 'of other athletes to see how good they are.' },
+            { before: "Olympic athletes don't have a lot of time to see other people, but they", ans: 'occasionally spend time with relatives', after: 'at the weekend — having a meal or catching up on family news.' },
+            { before: 'They', ans: 'often chat with friends online', after: 'or by phone.' },
+            { before: "Professional athletes need between eight and ten hours' sleep every night, so they", ans: 'are usually', after: 'in bed by 11 p.m.' }
           ]
         },
         {
-          type: 'circle_opt',
-          shortTitle: 'Chastota ravishlari',
-          category: 'Grammar · present simple & adverbs of frequency',
-          title: '3. Choose the correct sentence in each item.',
-          hint: 'Chastota ravishlari asosiy fe‘ldan oldin, to be fe‘lidan keyin kelishini unutmang.',
+          type: 'fill_blank',
+          shortTitle: 'Suratlar (4)',
+          category: 'Vocabulary · free-time activities',
+          title: '4. Write phrases for the photos (1-8) with the words in the box and play, do or go.',
+          hint: 'Suratlarga qarab qutidagi so‘zlarni play, do yoki go fe‘li bilan birga yozing.',
+          tip: 'Box: aerobics | basketball | camping | cards | clubbing | on Facebook | to the gym | yoga',
+          figureImg: 'assets/p7_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 7-bet · Bo‘sh vaqt mashg‘ulotlari (1-8)',
           items: [
-            { stem: 'Which sentence has the correct word order?', options: ['I always check my messages at 7 a.m.', 'I check always my messages at 7 a.m.', 'Always I check my messages at 7 a.m.'], ans: 'a', example: true },
-            { stem: 'My colleagues ___ late for Monday meetings.', options: ['never are', 'are never', 'do never be'], ans: 'b' },
-            { stem: 'We ___ go to the cinema on weeknights.', options: ['hardly ever', 'ever hardly', 'hardly never'], ans: 'a' },
-            { stem: 'Samira visits her grandparents ___.', options: ['every two week', 'twice a month', 'two times in month'], ans: 'b' },
-            { stem: 'He ___ his laptop when he goes on holiday.', options: ["doesn't usually take", "usually doesn't takes", "isn't usually take"], ans: 'a' },
-            { stem: 'How often ___ you go cycling in the park?', options: ['are', 'does', 'do'], ans: 'c' },
-            { stem: 'The local library ___ open on Sunday afternoons.', options: ['seldom is', 'is rarely', 'rarely does'], ans: 'b' }
+            { before: 'Photo 1:', example: 'play basketball', after: '' },
+            { before: 'Photo 2:', ans: 'go on Facebook', after: '', width: 170 },
+            { before: 'Photo 3:', ans: 'go clubbing', after: '', width: 150 },
+            { before: 'Photo 4:', ans: 'do aerobics', after: '', width: 150 },
+            { before: 'Photo 5:', ans: 'go to the gym', after: '', width: 165 },
+            { before: 'Photo 6:', ans: 'play cards', after: '', width: 150 },
+            { before: 'Photo 7:', ans: 'do yoga', after: '', width: 140 },
+            { before: 'Photo 8:', ans: 'go camping', after: '', width: 150 }
           ]
         },
         {
           type: 'cross_out',
-          shortTitle: 'Xatoni toping',
-          category: 'Grammar · present simple & frequency errors',
-          title: '4. Cross out the INCORRECT word in each sentence.',
-          hint: 'Har bir gapda grammatik jihatdan xato bo‘lgan so‘z ustiga bosing.',
+          shortTitle: 'Ortiqcha ibora (5)',
+          category: 'Vocabulary · free-time activities',
+          title: '5. Cross out the incorrect phrase in each line.',
+          hint: 'Har bir qatorda berilgan fe‘l (GO, PLAY, DO) bilan ishlatilmaydigan noto‘g‘ri so‘zni ustidan chizing.',
           items: [
-            { before: 'She', pair: ['always', 'often', 'every'], after: 'goes jogging before work.', wrongIdx: 2, example: true },
-            { before: 'My flatmate', pair: ["doesn't", "don't", 'never'], after: 'watch much television.', wrongIdx: 1 },
-            { before: 'We go to a yoga class', pair: ['once', 'twice', 'every'], after: 'a week.', wrongIdx: 2 },
-            { before: 'Are you', pair: ['usually', 'often', 'never'], after: 'free on Thursday evenings? (positive frequency)', wrongIdx: 2 },
-            { before: 'Tom', pair: ['plays', 'does', 'goes'], after: 'chess with his uncle on Sundays.', wrongIdx: 2 },
-            { before: 'They are', pair: ['nearly', 'almost', 'hardly'], after: 'always on time for class.', wrongIdx: 2 }
+            { before: 'GO:', words: ['aerobics', 'for a walk', 'on Facebook', 'running'], wrongIdx: 0, example: true },
+            { before: 'PLAY:', words: ['basketball', 'chess', 'computer games', 'swimming'], wrongIdx: 3 },
+            { before: 'DO:', words: ['exercise', 'golf', 'karate', 'yoga'], wrongIdx: 1 },
+            { before: 'GO:', words: ['basketball', 'camping', 'out for a coffee', 'to the gym'], wrongIdx: 0 },
+            { before: 'PLAY:', words: ['cards', 'football', 'golf', 'karate'], wrongIdx: 3 },
+            { before: 'GO:', words: ['clubbing', 'exercise', 'out for a meal', 'swimming'], wrongIdx: 1 }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'CenterParcs reklama (6)',
+          category: 'Vocabulary · free-time activities',
+          title: '6. Complete the advert with play, do or go and the words and phrases in the box.',
+          hint: 'CenterParcs dam olish maskani reklamasini play/do/go + mos ibora bilan to‘ldiring.',
+          bank: [
+            { text: 'play computer games', example: true },
+            'go swimming',
+            'do exercise',
+            'play golf',
+            'go for a walk',
+            'go running',
+            'play football',
+            'go for a meal'
+          ],
+          items: [
+            { before: 'Looking for a perfect family holiday? CenterParcs is not the place to go if you want to', example: 'play computer games', after: "all day. But it is right for you if you're looking for some action! Here are some of the exciting activities you can do:" },
+            { before: '1.', ans: 'go swimming', after: "in the outdoor pool. The pool is heated to 29.5°C so it isn't cold." },
+            { before: '2.', ans: 'do exercise', after: 'in our fitness classes. There are Zumba classes for all the family!' },
+            { before: '3.', ans: 'play golf', after: "on our 18-hole course. You're sure to have a good time." },
+            { before: '4.', ans: 'go for a walk', after: 'in the forest and learn more about nature.' },
+            { before: '5. If you have more energy, you can', ans: 'go running', after: 'early in the morning when everybody is asleep.' },
+            { before: '6. Send your children to', ans: 'play football', after: '. Our coach will teach them for an hour before they play a match together.' },
+            { before: '7. After all the excitement,', ans: 'go for a meal', after: "in one of our many restaurants. It's a great time to relax!" }
           ]
         }
       ]
@@ -221,112 +315,131 @@ window.ETHITH_UNIT_DATA = {
       code: '1.3',
       title: 'Vocabulary development',
       pages: '8',
-      desc: 'Vocabulary development (nouns and verbs with the same form)',
+      desc: 'Nouns and verbs with the same form & Unit 1 vocabulary review',
       ican: [
-        'recognize words that can function as both nouns and verbs without changing form.',
-        'use context clues to identify whether a word is a noun or a verb.'
+        'understand and use nouns and verbs with the same form.'
       ],
       exercises: [
         {
-          type: 'word_classify',
-          shortTitle: 'Ot yoki fe‘l',
+          type: 'fill_blank',
+          shortTitle: 'Ot va fe‘l (1)',
           category: 'Vocabulary · nouns and verbs with the same form',
-          title: '1. Classify each phrase according to whether the key word is used as a noun or a verb.',
-          hint: 'Iboradagi asosiy so‘z (dream, text, plan, photograph, experience) ot yoki fe‘l vazifasida kelganini aniqlang.',
-          buckets: ['Used as a Noun (Ot)', 'Used as a Verb (Fe‘l)'],
-          words: [
-            { word: 'have a strange dream', bucket: 0, example: true },
-            { word: 'dream about travelling', bucket: 1 },
-            { word: 'send a short text', bucket: 0 },
-            { word: 'text your colleague', bucket: 1 },
-            { word: 'make a careful plan', bucket: 0 },
-            { word: 'plan a weekend trip', bucket: 1 },
-            { word: 'take a clear photograph', bucket: 0 },
-            { word: 'photograph rare birds', bucket: 1 },
-            { word: 'an unforgettable experience', bucket: 0 },
-            { word: 'experience a new culture', bucket: 1 }
-          ]
-        },
-        {
-          type: 'quick_choice',
-          shortTitle: 'So‘z turkumi',
-          category: 'Vocabulary · identifying nouns and verbs',
-          title: '2. Decide whether the word in CAPITALS is a noun or a verb.',
-          hint: 'Katta harflar bilan yozilgan so‘z gapda ot (noun) yoki fe‘l (verb) ekanligini belgilang.',
-          options: ['noun', 'verb'],
+          title: '1. Complete the conversations with the words in the box. Use the correct form of the same word for each conversation.',
+          hint: 'Har bir kichik suhbatda bir xil so‘zdan (birida ot, ikkinchisida fe‘l shaklida) foydalaning.',
+          tip: 'Box: dream | experience | photograph | plan | post | promise | text',
+          layout: 'grid',
           items: [
-            { before: 'I usually EMAIL my tutor when I have a question. ->', after: '', example: 'verb' },
-            { before: 'Did you receive my EMAIL about the schedule? ->', after: '', ans: 'noun' },
-            { before: 'We always PLAN our budget at the start of the month. ->', after: '', ans: 'verb' },
-            { before: 'Living abroad was a brilliant EXPERIENCE for me. ->', after: '', ans: 'noun' },
-            { before: 'Please TEXT me as soon as your train arrives. ->', after: '', ans: 'verb' },
-            { before: 'She broke her own swimming RECORD last week. ->', after: '', ans: 'noun' },
-            { before: 'They PROMISE to finish the report before Friday. ->', after: '', ans: 'verb' }
-          ]
-        },
-        {
-          type: 'drag_fill',
-          shortTitle: 'Bir xil shaklli so‘zlar',
-          category: 'Vocabulary · nouns and verbs in context',
-          title: '3. Complete the sentences with words from the box.',
-          hint: 'Har bir gap mazmuniga mos keladigan ot/fe‘l so‘zni qutidan tanlang.',
-          bank: [
-            { text: 'dream', example: true },
-            'photograph', 'text', 'experience', 'plan', 'promise', 'email'
-          ],
-          items: [
-            { before: 'Last night I had a very realistic', example: 'dream', after: 'about flying over mountains.' },
-            { before: 'Could you', after: 'me the address of the restaurant?', ans: 'text' },
-            { before: 'My cousin wants to', after: 'street life in Istanbul for his portfolio.', ans: 'photograph' },
-            { before: 'Do you have any previous', after: 'of working in customer service?', ans: 'experience' },
-            { before: 'Let’s', after: 'our route carefully before we leave.', ans: 'plan' },
-            { before: 'He kept his', after: 'and helped me move house on Saturday.', ans: 'promise' },
-            { before: 'I will', after: 'you the attached PDF after lunch.', ans: 'email' }
+            {
+              head: '1',
+              blanks: [
+                { speaker: 'A', before: 'Do you take many', example: 'photographs', after: '?' },
+                { speaker: 'B', before: 'No, I only', example: 'photograph', after: 'things that interest me.' }
+              ]
+            },
+            {
+              head: '2',
+              blanks: [
+                { speaker: 'A', before: 'Who do you tell first if you have a bad', ans: 'experience', after: '?', width: 120 },
+                { speaker: 'B', before: 'If I', ans: 'experience', after: 'something awful, I always tell my best friend.', width: 120 }
+              ]
+            },
+            {
+              head: '3',
+              blanks: [
+                { speaker: 'A', before: 'Do you make a', ans: 'plan', after: 'for the week every Monday morning?', width: 95 },
+                { speaker: 'B', before: 'Yes, I', ans: 'plan', after: "exactly what I'm going to do.", width: 95 }
+              ]
+            },
+            {
+              head: '4',
+              blanks: [
+                { speaker: 'A', before: 'Do you often have the same', ans: 'dream', after: 'every night?', width: 105 },
+                { speaker: 'B', before: 'Yes, I', ans: 'dream', after: 'that I am falling into a dark hole.', width: 105 }
+              ]
+            },
+            {
+              head: '5',
+              blanks: [
+                { speaker: 'A', before: 'Do you usually call your friends or do you write a', ans: 'text', after: '?', width: 95 },
+                { speaker: 'B', before: 'I always', ans: 'text', after: 'them before we go out.', width: 95 }
+              ]
+            },
+            {
+              head: '6',
+              blanks: [
+                { speaker: 'A', before: 'Do you always think hard before you make a', ans: 'promise', after: '?', width: 115 },
+                { speaker: 'B', before: 'No. I often', ans: 'promise', after: 'to phone my parents and then I forget.', width: 115 }
+              ]
+            },
+            {
+              head: '7',
+              blanks: [
+                { speaker: 'A', before: 'Do you often write', ans: 'posts', after: 'on Facebook?', width: 100 },
+                { speaker: 'B', before: 'No, but I often', ans: 'post', after: 'music videos.', width: 100 }
+              ]
+            }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Ikki xil vazifa',
-          category: 'Vocabulary · using the same word as noun and verb',
-          title: '4. Complete each pair of sentences with ONE word that works as both a noun and a verb.',
-          hint: 'Har bir juftlikdagi ikkala bo‘sh joyga bitta umumiy so‘z yozing (dream, text, plan, email, experience, photograph).',
+          shortTitle: 'Mobil telefonlar (2)',
+          category: 'Vocabulary · nouns and verbs with the same form',
+          title: '2. Complete the article with the correct form of some of the words in exercise 1.',
+          hint: '1-mashqdagi so‘zlarning mos ot (birlik/ko‘plik) yoki fe‘l shaklini maqoladagi bo‘sh o‘rinlarga yozing.',
+          tip: 'Words: dream | experience | photograph | plan | post | text',
           items: [
-            {
-              blanks: [
-                { before: 'I had a vivid', example: 'dream', after: 'last night. / I often' },
-                { before: '', example: 'dream', after: 'about living near the sea.' }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'Did you get my', ans: ['text'], after: '? / I will', width: 85 },
-                { before: '', ans: ['text'], after: 'you when I leave the office.', width: 85 }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'That sounds like a great', ans: ['plan'], after: '! / Let’s', width: 85 },
-                { before: '', ans: ['plan'], after: 'the whole trip tonight.', width: 85 }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'She sent a polite', ans: ['email'], after: 'to the manager. / Please', width: 90 },
-                { before: '', ans: ['email'], after: 'me the updated file.', width: 90 }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'There is an old', ans: ['photograph'], after: 'on the wall. / Tourists love to', width: 115 },
-                { before: '', ans: ['photograph'], after: 'this historic bridge.', width: 115 }
-              ]
-            },
-            {
-              blanks: [
-                { before: 'Volunteering was a valuable', ans: ['experience'], after: '. / Travellers can', width: 115 },
-                { before: '', ans: ['experience'], after: 'local traditions first-hand.', width: 115 }
-              ]
-            }
+            { before: 'Mobile phones can do more things today than ever before. Of course, you can use them to make calls and write', example: 'texts', after: '' },
+            { before: 'but they are also great for taking', ans: 'photographs', after: '. A phone camera is better than a digital camera because it is always with you.', width: 130 },
+            { before: "You don't usually", ans: 'plan', after: 'to photograph something when you leave home,', width: 100 },
+            { before: 'but if you see something interesting or have an unusual', ans: 'experience', after: ',', width: 130 },
+            { before: 'you can take out your phone and', ans: 'photograph', after: 'it. Today, you can also have more fun with your photos.', width: 130 },
+            { before: 'In the past, you put a photo on your computer, and you hardly ever had a look at it again. But now, you can go on Facebook and', ans: 'post', after: 'your photos on your profile. You can also publish them on a blog.', width: 100 },
+            { before: "With all of this new technology, we can do things that people didn't", ans: 'dream', after: 'of in the past.', width: 110 }
+          ]
+        },
+        {
+          type: 'word_classify',
+          shortTitle: 'Fe‘l birikmalari (3)',
+          category: 'Vocabulary review · daily life',
+          title: '3. Complete the table with the phrases in the box.',
+          hint: 'Har bir kundalik iborani o‘ziga mos fe‘l guruhiga (chat, do, eat, go, have, make, spend, stay) joylashtiring.',
+          buckets: ['chat', 'do', 'eat', 'go', 'have', 'make', 'spend', 'stay'],
+          words: [
+            { word: 'a family meal', bucket: 4, example: true },
+            { word: 'with friends online', bucket: 0 },
+            { word: 'homework', bucket: 1 },
+            { word: 'housework', bucket: 1 },
+            { word: 'some exercise', bucket: 1 },
+            { word: 'some work', bucket: 1 },
+            { word: 'the shopping', bucket: 1 },
+            { word: 'healthy food', bucket: 2 },
+            { word: 'on a trip', bucket: 3 },
+            { word: 'shopping', bucket: 3 },
+            { word: 'to bed late', bucket: 3 },
+            { word: 'a good time', bucket: 4 },
+            { word: 'a lie-in', bucket: 4 },
+            { word: 'an early night', bucket: 4 },
+            { word: 'fun', bucket: 4 },
+            { word: 'a to-do list', bucket: 5 },
+            { word: 'future plans', bucket: 5 },
+            { word: 'time with relatives', bucket: 6 },
+            { word: 'in', bucket: 7 }
+          ]
+        },
+        {
+          type: 'table_fill',
+          shortTitle: 'Jadval sarlavhalari (4-5)',
+          category: 'Vocabulary review · collocations',
+          title: '4 & 5. Complete the vocabulary tables with the correct verb headings.',
+          hint: '4-mashq uchun: do, go, play. 5-mashq uchun: have, make, take. Har bir iboralar guruhiga mos fe‘l sarlavhasini yozing.',
+          headers: ['#', 'Collocations / Phrases', 'Correct verb heading'],
+          rows: [
+            ['4.1', 'camping, clubbing, for a walk, on Facebook, out for coffee/a meal, running, swimming, to the gym', { ans: 'go' }],
+            ['4.2', 'cards, chess, computer games, football, golf, basketball', { ans: 'play' }],
+            ['4.3', 'aerobics, exercise, karate, yoga', { ans: 'do' }],
+            ['5.1', 'a look, an experience, a dream', { ans: 'have' }],
+            ['5.2', 'a photograph', { ans: 'take' }],
+            ['5.3', 'a film, a record, a promise', { ans: 'make' }]
           ]
         }
       ]
@@ -337,108 +450,79 @@ window.ETHITH_UNIT_DATA = {
       code: '1.4',
       title: 'Speaking and writing',
       pages: '9',
-      desc: 'Speaking (talking about the weather) & Writing (a web post about your country)',
+      desc: 'Talking about the weather, talking about likes and dislikes & writing a web post',
       ican: [
-        'describe different weather conditions and react naturally in small talk.',
-        'write and understand a short web post giving seasonal advice about a country.'
+        'understand and use nouns and verbs with the same form.',
+        'talk about the weather, my likes and dislikes.',
+        'write a web post.'
       ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Ob-havo so‘zlari',
-          category: 'Vocabulary · weather expressions',
-          title: '1. Match weather words 1-7 to their meanings a-g.',
-          hint: 'Ob-havo sifatlarini ularning aniq ta‘rifi bilan moslang.',
-          left: [
-            { n: 1, text: 'freezing', example: true },
-            { n: 2, text: 'humid' },
-            { n: 3, text: 'mild' },
-            { n: 4, text: 'pouring' },
-            { n: 5, text: 'pleasant' },
-            { n: 6, text: 'boiling' },
-            { n: 7, text: 'breezy' }
-          ],
-          right: [
-            { l: 'a', text: 'raining very heavily' },
-            { l: 'b', text: 'warm and comfortable, not too hot or cold' },
-            { l: 'c', text: 'extremely cold, below zero', example: true },
-            { l: 'd', text: 'hot and wet in the air, making you feel sticky' },
-            { l: 'e', text: 'with a light, fresh wind' },
-            { l: 'f', text: 'not as cold as usual for winter' },
-            { l: 'g', text: 'extremely hot' }
-          ],
-          key: { 1: 'c', 2: 'd', 3: 'f', 4: 'a', 5: 'b', 6: 'g', 7: 'e' }
-        },
-        {
           type: 'dialogue',
-          shortTitle: 'Ob-havo suhbati',
+          shortTitle: 'Ob-havo suhbati (1)',
           category: 'Speaking · talking about the weather',
-          title: '2. Complete the conversation between two colleagues talking about the weather.',
-          hint: 'Ob-havo haqidagi suhbatni so‘zlar qutisidan mos so‘zlar bilan to‘ldiring.',
+          title: '1. Complete the conversation with the words in the box.',
+          hint: 'Ob-havoga oid so‘zlarni suhbatdagi bo‘sh o‘rinlarga joylashtiring.',
+          figureImg: 'assets/p9_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 9-bet · Ob-havo so‘zlari',
           bank: [
-            { text: 'weather', example: true },
-            'pouring', 'forecast', 'clear', 'freezing', 'humid', 'umbrella', 'mild'
+            { text: 'damp', example: true },
+            'humid',
+            'mild',
+            'pleasant',
+            'showers',
+            'thunderstorm'
           ],
           lines: [
-            { speaker: 'Claire', side: 'a', text: 'Morning, Karim! What horrible {{ex:weather}} today!' },
-            { speaker: 'Karim', side: 'b', text: 'I know! It was {{2}} with rain when I walked to the bus stop.' },
-            { speaker: 'Claire', side: 'a', text: 'At least you remembered your {{3}}. I left mine at home!' },
-            { speaker: 'Karim', side: 'b', text: 'Did you check the {{4}} for the afternoon?' },
-            { speaker: 'Claire', side: 'a', text: 'Yes, it said the sky should {{5}} up around two o’clock.' },
-            { speaker: 'Karim', side: 'b', text: 'That’s good news. It feels quite {{6}} for November, though — not cold at all.' },
-            { speaker: 'Claire', side: 'a', text: 'True! Last November it was absolutely {{7}} and there was ice on the roads.' },
-            { speaker: 'Karim', side: 'b', text: 'I still prefer cool autumn days to August when it gets so hot and {{8}}.' }
+            { speaker: 'A', side: 'a', text: "What's the weather like where you are?" },
+            { speaker: 'B', side: 'b', text: "It's raining today, so everything is {{ex:damp}}." },
+            { speaker: 'A', side: 'a', text: 'Does it rain a lot in your area?' },
+            { speaker: 'B', side: 'b', text: "It doesn't usually rain all day, but we often have a few {{2}}." },
+            { speaker: 'A', side: 'a', text: "What's it like in the summer?" },
+            { speaker: 'B', side: 'b', text: "It isn't very {{3}} because it gets very hot and {{4}}. Occasionally, there's a {{5}} in the evening, which can be quite frightening." },
+            { speaker: 'A', side: 'a', text: "What's your favourite season?" },
+            { speaker: 'B', side: 'b', text: "I like the spring. It's nearly always very {{6}} and you can go out without a coat." }
           ],
           key: {
-            2: 'pouring',
-            3: 'umbrella',
-            4: 'forecast',
-            5: 'clear',
-            6: 'mild',
-            7: 'freezing',
-            8: 'humid'
+            '2': 'showers',
+            '3': 'pleasant',
+            '4': 'humid',
+            '5': 'thunderstorm',
+            '6': 'mild'
           }
         },
         {
-          type: 'drag_fill',
-          shortTitle: 'Veb-post yozish',
-          category: 'Writing · a web post about your country',
-          title: '3. Complete the travel web post about visiting Portugal.',
-          hint: 'Sayohat haqidagi veb-postni bo‘sh joylarga mos so‘zlar bilan to‘ldiring.',
-          bank: [
-            { text: 'season', example: true },
-            'temperatures', 'pack', 'coast', 'crowded', 'sunshine', 'autumn'
-          ],
+          type: 'fill_blank',
+          shortTitle: 'Yoqtirish va yoqtirmaslik (2a)',
+          category: 'Speaking · talking about likes and dislikes',
+          title: '2a. Complete the second sentence so that it means the same as the first, using the word in brackets.',
+          hint: 'Qavs ichidagi so‘zdan foydalanib birinchi gap bilan bir xil ma‘noli gap tuzing.',
           items: [
-            { before: 'Many travellers ask me which', example: 'season', after: 'is best for visiting Portugal.' },
-            { before: 'In July and August, daytime', after: 'in the south often reach 35 degrees.', ans: 'temperatures' },
-            { before: 'The beaches along the Atlantic', after: 'are beautiful, but the water stays cool.', ans: 'coast' },
-            { before: 'August is also the most', after: 'month, so hotels cost much more.', ans: 'crowded' },
-            { before: 'In my opinion, late spring and early', after: 'are the ideal times to visit.', ans: 'autumn' },
-            { before: 'In May and September you still get plenty of warm', after: 'for sightseeing.', ans: 'sunshine' },
-            { before: 'However, always', after: 'a light jacket because evenings can be breezy.', ans: 'pack' }
+            { prompt: 'I like going clubbing a lot. (love)', before: '', example: 'I love going clubbing.', after: '' },
+            { prompt: 'I hate the winter. (stand)', before: 'I', ans: ["can't stand the winter", 'cannot stand the winter'], after: '.', wide: true },
+            { prompt: 'I like doing yoga a lot. (into)', before: 'I', ans: ["'m really into yoga", 'am really into yoga', "'m really into doing yoga", 'am really into doing yoga'], after: '.', wide: true },
+            { prompt: 'I like basketball more than any other sport. (favourite)', before: 'My', ans: 'favourite sport is basketball', after: '.', wide: true },
+            { prompt: "Doing housework isn't a problem for me. (mind)", before: 'I', ans: ["don't mind doing housework", 'do not mind doing housework'], after: '.', wide: true },
+            { prompt: "I don't like thunderstorms. (keen)", before: 'I', ans: ["'m not keen on thunderstorms", 'am not keen on thunderstorms'], after: '.', wide: true },
+            { prompt: 'Going camping is OK, I suppose. (quite)', before: 'I', ans: 'quite like going camping', after: '.', wide: true },
+            { prompt: 'I like football more than golf. (prefer)', before: 'I', ans: 'prefer football to golf', after: '.', wide: true },
+            { prompt: 'I like doing karate a lot. (interested)', before: 'I', ans: ["'m really interested in doing karate", 'am really interested in doing karate', "'m very interested in doing karate", 'am very interested in doing karate'], after: '.', wide: true }
           ]
         },
         {
-          type: 'reading_qa',
-          shortTitle: 'Mamlakat haqida',
-          category: 'Reading · a web post about South Korea',
-          title: '4. Read the web post about South Korea’s seasons and answer the questions.',
-          hint: 'Veb-postni o‘qing, True/False belgilang va oxirgi savollarga qisqa javob yozing.',
-          passageTitle: 'When Should You Visit South Korea?',
-          passage: [
-            'South Korea has four very distinct seasons, and each one gives visitors a completely different experience. Spring, from April to early June, is probably the most popular time to visit. Temperatures are mild, usually between 15 and 22 degrees, and parks across Seoul and Gyeongju turn pink with cherry blossoms. Because the weather is dry and pleasant, it is great for walking tours and hiking.',
-            'Summer begins in late June and brings the monsoon season, when heavy rain falls almost every day for several weeks. After the rain stops in late July, August becomes extremely hot and humid, with temperatures regularly rising above 32 degrees. Many locals head to the east coast beaches or cool mountain valleys to escape the city heat.',
-            'Autumn, from September to November, is my personal favourite. The sky is bright blue, the humidity disappears, and mountain forests turn brilliant shades of red and gold. Winter, from December to February, is dry, sunny and freezing, with temperatures often dropping below zero. It is a fantastic season for skiing in the north-eastern mountains, as long as you bring a heavy coat.'
-          ],
+          type: 'quick_choice',
+          shortTitle: 'Rio web posti (3)',
+          category: 'Writing · a web post about the best time to visit your country',
+          title: '3. Complete the web post with and, but or so.',
+          hint: 'Suzanne Fischer: "My family and I would like to visit Rio de Janeiro, Brazil. When is the best time to go?" Pauloning javobini and, but yoki so bog‘lovchisi bilan to‘ldiring.',
+          options: ['and', 'but', 'so'],
           items: [
-            { q: 'Spring in South Korea is usually wet and cold.', options: ['True', 'False'], ans: 'False', example: true },
-            { q: 'Cherry blossoms appear in parks during spring.', options: ['True', 'False'], ans: 'True' },
-            { q: 'The monsoon season brings heavy rain in late June and July.', options: ['True', 'False'], ans: 'True' },
-            { q: 'August is cool and comfortable in the cities.', options: ['True', 'False'], ans: 'False' },
-            { q: 'The writer’s favourite season in South Korea is autumn.', options: ['True', 'False'], ans: 'True' },
-            { q: 'What outdoor sport is popular in the north-eastern mountains in winter?', input: true, ans: ['skiing'] },
-            { q: 'Which two colours do mountain forests turn in autumn? (e.g. X and Y)', input: true, ans: ['red and gold', 'gold and red'] }
+            { before: 'The most popular time to visit Rio is from December to March. This is our summer season,', example: 'but', after: 'it sometimes rains.' },
+            { before: 'The weather is usually nice and warm,', ans: 'but', after: 'the sun can be very dangerous.' },
+            { before: 'You need to use cream when you go outside', ans: 'and', after: "it's safer to stay inside in the middle of the day." },
+            { before: 'The city is always busy in the summer', ans: 'and', after: 'it can be very expensive.' },
+            { before: '', ans: ['So', 'so'], after: 'the best time to come is in spring or autumn when flights are cheaper' },
+            { before: 'when flights are cheaper', ans: 'and', after: 'there are fewer tourists. Have a good trip!' }
           ]
         }
       ]

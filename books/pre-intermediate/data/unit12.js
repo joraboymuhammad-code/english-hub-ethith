@@ -3,90 +3,215 @@ window.ETHITH_UNIT_DATA = {
   mode: 'book',
   unit: 12,
   title: 'Work',
-  subtitle: 'Jobs and workplaces, present perfect with for and since, job responsibilities, uses of the infinitive with to, phrases with in, job interviews, CVs & Easter Island statues',
+  subtitle: 'Jobs, professions and workplaces, present perfect with for and since, job responsibilities, infinitive with to, phrases with in, CVs, job interviews & Review Units 11-12',
   lessons: [
     // ==================== 12.1 ====================
     {
       code: '12.1',
-      title: 'Careers',
+      title: 'The working environment',
       pages: '80-81',
-      desc: 'Vocabulary (jobs, professions and workplaces) & Grammar (present perfect with for and since)',
+      desc: 'Vocabulary (jobs, professions and workplaces) & Grammar (present perfect simple with for and since)',
       ican: [
-        'talk about a wide range of jobs, professions and workplaces.',
-        'use the present perfect with for and since to talk about how long situations have lasted.'
+        'talk about jobs and professions.',
+        'use the present perfect simple with for and since.'
       ],
       exercises: [
         {
-          type: 'word_classify',
-          shortTitle: 'Kasblar va ish joylari',
+          type: 'table_fill',
+          shortTitle: 'Kasb va ish joyi (1)',
           category: 'Vocabulary · jobs, professions and workplaces',
-          title: '1. Sort the words into Jobs & Professions and Workplaces.',
-          hint: 'Kasb va mutaxassislik nomlarini birinchi qutiga, ish joylarini ikkinchi qutiga joylashtiring.',
-          buckets: ['Jobs & Professions', 'Workplaces'],
-          words: [
-            { word: 'architect', bucket: 0, example: true },
-            { word: 'laboratory', bucket: 1, example: true },
-            { word: 'accountant', bucket: 0 },
-            { word: 'factory', bucket: 1 },
-            { word: 'pharmacist', bucket: 0 },
-            { word: 'warehouse', bucket: 1 },
-            { word: 'electrician', bucket: 0 },
-            { word: 'studio', bucket: 1 },
-            { word: 'surgeon', bucket: 0 },
-            { word: 'clinic', bucket: 1 },
-            { word: 'software engineer', bucket: 0 },
-            { word: 'headquarters', bucket: 1 }
-          ]
-        },
-        {
-          type: 'quick_choice',
-          shortTitle: 'for yoki since',
-          category: 'Grammar · present perfect with for and since',
-          title: '2. Complete each sentence with for or since.',
-          hint: 'Vaqt davomiyligi (two years, a long time) bilan for, boshlanish nuqtasi (2019, last Monday) bilan since ishlatiladi.',
-          options: ['for', 'since'],
-          items: [
-            { before: 'Aziza has worked as a civil engineer', example: 'for', after: 'six years.' },
-            { before: 'He has been the head chef at this hotel', ans: 'since', after: '2018.' },
-            { before: 'We have shared the same office', ans: 'for', after: 'more than eighteen months.' },
-            { before: 'She has wanted to become a veterinarian', ans: 'since', after: 'she was a child.' },
-            { before: 'Our design team has used this software', ans: 'since', after: 'last September.' },
-            { before: 'I haven\'t had a full week off work', ans: 'for', after: 'almost a year.' },
-            { before: 'They have run their family pharmacy', ans: 'since', after: 'the neighbourhood was built.' },
-            { before: 'My colleague has lived in Tashkent', ans: 'for', after: 'over a decade.' }
-          ]
-        },
-        {
-          type: 'circle_opt',
-          shortTitle: 'Present Perfect vs Past Simple',
-          category: 'Grammar · present perfect vs past simple',
-          title: '3. Circle the correct verb form in each career sentence.',
-          hint: 'Hozirgacha davom etayotgan holatlar uchun Present Perfect (have/has + V3), tugagan o‘tgan zamon uchun Past Simple tanlang.',
-          items: [
-            { before: 'How long', options: ['have you worked', 'did you work'], after: 'for this international logistics company?', ans: 'have you worked', example: true },
-            { before: 'She', options: ['has graduated', 'graduated'], after: 'from medical school in 2020.', ans: 'graduated' },
-            { before: 'I', options: ['have known', 'knew'], after: 'my business partner since our first year at university.', ans: 'have known' },
-            { before: 'Last summer, he', options: ['has completed', 'completed'], after: 'a two-month internship at a law firm.', ans: 'completed' },
-            { before: 'They', options: ['have owned', 'owned'], after: 'that architecture studio for twelve years and it is still growing.', ans: 'have owned' },
-            { before: 'Before joining our bank, Rustam', options: ['worked', 'has worked'], after: 'in London for three years.', ans: 'worked' },
-            { before: 'My sister', options: ['has been', 'was'], after: 'self-employed since January and she loves the flexibility.', ans: 'has been' },
-            { before: 'When', options: ['did you start', 'have you started'], after: 'your current position as project coordinator?', ans: 'did you start' }
+          title: '1. Complete the table with the words in the box.',
+          hint: 'Quti: building site, construction, hospital, judge, laboratory, law, medical research, nurse, office, personal assistant.',
+          headers: ['Job (Kasb)', 'Profession (Soha)', 'Workplace (Ish joyi)'],
+          rows: [
+            ['builder', { example: 'construction' }, { ans: 'building site' }],
+            [{ ans: 'judge' }, { ans: 'law' }, 'court'],
+            [{ ans: 'nurse' }, 'health care', { ans: 'hospital' }],
+            [{ ans: 'personal assistant' }, 'administration', { ans: 'office' }],
+            ['scientist', { ans: 'medical research' }, { ans: 'laboratory' }]
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Karyera tajribasini yozish',
-          category: 'Grammar · present perfect + for / since',
-          title: '4. Complete the sentences with the present perfect form of the verb in brackets.',
-          hint: 'Qavs ichidagi fe’lni have / has + V3 (Present Perfect) shaklida yozing.',
+          shortTitle: 'Kasb ta‘riflari (2)',
+          category: 'Vocabulary · jobs, professions and workplaces',
+          title: '2. Complete the puzzle with words for jobs, professions and the workplace.',
+          hint: 'Har bir ta‘rifga mos kasb, soha yoki ish joyi nomini yozing.',
           items: [
-            { prompt: '(work)', before: 'Farhod', example: 'has worked', after: 'as an electrician since 2017.' },
-            { prompt: '(be)', before: 'I', ans: ['have been', '\'ve been'], after: 'a graphic designer for nearly five years.' },
-            { prompt: '(live)', before: 'Our manager', ans: 'has lived', after: 'near the headquarters since she got promoted.' },
-            { prompt: '(not take)', before: 'We', ans: ['haven\'t taken', 'have not taken'], after: 'a single sick day since January.' },
-            { prompt: '(know)', before: 'How long have you', ans: 'known', after: 'the director of the research laboratory?' },
-            { prompt: '(teach)', before: 'Professor Alimov', ans: 'has taught', after: 'economics at this university for twenty years.' },
-            { prompt: '(have)', before: 'She', ans: ['has had', '\'s had'], after: 'her own dental clinic since 2021.' }
+            { before: 'A software', example: 'developer', after: 'is a person who designs computer programs.' },
+            { before: 'A', ans: 'factory', after: 'is a building where goods are made by machines.', width: 130 },
+            { before: 'A', ans: 'journalist', after: 'is a person who collects and writes about news.', width: 135 },
+            { before: '', ans: ['Engineering', 'engineering'], after: 'is the profession that builds machines and engines or roads and railways.', width: 145 },
+            { before: 'An', ans: 'administrator', after: 'is a person who organizes a system or manages a business.', width: 150 },
+            { before: 'A', ans: 'scientist', after: 'is a person who studies subjects like biology, chemistry or physics.', width: 130 },
+            { before: 'An', ans: 'accountant', after: 'is a person who looks after the finances of a company.', width: 140 },
+            { before: '', ans: ['Sales', 'sales'], after: 'is the profession that deals with selling the products of a company.', width: 120 }
+          ]
+        },
+        {
+          type: 'match_lines',
+          shortTitle: 'Ish haqida gaplar (3)',
+          category: 'Vocabulary · talking about jobs',
+          title: '3. Match the two halves of the sentences.',
+          hint: 'Kasb va ish haqidagi gaplarning boshi (1-6) va davomini (a-f) bog‘lang.',
+          left: [
+            { n: 1, text: "I'm an", example: true },
+            { n: 2, text: "I'm studying" },
+            { n: 3, text: 'I work as' },
+            { n: 4, text: 'I work for' },
+            { n: 5, text: 'I work' },
+            { n: 6, text: "I'd like to" }
+          ],
+          right: [
+            { l: 'a', text: 'in health care.' },
+            { l: 'b', text: 'a personal assistant.' },
+            { l: 'c', text: 'accountant.', example: true },
+            { l: 'd', text: 'law.' },
+            { l: 'e', text: 'a construction company.' },
+            { l: 'f', text: 'become a software developer.' }
+          ],
+          key: { 1: 'c', 2: 'd', 3: 'b', 4: 'e', 5: 'a', 6: 'f' }
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Olimlar ishi (4)',
+          category: 'Vocabulary · jobs, professions and workplaces',
+          title: '4. Complete the article about modern scientists with the words in the box.',
+          hint: 'Qutidagi kasb, soha va ish joyi so‘zlarini maqoladagi bo‘sh o‘rinlarga joylashtiring.',
+          bank: [
+            { text: 'scientists', example: true },
+            'accountant',
+            'health care',
+            'hospital',
+            'laboratory',
+            'medical',
+            'nurse',
+            'office'
+          ],
+          items: [
+            { before: 'When people think about', example: 'scientists', after: ', they often imagine a person in a white coat doing experiments all day' },
+            { before: 'in a', ans: 'laboratory', after: '.' },
+            { before: 'In fact, modern scientists do a lot of different things during their working day, especially if they do', ans: 'medical', after: 'research.' },
+            { before: 'Some of the researchers have their own', ans: 'office', after: 'with a desk and a computer where they can send and receive emails.' },
+            { before: 'Several times a week, they visit a', ans: 'hospital', after: 'where they can study some of the patients.' },
+            { before: 'Before they can go, they have to wait for a phone call from a', ans: 'nurse', after: 'who tells them the best time to visit.' },
+            { before: 'Of course, scientists need money to be able to do their research. If they work for a company, they have to talk to the', ans: 'accountant', after: 'before they can start a new project.' },
+            { before: 'The job of a scientist is very interesting, but it is also really important because they are trying to make', ans: 'health care', after: 'better for everybody.' }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'For va since (5a)',
+          category: 'Grammar · present perfect simple with for and since',
+          title: '5a. Use the words to write present perfect simple sentences with for or since.',
+          hint: 'Davomiylik bilan for (30 years, six months), boshlanish nuqtasi bilan since (last year, she was a student) ishlatiladi.',
+          items: [
+            { prompt: 'my father / have his car / too long ->', before: '', example: 'My father has had his car for too long.', after: '' },
+            { prompt: 'those children / study English / last year', full: true, ans: 'Those children have studied English since last year.' },
+            { prompt: 'my wife / like the same music / she was a student', full: true, ans: 'My wife has liked the same music since she was a student.' },
+            { prompt: 'my parents / be married / 30 years', full: true, ans: ['My parents have been married for 30 years.', 'My parents have been married for thirty years.'] },
+            { prompt: 'John / work as a teacher / he left university', full: true, ans: 'John has worked as a teacher since he left university.' },
+            { prompt: 'my friends / live in Scotland / six months', full: true, ans: ['My friends have lived in Scotland for six months.', 'My friends have lived in Scotland for 6 months.'] }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'How long savollari (6)',
+          category: 'Grammar · present perfect questions with for and since',
+          title: '6. Use the words to write present perfect questions and answers with for or since. Use contractions where possible.',
+          hint: 'Har bir juftlikda How long...? savolini va qisqartma (She\'s / They\'ve / I\'ve / He\'s) bilan to‘liq javobni yozing.',
+          layout: 'grid',
+          items: [
+            {
+              head: '1. you / have your current job (seven years)',
+              blanks: [
+                { speaker: 'A', before: 'How long', example: 'have you had your current job?', after: '' },
+                { speaker: 'B', before: '', example: "I've had my current job for seven years.", after: '' }
+              ]
+            },
+            {
+              head: '2. your sister / live abroad (three months)',
+              blanks: [
+                { speaker: 'A', before: 'How long', ans: 'has your sister lived abroad?', after: '', wide: true },
+                { speaker: 'B', before: 'She', ans: ["'s lived abroad for three months.", 'has lived abroad for three months.'], after: '', wide: true }
+              ]
+            },
+            {
+              head: '3. your parents / work in engineering (they were young)',
+              blanks: [
+                { speaker: 'A', before: 'How', ans: 'long have your parents worked in engineering?', after: '', wide: true },
+                { speaker: 'B', before: 'They', ans: ["'ve worked in engineering since they were young.", 'have worked in engineering since they were young.'], after: '', wide: true }
+              ]
+            },
+            {
+              head: '4. you / know your best friend (ages)',
+              blanks: [
+                { speaker: 'A', before: '', ans: 'How long have you known your best friend?', after: '', wide: true },
+                { speaker: 'B', before: '', ans: ["I've known my best friend for ages.", 'I have known my best friend for ages.'], after: '', wide: true }
+              ]
+            },
+            {
+              head: '5. your partner / be a software developer (he left university)',
+              blanks: [
+                { speaker: 'A', before: '', ans: 'How long has your partner been a software developer?', after: '', wide: true },
+                { speaker: 'B', before: '', ans: ["He's been a software developer since he left university.", 'He has been a software developer since he left university.'], after: '', wide: true }
+              ]
+            },
+            {
+              head: '6. your daughter / play the guitar (last year)',
+              blanks: [
+                { speaker: 'A', before: '', ans: 'How long has your daughter played the guitar?', after: '', wide: true },
+                { speaker: 'B', before: 'She', ans: ["'s played the guitar since last year.", 'has played the guitar since last year.'], after: '', wide: true }
+              ]
+            }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Stephen Hawking (7)',
+          category: 'Grammar · present perfect with for and since',
+          title: '7. Complete the article about Stephen Hawking with the present perfect of the verbs in the box and for or since.',
+          hint: 'Qutidagi fe‘llarni Present Perfect shaklida (has/hasn\'t + V3) hamda mos for yoki since bilan yozing.',
+          tip: 'Word box: be | have | love | not speak | use | want',
+          figureImg: 'assets/p81_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 81-bet · Fizik olim Stephen Hawking',
+          items: [
+            {
+              blanks: [
+                { before: 'One of the most famous scientists in the world is probably Stephen Hawking. He', example: 'has loved', after: 'science and the sky' },
+                { before: '', example: 'since', after: 'he was a child and today he is famous for his research.' }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'He', ans: ['has had', "'s had"], after: 'his illness', width: 105 },
+                { before: '', ans: 'for', after: 'most of his life, and it means that he can use his mind, but not his body.', width: 80 }
+              ]
+            },
+            {
+              blanks: [
+                { before: "He isn't able to walk, and he", ans: ['has used', "'s used"], after: 'a wheelchair', width: 110 },
+                { before: '', ans: 'for', after: 'nearly 50 years now.', width: 80 }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'In 1985, he had an important operation and lost his voice forever. He', ans: ["hasn't spoken", 'has not spoken'], after: 'a word', width: 135 },
+                { before: '', ans: 'since', after: 'the operation, and today he uses a computer program to communicate.', width: 85 }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'Now he', ans: ['has been', "'s been"], after: 'single', width: 110 },
+                { before: '', ans: 'for', after: 'about ten years and he spends a lot of time with his children.', width: 80 }
+              ]
+            },
+            {
+              blanks: [
+                { before: 'The scientist', ans: ['has wanted', "'s wanted"], after: 'to travel to space', width: 120 },
+                { before: '', ans: 'since', after: 'he visited the Kennedy Space Centre in 2007, where he experienced zero gravity.', width: 85 }
+              ]
+            }
           ]
         }
       ]
@@ -95,69 +220,128 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 12.2 ====================
     {
       code: '12.2',
-      title: 'At work',
+      title: 'The changing face of work',
       pages: '82-83',
-      desc: 'Vocabulary (job responsibilities) & Grammar (uses of the infinitive with to: purpose, after adjectives, after certain verbs)',
+      desc: 'Vocabulary (job responsibilities) & Grammar (uses of the infinitive with to)',
       ican: [
-        'describe daily workplace tasks and job responsibilities.',
-        'use the infinitive with to to express purpose, after adjectives and after common verbs.'
+        'talk about what a job involves.',
+        'use the infinitive with to.'
       ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'Ish vazifalari birikmalari',
+          type: 'cross_out',
+          shortTitle: 'Mos kelmaydigan fe‘l (1)',
           category: 'Vocabulary · job responsibilities',
-          title: '1. Match each verb (1-6) with the workplace phrase (a-f) to describe job responsibilities.',
-          hint: 'Chapdagi fe’lni o‘ngdagi ish faoliyatiga oid to‘g‘ri birikmaga chiziq tortib bog‘lang.',
-          left: [
-            { n: 1, text: 'deal with', example: true },
-            { n: 2, text: 'attend' },
-            { n: 3, text: 'manage' },
-            { n: 4, text: 'write' },
-            { n: 5, text: 'work' },
-            { n: 6, text: 'meet' }
-          ],
-          right: [
-            { l: 'a', text: 'weekly team meetings and client workshops' },
-            { l: 'b', text: 'strict project deadlines without losing quality' },
-            { l: 'c', text: 'customer enquiries and complaints politely', example: true },
-            { l: 'd', text: 'long hours or flexible shifts when needed' },
-            { l: 'e', text: 'a team of twelve designers and budgets' },
-            { l: 'f', text: 'detailed financial reports every quarter' }
-          ],
-          key: { 1: 'c', 2: 'a', 3: 'e', 4: 'f', 5: 'd', 6: 'b' }
-        },
-        {
-          type: 'circle_opt',
-          shortTitle: 'to + infinitive qoidalari',
-          category: 'Grammar · uses of the infinitive with to',
-          title: '2. Circle the correct form in each workplace sentence.',
-          hint: 'Maqsadni bildirishda, sifatlardan keyin (important, easy, happy) va decide, plan, hope, promise, manage kabi fe’llardan keyin to + fe’l ishlatiladi.',
+          title: '1. Cross out the verb that does NOT go with the noun phrase.',
+          hint: 'Har bir qatorda berilgan ot birikmasi bilan ishlatilmaydigan noto‘g‘ri fe‘l ustiga bosing.',
           items: [
-            { before: 'She stayed late at the office', options: ['to finish', 'finishing'], after: 'the quarterly sales presentation.', ans: 'to finish', example: true },
-            { before: 'It is important', options: ['communicate', 'to communicate'], after: 'clearly with colleagues in other time zones.', ans: 'to communicate' },
-            { before: 'We have decided', options: ['to hire', 'hiring'], after: 'two new software developers next month.', ans: 'to hire' },
-            { before: 'I took an evening accounting course', options: ['for improve', 'to improve'], after: 'my career prospects.', ans: 'to improve' },
-            { before: 'He promised', options: ['to send', 'sending'], after: 'the signed contract before five o\'clock.', ans: 'to send' },
-            { before: 'Was it difficult', options: ['adapt', 'to adapt'], after: 'to working remotely from home?', ans: 'to adapt' },
-            { before: 'The HR manager offered', options: ['to review', 'reviewing'], after: 'my training plan with me.', ans: 'to review' },
-            { before: 'They managed', options: ['solving', 'to solve'], after: 'the technical problem before the website went live.', ans: 'to solve' }
+            { words: ['answer', 'do', 'talk on'], after: 'the phone', wrongIdx: 1, example: true },
+            { words: ['attend', 'organize', 'train'], after: 'meetings', wrongIdx: 2 },
+            { words: ['answer', 'deal with', 'give'], after: 'customer enquiries', wrongIdx: 2 },
+            { words: ['entertain', 'give', 'write'], after: 'presentations', wrongIdx: 0 },
+            { words: ['employ', 'recruit', 'run'], after: 'new staff', wrongIdx: 2 },
+            { words: ['advise', 'entertain', 'recruit'], after: 'clients', wrongIdx: 2 },
+            { words: ['employ', 'type up', 'write'], after: 'reports', wrongIdx: 0 },
+            { words: ['attend', 'manage', 'work in'], after: 'a team', wrongIdx: 0 }
           ]
         },
         {
           type: 'fill_blank',
-          shortTitle: 'Infinitiv shaklini yozish',
-          category: 'Grammar · infinitive with to practice',
-          title: '3. Complete the sentences with to + the infinitive of the verb in brackets.',
-          hint: 'Har bir bo‘sh o‘ringa to + qavs ichidagi fe’l shaklini yozing.',
+          shortTitle: 'Ish vazifalari (2)',
+          category: 'Vocabulary · job responsibilities',
+          title: '2. Complete the words in the sentences.',
+          hint: 'Boshlang‘ich harflariga qarab ish vazifalariga oid otlarni yozing.',
           items: [
-            { prompt: '(apply)', before: 'I updated my portfolio', example: 'to apply', after: 'for the senior designer position.' },
-            { prompt: '(work)', before: 'It is great', ans: 'to work', after: 'with such supportive and creative teammates.' },
-            { prompt: '(launch)', before: 'Our startup plans', ans: 'to launch', after: 'its mobile app early next spring.' },
-            { prompt: '(prepare)', before: 'Arrive ten minutes early', ans: 'to prepare', after: 'your slides before the meeting begins.' },
-            { prompt: '(lead)', before: 'She hopes', ans: 'to lead', after: 'her own research department within three years.' },
-            { prompt: '(find)', before: 'Sometimes it is not easy', ans: 'to find', after: 'the right balance between work and family life.' },
-            { prompt: '(attend)', before: 'Did you remember', ans: 'to attend', after: 'the online safety briefing this morning?' }
+            { before: 'How many people work in your', example: 'team', after: '?' },
+            { before: 'When was the last time your company recruited new', ans: 'staff', after: '(st___)?', width: 115 },
+            { before: 'Who does most of the', ans: 'paperwork', after: '(pa_______) in your office?', width: 135 },
+            { before: 'Where do you go when you have to entertain', ans: 'clients', after: '(cl_____)?', width: 120 },
+            { before: 'How many', ans: 'meetings', after: '(m_______) do you have to attend each week?', width: 125 },
+            { before: 'Who deals with customer', ans: 'enquiries', after: '(e________) in your company?', width: 130 },
+            { before: 'Do you get nervous before you give', ans: 'presentations', after: '(pr___________)?', width: 145 },
+            { before: 'Who runs the day-to-day', ans: 'business', after: '(b_______) of your department?', width: 125 },
+            { before: 'How many', ans: 'emails', after: '(e_____) do you receive each day?', width: 115 }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Eng yaxshi ish (3)',
+          category: 'Vocabulary · job responsibilities',
+          title: '3. Complete the article "The best job in the world?" with the correct form of the verbs in the box.',
+          hint: 'Qutidagi fe‘llarni kerakli grammatik shaklda qo‘yib maqolani to‘ldiring.',
+          tip: 'Word box: advise | attend | deal with | give | recruit | talk on | work in | write',
+          figureImg: 'assets/p82_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 82-bet · The best job in the world? (suv tepaligi sinovchisi)',
+          items: [
+            { before: 'Every summer, travel companies', example: 'recruit', after: 'people to do one of the best jobs in the world: a water slide tester.' },
+            { before: 'The water slide tester', ans: 'works in', after: 'a team, but he or she is the only member who works outside of the office.', width: 120 },
+            { before: 'While the others', ans: ['are attending', 'attend'], after: 'meetings, the water slide tester is busy jumping down a water slide in his or her swimming costume.', width: 140 },
+            { before: "A water slide tester doesn't have to", ans: 'give', after: 'presentations,', width: 95 },
+            { before: 'but after testing each slide, he or she', ans: 'writes', after: 'a short report about its safety.', width: 105 },
+            { before: 'Together they decide what to', ans: 'advise', after: 'the client to do about the slide.', width: 105 },
+            { before: 'Sometimes, they spend hours', ans: 'talking on', after: 'the phone trying to make the right decision.', width: 125 },
+            { before: 'Later, when the team at home has to', ans: 'deal with', after: "enquiries from customers about the slides, they can say there aren't any problems.", width: 120 }
+          ]
+        },
+        {
+          type: 'match_lines',
+          shortTitle: 'Infinitiv juftliklari (4)',
+          category: 'Grammar · uses of the infinitive with to',
+          title: '4. Match the two halves of the sentences about job interviews.',
+          hint: 'Suhbat bo‘yicha maslahatlarning boshi (1-6) va to + infinitivli davomini (a-f) bog‘lang.',
+          left: [
+            { n: 1, text: 'Do some research before the interview', example: true },
+            { n: 2, text: 'Leave home early and try' },
+            { n: 3, text: "If you're expecting a call, don't forget" },
+            { n: 4, text: "You don't need a pen because it isn't necessary" },
+            { n: 5, text: "Smile, although it's difficult" },
+            { n: 6, text: 'Look smart on the day' }
+          ],
+          right: [
+            { l: 'a', text: 'not to feel nervous.' },
+            { l: 'b', text: 'to turn off your mobile phone.' },
+            { l: 'c', text: 'to take notes.' },
+            { l: 'd', text: 'to make a good impression.' },
+            { l: 'e', text: 'to find out about the company.', example: true },
+            { l: 'f', text: 'not to be late.' }
+          ],
+          key: { 1: 'e', 2: 'f', 3: 'b', 4: 'c', 5: 'a', 6: 'd' }
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'To / not to (5a)',
+          category: 'Grammar · uses of the infinitive with to',
+          title: '5a. Complete the sentences with the affirmative or negative infinitive with to (to + verb / not to + verb).',
+          hint: 'Gap ma‘nosiga qarab qavsdagi fe‘lni to + verb yoki not to + verb shaklida yozing.',
+          items: [
+            { before: 'I need', example: 'to work', after: "(work) late because I haven't finished my presentation for tomorrow." },
+            { before: 'Are you going to have a party', ans: 'to celebrate', after: '(celebrate) your birthday?', width: 130 },
+            { before: "It's important", ans: 'not to say', after: '(say) the wrong thing to your boss.', width: 125 },
+            { before: "I'll tell you if you promise", ans: 'not to tell', after: '(tell) anybody.', width: 125 },
+            { before: 'Is it easy', ans: 'to talk', after: '(talk) to your colleagues outside work?', width: 110 },
+            { before: "It's impossible", ans: 'not to worry', after: '(worry) when your children come home late.', width: 135 },
+            { before: 'Remember', ans: 'not to call', after: "(call) me when I'm in the meeting.", width: 125 },
+            { before: 'Do you use your phone', ans: 'to take', after: '(take) photos?', width: 110 }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Suhbat hikoyasi (6)',
+          category: 'Grammar · infinitive with to in context',
+          title: '6. Complete the article "More than words" with the infinitive with to of the verbs in the box.',
+          hint: 'Qutidagi fe‘llarni to + verb shaklida yozib ish suhbati haqidagi hikoyani to‘ldiring.',
+          tip: 'Word box: attend | do | get | give | go | have | open | return',
+          figureImg: 'assets/p83_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 83-bet · More than words',
+          items: [
+            { before: 'Things often go wrong at job interviews and it is quite normal', example: 'to have', after: 'a problem. The important thing is your reaction, which can sometimes get you the job.' },
+            { before: 'This is exactly what happened to an American woman who was invited', ans: 'to attend', after: 'an interview at a company that was looking for a new receptionist.', width: 120 },
+            { before: 'The woman parked outside the building, got out of her car and closed the door quickly on her thumb! She needed the car keys', ans: 'to open', after: 'the door, but they were in her bag.', width: 110 },
+            { before: 'Eventually, she managed', ans: 'to get', after: 'the keys and open the car door, but her thumb was hurting a lot.', width: 100 },
+            { before: 'She decided', ans: 'to go', after: 'to the interview anyway.', width: 95 },
+            { before: 'She greeted the interviewer, and everything was going well until he asked her', ans: 'to do', after: 'a typing test.', width: 95 },
+            { before: "She explained that she couldn't do the test because of her accident and she offered", ans: 'to return', after: 'the next day.', width: 115 },
+            { before: 'The next day she had a call from the company saying that they wanted', ans: 'to give', after: 'her the job. She had been so calm after her accident that they thought she would make an excellent receptionist.', width: 105 }
           ]
         }
       ]
@@ -168,70 +352,84 @@ window.ETHITH_UNIT_DATA = {
       code: '12.3',
       title: 'Vocabulary development',
       pages: '84',
-      desc: 'Vocabulary development (phrases with in: in charge of, in fact, in general, in particular, in a hurry, in touch, in advance, in detail)',
+      desc: 'Vocabulary development (phrases with in) & Vocabulary review',
       ican: [
-        'understand and use high-frequency phrases with in.',
-        'choose the right phrase with in for workplace and everyday contexts.'
+        'understand and use phrases with in.',
+        'review jobs, professions, workplaces and job responsibilities.'
       ],
       exercises: [
         {
-          type: 'match_lines',
-          shortTitle: 'in predlogli iboralar',
+          type: 'fill_blank',
+          shortTitle: 'In iboralari (1)',
           category: 'Vocabulary · phrases with in',
-          title: '1. Match each phrase with in (1-6) with its meaning (a-f).',
-          hint: 'Chapdagi in bilan keladigan iborani o‘ngdagi mos ta’rifiga bog‘lang.',
-          left: [
-            { n: 1, text: 'in charge of', example: true },
-            { n: 2, text: 'in advance' },
-            { n: 3, text: 'in a hurry' },
-            { n: 4, text: 'in general' },
-            { n: 5, text: 'in touch' },
-            { n: 6, text: 'in detail' }
-          ],
-          right: [
-            { l: 'a', text: 'needing to move or act quickly because you have little time' },
-            { l: 'b', text: 'usually, or considering the whole situation rather than exceptions' },
-            { l: 'c', text: 'responsible for managing a person, group or task', example: true },
-            { l: 'd', text: 'regularly communicating by phone, email or message' },
-            { l: 'e', text: 'including every small fact and piece of information' },
-            { l: 'f', text: 'before a particular event or deadline happens' }
-          ],
-          key: { 1: 'c', 2: 'f', 3: 'a', 4: 'b', 5: 'd', 6: 'e' }
-        },
-        {
-          type: 'drag_fill',
-          shortTitle: 'in iboralarini qo‘llash',
-          category: 'Vocabulary · phrases with in in context',
-          title: '2. Complete the workplace sentences with phrases from the box.',
-          hint: 'Tepadagi in bilan yasalgan iboralarni mos gaplarga tortib qo‘ying.',
-          bank: [
-            { text: 'in charge of', example: true },
-            'in advance', 'in fact', 'in general', 'in particular', 'in a hurry', 'in touch', 'in detail'
-          ],
+          title: '1. Replace the words in brackets with a phrase with in and a word from the box.',
+          hint: 'Qutidagi so‘zlardan foydalanib in bilan boshlanadigan iboralar yozing (masalan: in construction, in a suit, in charge of).',
+          tip: 'Word box: charge | common | construction | detail | hurry | mess | middle | suit | time | trouble',
+          figureImg: 'assets/p84_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 84-bet · Qurilish sohasi (in construction)',
           items: [
-            { before: 'Madina is', example: 'in charge of', after: 'organizing all international conferences for the company.' },
-            { before: 'Please book the conference room at least three days', ans: 'in advance', after: '.' },
-            { before: 'I thought the training would be boring, but', ans: 'in fact', after: 'it was fascinating.' },
-            { before: 'There were a few small delays, but', ans: 'in general', after: 'the product launch went very smoothly.' },
-            { before: 'All the candidates were strong, and one applicant', ans: 'in particular', after: 'impressed the panel.' },
-            { before: 'Sorry, I can\'t stop to chat right now — I\'m', ans: 'in a hurry', after: 'to catch my train.' },
-            { before: 'Even after he moved to another branch, we stayed', ans: 'in touch', after: 'every month.' },
-            { before: 'Let\'s discuss the new contract', ans: 'in detail', after: 'during tomorrow morning\'s meeting.' }
+            { before: 'You have to be very strong to work [as a builder]. ->', example: 'in construction', after: '' },
+            { before: 'My girlfriend and I get on so well because we have a lot [of the same interests]. ->', ans: 'in common', after: '', width: 140 },
+            { before: "If you're late again, you'll be [asked to speak to the manager]. ->", ans: 'in trouble', after: '', width: 140 },
+            { before: 'Her brother is the man over there [wearing matching jacket and trousers]. ->', ans: 'in a suit', after: '', width: 140 },
+            { before: "She's Head of Human Resources so she's [the person who controls] recruiting new staff. ->", ans: 'in charge of', after: '', width: 150 },
+            { before: "I'm going to the bus stop because the bus leaves [five minutes from now]. ->", ans: ["in five minutes' time", 'in five minutes time'], after: '', width: 185 },
+            { before: "They're [driving very quickly] because they have to go to the airport. ->", ans: 'in a hurry', after: '', width: 140 },
+            { before: "I'm not surprised you can't find anything. Your room is [untidy] again. ->", ans: 'in a mess', after: '', width: 140 },
+            { before: 'He completely forgot what he was going to say [during] his speech. ->', ans: 'in the middle of', after: '', width: 160 },
+            { before: 'First you need to make a plan, and then you can write it [with all the facts]. ->', ans: 'in detail', after: '', width: 140 }
           ]
         },
         {
-          type: 'cross_out',
-          shortTitle: 'Mos kelmaydigan ibora',
-          category: 'Vocabulary · phrases with in accuracy',
-          title: '3. Cross out the ONE phrase with in that does NOT make sense in each sentence.',
-          hint: 'Gap mazmuniga umuman mos kelmaydigan bitta iborani bosib chizib tashlang.',
+          type: 'word_classify',
+          shortTitle: 'Kasb jadvali (2)',
+          category: 'Vocabulary review · jobs, professions and workplaces',
+          title: '2. Put the words in the box into the correct category: Jobs, Professions or Workplaces.',
+          hint: 'So‘zlarni kasblar (Jobs), sohalar (Professions) va ish joylari (Workplaces) ustunlariga ajrating.',
+          buckets: ['Jobs (Kasblar)', 'Professions (Sohalar)', 'Workplaces (Ish joylari)'],
+          words: [
+            { word: 'administrator', bucket: 0, example: true },
+            { word: 'judge', bucket: 0 },
+            { word: 'scientist', bucket: 0 },
+            { word: 'engineering', bucket: 1 },
+            { word: 'law', bucket: 1 },
+            { word: 'sales', bucket: 1 },
+            { word: 'court', bucket: 2 },
+            { word: 'hospital', bucket: 2 },
+            { word: 'office', bucket: 2 }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Ish otlari unlilari (3)',
+          category: 'Vocabulary review · job responsibilities',
+          title: '3. Complete the nouns with the missing vowels.',
+          hint: 'Fe‘llarga mos otlardagi tushib qolgan unli harflarni tiklang.',
           items: [
-            { before: 'Who is', pair: ['in charge of', 'in advance', 'responsible for'], after: 'the marketing budget this year?', wrongIdx: 1, example: true },
-            { before: 'She explained the safety procedure', pair: ['in detail', 'carefully', 'in a hurry'], after: 'so nobody missed a single step.', wrongIdx: 2 },
-            { before: 'Thank you for sending the agenda', pair: ['in advance', 'early', 'in particular'], after: 'so we could read it before the call.', wrongIdx: 2 },
-            { before: 'I still keep', pair: ['in touch', 'in contact', 'in general'], after: 'with my former internship supervisor.', wrongIdx: 2 },
-            { before: 'The salary is fair; ', pair: ['in fact', 'in a hurry', 'actually'], after: ', it is slightly higher than I expected.', wrongIdx: 1 },
-            { before: 'We enjoyed all the workshops, and the leadership session', pair: ['in particular', 'especially', 'in advance'], after: '.', wrongIdx: 2 }
+            { before: 'advise / entertain ->', example: 'clients', after: '' },
+            { before: 'answer / deal with (_nq__r__s) ->', ans: 'enquiries', after: '', width: 140 },
+            { before: 'answer / talk on (th_ ph_n_) ->', ans: 'the phone', after: '', width: 140 },
+            { before: 'attend / organize (m__t_ngs) ->', ans: 'meetings', after: '', width: 140 },
+            { before: 'employ / recruit / train (st_ff) ->', ans: 'staff', after: '', width: 120 },
+            { before: 'give / write (pr_s_nt_t__ns) ->', ans: 'presentations', after: '', width: 155 },
+            { before: 'manage / work in (a t__m) ->', ans: ['a team', 'team'], after: '', width: 125 }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'In iboralari unlilari (4)',
+          category: 'Vocabulary review · phrases with in',
+          title: '4. Complete the missing vowels in the prepositional phrases with in.',
+          hint: 'Tushib qolgan unli harflarni qo‘yib in predlogli iboralarni to‘liq yozing.',
+          items: [
+            { before: 'fixed phrases: _n d_t__l ->', example: 'in detail', after: '(in a mess, in trouble)' },
+            { before: 'fixed phrases: _n c_mm_n ->', ans: 'in common', after: '(in charge of, in a hurry)', width: 145 },
+            { before: 'position or time: _n t_n m_n_t_s ->', ans: 'in ten minutes', after: '(in the distance)', width: 165 },
+            { before: 'position or time: _n th_ m_ddl_ ->', ans: 'in the middle', after: "(in five years' time, in front of)", width: 165 },
+            { before: 'profession: _n n_rs_ng ->', ans: 'in nursing', after: '(in education)', width: 145 },
+            { before: 'profession: _n s_l_s ->', ans: 'in sales', after: '', width: 135 },
+            { before: 'wearing something: _n _ s__t ->', ans: 'in a suit', after: '(dressed in black)', width: 140 },
+            { before: 'wearing something: _n sh_rts ->', ans: 'in shorts', after: '', width: 140 }
           ]
         }
       ]
@@ -242,79 +440,101 @@ window.ETHITH_UNIT_DATA = {
       code: '12.4',
       title: 'Speaking and writing',
       pages: '85',
-      desc: 'Speaking (answering interview questions) & Writing (a curriculum vitae / CV)',
+      desc: 'Writing (a curriculum vitae / CV) & Speaking (answering questions in a job interview)',
       ican: [
-        'answer common job interview questions clearly and confidently.',
-        'organize key sections and professional phrasing in a curriculum vitae (CV).'
+        'understand and use phrases with in.',
+        'write a curriculum vitae (CV).',
+        'take part in a job interview.'
       ],
       exercises: [
         {
-          type: 'word_order',
-          shortTitle: 'Suhbat savol-javoblari',
-          category: 'Speaking · answering interview questions',
-          title: '1. Put the words in the correct order to make common interview questions and answers.',
-          hint: 'So‘zlarni ketma-ket bosib, ish suhbatida beriladigan savol va javoblarni to‘g‘ri tartibda tuzing.',
+          type: 'match_lines',
+          shortTitle: 'CV bo‘limlari (1)',
+          category: 'Writing · a curriculum vitae (CV)',
+          title: '1. Match CV headings 1-8 to information a-h.',
+          hint: 'CV sarlavhalarini (1-8) ularga mos ma‘lumotlar (a-h) bilan bog‘lang.',
+          left: [
+            { n: 1, text: 'Nationality', example: true },
+            { n: 2, text: 'Date of birth' },
+            { n: 3, text: 'Email address' },
+            { n: 4, text: 'Education and qualifications' },
+            { n: 5, text: 'Work experience' },
+            { n: 6, text: 'Skills' },
+            { n: 7, text: 'Interests' },
+            { n: 8, text: 'Referee' }
+          ],
+          right: [
+            { l: 'a', text: 'Drama and Yoga' },
+            { l: 'b', text: 'Bachelor of Science in Computer Science' },
+            { l: 'c', text: 'Business intelligence. Fluent in English and Spanish.' },
+            { l: 'd', text: '11 May 1987' },
+            { l: 'e', text: 'Portuguese', example: true },
+            { l: 'f', text: 'Josie@pmail.pt' },
+            { l: 'g', text: 'Paola da Santos, Compufield Lisbon' },
+            { l: 'h', text: '2008-present: Software developer, Compufield Lisbon.' }
+          ],
+          key: { 1: 'e', 2: 'd', 3: 'f', 4: 'b', 5: 'h', 6: 'c', 7: 'a', 8: 'g' }
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'CV parchasini to‘ldirish (2)',
+          category: 'Writing · a curriculum vitae (CV)',
+          title: '2. Complete the extract from a CV (Technical Director, MH Communications).',
+          hint: 'Boshlang‘ich harflariga qarab CV da ishlatiladigan rasmiy fe‘l va so‘zlarni yozing.',
+          figureImg: 'assets/p85_2.jpg',
+          figureCaption: 'Oxford Navigate B1 · 85-bet · CV namunasi (Work experience, Skills, Referees)',
           items: [
-            { words: ['for', 'Why', 'apply', 'you', 'did', 'this', 'role?'], example: 'Why did you apply for this role?' },
-            { words: ['your', 'What', 'are', 'main', 'strengths?'], ans: 'What are your main strengths?' },
-            { words: ['worked', 'I\'ve', 'in', 'customer', 'support', 'for', 'three', 'years.'], ans: 'I\'ve worked in customer support for three years.' },
-            { words: ['good', 'I\'m', 'at', 'problems', 'solving', 'under', 'pressure.'], ans: 'I\'m good at solving problems under pressure.' },
-            { words: ['do', 'Where', 'you', 'see', 'yourself', 'in', 'five', 'years?'], ans: 'Where do you see yourself in five years?' },
-            { words: ['give', 'Could', 'an', 'you', 'example', 'of', 'teamwork?'], ans: 'Could you give an example of teamwork?' },
-            { words: ['like', 'I\'d', 'to', 'new', 'develop', 'management', 'skills.'], ans: 'I\'d like to develop new management skills.' }
+            { before: 'Work experience:', example: 'managed', after: 'a team of eight employees' },
+            { before: 'gave', ans: 'training', after: '(tr______) in programming to new staff', width: 130 },
+            { before: '', ans: 'developed', after: '(dev______) a customer service plan', width: 135 },
+            { before: '', ans: 'attended', after: '(att_____) courses about new models regularly', width: 130 },
+            { before: 'prepared schedules and', ans: 'provided', after: '(pr______) weekly reports', width: 130 },
+            { before: '', ans: 'assisted', after: '(ass_____) the management in visiting clients', width: 130 },
+            {
+              blanks: [
+                { before: 'Skills:', ans: 'fluent', after: '(fl____) in English,', width: 115 },
+                { before: '', ans: 'basic', after: '(b____) French', width: 110 }
+              ]
+            },
+            { before: 'good', ans: 'knowledge', after: '(kn_______) of most recent equipment', width: 140 },
+            { before: 'Referees: on', ans: 'request', after: '(re_____)', width: 125 }
           ]
         },
         {
           type: 'dialogue',
-          shortTitle: 'Ish suhbati (Interview)',
-          category: 'Speaking · job interview conversation',
-          title: '2. Complete the job interview between an interviewer and a candidate with phrases from the box.',
-          hint: 'Tepadagi ish suhbati iboralarini suhbatdagi mos bo‘sh joylarga joylashtiring.',
+          shortTitle: 'Ish suhbati (3a)',
+          category: 'Speaking · answering questions in a job interview',
+          title: '3a. Complete the job interview with the phrases in the box.',
+          hint: 'Qutidagi ish suhbati iboralarini Robertning javoblariga joylashtiring.',
+          figureImg: 'assets/p85_1.jpg',
+          figureCaption: 'Oxford Navigate B1 · 85-bet · Sport menejeri ish suhbati',
           bank: [
-            { text: 'tell me a bit', example: true },
-            'have worked',
-            'in charge of',
-            'main strengths',
-            'for example',
-            'want this job',
-            'to develop',
-            'any questions'
+            { text: "I've got a university degree in", example: true },
+            "I've worked as a",
+            "I'm currently working for",
+            "I'd really like to get into",
+            "I'm good at",
+            'I can',
+            'I find it hard to'
           ],
           lines: [
-            { speaker: 'Interviewer', side: 'a', text: 'Welcome, Bekzod. To start, could you {{ex:tell me a bit}} about your background?' },
-            { speaker: 'Bekzod', side: 'b', text: 'Thank you. I graduated in computer science and I {{1}} as a junior web developer since 2023.' },
-            { speaker: 'Interviewer', side: 'a', text: 'Great. What were your key responsibilities in your last role?' },
-            { speaker: 'Bekzod', side: 'b', text: 'I was {{2}} maintaining client websites and fixing layout bugs quickly.' },
-            { speaker: 'Interviewer', side: 'a', text: 'And what would you say are your {{3}}?' },
-            { speaker: 'Bekzod', side: 'b', text: 'I\'m very organized and calm under pressure. Last month, {{4}}, I helped our team deliver a major update two days ahead of schedule.' },
-            { speaker: 'Interviewer', side: 'a', text: 'Impressive. Why do you {{5}} with our company?' },
-            { speaker: 'Bekzod', side: 'b', text: 'I admire your educational apps, and I\'m eager {{6}} my skills in a larger engineering team.' },
-            { speaker: 'Interviewer', side: 'a', text: 'Finally, do you have {{7}} for us about the role?' }
+            { speaker: 'Interviewer', side: 'a', text: 'Robert, what qualifications have you got for this job?' },
+            { speaker: 'Robert', side: 'b', text: "Well, {{ex:I've got a university degree in}} Sports Management." },
+            { speaker: 'Interviewer', side: 'a', text: 'Oh good, and how much experience have you got?' },
+            { speaker: 'Robert', side: 'b', text: '{{2}} sports centre manager for three years and {{3}} Pinto Sports near Madrid.' },
+            { speaker: 'Interviewer', side: 'a', text: 'Right. So why do you want to work for this company?' },
+            { speaker: 'Robert', side: 'b', text: "I'm enjoying my job right now, but {{4}} community sports." },
+            { speaker: 'Interviewer', side: 'a', text: 'Sure. And what are your strengths and weaknesses?' },
+            { speaker: 'Robert', side: 'b', text: "Strengths? Well, {{5}} dealing with the public, and {{6}} work well in a team. As for weaknesses, {{7}} switch off at the end of the day. But I'm working on that." }
           ],
           key: {
-            1: 'have worked',
-            2: 'in charge of',
-            3: 'main strengths',
-            4: 'for example',
-            5: 'want this job',
-            6: 'to develop',
-            7: 'any questions'
+            '2': "I've worked as a",
+            '3': "I'm currently working for",
+            '4': "I'd really like to get into",
+            '5': "I'm good at",
+            '6': 'I can',
+            '7': 'I find it hard to'
           }
-        },
-        {
-          type: 'circle_opt',
-          shortTitle: 'Rezyume (CV) yozish',
-          category: 'Writing · a curriculum vitae (CV)',
-          title: '3. Circle the best option for organizing and writing a professional CV.',
-          hint: 'Professional CV (rezyume) bo‘limlari va uslubi bo‘yicha eng to‘g‘ri variantni tanlang.',
-          items: [
-            { stem: 'Which CV section lists your university degrees, diplomas and certificates?', options: ['Education and qualifications', 'Personal interests', 'References'], ans: 'a', example: true },
-            { stem: 'In the Work Experience section, which job should you normally list first?', options: ['Your very first part-time job', 'Your most recent or current job', 'Any job in alphabetical order'], ans: 'b' },
-            { stem: 'Which bullet point sounds most professional on a CV?', options: ['I did lots of office stuff every day.', 'I was really nice to all the customers.', 'Managed daily client bookings and reduced response times by 20%.'], ans: 'c' },
-            { stem: 'Where on a CV should you include computer programmes and foreign languages you know?', options: ['Skills', 'Date of birth', 'Covering letter'], ans: 'a' },
-            { stem: 'What does "References available on request" mean at the bottom of a CV?', options: ['You have never worked before.', 'You can provide contact details of former managers if the employer asks.', 'You want a higher salary immediately.'], ans: 'b' },
-            { stem: 'What is the ideal length for most early-career CVs?', options: ['Five to six detailed pages', 'Half a page with no headings', 'One to two clear, well-structured pages'], ans: 'c' }
-          ]
         }
       ]
     },
@@ -322,67 +542,137 @@ window.ETHITH_UNIT_DATA = {
     // ==================== 12.5 ====================
     {
       code: '12.5',
-      title: 'Review & Reading',
+      title: 'Easter Island & Review: Units 11 and 12',
       pages: '86-87',
-      desc: 'Reading (Easter Island statues) & Review: Units 11 & 12',
+      desc: 'Easter Island statues & Review: Units 11 and 12 (Grammar, Vocabulary, Speaking)',
       ican: [
-        'read an article about the Easter Island statues for key facts and inferred ideas.',
-        'review core grammar and vocabulary from Units 11 and 12.'
+        'identify key facts about Easter Island statues.',
+        'review grammar, vocabulary and speaking from Units 11 and 12.'
       ],
       exercises: [
         {
-          type: 'reading_qa',
-          shortTitle: 'Pasxa oroli haykallari',
-          category: 'Reading · Easter Island statues',
-          title: '1. Read the article about the Easter Island statues and decide if the sentences are True or False.',
-          hint: 'Matnni diqqat bilan o‘qing (muhim faktlarni marker bilan belgilashingiz mumkin) va har bir gap uchun True yoki False ni tanlang.',
-          passageTitle: 'The Mystery of the Easter Island Statues',
-          passage: [
-            'Far out in the southeastern Pacific Ocean lies Rapa Nui, widely known as Easter Island — one of the most remote inhabited places on Earth. For centuries, travellers and archaeologists have been fascinated by its nearly nine hundred giant stone figures, called moai. Carved from volcanic rock between roughly 1250 and 1500 CE by the island\'s Polynesian inhabitants, most statues stand around four metres tall, although the largest completed figure reaches almost ten metres and weighs over eighty tonnes.',
-            'Almost all of the moai were carved in a single quarry inside the crater of an extinct volcano named Rano Raraku. Using simple stone hand tools, skilled teams of carvers shaped the heads, long ears and serious expressions directly out of the rock face. Once finished, the statues were moved several kilometres across hilly ground to stone platforms, called ahu, built along the coastline — where most of them were placed facing inland to watch over the villages rather than out to sea.',
-            'For decades, scientists argued about how an island community without cranes, metal tools or large pack animals managed to transport such enormous weights. Some researchers suggested that the statues were dragged on wooden sledges over tree trunks, which may have contributed to the loss of the island\'s palm forests. More recently, however, experimental archaeologists demonstrated that a team of fewer than twenty people using three strong ropes could rock a full-sized replica from side to side, making the statue appear to "walk" upright down a prepared road — matching local oral traditions.',
-            'Today, the moai are protected as a UNESCO World Heritage Site and remain a powerful symbol of human creativity and teamwork. Archaeologists have studied the island for over a century, yet new discoveries continue to emerge. Whether future research uncovers even more secrets about Rapa Nui\'s past, the statues already prove what determined communities can achieve with ingenuity and cooperation.'
+          type: 'match_lines',
+          shortTitle: 'Pasxa oroli (12.5 · 1)',
+          category: 'Culture · Easter Island statues',
+          title: '1. Look at the photos of Easter Island statues. Match the two halves of the sentences.',
+          hint: 'Pasxa oroli haykallari haqidagi gaplarning ikki qismini moslashtiring.',
+          figures: [
+            { src: 'assets/p86_1.jpg', caption: 'Oxford Navigate B1 · 86-bet · Pasxa orolidagi moai haykali' },
+            { src: 'assets/p86_2.jpg', caption: 'Oxford Navigate B1 · 86-bet · Moai haykallari qatori' }
+          ],
+          left: [
+            { n: 1, text: 'The statue', example: true },
+            { n: 2, text: 'Moais' },
+            { n: 3, text: 'Easter Island' }
+          ],
+          right: [
+            { l: 'a', text: 'are found on Easter Island.' },
+            { l: 'b', text: 'is in the South Pacific.' },
+            { l: 'c', text: 'is called a moai.', example: true }
+          ],
+          key: { 1: 'c', 2: 'a', 3: 'b' }
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Review Grammatika (1)',
+          category: 'Review: Units 11 and 12 · Grammar',
+          title: 'Review 1. Complete the sentences with the correct form of the verbs in the box.',
+          hint: 'Qutidagi fe‘llarni infinitive with to, second conditional, used to yoki present perfect shaklida yozing.',
+          tip: 'Word box: arrive | buy | have | look after | phone | stop',
+          items: [
+            { before: "It's important", example: 'to arrive', after: 'on time for a job interview.' },
+            { before: 'If we', ans: 'looked after', after: "the environment, we wouldn't have as many problems.", width: 130 },
+            { before: 'People used to', ans: 'phone', after: 'their friends instead of using social media.', width: 110 },
+            { before: 'We', ans: ['have had', "'ve had"], after: 'the same boss for many years.', width: 115 },
+            { before: 'Firefighters tried', ans: 'to stop', after: 'the forest fire before it spread.', width: 110 },
+            { before: 'I', ans: ['would buy', "'d buy"], after: 'an electric car if they were cheaper.', width: 115 }
+          ]
+        },
+        {
+          type: 'fill_blank',
+          shortTitle: 'Chernobil matni (2)',
+          category: 'Review: Units 11 and 12 · Grammar',
+          title: 'Review 2. Complete the text about Chernobyl with one word in each space.',
+          hint: 'Har bir bo‘sh o‘rin uchun faqat bitta grammatik so‘z (if, would, use, used, since, have, to, not) yozing.',
+          items: [
+            { before: 'Would you visit Chernobyl', example: 'if', after: 'you had the chance?' },
+            { before: 'If you went there today, you', ans: 'would', after: 'find a very different city than the one that existed before.', width: 95 },
+            { before: "Chernobyl didn't", ans: 'use', after: 'to be famous until its nuclear power plant exploded in 1986.', width: 85 },
+            { before: '14,000 people', ans: 'used', after: 'to live in the city, but they all had to leave after the accident.', width: 90 },
+            { before: 'Chernobyl has been empty', ans: 'since', after: 'then,', width: 95 },
+            { before: 'although about 500 residents', ans: 'have', after: 'recently returned to their homes.', width: 90 },
+            { before: "It isn't easy", ans: 'to', after: 'visit the area, because it is still very dangerous.', width: 75 },
+            { before: 'There is a big fence with a lot of signs warning people', ans: 'not', after: 'to go any further. The only way to enter is on an official tour, but that can be quite expensive.', width: 85 }
+          ]
+        },
+        {
+          type: 'drag_fill',
+          shortTitle: 'Ta‘riflar (3)',
+          category: 'Review: Units 11 and 12 · Vocabulary',
+          title: 'Review 3. Match definitions 1-6 to the words in the box.',
+          hint: 'Har bir ta‘rifga mos keladigan so‘zni qutidan tanlang.',
+          bank: [
+            { text: 'journalist', example: true },
+            'cure',
+            'judge',
+            'reach',
+            'recruit',
+            'report'
           ],
           items: [
-            { q: 'Easter Island is located close to a busy mainland coastline.', options: ['True', 'False'], ans: 'False', example: true },
-            { q: 'There are nearly nine hundred giant stone moai statues on the island.', options: ['True', 'False'], ans: 'True' },
-            { q: 'The statues were carved using modern metal tools brought by explorers.', options: ['True', 'False'], ans: 'False' },
-            { q: 'Almost all of the moai were carved at a single volcanic quarry called Rano Raraku.', options: ['True', 'False'], ans: 'True' },
-            { q: 'Most of the coastal statues were positioned to face inland toward the villages.', options: ['True', 'False'], ans: 'True' },
-            { q: 'Recent experiments showed that a small group with ropes could make a statue "walk" upright.', options: ['True', 'False'], ans: 'True' },
-            { q: 'Scientists stopped studying Easter Island decades ago because no mysteries remain.', options: ['True', 'False'], ans: 'False' }
+            { before: 'a person who writes articles for a newspaper ->', example: 'journalist', after: '' },
+            { before: 'arrive at a place ->', ans: 'reach', after: '' },
+            { before: 'treatment that can make somebody healthy again ->', ans: 'cure', after: '' },
+            { before: 'give people information about something that has happened ->', ans: 'report', after: '' },
+            { before: 'find new people for a job ->', ans: 'recruit', after: '' },
+            { before: 'a person who has to decide how to punish a criminal ->', ans: 'judge', after: '' }
           ]
         },
         {
-          type: 'cross_out',
-          shortTitle: '11-12 bo‘lim grammatikasi',
-          category: 'Grammar · Review Units 11 & 12',
-          title: '2. Review Units 11 & 12: Cross out the ONE incorrect option in each sentence.',
-          hint: '11 va 12-bo‘limlardagi grammatik qoidalarga to‘g‘ri kelmaydigan bitta xato variantni chizib tashlang.',
+          type: 'fill_blank',
+          shortTitle: 'Mehnat bozori (4)',
+          category: 'Review: Units 11 and 12 · Vocabulary',
+          title: 'Review 4. Complete the words in the text about the future job market.',
+          hint: 'Boshlang‘ich harflariga qarab kasb va mehnat bozoriga oid so‘zlarni yozing.',
           items: [
-            { before: 'If I', pair: ['had', 'would have', 'got'], after: 'more free time, I would learn Japanese.', wrongIdx: 1, example: true },
-            { before: 'People didn\'t', pair: ['use to', 'used to', 'have to'], after: 'read news on tablets thirty years ago.', wrongIdx: 1 },
-            { before: 'She has been an architect', pair: ['for', 'for over', 'since'], after: 'six years.', wrongIdx: 2 },
-            { before: 'I went to the careers fair', pair: ['to meet', 'for meet', 'to talk to'], after: 'local tech employers.', wrongIdx: 1 },
-            { before: 'They', pair: ['have lived', 'have worked', 'worked'], after: 'in this studio since 2020 and still love it.', wrongIdx: 2 },
-            { before: 'What would you do if your company', pair: ['offered', 'gave', 'would offer'], after: 'you a job abroad?', wrongIdx: 2 },
-            { before: 'It is very useful', pair: ['to prepare', 'prepare', 'to practise'], after: 'answers before a job interview.', wrongIdx: 1 }
+            { before: "The job market is not looking good these days, and it's pretty clear that", example: 'unemployment', after: 'is likely to rise in the future.' },
+            { before: '', ans: ['Advances', 'advances'], after: '(A_______) in science and technology mean that machines and robots have taken many of the jobs that humans used to do.', width: 135 },
+            { before: 'There may be less work in', ans: 'construction', after: '(c___________) soon because of new techniques in 3D printing.', width: 145 },
+            { before: 'On the other hand, there will be more posts for', ans: 'software developers', after: '(s_______ d_________) because computers will be more important in our lives.', width: 185 },
+            { before: 'In', ans: 'health care', after: '(h_____ c___),', width: 135 },
+            { before: 'we will still need', ans: 'nurses', after: "(n_____) to look after patients because this is something that machines can't do.", width: 115 },
+            { before: 'But there will probably be fewer jobs in', ans: 'administration', after: '(a_____________)', width: 155 },
+            { before: 'because a new generation of office robots will do all the', ans: 'paperwork', after: '(p________).', width: 135 }
           ]
         },
         {
-          type: 'quick_choice',
-          shortTitle: '11-12 bo‘lim lug‘ati',
-          category: 'Vocabulary · Review Units 11 & 12',
-          title: '3. Review Units 11 & 12: Choose the correct answer.',
-          hint: '11 va 12-bo‘limlarda o‘tilgan so‘zlar, frazali fe’llar va iboralardan to‘g‘risini tanlang.',
+          type: 'circle_opt',
+          shortTitle: 'Frazali fe‘l va in (5)',
+          category: 'Review: Units 11 and 12 · Vocabulary',
+          title: 'Review 5. Choose the correct option to complete the sentences.',
+          hint: 'Har bir gapda to‘g‘ri frazali fe‘l yoki in iborasini tanlang.',
           items: [
-            { q: 'Which phrasal verb means to delay or postpone a meeting until a later date?', options: ['set up', 'put off', 'find out'], ans: 'put off' },
-            { q: 'Which word describes a long period with little or no rain?', options: ['drought', 'headline', 'warehouse'], ans: 'drought' },
-            { q: 'Which phrase with "in" means responsible for managing a team or project?', options: ['in a hurry', 'in advance', 'in charge of'], ans: 'in charge of' },
-            { q: 'Who prepares medicines and gives advice about them in a pharmacy?', options: ['a surgeon', 'a pharmacist', 'an accountant'], ans: 'a pharmacist' },
-            { q: 'Which expression is used to politely disagree with someone\'s opinion?', options: ['I\'m not sure about that.', 'To sum up,', 'I\'ve worked here for two years.'], ans: 'I\'m not sure about that.' },
-            { q: 'Which phrase with "in" means before an event happens?', options: ['in touch', 'in detail', 'in advance'], ans: 'in advance' },
-            { q: 'Which phrasal verb means to refuse a job offer or invitation?', options: ['carry on', 'turn down', 'take up'], ans: 'turn down' }
+            { before: 'Why do children', options: ['grow up', 'set up'], after: 'so quickly?', ans: 'grow up', example: true },
+            { before: 'Who is', options: ['in the middle of', 'in charge of'], after: 'recruiting new staff in your company?', ans: 'in charge of' },
+            { before: 'How much do you have', options: ['in trouble', 'in common'], after: 'with your colleagues?', ans: 'in common' },
+            { before: 'How long do you think you will', options: ['put down', 'carry on'], after: 'working before you can retire?', ans: 'carry on' },
+            { before: 'Do you keep your desk tidy or is it usually', options: ['in detail', 'in a mess'], after: '?', ans: 'in a mess' },
+            { before: 'Where can I', options: ['find out', 'put on'], after: 'more about global warming?', ans: 'find out' }
+          ]
+        },
+        {
+          type: 'word_order',
+          shortTitle: 'Gap tartibi (6)',
+          category: 'Review: Units 11 and 12 · Speaking',
+          title: 'Review 6. Put the words in the correct order to make sentences.',
+          hint: 'Fikr bildirish va ish suhbati iboralarini to‘g‘ri tartibda tuzing.',
+          items: [
+            { words: ['sorry,', 'agree', 'I', 'but', "don't", "I'm", 'really'], example: "I'm sorry, but I don't really agree." },
+            { words: ['currently', 'company', 'an', 'working', "I'm", 'for', 'IT'], ans: "I'm currently working for an IT company." },
+            { words: ['really', 'sales', 'to', "I'd", 'get', 'like', 'into'], ans: "I'd really like to get into sales." },
+            { words: ['not', 'opinion,', 'exist', 'world', 'should', 'my', 'In', 'hunger'], ans: 'In my opinion, world hunger should not exist.' },
+            { words: ['strong', 'have', 'media', 'the', 'views', "don't", 'on', 'I'], ans: "I don't have strong views on the media." },
+            { words: ['in', 'it', 'work', 'hard', 'I', 'team', 'find', 'to', 'a'], ans: 'I find it hard to work in a team.' }
           ]
         }
       ]

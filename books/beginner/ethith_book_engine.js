@@ -70,7 +70,7 @@
       .toLowerCase();
   }
 
-  var BOOK_ENGINE_VERSION = 'v2026.12.07.2130';
+  var BOOK_ENGINE_VERSION = 'v2026.12.08.1330';
 
   var UNIT_THEMES = {
     1: { grad: 'linear-gradient(135deg,#10b981,#059669)', hero: 'linear-gradient(125deg,#059669 0%,#10b981 48%,#0284c7 100%)' },
@@ -137,16 +137,22 @@
       var isEmbedded = false;
       try { isEmbedded = (new URLSearchParams(window.location.search).get('embedded') === '1') || (window.self !== window.top); } catch(e) {}
       var rawLvl = String(unitData.level || 'a1').toLowerCase();
-      var bookLevel = (rawLvl === 'b1_pre' || rawLvl === 'a2') ? rawLvl : 'a1';
+      var bookLevel = (rawLvl === 'b1' || rawLvl === 'b1_pre' || rawLvl === 'a2') ? rawLvl : 'a1';
       var isA2 = (bookLevel === 'a2');
       var isB1Pre = (bookLevel === 'b1_pre');
-      var levelLabel = isB1Pre ? 'Pre-Intermediate B1' : (isA2 ? 'Elementary A2' : 'Beginner A1');
-      var levelKey = isB1Pre ? 'pre_intermediate' : (isA2 ? 'elementary' : 'beginner');
-      var levelLessonsList = (isA2 || isB1Pre) ? ALL_A2_LESSONS : ALL_A1_LESSONS;
-      var maxUnitsCount = (isA2 || isB1Pre) ? 12 : 10;
-      var maxProgressCount = (isA2 || isB1Pre) ? 4 : 3;
+      var isB1 = (bookLevel === 'b1');
+      var is12Unit = (isA2 || isB1Pre || isB1);
+      var levelLabel = isB1 ? 'Intermediate B1+' : (isB1Pre ? 'Pre-Intermediate B1' : (isA2 ? 'Elementary A2' : 'Beginner A1'));
+      var levelKey = isB1 ? 'intermediate' : (isB1Pre ? 'pre_intermediate' : (isA2 ? 'elementary' : 'beginner'));
+      var levelLessonsList = is12Unit ? ALL_A2_LESSONS : ALL_A1_LESSONS;
+      var maxUnitsCount = is12Unit ? 12 : 10;
+      var maxProgressCount = is12Unit ? 4 : 3;
       var bookMode = unitData.mode || 'book'; // 'book' | 'unit_test' | 'progress_test'
       var isTestMode = (bookMode === 'unit_test' || bookMode === 'progress_test');
+
+      // Apply distinct visual editorial theme per Oxford level
+      document.body.classList.remove('level-a1', 'level-a2', 'level-b1_pre', 'level-b1');
+      document.body.classList.add('level-' + bookLevel);
 
       // ==================== AUTH & GUEST MODE ====================
       var HISTORY_PREFIX = 'ethith_student_test_history_v1_';
@@ -400,6 +406,7 @@
           '<div id="historyListBody" style="max-height:58vh;overflow-y:auto;margin-top:12px;"></div>' +
         '</div></div>' +
 
+        '<div class="eb-lightbox" id="ebLightbox"><img id="ebLightboxImg" src="" alt="" /></div>' +
         '<div class="toast" id="toast"></div>';
 
       // ==================== STATE ====================
@@ -692,6 +699,15 @@
             total++;
             if (ans[wi] === wObj.bucket) correct++;
           });
+        } else if (ex.type === 'table_fill') {
+          (ex.rows || []).forEach(function(row, ri) {
+            (row || []).forEach(function(cell, ci) {
+              if (cell && typeof cell === 'object' && cell.ans !== undefined && !cell.example) {
+                total++;
+                if (matchAccepted(ans[ri + '_' + ci], cell.ans)) correct++;
+              }
+            });
+          });
         }
 
         state.scores[exKey(exIdx)] = { correct: correct, total: total };
@@ -902,6 +918,26 @@
               isBlank: uBi === undefined
             });
           });
+        } else if (ex.type === 'table_fill') {
+          var qn = 0;
+          (ex.rows || []).forEach(function(row, ri) {
+            var rowHint = row.map(function(c) { return (typeof c === 'string') ? c : (c && c.example ? c.example : '___'); }).join(' | ');
+            (row || []).forEach(function(cell, ci) {
+              if (cell && typeof cell === 'object' && cell.ans !== undefined && !cell.example) {
+                qn++;
+                var uVal = ans[ri + '_' + ci] || '';
+                var colHdr = (ex.headers && ex.headers[ci]) ? (ex.headers[ci] + ': ') : '';
+                rows.push({
+                  num: qn,
+                  prompt: colHdr + rowHint,
+                  userAns: uVal,
+                  correctAns: fmtAccepted(cell.ans),
+                  isCorrect: matchAccepted(uVal, cell.ans),
+                  isBlank: !String(uVal || '').trim()
+                });
+              }
+            });
+          });
         }
         return rows;
       }
@@ -980,12 +1016,43 @@
         return 'cat-vocab';
       }
 
+      function exFiguresHtml(ex) {
+        var figs = [];
+        if (Array.isArray(ex.figures) && ex.figures.length) {
+          figs = ex.figures.map(function(f) { return typeof f === 'string' ? { src: f, caption: '' } : f; });
+        } else if (ex.figureImg) {
+          figs = [{ src: ex.figureImg, caption: ex.figureCaption || '' }];
+        }
+        if (!figs.length) return '';
+        return '<div class="ex-figures-strip ' + (figs.length === 1 ? 'single' : '') + '">' +
+          figs.map(function(f) {
+            return '<div class="ex-figure-card" data-zoomsrc="' + esc(f.src) + '">' +
+              '<img src="' + esc(f.src) + '" alt="' + esc(f.caption || 'Kitob rasmi') + '" loading="lazy" />' +
+              '<div class="ex-figure-cap"><span>' + esc(f.caption || 'Oxford kitobidan asl rasm') + '</span><span class="ex-figure-zoom-tag">Kattalashtirish</span></div>' +
+            '</div>';
+          }).join('') +
+        '</div>';
+      }
+
+      function bindFigureZoom(stage) {
+        var lb = document.getElementById('ebLightbox');
+        var lbImg = document.getElementById('ebLightboxImg');
+        if (!lb || !lbImg) return;
+        stage.querySelectorAll('.ex-figure-card[data-zoomsrc]').forEach(function(card) {
+          card.onclick = function() {
+            lbImg.src = card.dataset.zoomsrc;
+            lb.classList.add('open');
+          };
+        });
+        lb.onclick = function() { lb.classList.remove('open'); };
+      }
+
       function exHeaderHtml(ex, exIdx, extraRight) {
         return '<div class="ex-header"><div>' +
           '<span class="ex-cat ' + catClass(ex.category) + '">' + esc(ex.category || 'Exercise') + '</span>' +
           '<h2 class="ex-title highlightable" data-hlid="' + exKey(exIdx) + '_t">' + esc(ex.title) + '</h2>' +
           (ex.hint ? '<p class="ex-hint">' + esc(ex.hint) + '</p>' : '') +
-        '</div><div style="display:flex;gap:8px;align-items:center;">' + (extraRight || '') + scoreBadgeHtml(exIdx) + '</div></div>';
+        '</div><div style="display:flex;gap:8px;align-items:center;">' + (extraRight || '') + scoreBadgeHtml(exIdx) + '</div></div>' + exFiguresHtml(ex);
       }
 
       // ==================== RENDER CURRENT EXERCISE ====================
@@ -1020,7 +1087,9 @@
         else if (ex.type === 'word_order') renderWordOrder(stage, ex, exIdx);
         else if (ex.type === 'word_classify') renderWordClassify(stage, ex, exIdx);
         else if (ex.type === 'reading_qa') renderReadingQA(stage, ex, exIdx);
+        else if (ex.type === 'table_fill') renderTableFill(stage, ex, exIdx);
 
+        bindFigureZoom(stage);
         restoreHighlights();
       }
 
@@ -1863,6 +1932,41 @@
         });
         stage.querySelectorAll('button[data-rqb]').forEach(function(b) {
           b.onclick = function() { ans[Number(b.dataset.rqb)] = b.dataset.val; state.checked[exKey(exIdx)] = false; renderReadingQA(stage, ex, exIdx); };
+        });
+      }
+
+      // 12. TABLE_FILL (Interactive Grammar / Vocabulary Table)
+      function renderTableFill(stage, ex, exIdx) {
+        var ans = getExState(exIdx);
+        var isChk = !!state.checked[exKey(exIdx)];
+        var headHtml = (Array.isArray(ex.headers) && ex.headers.length)
+          ? ('<thead><tr>' + ex.headers.map(function(h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>')
+          : '';
+        var bodyHtml = '<tbody>' + (ex.rows || []).map(function(row, ri) {
+          return '<tr>' + (row || []).map(function(cell, ci) {
+            if (typeof cell === 'string') return '<td>' + esc(cell) + '</td>';
+            if (cell && cell.example) {
+              return '<td><span class="drop-slot example" style="min-width:74px;min-height:30px;font-size:19px;">' + esc(cell.example) + '</span></td>';
+            }
+            if (cell && cell.ans !== undefined) {
+              var k = ri + '_' + ci;
+              var val = ans[k] || '';
+              var cls = 'inline-gap-input';
+              var corr = '';
+              if (isChk) {
+                var ok = matchAccepted(val, cell.ans);
+                cls += ok ? ' correct' : ' wrong';
+                if (!ok) corr = '<span class="ans-correction">' + esc(Array.isArray(cell.ans) ? cell.ans[0] : cell.ans) + '</span>';
+              }
+              return '<td>' + (cell.before ? esc(cell.before) + ' ' : '') + '<input type="text" class="' + cls + '" data-tf="' + k + '" value="' + esc(val) + '" placeholder="' + esc(cell.placeholder || '...') + '" />' + (cell.after ? ' ' + esc(cell.after) : '') + corr + '</td>';
+            }
+            return '<td></td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody>';
+
+        stage.innerHTML = '<div class="ex-card">' + exHeaderHtml(ex, exIdx) + '<div class="table-fill-wrap"><table class="table-fill">' + headHtml + bodyHtml + '</table></div></div>';
+        stage.querySelectorAll('input[data-tf]').forEach(function(inp) {
+          inp.oninput = function() { ans[inp.dataset.tf] = inp.value; state.checked[exKey(exIdx)] = false; };
         });
       }
 
