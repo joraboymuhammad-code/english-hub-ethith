@@ -139,9 +139,15 @@ function persistCompactActiveFinance(st) {
         return t && deletedTeacherIds.indexOf(t.id) === -1 && (!t.login || deletedTeacherIds.indexOf(t.login) === -1);
       });
     }
-    // Overlay permanent teacher settings (salarySharePercent, unpaidMonths, paidThisMonth)
+    // Overlay permanent teacher settings & custom Drag-and-Drop classOrder / teacherOrder
     try {
       var tSavedMap = JSON.parse(localStorage.getItem('ethith_teacher_settings') || '{}');
+      var tOrderMap = JSON.parse(localStorage.getItem('ethith_teacher_orders_v1') || '{}');
+      var dirOrd = JSON.parse(localStorage.getItem('ethith_teacher_dir_order_v1') || 'null');
+      if (dirOrd && Array.isArray(dirOrd.order) && (Number(dirOrd.ts) || 0) >= (Number(appState.teacherOrderUpdatedAt) || 0)) {
+        appState.teacherOrder = dirOrd.order.slice();
+        appState.teacherOrderUpdatedAt = Number(dirOrd.ts) || 0;
+      }
       if (Array.isArray(appState.teachers)) {
         appState.teachers.forEach(function(t) {
           if (t && tSavedMap[t.id]) {
@@ -157,6 +163,14 @@ function persistCompactActiveFinance(st) {
             if (t.paidThisMonth === undefined) t.paidThisMonth = false;
             if (t.unpaidMonths === undefined) t.unpaidMonths = 0;
             if (t.salarySharePercent === undefined) t.salarySharePercent = 50;
+          }
+          if (t && tOrderMap[t.id] && Array.isArray(tOrderMap[t.id].order)) {
+            var ordTs = Number(tOrderMap[t.id].ts) || 0;
+            if (ordTs >= (Number(t.classOrderUpdatedAt) || 0)) {
+              t.classOrder = tOrderMap[t.id].order.slice();
+              t.assignedClasses = tOrderMap[t.id].order.slice();
+              t.classOrderUpdatedAt = ordTs;
+            }
           }
         });
       }
@@ -568,8 +582,8 @@ function persistCompactActiveFinance(st) {
             window.renderNavigateView(navContainer, window._activeNavLevel, window._activeNavTab);
           }
           var expContainer = document.getElementById('eeExplorerContainer');
-          if (expContainer && window.EE && typeof window.EE.renderExplorerView === 'function') {
-            window.EE.renderExplorerView(expContainer);
+          if (expContainer && window.EthithEnterprise && typeof window.EthithEnterprise.renderExplorerView === 'function') {
+            window.EthithEnterprise.renderExplorerView(expContainer);
           }
           var finWrap = document.querySelector('.ee-fin-wrap');
           if (finWrap && finWrap.parentElement && typeof EE.renderFinanceUnifiedView === 'function') {
@@ -700,7 +714,9 @@ function persistCompactActiveFinance(st) {
   }
 
   function getActiveMonthKey() {
-    var d = new Date();
+    var offset = (typeof window._internetTimeOffset === 'number') ? window._internetTimeOffset : 0;
+    var d = new Date(Date.now() + offset);
+    if (d.getFullYear() < 2026) d.setFullYear(2026);
     var m = String(d.getMonth() + 1).padStart(2, '0');
     return d.getFullYear() + '-' + m;
   }
@@ -4267,27 +4283,63 @@ function persistCompactActiveFinance(st) {
         });
       });
     } else {
-      // LIVE REALTIME CURRENT MONTH
+      // LIVE REALTIME CURRENT MONTH (Strict per-student deduplication + class-scoped payment lookup!)
+      // Prevents a student appearing in multiple classes from multiplying 300,000 into millions!
+      var seenStudentMap = {};
+      var studentPrimaryClass = {};
+
+      // Pass 1: Determine each student's canonical primary class (prefer class with real login/payment record)
       (S.classes || []).forEach(function(cls) {
+        if (!cls) return;
         (cls.students || []).forEach(function(st) {
+          if (!st) return;
+          var isFakeTester = st.isTester === true || String(st.name || '').toLowerCase().indexOf('tester_') === 0;
+          var stId = st.id || st.email;
+          if (!stId) return;
+          var hasClsPay = !!(cls.studentPayments && cls.studentPayments[stId] && Number(cls.studentPayments[stId].paid) > 0);
+          var hasLogin = !!(st.login && st.password);
+          var score = (hasClsPay ? 4 : 0) + (hasLogin ? 2 : 0) + (isFakeTester ? -10 : 1);
+          if (!studentPrimaryClass[stId] || score > studentPrimaryClass[stId].score) {
+            studentPrimaryClass[stId] = { classId: cls.id, score: score };
+          }
+        });
+      });
+
+      // Pass 2: Build deduplicated studentList (each real student counted strictly ONCE!)
+      (S.classes || []).forEach(function(cls) {
+        if (!cls) return;
+        (cls.students || []).forEach(function(st) {
+          if (!st) return;
           var stId = st.id || st.email || ('st_' + Math.random().toString(36).substr(2, 6));
-          var feeInfo = (cls.studentPayments && cls.studentPayments[stId]) ||
-                        S.finance.studentFees[stId] ||
-                        { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
+          if (seenStudentMap[stId]) return;
+          if (studentPrimaryClass[stId] && studentPrimaryClass[stId].classId !== cls.id) return;
+
+          var clsPay = cls.studentPayments && cls.studentPayments[stId];
+          var globalFee = S.finance.studentFees && S.finance.studentFees[stId];
+          var validGlobalFee = (globalFee && (!globalFee.classId || globalFee.classId === cls.id)) ? globalFee : null;
+          var feeInfo = clsPay || validGlobalFee || { fee: Number(cls.studentMonthlyFee) || 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
+
           // Exclude placeholder tester_1..tester_20 slots unless an actual payment was recorded
           var isFakeTester = st.isTester === true || String(st.name || '').toLowerCase().indexOf('tester_') === 0;
           if (isFakeTester && Number(feeInfo.paid || 0) <= 0) return;
+
+          seenStudentMap[stId] = true;
+          var feeNum = Number(feeInfo.fee) || Number(cls.studentMonthlyFee) || 300000;
+          var paidNum = Number(feeInfo.paid) || 0;
           studentList.push({
             id: stId,
             name: st.name || ("O'quvchi " + (studentList.length + 1)),
             email: st.email || (stId + '@ethith.uz'),
             classId: cls.id,
             className: cls.name,
-            fee: Number(feeInfo.fee) || 300000,
-            paid: Number(feeInfo.paid) || 0,
-            status: feeInfo.status || (feeInfo.paid >= feeInfo.fee ? 'paid' : (feeInfo.paid > 0 ? 'partial' : 'unpaid')),
+            teacherId: cls.teacherId || '',
+            teacherName: cls.teacherName || cls.teacher || '',
+            fee: feeNum,
+            paid: paidNum,
+            status: feeInfo.status || (paidNum >= feeNum ? 'paid' : (paidNum > 0 ? 'partial' : 'unpaid')),
             method: feeInfo.method || 'Click',
-            date: feeInfo.date || 'To‘lanmagan'
+            date: feeInfo.date || 'To‘lanmagan',
+            updatedAt: feeInfo.updatedAt || 0
           });
         });
       });
@@ -4295,23 +4347,21 @@ function persistCompactActiveFinance(st) {
       totalRevenue = studentList.reduce(function(acc, s) { return acc + (Number(s.paid) || 0); }, 0);
       totalExpected = studentList.reduce(function(acc, s) { return acc + (Number(s.fee) || 0); }, 0);
 
-      // Realtime Teacher Payroll: Derived directly from students who paid in each teacher's groups!
+      // Realtime Teacher Payroll: Derived directly from deduplicated studentList for each teacher!
       (S.teachers || []).forEach(function(t) {
         var tPaidCount = 0;
         var tCollectedSum = 0;
         var tShare = (t.salarySharePercent !== undefined) ? Number(t.salarySharePercent) : 50;
-        var tFee = Number(t.studentMonthlyFee) || 300000;
+        var tClassIds = {};
         (S.classes || []).forEach(function(cls) {
-          if (cls.teacherId === t.id || (t.name && cls.teacherName && cls.teacherName.toLowerCase() === t.name.toLowerCase())) {
-            (cls.students || []).forEach(function(st) {
-              var stId = st.id || st.email;
-              var p = (cls.studentPayments && cls.studentPayments[stId]) || (S.finance.studentFees && S.finance.studentFees[stId]);
-              if (p && (p.status === 'paid' || Number(p.paid) > 0)) {
-                tPaidCount++;
-                var actualPaid = Number(p.paid) || tFee;
-                tCollectedSum += actualPaid;
-              }
-            });
+          if (cls && (cls.teacherId === t.id || (t.name && cls.teacherName && cls.teacherName.toLowerCase() === t.name.toLowerCase()))) {
+            tClassIds[cls.id] = true;
+          }
+        });
+        studentList.forEach(function(st) {
+          if (tClassIds[st.classId] && Number(st.paid) > 0) {
+            tPaidCount++;
+            tCollectedSum += Number(st.paid);
           }
         });
         t.livePaidStudents = tPaidCount;
@@ -4444,7 +4494,13 @@ function persistCompactActiveFinance(st) {
     // Initialize Interactive Chart.js and Radars if on overview or teachers tab
     if (activeTab === 'overview') {
       setTimeout(function() {
-        EE.initFinanceCharts(totalRevenue, paidTeacherPayout, totalExpenses);
+        EE.initFinanceCharts(totalRevenue, paidTeacherPayout, totalExpenses, {
+          studentList: studentList,
+          expenses: isArchive ? (archData.expenses || []) : (S.finance.expenses || []),
+          teachers: displayTeachers,
+          isArchive: isArchive,
+          monthKey: isArchive ? selectedMonthKey : curActiveMonth
+        });
       }, 60);
     } else if (activeTab === 'teachers') {
       setTimeout(function() {
@@ -4457,8 +4513,53 @@ function persistCompactActiveFinance(st) {
   var _eeFinRadarChartInst = null;
   var _eeTeacherChartInst = null;
 
-  EE.initFinanceCharts = function(totalRevenue, paidTeacherPayout, totalExpenses) {
+  EE.initFinanceCharts = function(totalRevenue, paidTeacherPayout, totalExpenses, chartOpts) {
     if (typeof window.Chart === 'undefined') return;
+    chartOpts = chartOpts || {};
+
+    var S = (typeof getStore === 'function' ? getStore() : (window.EthithApp && window.EthithApp.state)) || {};
+    var curMonthKey = chartOpts.monthKey || (S.finance && S.finance.lastActiveMonthKey) || EE.getActiveMonthKey();
+    var parts = String(curMonthKey).split('-');
+    var yr = parseInt(parts[0], 10) || 2026;
+    var mo = parseInt(parts[1], 10) || (new Date().getMonth() + 1);
+    var daysInMonth = new Date(yr, mo, 0).getDate();
+    if (!daysInMonth || daysInMonth < 28 || daysInMonth > 31) daysInMonth = 30;
+
+    // Universal date parser: handles ISO YYYY-MM-DD, DD.MM.YYYY, DD/MM/YYYY, MM/DD/YYYY, and timestamp fallback
+    var todayObj = new Date(Date.now() + (typeof window._internetTimeOffset === 'number' ? window._internetTimeOffset : 0));
+    var fallbackTodayDay = (todayObj.getFullYear() === yr && (todayObj.getMonth() + 1) === mo) ? todayObj.getDate() : Math.min(daysInMonth, 15);
+
+    function extractDayInMonth(dateVal, tsFallback) {
+      if (dateVal && typeof dateVal === 'string') {
+        var s = dateVal.trim();
+        // ISO: YYYY-MM-DD
+        var mIso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (mIso) {
+          var y1 = parseInt(mIso[1], 10), m1 = parseInt(mIso[2], 10), d1 = parseInt(mIso[3], 10);
+          if (y1 === yr && m1 === mo && d1 >= 1 && d1 <= daysInMonth) return d1;
+          return -1;
+        }
+        // DD.MM.YYYY or DD/MM/YYYY
+        var mDot = s.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})/);
+        if (mDot) {
+          var a = parseInt(mDot[1], 10), b = parseInt(mDot[2], 10), y2 = parseInt(mDot[3], 10);
+          if (y2 === yr) {
+            if (b === mo && a >= 1 && a <= daysInMonth) return a;
+            if (a === mo && b >= 1 && b <= daysInMonth) return b;
+          }
+          return -1;
+        }
+      }
+      if (tsFallback && Number(tsFallback) > 0) {
+        var td = new Date(Number(tsFallback));
+        if (!isNaN(td.getTime()) && td.getFullYear() === yr && (td.getMonth() + 1) === mo) {
+          return Math.min(daysInMonth, Math.max(1, td.getDate()));
+        }
+      }
+      // If active month and paid record has no parseable date string, plot on current day so money is NEVER invisible!
+      if (!chartOpts.isArchive) return fallbackTodayDay;
+      return Math.min(daysInMonth, 1);
+    }
 
     var chartCanvas = document.getElementById('eeFinanceStreamBarChart');
     if (chartCanvas) {
@@ -4467,12 +4568,6 @@ function persistCompactActiveFinance(st) {
         _eeFinBarChartInst = null;
       }
       var ctxL = chartCanvas.getContext('2d');
-      var S = (typeof getStore === 'function' ? getStore() : (window.EthithApp && window.EthithApp.store));
-      var curMonthKey = (window.EE && window.EE.getActiveMonthKey ? window.EE.getActiveMonthKey() : '2026-11');
-      var parts = curMonthKey.split('-');
-      var yr = parseInt(parts[0], 10) || 2026;
-      var mo = parseInt(parts[1], 10) || 11;
-      var daysInMonth = 30; // standard 30 kun
 
       var dayLabels = [];
       var dailyRevenue = new Array(daysInMonth).fill(0);
@@ -4484,74 +4579,86 @@ function persistCompactActiveFinance(st) {
         dayLabels.push(d + '-kun (' + dStr + '.' + String(mo).padStart(2, '0') + ')');
       }
 
-      // 1. Live Payments by Day (from classes & studentPayments)
-      if (S && Array.isArray(S.classes)) {
-        S.classes.forEach(function(cls) {
-          if (cls && cls.studentPayments) {
-            for (var sid in cls.studentPayments) {
-              var p = cls.studentPayments[sid];
-              if (p && Number(p.paid) > 0) {
-                var pDate = p.date || p.paidAt || '';
-                if (pDate && pDate.indexOf(curMonthKey) === 0) {
-                  var dayNum = parseInt(pDate.split('-')[2], 10);
-                  if (dayNum >= 1 && dayNum <= daysInMonth) {
-                    dailyRevenue[dayNum - 1] += Number(p.paid);
-                  }
-                }
-              }
-            }
-          }
-        });
-      }
-
-      // Also check S.finance.studentFees if not already aggregated
-      if (S && S.finance && S.finance.studentFees) {
-        for (var sfId in S.finance.studentFees) {
-          var sf = S.finance.studentFees[sfId];
-          if (sf && Number(sf.paid) > 0 && sf.date && sf.date.indexOf(curMonthKey) === 0) {
-            var sfDay = parseInt(sf.date.split('-')[2], 10);
-            if (sfDay >= 1 && sfDay <= daysInMonth) {
-              var alreadyCounted = false;
-              if (S.classes) {
-                alreadyCounted = S.classes.some(function(c) {
-                  return c.studentPayments && c.studentPayments[sfId];
-                });
-              }
-              if (!alreadyCounted) {
-                dailyRevenue[sfDay - 1] += Number(sf.paid);
-              }
-            }
-          }
+      // 1. Live Payments by Day from canonical deduplicated studentList (100% matches Jami Tushum KPI!)
+      var chartStudents = Array.isArray(chartOpts.studentList) ? chartOpts.studentList : [];
+      chartStudents.forEach(function(st) {
+        var paidAmt = Number(st && st.paid) || 0;
+        if (paidAmt > 0) {
+          var dayIdx = extractDayInMonth(st.date || st.paidAt, st.updatedAt);
+          if (dayIdx < 1 || dayIdx > daysInMonth) dayIdx = fallbackTodayDay;
+          dailyRevenue[dayIdx - 1] += paidAmt;
         }
-      }
+      });
 
-      // 2. Live Expenses by Day
-      if (S && S.finance && Array.isArray(S.finance.expenses)) {
-        S.finance.expenses.forEach(function(ex) {
-          if (ex && Number(ex.amount) > 0) {
-            var eDate = ex.date || '';
-            if (eDate && eDate.indexOf(curMonthKey) === 0) {
-              var dayNumE = parseInt(eDate.split('-')[2], 10);
-              if (dayNumE >= 1 && dayNumE <= daysInMonth) {
-                dailyExpenses[dayNumE - 1] += Number(ex.amount);
-              }
-            }
-          }
-        });
-      }
+      // 2. Live Expenses by Day (center expenses + paid teacher salaries!)
+      var chartExpenses = Array.isArray(chartOpts.expenses) ? chartOpts.expenses : ((S.finance && S.finance.expenses) || []);
+      chartExpenses.forEach(function(ex) {
+        var amt = Number(ex && ex.amount) || 0;
+        if (amt > 0) {
+          var dayNumE = extractDayInMonth(ex.date, ex.createdAt);
+          if (dayNumE < 1 || dayNumE > daysInMonth) dayNumE = fallbackTodayDay;
+          dailyExpenses[dayNumE - 1] += amt;
+        }
+      });
+      var chartTeachers = Array.isArray(chartOpts.teachers) ? chartOpts.teachers : (S.teachers || []);
+      chartTeachers.forEach(function(t) {
+        if (t && t.paidThisMonth === true && Number(t.computedLiveSalary) > 0) {
+          var dayNumT = extractDayInMonth(t.paidDate, t.updatedAt);
+          if (dayNumT < 1 || dayNumT > daysInMonth) dayNumT = fallbackTodayDay;
+          dailyExpenses[dayNumT - 1] += Number(t.computedLiveSalary);
+        }
+      });
 
       // 3. Compute Net Daily Flow
+      var maxAbsVal = 0;
       for (var i = 0; i < daysInMonth; i++) {
         dailyNet[i] = dailyRevenue[i] - dailyExpenses[i];
+        maxAbsVal = Math.max(maxAbsVal, dailyRevenue[i], dailyExpenses[i], Math.abs(dailyNet[i]));
+      }
+
+      // Dynamic Y-axis scaling: reacts immediately whether daily flow is 300k, 2 mln, or 50 mln!
+      var yMax = 1000000;
+      if (maxAbsVal > 0) {
+        var padded = maxAbsVal * 1.25;
+        if (padded <= 500000) yMax = Math.ceil(padded / 100000) * 100000;
+        else if (padded <= 2000000) yMax = Math.ceil(padded / 250000) * 250000;
+        else if (padded <= 10000000) yMax = Math.ceil(padded / 1000000) * 1000000;
+        else yMax = Math.ceil(padded / 5000000) * 5000000;
+      }
+      var hasNegativeNet = dailyNet.some(function(v) { return v < 0; });
+      var minNetVal = Math.min.apply(null, dailyNet.concat([0]));
+      var yMin = hasNegativeNet ? -Math.ceil(Math.abs(minNetVal) * 1.25 / 100000) * 100000 : 0;
+
+      // Update live flow badge if present
+      var statusPill = document.getElementById('eeFinChartFlowStatus');
+      if (statusPill) {
+        var totalRevSum = Number(totalRevenue) || 0;
+        var totalOutSum = (Number(totalExpenses) || 0) + (Number(paidTeacherPayout) || 0);
+        if (totalRevSum > 0) {
+          statusPill.textContent = 'PUL TUSHDI: +' + fmtUZS(totalRevSum);
+          statusPill.style.background = 'rgba(16,185,129,0.18)';
+          statusPill.style.borderColor = 'rgba(16,185,129,0.45)';
+          statusPill.style.color = '#34d399';
+        } else if (totalOutSum > 0) {
+          statusPill.textContent = 'TUSHUM YO‘Q (CHIQIM: -' + fmtUZS(totalOutSum) + ')';
+          statusPill.style.background = 'rgba(244,63,94,0.16)';
+          statusPill.style.borderColor = 'rgba(244,63,94,0.45)';
+          statusPill.style.color = '#fb7185';
+        } else {
+          statusPill.textContent = 'PUL TUSHMAGAN (0 SO‘M)';
+          statusPill.style.background = 'rgba(148,163,184,0.14)';
+          statusPill.style.borderColor = 'rgba(148,163,184,0.35)';
+          statusPill.style.color = '#94a3b8';
+        }
       }
 
       // Create glowing gradients for areas
       var gradRev = ctxL.createLinearGradient(0, 0, 0, 240);
-      gradRev.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
+      gradRev.addColorStop(0, 'rgba(16, 185, 129, 0.38)');
       gradRev.addColorStop(1, 'rgba(16, 185, 129, 0.01)');
 
       var gradExp = ctxL.createLinearGradient(0, 0, 0, 240);
-      gradExp.addColorStop(0, 'rgba(244, 63, 94, 0.25)');
+      gradExp.addColorStop(0, 'rgba(244, 63, 94, 0.28)');
       gradExp.addColorStop(1, 'rgba(244, 63, 94, 0.01)');
 
       _eeFinBarChartInst = new window.Chart(ctxL, {
@@ -4564,26 +4671,26 @@ function persistCompactActiveFinance(st) {
               data: dailyRevenue,
               borderColor: '#10b981',
               backgroundColor: gradRev,
-              borderWidth: 2.5,
+              borderWidth: 2.8,
               fill: true,
-              tension: 0.35,
+              tension: 0.32,
               pointBackgroundColor: '#10b981',
               pointBorderColor: '#fff',
-              pointRadius: 3,
-              pointHoverRadius: 6
+              pointRadius: function(ctx) { return ctx.raw > 0 ? 5 : 2.5; },
+              pointHoverRadius: 7
             },
             {
               label: 'Kunlik Chiqim (so‘m)',
               data: dailyExpenses,
               borderColor: '#f43f5e',
               backgroundColor: gradExp,
-              borderWidth: 2,
+              borderWidth: 2.2,
               fill: true,
-              tension: 0.35,
+              tension: 0.32,
               pointBackgroundColor: '#f43f5e',
               pointBorderColor: '#fff',
-              pointRadius: 3,
-              pointHoverRadius: 6
+              pointRadius: function(ctx) { return ctx.raw > 0 ? 5 : 2.5; },
+              pointHoverRadius: 7
             },
             {
               label: 'Sof Oqim (Tushum - Chiqim)',
@@ -4593,17 +4700,18 @@ function persistCompactActiveFinance(st) {
               borderWidth: 2,
               borderDash: [5, 4],
               fill: false,
-              tension: 0.35,
+              tension: 0.32,
               pointBackgroundColor: '#38bdf8',
               pointBorderColor: '#fff',
-              pointRadius: 2.5,
-              pointHoverRadius: 5
+              pointRadius: function(ctx) { return ctx.raw !== 0 ? 4 : 2; },
+              pointHoverRadius: 6
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: { duration: 450 },
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: {
@@ -4629,21 +4737,23 @@ function persistCompactActiveFinance(st) {
               grid: { color: 'rgba(255,255,255,0.05)' },
               ticks: {
                 color: '#94a3b8',
-                maxTicksLimit: 10,
+                maxTicksLimit: 11,
                 font: { size: 10.5 }
               }
             },
             y: {
-              min: 0,
-              suggestedMax: 100000000,
+              min: yMin,
+              suggestedMax: yMax,
               grid: { color: 'rgba(255,255,255,0.06)' },
               ticks: {
                 color: '#94a3b8',
-                stepSize: 10000000,
+                maxTicksLimit: 6,
                 callback: function(v) {
                   if (v === 0) return '0 so‘m';
-                  if (Math.abs(v) >= 1000000) return (v / 1000000) + ' mln so‘m';
-                  if (Math.abs(v) >= 1000) return (v / 1000) + ' ming so‘m';
+                  var av = Math.abs(v);
+                  var sgn = v < 0 ? '-' : '';
+                  if (av >= 1000000) return sgn + (av / 1000000).toFixed(av % 1000000 === 0 ? 0 : 1) + ' mln';
+                  if (av >= 1000) return sgn + Math.round(av / 1000) + ' ming';
                   return v + ' so‘m';
                 }
               }
@@ -4661,43 +4771,46 @@ function persistCompactActiveFinance(st) {
       }
       var ctxR = radarCanvas.getContext('2d');
       var rev = Number(totalRevenue) || 0;
-      var S = (typeof getStore === 'function' ? getStore() : (window.EthithApp && window.EthithApp.store));
-      
-      var totalStudents = 0;
+      var expSum = Number(totalExpenses) || 0;
+      var salPaid = Number(paidTeacherPayout) || 0;
+      var radarStudents = Array.isArray(chartOpts.studentList) ? chartOpts.studentList : [];
+
+      var totalStudents = radarStudents.length;
+      var totalPaidCount = radarStudents.filter(function(s) { return Number(s && s.paid) > 0; }).length;
       var totalCap = 0;
       var totalPresent = 0;
       var totalLessonRecords = 0;
-      var totalPaidCount = 0;
       if (S && Array.isArray(S.classes)) {
         S.classes.forEach(function(c) {
-          var sts = c.students || [];
-          totalStudents += sts.length;
-          totalCap += (Number(c.capacity) || 18);
-          if (c.studentPayments) {
-            for (var sid in c.studentPayments) {
-              if (Number(c.studentPayments[sid].paid) > 0) totalPaidCount++;
-            }
+          if (!c) return;
+          var activeInCls = radarStudents.filter(function(s) { return s.classId === c.id; }).length;
+          if (activeInCls > 0) {
+            totalCap += (Number(c.maxCapacity || c.capacity) || 18);
           }
           if (c.attendance && c.attendance.records) {
             for (var dk in c.attendance.records) {
               var dayRecs = c.attendance.records[dk] || {};
               for (var stKey in dayRecs) {
-                totalLessonRecords++;
-                if (dayRecs[stKey].status === 'K' || dayRecs[stKey].status === 'present') {
-                  totalPresent++;
+                if (dayRecs[stKey] && dayRecs[stKey].status) {
+                  totalLessonRecords++;
+                  if (dayRecs[stKey].status === 'K' || dayRecs[stKey].status === 'present') {
+                    totalPresent++;
+                  }
                 }
               }
             }
           }
         });
       }
-      var sigimScore = totalCap > 0 ? Math.min(100, Math.round((totalStudents / totalCap) * 100)) : 85;
-      var intizomScore = totalStudents > 0 ? Math.min(100, Math.round((totalPaidCount / totalStudents) * 100)) : (rev > 0 ? 95 : 70);
-      var kpiScore = rev > 0 ? Math.min(100, Math.round(75 + Math.min(25, (Number(paidTeacherPayout) / (rev || 1)) * 50))) : 80;
-      var davomatScore = totalLessonRecords > 0 ? Math.min(100, Math.round((totalPresent / totalLessonRecords) * 100)) : 92;
-      var netP = rev - Number(paidTeacherPayout) - Number(totalExpenses);
-      var rentabellikScore = rev > 0 ? Math.min(100, Math.max(0, Math.round((netP / rev) * 100))) : 75;
-      var xarajatScore = rev > 0 ? Math.min(100, Math.max(0, Math.round(100 - (Number(totalExpenses) / rev) * 100))) : 90;
+
+      // 100% REAL DATA ONLY — ZERO fake hardcoded fallback scores!
+      var sigimScore = totalCap > 0 ? Math.min(100, Math.round((totalStudents / totalCap) * 100)) : 0;
+      var intizomScore = totalStudents > 0 ? Math.min(100, Math.round((totalPaidCount / totalStudents) * 100)) : 0;
+      var davomatScore = totalLessonRecords > 0 ? Math.min(100, Math.round((totalPresent / totalLessonRecords) * 100)) : 0;
+      var netP = rev - salPaid - expSum;
+      var rentabellikScore = rev > 0 ? Math.min(100, Math.max(0, Math.round((netP / rev) * 100))) : 0;
+      var xarajatScore = rev > 0 ? Math.min(100, Math.max(0, Math.round(100 - ((expSum + salPaid) / rev) * 100))) : 0;
+      var kpiScore = (rev > 0 || totalLessonRecords > 0) ? Math.min(100, Math.round((intizomScore * 0.5) + (davomatScore * 0.5))) : 0;
 
       _eeFinRadarChartInst = new window.Chart(ctxR, {
         type: 'radar',
@@ -4717,6 +4830,7 @@ function persistCompactActiveFinance(st) {
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: { duration: 450 },
           plugins: {
             legend: {
               position: 'top',
@@ -4812,12 +4926,15 @@ function persistCompactActiveFinance(st) {
 
     '</div>';
 
-    // Visual Charts Container
-    h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">' +
+    // Visual Charts Container (Responsive 2-col -> 1-col on narrow screens)
+    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;margin-bottom:24px;">' +
       '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:22px;backdrop-filter:blur(20px);">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">' +
-          '<h3 style="margin:0;font-size:15.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;">' + oIco('chartUp') + ' 30 Kunlik Real Vaqt Moliya Dinamikasi (Tushum &amp; Chiqim)</h3>' +
-          '<span style="font-size:11px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.15);padding:3px 9px;border-radius:6px;border:1px solid rgba(56,189,248,0.3);">LIVE 30 KUN</span>' +
+          '<h3 style="margin:0;font-size:15.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;">' + oIco('chartUp') + ' Oylik Real Vaqt Moliya Dinamikasi (Tushum &amp; Chiqim)</h3>' +
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<span id="eeFinChartFlowStatus" style="font-size:11px;font-weight:900;color:' + (totalRevenue > 0 ? '#34d399' : '#94a3b8') + ';background:' + (totalRevenue > 0 ? 'rgba(16,185,129,0.18)' : 'rgba(148,163,184,0.14)') + ';padding:3px 9px;border-radius:6px;border:1px solid ' + (totalRevenue > 0 ? 'rgba(16,185,129,0.45)' : 'rgba(148,163,184,0.35)') + ';">' + (totalRevenue > 0 ? ('PUL TUSHDI: +' + fmtUZS(totalRevenue)) : 'PUL TUSHMAGAN (0 SO‘M)') + '</span>' +
+            '<span style="font-size:11px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.15);padding:3px 9px;border-radius:6px;border:1px solid rgba(56,189,248,0.3);">LIVE</span>' +
+          '</div>' +
         '</div>' +
         '<div style="position:relative;height:250px;width:100%;"><canvas id="eeFinanceStreamBarChart"></canvas></div>' +
       '</div>' +
@@ -5658,27 +5775,37 @@ function persistCompactActiveFinance(st) {
       var feeVal = (st && st.fee) || 300000;
       var status = amt >= feeVal ? 'paid' : (amt > 0 ? 'partial' : 'unpaid');
 
+      var matchedClassId = (st && st.classId) || '';
+      var payNowDate = new Date(Date.now() + (typeof window._internetTimeOffset === 'number' ? window._internetTimeOffset : 0));
+      if (payNowDate.getFullYear() < 2026) payNowDate.setFullYear(2026);
+      var payDateIso = payNowDate.getFullYear() + '-' + String(payNowDate.getMonth() + 1).padStart(2, '0') + '-' + String(payNowDate.getDate()).padStart(2, '0');
+
       var upd = {
         fee: feeVal,
         paid: amt,
         status: status,
         method: method,
-        date: new Date().toISOString().split('T')[0],
+        date: amt > 0 ? payDateIso : 'To‘lanmagan',
+        classId: matchedClassId,
         updatedAt: Date.now()
       };
 
+      // Update strictly ONLY in the student's single canonical class (never multiply across classes!)
+      var targetCls = matchedClassId ? (S.classes || []).find(function(c) { return c && c.id === matchedClassId; }) : null;
+      if (!targetCls) {
+        targetCls = (S.classes || []).find(function(c) {
+          return c && (c.students || []).some(function(x) { return x && (x.id === sId || x.email === sId); });
+        });
+      }
+      if (targetCls) {
+        if (!targetCls.studentPayments) targetCls.studentPayments = {};
+        upd.classId = targetCls.id;
+        matchedClassId = targetCls.id;
+        targetCls.studentPayments[sId] = upd;
+      }
+
       if (!S.finance.studentFees) S.finance.studentFees = {};
       S.finance.studentFees[sId] = upd;
-
-      // Update in classes studentPayments
-      var matchedClassId = (st && st.classId) || '';
-      (S.classes || []).forEach(function(c) {
-        if (!c.studentPayments) c.studentPayments = {};
-        if ((c.students || []).some(function(x) { return x.id === sId || x.email === sId; })) {
-          c.studentPayments[sId] = upd;
-          if (!matchedClassId) matchedClassId = c.id;
-        }
-      });
 
       saveStore();
       if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
@@ -6376,7 +6503,20 @@ function persistCompactActiveFinance(st) {
       return;
     }
     var S = getStore();
-    var classes = S.classes || [];
+    var classes = (S.classes || []).slice();
+    // Respect global teacher drag-and-drop classOrder in Classes fallback view too
+    var teacherOrderRank = {};
+    (S.teachers || []).forEach(function(t, tIdx) {
+      var ord = (t && (t.classOrder || t.assignedClasses)) || [];
+      ord.forEach(function(cid, cIdx) {
+        teacherOrderRank[cid] = (tIdx * 1000) + cIdx;
+      });
+    });
+    classes.sort(function(a, b) {
+      var ra = (a && teacherOrderRank[a.id] !== undefined) ? teacherOrderRank[a.id] : 999999;
+      var rb = (b && teacherOrderRank[b.id] !== undefined) ? teacherOrderRank[b.id] : 999999;
+      return ra - rb;
+    });
     var isStaff = isAdminOrTeacher();
 
     var h = '<div class="ee-classes-wrap" style="max-width:1200px;margin:0 auto;padding:16px 20px 80px;">' +
@@ -6537,7 +6677,7 @@ function persistCompactActiveFinance(st) {
       b.onclick = function() {
         var cid = b.getAttribute('data-cid');
         if (window.EthithAttendance) {
-          window.EthithAttendance.currentClassId = cid;
+          window.EthithAttendance.activeClassId = cid;
         }
         if (window.go) window.go('attendance');
       };

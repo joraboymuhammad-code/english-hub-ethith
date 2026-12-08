@@ -1462,6 +1462,35 @@
       return true;
     });
 
+    // Helper: sort groups according to persisted drag-and-drop classOrder for any teacher
+    function applyPersistedClassOrder(list, preferredTeacherId) {
+      if (!Array.isArray(list) || list.length <= 1) return list;
+      var orderIds = [];
+      try {
+        var tOrders = JSON.parse(localStorage.getItem('ethith_teacher_orders_v1') || '{}');
+        var teachers = (window.S && Array.isArray(window.S.teachers)) ? window.S.teachers : [];
+        var tid = preferredTeacherId || (list[0] && list[0].teacherId) || '';
+        var tObj = teachers.find(function(t) { return t && t.id === tid; });
+        var lsEntry = tid && tOrders[tid];
+        if (lsEntry && Array.isArray(lsEntry.order) && (Number(lsEntry.ts) || 0) >= (Number(tObj && tObj.classOrderUpdatedAt) || 0)) {
+          orderIds = lsEntry.order;
+        } else if (tObj && Array.isArray(tObj.classOrder) && tObj.classOrder.length > 0) {
+          orderIds = tObj.classOrder;
+        } else if (tObj && Array.isArray(tObj.assignedClasses) && tObj.assignedClasses.length > 0) {
+          orderIds = tObj.assignedClasses;
+        }
+      } catch(e) {}
+      if (!orderIds || orderIds.length === 0) return list;
+      return list.slice().sort(function(a, b) {
+        var ia = orderIds.indexOf(a.id);
+        var ib = orderIds.indexOf(b.id);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return 0;
+      });
+    }
+
     if (role === 'admin' || (uEmail && uEmail.includes('admin'))) {
       var targetTid = window._ethithAdminSelectedTeacherId || (window.EthithAttendance && window.EthithAttendance.activeTeacherId) || 't_urolov_azizbek';
       var filtered = classes.filter(function(c) {
@@ -1469,7 +1498,8 @@
         var cTId = (c.teacherId || '').toLowerCase().trim();
         return cTId === targetTid || (c.id && c.id.includes(targetTid.replace('t_', '')));
       });
-      return filtered.length > 0 ? filtered : classes.slice(0, 10);
+      var adminResult = filtered.length > 0 ? filtered : classes.slice(0, 10);
+      return applyPersistedClassOrder(adminResult, targetTid);
     }
 
     if (role === 'student') {
@@ -1487,7 +1517,7 @@
     }
 
     // Role is teacher: STRICT ISOLATION BY TEACHER IDENTITY
-    return classes.filter(function(c) {
+    var matchedTeacherClasses = classes.filter(function(c) {
       if (!c) return false;
       var cTId = (c.teacherId || '').toLowerCase().trim();
       var cTName = (c.teacherName || c.teacher || '').toLowerCase().trim();
@@ -1555,6 +1585,7 @@
       if (cTEmail && uEmail && cTEmail === uEmail) return true;
       return false;
     });
+    return applyPersistedClassOrder(matchedTeacherClasses, user.id);
   }
 
   // Helper: Reliable match to detect if current user reacted
@@ -12724,6 +12755,41 @@
            d1.getDate() === d2.getDate();
   }
 
+  function _mIco(name, cls) {
+    return (window.ethIcon ? window.ethIcon(name, cls) : '');
+  }
+  function _mArt(kind, idOrIcon, opts) {
+    return (window.ethMarketArtwork ? window.ethMarketArtwork(kind, idOrIcon, opts) : '');
+  }
+  function _mSyncAccountCoins() {
+    if (!S.user) return;
+    var ts = Date.now();
+    S.user.updatedAt = ts;
+    if (Array.isArray(S.accounts)) {
+      var uId = String(S.user.id || '');
+      var uEmail = String(S.user.email || '').trim().toLowerCase();
+      var uLogin = String(S.user.login || '').trim().toLowerCase();
+      var uName = String(S.user.name || '').trim().toLowerCase();
+      var myAcc = S.accounts.find(function(a) {
+        if (!a) return false;
+        if (uId && a.id && String(a.id) === uId) return true;
+        if (uLogin && a.login && String(a.login).trim().toLowerCase() === uLogin) return true;
+        if (uEmail && a.email && String(a.email).trim().toLowerCase() === uEmail) return true;
+        if (uName && a.name && String(a.name).trim().toLowerCase() === uName) return true;
+        return false;
+      });
+      if (myAcc) {
+        myAcc.coins = Number(S.user.coins || 0);
+        myAcc.updatedAt = ts;
+        if (S.user.boosters) myAcc.boosters = S.user.boosters;
+        if (S.user.nameStyle !== undefined) myAcc.nameStyle = S.user.nameStyle;
+        if (S.user.title !== undefined) myAcc.title = S.user.title;
+        if (S.user.victorySound !== undefined) myAcc.victorySound = S.user.victorySound;
+        if (S.user.activeCosmetics) myAcc.activeCosmetics = S.user.activeCosmetics;
+      }
+    }
+  }
+
   function getCosmeticStatus(user, itemId) {
     if (!user || !user.activeCosmetics || !user.activeCosmetics[itemId]) {
       return { active: false, expired: false, label: '7 kunlik litsenziya', isOwned: false };
@@ -12732,12 +12798,12 @@
     var exp = Number(info.expiresAt || 0);
     var now = Date.now();
     if (now >= exp) {
-      return { active: false, expired: true, label: '🔴 Muddati tugagan', isOwned: true };
+      return { active: false, expired: true, label: _mIco('dotRed') + ' Muddati tugagan', isOwned: true };
     }
     var daysLeft = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
     var hoursLeft = Math.ceil((exp - now) / (1000 * 60 * 60));
     var displayStr = (daysLeft > 1) ? (daysLeft + ' kun qoldi') : (hoursLeft + ' soat qoldi');
-    return { active: true, expired: false, daysLeft: daysLeft, label: '⏳ ' + displayStr, isOwned: true };
+    return { active: true, expired: false, daysLeft: daysLeft, label: _mIco('hourglass') + ' ' + displayStr, isOwned: true };
   }
 
   function renderMarketView(container) {
@@ -12785,7 +12851,7 @@
     // Top Header Banner
     html += '<div class="eth-market-banner">' +
       '<div>' +
-        '<div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#fde047;text-transform:uppercase;margin-bottom:6px">⚡ ETHITH SUPREME MARKET & HUB ⚡</div>' +
+        '<div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#fde047;text-transform:uppercase;margin-bottom:6px;display:inline-flex;align-items:center;gap:6px">' + _mIco('bolt') + ' ETHITH SUPREME MARKET & HUB ' + _mIco('sparkles') + '</div>' +
         '<h2 style="font-size:26px;font-weight:900;margin:0 0 8px">Sehrli Qutilar, Kuchaytirgichlar & O\'quvchilar Savdo Maydoni</h2>' +
         '<p style="font-size:14px;color:#cbd5e1;margin:0;max-width:580px">Tangalarga qutilar oching, testlar uchun super kuchlar sotib oling yoki boshqa o\'quvchilar bilan to\'g\'ridan-to\'g\'ri savdo qiling!</p>' +
       '</div>' +
@@ -12799,13 +12865,13 @@
       '</div>' +
     '</div>';
 
-    // Market Navigation Tabs (5 Tabs)
+    // Market Navigation Tabs (5 Tabs — Bespoke Vector Icons)
     html += '<div class="eth-market-tabs-wrap">' +
-      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'packs' ? 'active' : '') + '" data-market-tab="packs">🎁 Qutilar (' + (window.ETHITH_PACKS || []).length + ' ta)</button>' +
-      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'boosters' ? 'active' : '') + '" data-market-tab="boosters">⚡ Kuchaytirgichlar (' + (window.ETHITH_BOOSTERS || []).length + ' ta)</button>' +
-      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'p2p' ? 'active' : '') + '" data-market-tab="p2p">🏷️ Sotish & Savdo (P2P)</button>' +
-      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'cosmetics' ? 'active' : '') + '" data-market-tab="cosmetics">👑 VIP Pardozlar & Ovozlar</button>' +
-      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'vault' ? 'active' : '') + '" data-market-tab="vault">🪙 Shaxsiy Seyf (Sell Vault)</button>' +
+      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'packs' ? 'active' : '') + '" data-market-tab="packs">' + _mIco('gift') + ' Qutilar (' + (window.ETHITH_PACKS || []).length + ' ta)</button>' +
+      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'boosters' ? 'active' : '') + '" data-market-tab="boosters">' + _mIco('bolt') + ' Kuchaytirgichlar (' + (window.ETHITH_BOOSTERS || []).length + ' ta)</button>' +
+      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'p2p' ? 'active' : '') + '" data-market-tab="p2p">' + _mIco('tag') + ' Sotish & Savdo (P2P)</button>' +
+      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'cosmetics' ? 'active' : '') + '" data-market-tab="cosmetics">' + _mIco('crown') + ' VIP Pardozlar & Ovozlar</button>' +
+      '<button type="button" class="eth-market-tab-btn ' + (_activeMarketTab === 'vault' ? 'active' : '') + '" data-market-tab="vault">' + _mIco('vault') + ' Shaxsiy Seyf (Sell Vault)</button>' +
     '</div>';
 
     // -------------------------------------------------------------
@@ -12815,23 +12881,23 @@
       // 10-Pack Daily Pity Banner
       html += '<div class="eth-pity-banner">' +
         '<div class="eth-pity-header">' +
-          '<div class="eth-pity-title">' +
-            '<span>🎯 KUNLIK OMAD KAFOLATI (DAILY PITY 10 PACK)</span>' +
-            (dailyPity >= 9 ? '<span style="color:#fde047;font-size:12px;font-weight:900;animation:pulse 1s infinite">🔥 100% KAFOLAT FAOL!</span>' : '') +
+          '<div class="eth-pity-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px">' + _mIco('target') + ' KUNLIK OMAD KAFOLATI (DAILY PITY 10 PACK)</span>' +
+            (dailyPity >= 9 ? '<span style="color:#fde047;font-size:12px;font-weight:900;animation:pulse 1s infinite;display:inline-flex;align-items:center;gap:4px">' + _mIco('flame') + ' 100% KAFOLAT FAOL!</span>' : '') +
           '</div>' +
           '<div class="eth-pity-badge">' + dailyPity + ' / 10 Ochildi</div>' +
         '</div>' +
         '<div class="eth-pity-bar-wrap">' +
           '<div class="eth-pity-fill" style="width:' + dailyPityPct + '%"></div>' +
         '</div>' +
-        '<div class="eth-pity-subtext">' +
+        '<div class="eth-pity-subtext" style="display:flex;align-items:center;gap:6px">' +
           (dailyPity >= 9 ?
-            '✨ <b>Keyingi ochilgan packdan 100% KAFOLATLANGAN holda EPIC yoki LEGENDARY (50/50) tushadi!</b>' :
-            '💡 Har kuni 10-paketda 100% Epic yoki Legendary tushishi kafolatlangan! Agar 10-paketga yetmasdan Epic yoki Legendary tushsa, hisoblagich avtomatik 0 ga qaytadi.') +
+            (_mIco('sparkles') + ' <span><b>Keyingi ochilgan packdan 100% KAFOLATLANGAN holda EPIC yoki LEGENDARY (50/50) tushadi!</b></span>') :
+            (_mIco('bulb') + ' <span>Har kuni 10-paketda 100% Epic yoki Legendary tushishi kafolatlangan! Agar 10-paketga yetmasdan Epic yoki Legendary tushsa, hisoblagich avtomatik 0 ga qaytadi.</span>')) +
         '</div>' +
       '</div>';
 
-      // Grid of 20 Packs
+      // Grid of 20 Packs (Handcrafted Vector SVG Emblems)
       html += '<div class="eth-market-grid">';
       (window.ETHITH_PACKS || []).forEach(function(pack) {
         var isComing = Boolean(pack.isComingSoon);
@@ -12839,16 +12905,16 @@
 
         var btnLabel = '';
         if (isComing) {
-          btnLabel = '🔒 TEZ KUNDA';
+          btnLabel = _mIco('lock') + ' TEZ KUNDA';
         } else if (pack.isFreeDaily) {
-          btnLabel = isDailyReady ? '🎁 BEPUL OCHISH (0 COIN)' : ('⏳ Yangi kunga: ' + timeToMidnightStr);
+          btnLabel = isDailyReady ? (_mIco('gift') + ' BEPUL OCHISH (0 COIN)') : (_mIco('hourglass') + ' Yangi kunga: ' + timeToMidnightStr);
         } else {
           btnLabel = window.ETHITH_COIN_SVG(18) + ' ' + pack.price + ' COIN BILAN OCHISH';
         }
 
         html += '<div class="eth-pack-card" style="background:' + pack.gradient + ';border-color:' + pack.glowColor + '" data-pack-id="' + pack.id + '">' +
           '<div class="eth-pack-badge">' + esc(pack.badge) + '</div>' +
-          '<div class="eth-pack-icon">' + pack.icon + '</div>' +
+          '<div class="eth-pack-icon" style="display:flex;align-items:center;justify-content:center;margin:10px auto 12px;">' + _mArt('pack', pack.id, { size: 64 }) + '</div>' +
           '<div class="eth-pack-name">' + esc(pack.name) + '</div>' +
           '<div class="eth-pack-desc">' + esc(pack.desc) + '</div>' +
           '<button type="button" class="eth-pack-btn ' + ((isComing || !canOpenDaily) ? 'is-disabled' : '') + '" data-action="open-pack" data-pack-id="' + pack.id + '">' +
@@ -12869,19 +12935,19 @@
 
       html += '<div style="margin-bottom:20px;background:rgba(2,132,199,0.12);border:1px solid #0284c7;padding:16px 20px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">' +
         '<div>' +
-          '<h3 style="margin:0 0 4px;font-size:17px;font-weight:900;color:#38bdf8">⚡ Test va Quiz Kuchaytirgichlari (' + (window.ETHITH_BOOSTERS || []).length + ' xil Super Kuch)</h3>' +
+          '<h3 style="margin:0 0 4px;font-size:17px;font-weight:900;color:#38bdf8;display:flex;align-items:center;gap:8px">' + _mIco('bolt') + ' Test va Quiz Kuchaytirgichlari (' + (window.ETHITH_BOOSTERS || []).length + ' xil Super Kuch)</h3>' +
           '<p style="margin:0;font-size:13px;color:#cbd5e1">Faqat Quiz Bellashuvi va A1–C2 dars testlarida yordam beradi (jiddiy Mock imtihonlarda ishlamaydi).</p>' +
         '</div>' +
         (has2xActive ? '<div style="background:rgba(245,158,11,0.2);border:1px solid #f59e0b;padding:6px 14px;border-radius:12px;font-weight:900;color:#fde047;font-size:13px;display:inline-flex;align-items:center;gap:6px">' +
-          '🔥 2X Coin Faol: ' + remain2xMins + ' daqiqa qoldi</div>' : '') +
+          _mIco('flame') + ' 2X Coin Faol: ' + remain2xMins + ' daqiqa qoldi</div>' : '') +
       '</div>';
 
       html += '<div class="eth-booster-grid">';
       (window.ETHITH_BOOSTERS || []).forEach(function(b) {
         var count = userBoosters[b.id] || 0;
         html += '<div class="eth-booster-card" style="background:' + b.gradient + ';border-color:' + b.glowColor + '">' +
-          '<div class="eth-booster-badge">' + b.badge + '</div>' +
-          '<div class="eth-booster-icon">' + b.icon + '</div>' +
+          '<div class="eth-booster-badge">' + esc(b.badge) + '</div>' +
+          '<div class="eth-booster-icon" style="display:flex;align-items:center;justify-content:center;margin:8px auto 12px;">' + _mArt('booster', b.id, { size: 58 }) + '</div>' +
           '<div class="eth-booster-name">' + esc(b.name) + '</div>' +
           '<div class="eth-booster-desc">' + esc(b.desc) + '</div>' +
           '<div class="eth-booster-footer">' +
@@ -12911,22 +12977,22 @@
 
       html += '<div class="eth-p2p-header-bar">' +
         '<div>' +
-          '<h3 style="margin:0 0 4px;font-size:18px;font-weight:900;color:#ffffff">🏴‍☠️ O\'quvchilar Qora Bozori & Auksioni</h3>' +
-          '<p style="margin:0;font-size:13px;color:#94a3b8">Boshqa o\'quvchilarning noyob avatarlari, kuboklari va emojilarini sotib oling yoki o\'zingiznikini soting / almashtiring (Barter)!</p>' +
+          '<h3 style="margin:0 0 4px;font-size:18px;font-weight:900;color:#ffffff;display:flex;align-items:center;gap:8px">' + _mIco('auction') + ' O\'quvchilar Savdo Maydoni & Auksioni</h3>' +
+          '<p style="margin:0;font-size:13px;color:#94a3b8">Boshqa o\'quvchilarning noyob avatarlari, kuboklari va chat reaksiyalarini sotib oling yoki o\'zingiznikini soting / almashtiring (Barter)!</p>' +
         '</div>' +
-        '<div style="display:flex;align-items:center;gap:10px">' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<button type="button" class="eth-market-tab-btn ' + (_activeP2pFilter === 'all' ? 'active' : '') + '" style="padding:8px 14px;font-size:12.5px" data-p2p-filter="all">Barcha E\'lonlar (' + allListings.length + ')</button>' +
           '<button type="button" class="eth-market-tab-btn ' + (_activeP2pFilter === 'mine' ? 'active' : '') + '" style="padding:8px 14px;font-size:12.5px" data-p2p-filter="mine">Mening E\'lonlarim</button>' +
-          '<button type="button" class="eth-p2p-post-btn" id="btnOpenPostP2PModal">+ Yangi E\'lon Qo\'shish</button>' +
+          '<button type="button" class="eth-p2p-post-btn" id="btnOpenPostP2PModal">' + _mIco('plus') + ' Yangi E\'lon Qo\'shish</button>' +
         '</div>' +
       '</div>';
 
       if (filteredListings.length === 0) {
         html += '<div class="eth-vault-empty">' +
-          '<div class="eth-vault-empty-icon">🏷️</div>' +
+          '<div class="eth-vault-empty-icon" style="display:flex;justify-content:center;margin-bottom:12px;">' + _mArt('p2p', 'tag', { size: 64, accent: '#38bdf8', bg1: '#0c4a6e', bg2: '#0284c7' }) + '</div>' +
           '<h3 style="font-size:18px;font-weight:800;color:#cbd5e1;margin-bottom:6px">Hozircha faol e\'lonlar yo\'q</h3>' +
-          '<p style="font-size:13px;color:#64748b;max-width:420px;margin:0 auto 16px">Birinchi bo\'lib o\'zingizning nodir sovriningiz, emojingiz yoki personaj avataringizni auksionga chiqaring!</p>' +
-          '<button type="button" class="eth-p2p-post-btn" id="btnEmptyPostP2P">+ E\'lon Berish</button>' +
+          '<p style="font-size:13px;color:#64748b;max-width:420px;margin:0 auto 16px">Birinchi bo\'lib o\'zingizning nodir sovriningiz, reaksiyangiz yoki personaj avataringizni auksionga chiqaring!</p>' +
+          '<button type="button" class="eth-p2p-post-btn" id="btnEmptyPostP2P">' + _mIco('plus') + ' E\'lon Berish</button>' +
         '</div>';
       } else {
         html += '<div class="eth-p2p-grid">';
@@ -12939,9 +13005,9 @@
           if (it.type === 'avatar' && it.svg) {
             visualHtml = '<div style="width:100%;height:100%">' + it.svg + '</div>';
           } else if (it.type === 'emoji' || it.emojiChar) {
-            visualHtml = '<span>' + (it.emojiChar || it.emoji || '⚡') + '</span>';
+            visualHtml = '<span class="eth-chat-emoji-preview" style="font-size:28px;">' + esc(it.emojiChar || it.emoji || '') + '</span>';
           } else {
-            visualHtml = '<span>' + (it.icon || '🎁') + '</span>';
+            visualHtml = _mArt('prize', it.icon || 'gift', { size: 48, rarity: rarity });
           }
 
           html += '<div class="eth-p2p-card">' +
@@ -12950,9 +13016,9 @@
               '<div style="min-width:0;flex:1">' +
                 '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">' +
                   '<span class="eth-rarity-badge eth-rarity-' + rarity + '" style="font-size:9.5px;padding:2px 6px">' + rarity + '</span>' +
-                  (l.allowBarter ? '<span style="font-size:10px;font-weight:800;color:#a78bfa;background:rgba(139,92,246,0.2);padding:2px 6px;border-radius:6px">🔄 Barter</span>' : '') +
+                  (l.allowBarter ? '<span style="font-size:10px;font-weight:800;color:#a78bfa;background:rgba(139,92,246,0.2);padding:2px 6px;border-radius:6px;display:inline-flex;align-items:center;gap:3px">' + _mIco('transfer') + ' Barter</span>' : '') +
                 '</div>' +
-                '<h4 style="margin:0 0 4px;font-size:15px;font-weight:900;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(it.name || 'Buyum') + '</h4>' +
+                '<h4 style="margin:0 0 4px;font-size:15px;font-weight:900;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(window.ethStripEmojis && it.type !== 'emoji' ? window.ethStripEmojis(it.name || 'Buyum') : (it.name || 'Buyum')) + '</h4>' +
                 '<div style="font-size:11.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(it.desc || 'Noyob mahsulot') + '</div>' +
               '</div>' +
             '</div>' +
@@ -12966,10 +13032,10 @@
               '</div>' +
               '<div style="flex:1"></div>' +
               (isMyListing ?
-                '<button type="button" class="eth-vault-sell-btn" style="background:#dc2626;padding:7px 12px;font-size:12px" data-action="cancel-p2p" data-listing-id="' + l.id + '">❌ Bekor Qilish</button>' :
+                '<button type="button" class="eth-vault-sell-btn" style="background:#dc2626;padding:7px 12px;font-size:12px;display:inline-flex;align-items:center;gap:5px" data-action="cancel-p2p" data-listing-id="' + l.id + '">' + _mIco('close') + ' Bekor Qilish</button>' :
                 '<div style="display:flex;gap:6px">' +
-                  (l.allowBarter ? '<button type="button" class="eth-p2p-barter-btn" data-action="barter-p2p" data-listing-id="' + l.id + '">🔄 Almashish</button>' : '') +
-                  '<button type="button" class="eth-p2p-buy-btn" data-action="buy-p2p" data-listing-id="' + l.id + '">🛒 Sotib Olish</button>' +
+                  (l.allowBarter ? '<button type="button" class="eth-p2p-barter-btn" style="display:inline-flex;align-items:center;gap:5px" data-action="barter-p2p" data-listing-id="' + l.id + '">' + _mIco('transfer') + ' Almashish</button>' : '') +
+                  '<button type="button" class="eth-p2p-buy-btn" style="display:inline-flex;align-items:center;gap:5px" data-action="buy-p2p" data-listing-id="' + l.id + '">' + _mIco('cart') + ' Sotib Olish</button>' +
                 '</div>'
               ) +
             '</div>' +
@@ -12990,9 +13056,9 @@
 
       // 1. 15 GLOWING NICKNAME STYLES
       html += '<div style="margin-bottom:34px">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
-          '<h3 style="font-size:18px;font-weight:900;color:#fde047;margin:0">🔥 1. Yonib Turuvchi Nikneym Effektlari (15 xil)</h3>' +
-          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:3px 10px;border-radius:10px">⏳ 7 Kunlik Litsenziya</span>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">' +
+          '<h3 style="font-size:18px;font-weight:900;color:#fde047;margin:0;display:flex;align-items:center;gap:8px">' + _mIco('flame') + ' 1. Yonib Turuvchi Nikneym Effektlari (' + (cosmetics.nameStyles || []).length + ' xil)</h3>' +
+          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mIco('hourglass') + ' 7 Kunlik Litsenziya</span>' +
         '</div>' +
         '<p style="font-size:13px;color:#94a3b8;margin:0 0 16px">Turnir jadvali, shaxsiy profilingiz va chatda ismingiz olov, neon yoki shohona ranglar bilan yonib turadi!</p>' +
         '<div class="eth-cosmetic-grid">';
@@ -13000,6 +13066,7 @@
       (cosmetics.nameStyles || []).forEach(function(ns) {
         var status = getCosmeticStatus(S.user, ns.id);
         var isEquipped = (myNameStyle === ns.id) && status.active;
+        var cleanNsName = window.ethStripEmojis ? window.ethStripEmojis(ns.name) : ns.name;
 
         html += '<div class="eth-cosmetic-card" style="border-color:' + (isEquipped ? '#f59e0b' : 'rgba(255,255,255,0.12)') + '">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
@@ -13009,13 +13076,13 @@
           '<div style="background:#030712;padding:12px;border-radius:12px;text-align:center;margin-bottom:14px;border:1px solid #1f2937">' +
             '<span class="' + ns.className + '" style="font-size:18px;font-weight:900">' + esc(S.user ? S.user.name : 'Muhammadyusuf') + '</span>' +
           '</div>' +
-          '<div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:4px">' + ns.name + '</div>' +
+          '<div style="font-size:16px;font-weight:900;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:7px">' + _mIco(ns.iconKey || 'sparkles') + ' <span>' + esc(cleanNsName) + '</span></div>' +
           '<div style="font-size:12.5px;color:#cbd5e1;line-height:1.4;margin-bottom:16px;flex:1">' + esc(ns.desc) + '</div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px">' +
             '<div style="font-size:15px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(16) + ' ' + ns.price + ' Coin</div>' +
             (isEquipped ?
               '<button type="button" class="eth-vault-sell-btn" style="background:#475569;font-size:12px;padding:6px 12px" data-action="unequip-name-style">O\'chirish</button>' :
-              '<button type="button" class="eth-p2p-buy-btn" style="font-size:12px;padding:6px 14px" data-action="equip-name-style" data-style-id="' + ns.id + '" data-price="' + ns.price + '" data-style-name="' + esc(ns.name) + '">' +
+              '<button type="button" class="eth-p2p-buy-btn" style="font-size:12px;padding:6px 14px" data-action="equip-name-style" data-style-id="' + ns.id + '" data-price="' + ns.price + '" data-style-name="' + esc(cleanNsName) + '">' +
                 (status.active ? 'Tanlash' : (status.expired ? 'Yangilash (7 kun)' : 'Sotib Olish (7 kun)')) +
               '</button>'
             ) +
@@ -13026,16 +13093,17 @@
 
       // 2. 100 VIP TITLES
       html += '<div style="margin-bottom:34px">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
-          '<h3 style="font-size:18px;font-weight:900;color:#60a5fa;margin:0">👑 2. Maxsus Maqomlar & Unvonlar (' + (cosmetics.titles || []).length + ' ta)</h3>' +
-          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:3px 10px;border-radius:10px">⏳ 7 Kunlik Litsenziya</span>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">' +
+          '<h3 style="font-size:18px;font-weight:900;color:#60a5fa;margin:0;display:flex;align-items:center;gap:8px">' + _mIco('crown') + ' 2. Maxsus Maqomlar & Unvonlar (' + (cosmetics.titles || []).length + ' ta)</h3>' +
+          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mIco('hourglass') + ' 7 Kunlik Litsenziya</span>' +
         '</div>' +
         '<p style="font-size:13px;color:#94a3b8;margin:0 0 16px">Ismingiz ostida barchaga ko\'rinib turuvchi eksklyuziv oliy maqomlar va unvonlar yorlig\'i.</p>' +
         '<div class="eth-cosmetic-grid" style="grid-template-columns:repeat(auto-fill, minmax(260px, 1fr))">';
 
       (cosmetics.titles || []).forEach(function(tt) {
         var status = getCosmeticStatus(S.user, tt.id);
-        var isEquipped = (myTitle === tt.name) && status.active;
+        var cleanTitle = window.ethStripEmojis ? window.ethStripEmojis(tt.name) : tt.name;
+        var isEquipped = (myTitle === cleanTitle || myTitle === tt.name) && status.active;
 
         html += '<div class="eth-cosmetic-card" style="border-color:' + (isEquipped ? '#3b82f6' : 'rgba(255,255,255,0.12)') + '">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
@@ -13043,15 +13111,15 @@
             '<span class="eth-vip-timer-badge ' + (status.expired ? 'expired' : '') + '">' + status.label + '</span>' +
           '</div>' +
           '<div style="background:#030712;padding:10px;border-radius:12px;text-align:center;margin-bottom:12px;border:1px solid #1f2937">' +
-            '<span class="eth-user-title-badge" style="font-size:12.5px;padding:3px 10px">' + esc(tt.name) + '</span>' +
+            '<span class="eth-user-title-badge" style="font-size:12.5px;padding:3px 10px;display:inline-flex;align-items:center;gap:5px">' + _mIco(tt.iconKey || 'crown') + ' ' + esc(cleanTitle) + '</span>' +
           '</div>' +
-          '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:4px">' + esc(tt.name) + '</div>' +
+          '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:4px">' + esc(cleanTitle) + '</div>' +
           '<div style="font-size:11.5px;color:#cbd5e1;line-height:1.4;margin-bottom:14px;flex:1">' + esc(tt.desc) + '</div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px">' +
             '<div style="font-size:14px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(15) + ' ' + tt.price + ' Coin</div>' +
             (isEquipped ?
               '<button type="button" class="eth-vault-sell-btn" style="background:#475569;font-size:11px;padding:5px 10px" data-action="unequip-title">O\'chirish</button>' :
-              '<button type="button" class="eth-p2p-buy-btn" style="font-size:11px;padding:5px 12px" data-action="equip-title" data-title-id="' + tt.id + '" data-title-name="' + esc(tt.name) + '" data-price="' + tt.price + '">' +
+              '<button type="button" class="eth-p2p-buy-btn" style="font-size:11px;padding:5px 12px" data-action="equip-title" data-title-id="' + tt.id + '" data-title-name="' + esc(cleanTitle) + '" data-price="' + tt.price + '">' +
                 (status.active ? 'Tanlash' : (status.expired ? 'Yangilash (7 kun)' : 'Sotib Olish (7 kun)')) +
               '</button>'
             ) +
@@ -13062,9 +13130,9 @@
 
       // 3. 50 VICTORY SOUNDS (WITH PREVIEWS & DURATIONS 2s-10s)
       html += '<div style="margin-bottom:34px">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
-          '<h3 style="font-size:18px;font-weight:900;color:#a855f7;margin:0">🎺 3. Quiz G\'alaba Ovozlar (' + (cosmetics.victorySounds || []).length + ' ta - 2s dan 10s gacha)</h3>' +
-          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:3px 10px;border-radius:10px">⏳ 7 Kunlik Litsenziya</span>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">' +
+          '<h3 style="font-size:18px;font-weight:900;color:#a855f7;margin:0;display:flex;align-items:center;gap:8px">' + _mIco('megaphone') + ' 3. Quiz G\'alaba Ovozlar (' + (cosmetics.victorySounds || []).length + ' ta - 2s dan 10s gacha)</h3>' +
+          '<span style="font-size:12px;font-weight:800;color:#34d399;background:rgba(16,185,129,0.15);padding:4px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:5px">' + _mIco('hourglass') + ' 7 Kunlik Litsenziya</span>' +
         '</div>' +
         '<p style="font-size:13px;color:#94a3b8;margin:0 0 16px">Quiz Bellashuvida 1-o\'rinni olganingizda ustoz va barcha sinfdoshlar ekranida maxsus qarsaklar, URA! hayqiriqlari yoki orkestr sadolari yangraydi!</p>' +
         '<div class="eth-cosmetic-grid" style="grid-template-columns:repeat(auto-fill, minmax(260px, 1fr))">';
@@ -13073,24 +13141,25 @@
         var status = getCosmeticStatus(S.user, vs.id);
         var isEquipped = (myVictorySound === vs.id) || (!myVictorySound && vs.id === 'applause_stadium_4s');
         var isPlayingThis = (_currentlyPlayingPreview === vs.id);
+        var cleanSoundName = window.ethStripEmojis ? window.ethStripEmojis(vs.name) : vs.name;
 
         html += '<div class="eth-cosmetic-card" style="border-color:' + (isEquipped ? '#a855f7' : 'rgba(255,255,255,0.12)') + '">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">' +
-            '<span style="font-size:11px;font-weight:800;color:#c084fc;background:rgba(168,85,247,0.15);padding:2px 8px;border-radius:8px">⏱️ ' + vs.duration + '</span>' +
+            '<span style="font-size:11px;font-weight:800;color:#c084fc;background:rgba(168,85,247,0.15);padding:2px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:4px">' + _mIco('timer') + ' ' + esc(vs.duration) + '</span>' +
             '<span class="eth-vip-timer-badge ' + (status.expired ? 'expired' : '') + '">' + status.label + '</span>' +
           '</div>' +
-          '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:4px">' + esc(vs.name) + '</div>' +
+          '<div style="font-size:15px;font-weight:900;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:6px">' + _mIco(vs.iconKey || 'music') + ' <span>' + esc(cleanSoundName) + '</span></div>' +
           '<div style="font-size:11.5px;color:#cbd5e1;line-height:1.4;margin-bottom:12px;flex:1">' + esc(vs.desc) + '</div>' +
           '<div style="margin-bottom:12px">' +
-            '<button type="button" class="eth-sound-preview-btn ' + (isPlayingThis ? 'playing' : '') + '" style="width:100%;justify-content:center" data-action="preview-sound" data-sound-id="' + vs.id + '">' +
-              (isPlayingThis ? '⏹ To\'xtatish' : '▶ Tinglash (' + vs.duration + ')') +
+            '<button type="button" class="eth-sound-preview-btn ' + (isPlayingThis ? 'playing' : '') + '" style="width:100%;justify-content:center;display:inline-flex;align-items:center;gap:6px" data-action="preview-sound" data-sound-id="' + vs.id + '">' +
+              (isPlayingThis ? (_mIco('stop') + ' To\'xtatish') : (_mIco('play') + ' Tinglash (' + esc(vs.duration) + ')')) +
             '</button>' +
           '</div>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px">' +
             '<div style="font-size:14px;font-weight:900;color:#fde047;font-family:monospace">' + window.ETHITH_COIN_SVG(15) + ' ' + vs.price + ' Coin</div>' +
             (isEquipped ?
-              '<span style="font-size:11px;font-weight:900;color:#a855f7">✓ Tanlangan</span>' :
-              '<button type="button" class="eth-p2p-buy-btn" style="font-size:11px;padding:5px 12px" data-action="equip-sound" data-sound-id="' + vs.id + '" data-price="' + vs.price + '" data-sound-name="' + esc(vs.name) + '">' +
+              '<span style="font-size:11px;font-weight:900;color:#a855f7;display:inline-flex;align-items:center;gap:4px">' + _mIco('check') + ' Tanlangan</span>' :
+              '<button type="button" class="eth-p2p-buy-btn" style="font-size:11px;padding:5px 12px" data-action="equip-sound" data-sound-id="' + vs.id + '" data-price="' + vs.price + '" data-sound-name="' + esc(cleanSoundName) + '">' +
                 (status.active ? 'Tanlash' : (status.expired ? 'Yangilash (7 kun)' : 'Sotib Olish (7 kun)')) +
               '</button>'
             ) +
@@ -13113,9 +13182,9 @@
           type: 'gift',
           index: idx,
           id: 'gift_' + idx,
-          name: g.name || 'Sovrin',
+          name: (window.ethStripEmojis ? window.ethStripEmojis(g.name || 'Sovrin') : (g.name || 'Sovrin')),
           desc: g.desc || 'Packdan tushgan maxsus buyum',
-          icon: g.icon || '🎁',
+          icon: g.icon || 'gift',
           rarity: rarity,
           price: val
         });
@@ -13132,8 +13201,8 @@
             type: 'emoji',
             emojiChar: emChar,
             id: 'emoji_' + emChar,
-            name: emChar + ' ' + (catalogEntry ? catalogEntry.name : 'Maxsus Emoji'),
-            desc: 'Chat va reaksiyalarda ochilgan emoji',
+            name: (catalogEntry ? catalogEntry.name : 'Maxsus Chat Reaksiyasi'),
+            desc: 'Chat va reaksiyalarda ochilgan belgi',
             icon: emChar,
             rarity: rarity,
             price: val
@@ -13170,20 +13239,20 @@
       html += '<div class="eth-vault-section">' +
         '<div class="eth-vault-header">' +
           '<div class="eth-vault-title-wrap">' +
-            '<h3><span>🪙 Shaxsiy Seyf & Tizimga Tezkor Sotish</span></h3>' +
+            '<h3><span style="display:inline-flex;align-items:center;gap:8px">' + _mIco('vault') + ' Shaxsiy Seyf & Tizimga Tezkor Sotish</span></h3>' +
             '<p>Ortiqcha buyumlaringizni darhol tizim bankiga soting va hisobingizga naqd ETHITH Coinlar oling!</p>' +
           '</div>' +
           '<div class="eth-vault-filters">' +
             '<button type="button" class="eth-vault-filter-btn ' + (_activeVaultFilter === 'all' ? 'active' : '') + '" data-vault-filter="all">Hammasi (' + sellableItems.length + ')</button>' +
             '<button type="button" class="eth-vault-filter-btn ' + (_activeVaultFilter === 'gifts' ? 'active' : '') + '" data-vault-filter="gifts">Sovg\'alar (' + userGifts.length + ')</button>' +
-            '<button type="button" class="eth-vault-filter-btn ' + (_activeVaultFilter === 'emojis' ? 'active' : '') + '" data-vault-filter="emojis">Chat Emojilari</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (_activeVaultFilter === 'emojis' ? 'active' : '') + '" data-vault-filter="emojis">Chat Reaksiyalari</button>' +
             '<button type="button" class="eth-vault-filter-btn ' + (_activeVaultFilter === 'avatars' ? 'active' : '') + '" data-vault-filter="avatars">Avatarlar</button>' +
           '</div>' +
         '</div>';
 
       if (filteredItems.length === 0) {
         html += '<div class="eth-vault-empty">' +
-          '<div class="eth-vault-empty-icon">🪙</div>' +
+          '<div class="eth-vault-empty-icon" style="display:flex;justify-content:center;margin-bottom:12px;">' + _mArt('vault', 'vault', { size: 64, accent: '#fde047', bg1: '#78350f', bg2: '#d97706' }) + '</div>' +
           '<h3 style="font-size:18px;font-weight:800;color:#cbd5e1;margin-bottom:6px">Hozircha sotish uchun buyumlar yo\'q</h3>' +
           '<p style="font-size:13px;color:#64748b;max-width:400px;margin:0 auto">Packlarni ochib qiziqarli sovg\'alar va personajlarni yuting, keyin esa shu yerda soting!</p>' +
         '</div>';
@@ -13194,9 +13263,9 @@
           if (item.type === 'avatar' && item.svg) {
             visualHtml = '<div style="width:100%;height:100%">' + item.svg + '</div>';
           } else if (item.type === 'emoji') {
-            visualHtml = '<span style="font-size:32px">' + item.icon + '</span>';
+            visualHtml = '<span class="eth-chat-emoji-preview" style="font-size:30px">' + esc(item.icon) + '</span>';
           } else {
-            visualHtml = '<span style="font-size:32px">' + item.icon + '</span>';
+            visualHtml = _mArt('prize', item.icon || 'gift', { size: 54, rarity: item.rarity });
           }
 
           html += '<div class="eth-vault-card">' +
@@ -13276,13 +13345,7 @@
           S.user.booster2xUntil = Math.max(Date.now(), S.user.booster2xUntil || 0) + (60 * 60 * 1000);
         }
 
-        if (Array.isArray(S.accounts)) {
-          var myAcc = S.accounts.find(function(a) {
-            return (a.email && S.user.email && a.email.toLowerCase() === S.user.email.toLowerCase()) ||
-                   (a.name && S.user.name && a.name.toLowerCase() === S.user.name.toLowerCase());
-          });
-          if (myAcc) myAcc.coins = S.user.coins;
-        }
+        _mSyncAccountCoins();
 
         App.saveState();
         if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
@@ -13295,6 +13358,7 @@
               email: S.user.email,
               role: S.user.role,
               coins: S.user.coins,
+              updatedAt: S.user.updatedAt,
               avatar: S.user.avatar,
               level: S.level || S.user.level,
               nameStyle: S.user.nameStyle,
@@ -13306,7 +13370,7 @@
         }
 
         playPackMagicSound('connect');
-        alert('🎉 "' + bObj.name + '" muvaffaqiyatli sotib olindi!\nSizdagi miqdor: ' + S.user.boosters[bId] + ' dona.');
+        alert('"' + bObj.name + '" muvaffaqiyatli sotib olindi!\nSizdagi miqdor: ' + S.user.boosters[bId] + ' dona.');
         renderMarketView(container);
       };
     });
@@ -13351,12 +13415,16 @@
 
         S.p2pListings = S.p2pListings.filter(function(l) { return l.id !== lId; });
 
+        _mSyncAccountCoins();
         if (Array.isArray(S.accounts)) {
           var sellerAcc = S.accounts.find(function(a) {
             return (a.email && listing.sellerEmail && a.email.toLowerCase() === listing.sellerEmail.toLowerCase()) ||
                    (a.name && listing.sellerName && a.name.toLowerCase() === listing.sellerName.toLowerCase());
           });
-          if (sellerAcc) sellerAcc.coins = (sellerAcc.coins || 0) + listing.price;
+          if (sellerAcc) {
+            sellerAcc.coins = (sellerAcc.coins || 0) + listing.price;
+            sellerAcc.updatedAt = Date.now();
+          }
         }
 
         App.saveState();
@@ -13378,7 +13446,7 @@
         }
 
         playPackMagicSound('connect');
-        alert('🎉 Xarid amalga oshirildi! "' + listing.item.name + '" sizning inventaringizga qo\'shildi.');
+        alert('Xarid amalga oshirildi! "' + listing.item.name + '" sizning inventaringizga qo\'shildi.');
         renderMarketView(container);
       };
     });
@@ -13482,6 +13550,7 @@
           expiresAt: baseTime + (7 * 24 * 60 * 60 * 1000)
         };
 
+        _mSyncAccountCoins();
         App.saveState();
         if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
         if (window.EthithSync && window.EthithSync.publishLive) {
@@ -13493,6 +13562,7 @@
               email: S.user.email,
               role: S.user.role,
               coins: S.user.coins,
+              updatedAt: S.user.updatedAt,
               avatar: S.user.avatar,
               level: S.level || S.user.level,
               nameStyle: S.user.nameStyle,
@@ -13503,7 +13573,7 @@
           if (window.EthithSync.pushRemoteStore) window.EthithSync.pushRemoteStore();
         }
         playPackMagicSound('connect');
-        alert("🎉 Nikneym effekti 7 kunga faollashtirildi! Endi ismingiz barcha joyda ajoyib nur bilan yonadi.");
+        alert("Nikneym effekti 7 kunga faollashtirildi! Endi ismingiz barcha joyda ajoyib nur bilan yonadi.");
         renderMarketView(container);
       };
     });
@@ -13559,6 +13629,7 @@
           expiresAt: baseTime + (7 * 24 * 60 * 60 * 1000)
         };
 
+        _mSyncAccountCoins();
         App.saveState();
         if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
         if (window.EthithSync && window.EthithSync.publishLive) {
@@ -13570,6 +13641,7 @@
               email: S.user.email,
               role: S.user.role,
               coins: S.user.coins,
+              updatedAt: S.user.updatedAt,
               avatar: S.user.avatar,
               level: S.level || S.user.level,
               nameStyle: S.user.nameStyle,
@@ -13580,7 +13652,7 @@
           if (window.EthithSync.pushRemoteStore) window.EthithSync.pushRemoteStore();
         }
         playPackMagicSound('connect');
-        alert('🎉 "' + tName + '" unvoni 7 kunga muvaffaqiyatli o\'rnatildi!');
+        alert('"' + tName + '" unvoni 7 kunga muvaffaqiyatli o\'rnatildi!');
         renderMarketView(container);
       };
     });
@@ -13652,17 +13724,18 @@
           expiresAt: baseTime + (7 * 24 * 60 * 60 * 1000)
         };
 
+        _mSyncAccountCoins();
         App.saveState();
         if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
         if (window.EthithSync && window.EthithSync.publishLive) {
           window.EthithSync.publishLive({
             type: 'USER_STATE_SYNC',
-            user: { id: S.user.id, name: S.user.name, email: S.user.email, role: S.user.role, coins: S.user.coins, victorySound: sId }
+            user: { id: S.user.id, name: S.user.name, email: S.user.email, role: S.user.role, coins: S.user.coins, updatedAt: S.user.updatedAt, victorySound: sId }
           });
           if (window.EthithSync.pushRemoteStore) window.EthithSync.pushRemoteStore();
         }
         if (window.playVictoryFanfare) window.playVictoryFanfare(sId);
-        alert("🎉 G'alaba ovozi 7 kunga o'rnatildi! Quizda 1-o'rinni olganingizda shu kuy yangraydi.");
+        alert("G'alaba ovozi 7 kunga o'rnatildi! Quizda 1-o'rinni olganingizda shu kuy yangraydi.");
         renderMarketView(container);
       };
     });
@@ -13697,13 +13770,7 @@
         }
 
         S.user.coins = (S.user.coins || 0) + itPrice;
-        if (Array.isArray(S.accounts)) {
-          var myAcc = S.accounts.find(function(a) {
-            return (a.email && S.user.email && a.email.toLowerCase() === S.user.email.toLowerCase()) ||
-                   (a.name && S.user.name && a.name.toLowerCase() === S.user.name.toLowerCase());
-          });
-          if (myAcc) myAcc.coins = S.user.coins;
-        }
+        _mSyncAccountCoins();
 
         App.saveState();
         if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
@@ -13717,6 +13784,7 @@
               email: S.user.email,
               role: S.user.role,
               coins: S.user.coins,
+              updatedAt: S.user.updatedAt,
               avatar: S.user.avatar,
               level: S.level || S.user.level,
               dailyMinutes: S.user.dailyMinutes
@@ -13726,7 +13794,7 @@
         }
 
         playPackMagicSound('connect');
-        alert('🎉 "' + itName + '" muvaffaqiyatli sotildi!\nHamyoningizga +' + itPrice + ' ETHITH Coin qo\'shildi!');
+        alert('"' + itName + '" muvaffaqiyatli sotildi!\nHamyoningizga +' + itPrice + ' ETHITH Coin qo\'shildi!');
         renderMarketView(container);
       };
     });
@@ -13772,29 +13840,29 @@
 
     var myItems = [];
     (S.user.gifts || []).forEach(function(g, idx) {
-      myItems.push({ type: 'gift', index: idx, id: 'gift_' + idx, name: g.name || 'Sovrin', icon: g.icon || '🎁', rarity: g.rarity || 'Rare', desc: g.desc });
+      myItems.push({ type: 'gift', index: idx, id: 'gift_' + idx, name: (window.ethStripEmojis ? window.ethStripEmojis(g.name || 'Sovrin') : (g.name || 'Sovrin')), icon: g.icon || 'gift', rarity: g.rarity || 'Rare', desc: g.desc });
     });
     var defaultEmojis = window.ETHITH_DEFAULT_FREE_EMOJIS || ['👍', '😊', '❤️'];
     (S.user.unlockedEmojis || []).forEach(function(em) {
       if (defaultEmojis.indexOf(em) === -1) {
         var cat = (window.ETHITH_CHAT_EMOJIS || []).find(function(e) { return e.emoji === em; });
-        myItems.push({ type: 'emoji', emojiChar: em, id: 'emoji_' + em, name: em + ' ' + (cat ? cat.name : 'Emoji'), icon: em, rarity: cat ? cat.rarity : 'Rare', desc: 'Chat Emojisi' });
+        myItems.push({ type: 'emoji', emojiChar: em, id: 'emoji_' + em, name: (cat ? cat.name : 'Chat Reaksiyasi'), icon: em, rarity: cat ? cat.rarity : 'Rare', desc: 'Chat Reaksiyasi' });
       }
     });
     (S.user.unlockedAvatars || []).forEach(function(avId) {
       if (avId !== S.user.avatar) {
         var avObj = (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
-        myItems.push({ type: 'avatar', avatarId: avId, id: 'avatar_' + avId, name: avObj ? avObj.name : 'Avatar', svg: avObj ? avObj.svg : '', icon: '👤', rarity: avObj ? avObj.rarity : 'Epic', desc: avObj ? avObj.tagline : 'Personaj' });
+        myItems.push({ type: 'avatar', avatarId: avId, id: 'avatar_' + avId, name: avObj ? avObj.name : 'Avatar', svg: avObj ? avObj.svg : '', icon: 'user', rarity: avObj ? avObj.rarity : 'Epic', desc: avObj ? avObj.tagline : 'Personaj' });
       }
     });
 
     var html = '<div class="eth-gift-modal-box">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:14px;margin-bottom:18px">' +
         '<div style="display:flex;align-items:center;gap:10px">' +
-          '<span style="font-size:24px;">🏴‍☠️</span>' +
-          '<h3 style="font-size:18px;font-weight:900;color:#ffffff;margin:0;">Qora Bozorga E\'lon Chiqarish</h3>' +
+          _mArt('p2p', 'auction', { size: 36, accent: '#fde047', bg1: '#78350f', bg2: '#d97706' }) +
+          '<h3 style="font-size:18px;font-weight:900;color:#ffffff;margin:0;">Savdo Maydoniga E\'lon Chiqarish</h3>' +
         '</div>' +
-        '<button type="button" id="btnClosePostModal" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;font-weight:700">✕</button>' +
+        '<button type="button" id="btnClosePostModal" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;font-weight:700">' + _mIco('close') + '</button>' +
       '</div>';
 
     if (myItems.length === 0) {
@@ -13808,8 +13876,11 @@
         '<div id="postItemsSelectArea" style="display:flex;flex-direction:column;gap:8px;max-height:190px;overflow-y:auto;padding-right:4px">';
 
       myItems.forEach(function(item, idx) {
+        var rowVisual = item.type === 'avatar'
+          ? (item.svg ? '<div style="width:36px;height:36px;border-radius:10px;overflow:hidden;flex-shrink:0">' + item.svg + '</div>' : _mArt('p2p', 'user', { size: 36 }))
+          : (item.type === 'emoji' ? '<span class="eth-chat-emoji-preview" style="font-size:24px;width:36px;text-align:center">' + esc(item.icon) + '</span>' : _mArt('prize', item.icon || 'gift', { size: 36, rarity: item.rarity }));
         html += '<div class="eth-p2p-select-item ' + (idx === 0 ? 'selected' : '') + '" data-item-idx="' + idx + '" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:' + (idx === 0 ? 'rgba(245,158,11,0.18)' : '#0f172a') + ';border:1.5px solid ' + (idx === 0 ? '#f59e0b' : '#374151') + ';cursor:pointer;transition:all 0.2s ease">' +
-          '<span style="font-size:24px">' + (item.type === 'avatar' ? '👤' : item.icon) + '</span>' +
+          rowVisual +
           '<div style="flex:1;min-width:0">' +
             '<div style="font-size:13.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px">' +
               esc(item.name) +
@@ -13828,11 +13899,11 @@
         '<div style="margin-bottom:20px">' +
           '<label style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#cbd5e1;cursor:pointer">' +
             '<input id="chkAllowBarter" type="checkbox" checked style="width:18px;height:18px;accent-color:#8b5cf6;" />' +
-            '<span>🔄 Boshqa buyumga almashishga (Barter) ruxsat berish</span>' +
+            '<span style="display:inline-flex;align-items:center;gap:6px">' + _mIco('transfer') + ' Boshqa buyumga almashishga (Barter) ruxsat berish</span>' +
           '</label>' +
         '</div>' +
-        '<button type="button" id="btnConfirmPostP2P" style="width:100%;padding:13px;background:linear-gradient(135deg, #10b981, #059669);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(16,185,129,0.35)">' +
-          '🏷️ Sotuvga Chiqarish' +
+        '<button type="button" id="btnConfirmPostP2P" style="width:100%;padding:13px;background:linear-gradient(135deg, #10b981, #059669);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(16,185,129,0.35);display:inline-flex;align-items:center;justify-content:center;gap:8px">' +
+          _mIco('tag') + ' Sotuvga Chiqarish' +
         '</button>';
     }
 
@@ -13905,7 +13976,7 @@
         }
 
         overlay.remove();
-        alert('🎉 "' + chosenItem.name + '" muvaffaqiyatli auksionga qo\'yildi!');
+        alert('"' + chosenItem.name + '" muvaffaqiyatli auksionga qo\'yildi!');
         if (onPosted) onPosted();
       };
     }
@@ -13920,28 +13991,28 @@
 
     var myItems = [];
     (S.user.gifts || []).forEach(function(g, idx) {
-      myItems.push({ type: 'gift', index: idx, id: 'gift_' + idx, name: g.name || 'Sovrin', icon: g.icon || '🎁', rarity: g.rarity || 'Rare', desc: g.desc });
+      myItems.push({ type: 'gift', index: idx, id: 'gift_' + idx, name: (window.ethStripEmojis ? window.ethStripEmojis(g.name || 'Sovrin') : (g.name || 'Sovrin')), icon: g.icon || 'gift', rarity: g.rarity || 'Rare', desc: g.desc });
     });
     var defaultEmojis = window.ETHITH_DEFAULT_FREE_EMOJIS || ['👍', '😊', '❤️'];
     (S.user.unlockedEmojis || []).forEach(function(em) {
       if (defaultEmojis.indexOf(em) === -1) {
         var cat = (window.ETHITH_CHAT_EMOJIS || []).find(function(e) { return e.emoji === em; });
-        myItems.push({ type: 'emoji', emojiChar: em, id: 'emoji_' + em, name: em + ' ' + (cat ? cat.name : 'Emoji'), icon: em, rarity: cat ? cat.rarity : 'Rare', desc: 'Chat Emojisi' });
+        myItems.push({ type: 'emoji', emojiChar: em, id: 'emoji_' + em, name: (cat ? cat.name : 'Chat Reaksiyasi'), icon: em, rarity: cat ? cat.rarity : 'Rare', desc: 'Chat Reaksiyasi' });
       }
     });
 
     var html = '<div class="eth-gift-modal-box">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:14px;margin-bottom:18px">' +
         '<div style="display:flex;align-items:center;gap:10px">' +
-          '<span style="font-size:24px;">🔄</span>' +
+          _mArt('p2p', 'transfer', { size: 36, accent: '#c4b5fd', bg1: '#4c1d95', bg2: '#7c3aed' }) +
           '<h3 style="font-size:18px;font-weight:900;color:#ffffff;margin:0;">Buyum Almashish (Barter)</h3>' +
         '</div>' +
-        '<button type="button" id="btnCloseBarterModal" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;font-weight:700">✕</button>' +
+        '<button type="button" id="btnCloseBarterModal" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;font-weight:700">' + _mIco('close') + '</button>' +
       '</div>';
 
     if (myItems.length === 0) {
       html += '<div style="text-align:center;padding:30px 10px;color:#cbd5e1">' +
-        '<p style="font-size:15px;margin-bottom:16px">Sizda almashish uchun ortiqcha sovrin yoki emoji yo\'q.</p>' +
+        '<p style="font-size:15px;margin-bottom:16px">Sizda almashish uchun ortiqcha sovrin yoki chat reaksiyasi yo\'q.</p>' +
         '<button type="button" class="eth-p2p-buy-btn" id="btnCancelBarter">Orqaga</button>' +
       '</div>';
     } else {
@@ -13949,8 +14020,11 @@
         '<div id="barterItemsList" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;padding-right:4px;margin-bottom:20px">';
 
       myItems.forEach(function(item, idx) {
+        var bVisual = item.type === 'emoji'
+          ? '<span class="eth-chat-emoji-preview" style="font-size:24px;width:36px;text-align:center">' + esc(item.icon) + '</span>'
+          : _mArt('prize', item.icon || 'gift', { size: 36, rarity: item.rarity });
         html += '<div class="eth-barter-opt ' + (idx === 0 ? 'selected' : '') + '" data-item-idx="' + idx + '" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:' + (idx === 0 ? 'rgba(139,92,246,0.22)' : '#0f172a') + ';border:1.5px solid ' + (idx === 0 ? '#8b5cf6' : '#374151') + ';cursor:pointer;transition:all 0.2s ease">' +
-          '<span style="font-size:24px">' + item.icon + '</span>' +
+          bVisual +
           '<div style="flex:1;min-width:0">' +
             '<div style="font-size:13.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px">' +
               esc(item.name) +
@@ -13962,8 +14036,8 @@
       });
 
       html += '</div>' +
-        '<button type="button" id="btnConfirmBarter" style="width:100%;padding:13px;background:linear-gradient(135deg, #8b5cf6, #7c3aed);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(139,92,246,0.35)">' +
-          '🔄 Barterni Tasdiqlash' +
+        '<button type="button" id="btnConfirmBarter" style="width:100%;padding:13px;background:linear-gradient(135deg, #8b5cf6, #7c3aed);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(139,92,246,0.35);display:inline-flex;align-items:center;justify-content:center;gap:8px">' +
+          _mIco('transfer') + ' Barterni Tasdiqlash' +
         '</button>';
     }
 
@@ -14045,7 +14119,7 @@
 
         playPackMagicSound('connect');
         overlay.remove();
-        alert('🎉 Muvaffaqiyatli Barter! Siz "' + received.name + '" buyumini qabul qilib oldingiz.');
+        alert('Muvaffaqiyatli Barter! Siz "' + received.name + '" buyumini qabul qilib oldingiz.');
         if (onDone) onDone();
       };
     }
@@ -14139,7 +14213,7 @@
 
     var arenaHtml = '' +
       '<div class="eth-pack-arena" id="ethPackArena">' +
-      '  <div class="eth-pack-arena-title">✨ ' + esc(pack.name.toUpperCase()) + ' ✨</div>' +
+      '  <div class="eth-pack-arena-title" style="display:inline-flex;align-items:center;gap:8px">' + _mIco('sparkles') + ' ' + esc(pack.name.toUpperCase()) + ' ' + _mIco('sparkles') + '</div>' +
       '  <div class="eth-pack-arena-hint" id="ethPackArenaHint">Qutini ochish uchun 5 ta sehrli nuqtani ketma-ket bosing yoki birlashtiring (<b id="ethBoxCount">0</b>/5)</div>' +
       '  <div class="eth-boxes-container" id="ethBoxesContainer">' +
       '    <svg id="ethLaserSvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></svg>' +
@@ -14148,7 +14222,7 @@
            }).join('') +
       '  </div>' +
       '  <div style="margin-top:24px;display:flex;gap:12px">' +
-      '    <button type="button" id="ethAutoConnectBtn" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer">⚡ Tezkor Ulash (Hammasi)</button>' +
+      '    <button type="button" id="ethAutoConnectBtn" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + _mIco('bolt') + ' Tezkor Ulash (Hammasi)</button>' +
       '    <button type="button" id="ethCancelPackBtn" style="background:transparent;border:none;color:#94a3b8;font-size:13px;cursor:pointer">Bekor qilish</button>' +
       '  </div>' +
       '</div>';
@@ -14181,7 +14255,7 @@
       var boxEl = overlay.querySelector('.eth-mystery-box[data-idx="' + idx + '"]');
       if (boxEl) {
         boxEl.classList.add('is-connected');
-        boxEl.innerHTML = '⚡';
+        boxEl.innerHTML = _mIco('bolt');
       }
 
       playPackMagicSound('connect');
@@ -14234,14 +14308,15 @@
 
       if (autoBtn) autoBtn.style.display = 'none';
       if (cancelBtn) cancelBtn.style.display = 'none';
-      if (hintEl) hintEl.innerHTML = '<span style="color:#fde047;font-weight:900">⚡ ENERGIYA BIRLASHMOQDA... ⚡</span>';
+      if (hintEl) hintEl.innerHTML = '<span style="color:#fde047;font-weight:900;display:inline-flex;align-items:center;gap:6px">' + _mIco('bolt') + ' ENERGIYA BIRLASHMOQDA... ' + _mIco('bolt') + '</span>';
 
-      // Deduct coins & record daily
+      // Deduct coins & record daily + persist to S.accounts immediately so spent coins never revert
       if (pack.isFreeDaily) {
         S.user.lastDailyPackAt = Date.now();
       } else {
         S.user.coins = Math.max(0, (S.user.coins || 0) - pack.price);
       }
+      _mSyncAccountCoins();
       App.saveState();
       if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
 
@@ -14281,6 +14356,7 @@
           }
         }
 
+        _mSyncAccountCoins();
         App.saveState();
         if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
 
@@ -14296,11 +14372,15 @@
               email: S.user.email,
               role: S.user.role,
               coins: S.user.coins,
+              updatedAt: S.user.updatedAt,
               avatar: S.user.avatar,
               level: S.level || S.user.level,
               dailyMinutes: S.user.dailyMinutes
             }
           });
+        }
+        if (window.EthithSync && window.EthithSync.pushRemoteStore) {
+          window.EthithSync.pushRemoteStore();
         }
 
         setTimeout(function() {
@@ -14370,16 +14450,16 @@
           '      <polygon points="120,38 121,43 126,44 121,45 120,50 119,45 114,44 119,43" fill="#fef08a"/>' +
           '    </svg>' +
           '    <div class="eth-gold-pile-badge">' +
-          '      <span>✨ OLTIN XAZINA UYUMI ✨</span>' +
+          '      <span style="display:inline-flex;align-items:center;gap:6px">' + _mIco('sparkles') + ' OLTIN XAZINA UYUMI ' + _mIco('sparkles') + '</span>' +
           '    </div>' +
           '  </div>' +
           '</div>';
       } else if (won.type === 'avatar' && won.avatar) {
         cardGraphic = '<div style="width:110px;height:110px;margin:0 auto 16px;border-radius:50%;overflow:hidden;border:3px solid #fde047;box-shadow:0 0 25px rgba(245,158,11,0.6)">' + won.avatar.svg + '</div>';
       } else if (won.type === 'emoji') {
-        cardGraphic = '<div style="font-size:72px;margin:10px auto 16px;filter:drop-shadow(0 0 16px rgba(255,255,255,0.6))">' + won.emoji + '</div>';
+        cardGraphic = '<div class="eth-chat-emoji-preview" style="font-size:68px;margin:10px auto 16px;filter:drop-shadow(0 0 16px rgba(255,255,255,0.6))">' + esc(won.emoji) + '</div>';
       } else {
-        cardGraphic = '<div style="font-size:68px;margin:10px auto 16px;filter:drop-shadow(0 0 16px rgba(245,158,11,0.6))">' + won.icon + '</div>';
+        cardGraphic = '<div style="display:flex;justify-content:center;margin:14px auto 18px;">' + _mArt('prize', won.icon || 'gift', { size: 88, rarity: won.rarity }) + '</div>';
       }
 
       var rarityCls = (won.rarity || 'common').toLowerCase();
@@ -14389,8 +14469,8 @@
            cardGraphic +
         '  <div style="font-weight:900;font-size:20px;color:#fde047;margin-bottom:8px">' + esc(won.name) + '</div>' +
         '  <div style="font-size:13px;color:#cbd5e1;line-height:1.5;margin-bottom:20px">' + esc(won.desc) + '</div>' +
-        '  <button type="button" id="ethClaimRewardBtn" style="width:100%;padding:12px;background:linear-gradient(135deg, #f59e0b, #d97706);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(245,158,11,0.4)">' +
-        '    🎉 QABUL QILISH' +
+        '  <button type="button" id="ethClaimRewardBtn" style="width:100%;padding:12px;background:linear-gradient(135deg, #f59e0b, #d97706);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(245,158,11,0.4);display:inline-flex;align-items:center;justify-content:center;gap:8px">' +
+        '    ' + _mIco('check') + ' QABUL QILISH' +
         '  </button>' +
         '</div>';
 

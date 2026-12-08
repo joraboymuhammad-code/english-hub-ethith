@@ -176,33 +176,14 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
             student: JSON.parse(JSON.stringify(cls.students[sIdx]))
           });
         }
-        var nextSlotNum = sIdx + 1;
-        var cleanTester = {
-          id: 'cls_' + cls.id + '_std_' + nextSlotNum + '_' + Date.now().toString(36).substr(-4),
-          name: 'tester_' + nextSlotNum,
-          email: 'tester_' + nextSlotNum + '_' + Date.now().toString(36).substr(-4) + '@ethith.uz',
-          role: 'student',
-          phone: '',
-          parentPhone: '',
-          login: '',
-          password: '',
-          joinedAt: new Date().toISOString().split('T')[0],
-          dailyMinutes: 0,
-          coins: 0,
-          isTester: true,
-          isOnline: false,
-          lastLogin: null
-        };
-        cls.students[sIdx] = cleanTester;
+        cls.students.splice(sIdx, 1);
       }
 
       if (cls.customStudentNames) {
         delete cls.customStudentNames[studentId];
-        if (sIdx !== -1 && cls.students[sIdx]) delete cls.customStudentNames[cls.students[sIdx].id];
       }
       if (cls.customStudentPhones) {
         delete cls.customStudentPhones[studentId];
-        if (sIdx !== -1 && cls.students[sIdx]) delete cls.customStudentPhones[cls.students[sIdx].id];
       }
       if (cls.studentPayments) {
         delete cls.studentPayments[studentId];
@@ -211,30 +192,15 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       if (typeof persistAttendance === 'function') persistAttendance(cls);
     }
 
-    // Purge from all other classes students array just in case
+    // Purge from all other classes students array cleanly (no fake tester_ slots!)
     allClasses.forEach(function(c) {
       if (c && Array.isArray(c.students)) {
-        c.students.forEach(function(s, idx) {
-          if (s && ((s.id && s.id === studentId) || (s.login && s.login === studentId) || (s.name && s.name === stName))) {
-            var sNum = idx + 1;
-            c.students[idx] = {
-              id: 'cls_' + c.id + '_std_' + sNum + '_' + Date.now().toString(36).substr(-4),
-              name: 'tester_' + sNum,
-              email: 'tester_' + sNum + '@ethith.uz',
-              role: 'student',
-              phone: '',
-              parentPhone: '',
-              login: '',
-              password: '',
-              joinedAt: new Date().toISOString().split('T')[0],
-              dailyMinutes: 0,
-              coins: 0,
-              isTester: true,
-              isOnline: false,
-              lastLogin: null
-            };
-          }
+        c.students = c.students.filter(function(s) {
+          if (!s) return false;
+          var isSame = (s.id && s.id === studentId) || (s.login && s.login === studentId) || (stName && s.name && s.name === stName);
+          return !isSame;
         });
+        if (c.studentPayments) delete c.studentPayments[studentId];
       }
     });
 
@@ -694,6 +660,30 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       }
     });
 
+    // Apply global Teacher Directory custom drag-and-drop order (persisted across devices & localStorage)
+    try {
+      var lsTOrd = JSON.parse(localStorage.getItem('ethith_teacher_dir_order_v1') || 'null');
+      if (lsTOrd && Array.isArray(lsTOrd.order)) {
+        var localTs = Number(lsTOrd.ts) || 0;
+        var stateTs = Number(S.teacherOrderUpdatedAt) || 0;
+        if (localTs >= stateTs) {
+          S.teacherOrder = lsTOrd.order.slice();
+          S.teacherOrderUpdatedAt = localTs;
+        }
+      }
+    } catch(e) {}
+    if (Array.isArray(S.teacherOrder) && S.teacherOrder.length > 0) {
+      var tOrderArr = S.teacherOrder;
+      S.teachers.sort(function(a, b) {
+        var ia = tOrderArr.indexOf(a.id);
+        var ib = tOrderArr.indexOf(b.id);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return 0;
+      });
+    }
+
     return S.teachers;
   }
 
@@ -1149,25 +1139,29 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
                (myName && sNm && (sNm === myName || sNm.indexOf(myName) !== -1 || myName.indexOf(sNm) !== -1));
       });
 
-      // If student is logged in and not yet in class roster, or testing as demo user, match or enroll
+      // STRICT SINGLE-CLASS ENROLLMENT PROTECTION:
+      // NEVER clone/push a student into unrelated classes! Only record in classes where the student is actually enrolled (or explicit classId).
       var targetStId = null;
       if (matchedSt) {
         targetStId = matchedSt.id || matchedSt.email;
       } else if (u && u.role === 'student' && (u.id || u.email || u.name)) {
-        if (!preferredClassId || preferredClassId === cls.id) {
+        var explicitClsId = preferredClassId || u.classId || (window.S && window.S.activeClassId) || '';
+        if (explicitClsId && explicitClsId === cls.id) {
           targetStId = u.id || u.email || ('std_' + Date.now());
-          cls.students.push({
-            id: targetStId,
-            name: u.name || "O'quvchi",
-            email: u.email || '',
-            joinedAt: todayKey
-          });
+          var alreadyExists = (cls.students || []).some(function(s) { return s && (s.id === targetStId || (u.login && s.login === u.login)); });
+          if (!alreadyExists) {
+            cls.students.push({
+              id: targetStId,
+              name: u.name || "O'quvchi",
+              login: u.login || '',
+              email: u.email || '',
+              joinedAt: todayKey
+            });
+          }
         }
-      } else if (cls.students && cls.students.length > 0) {
-        // Fallback to first student if teacher is testing homework auto-grading
-        if (!preferredClassId || preferredClassId === cls.id) {
-          targetStId = cls.students[0].id || cls.students[0].email;
-        }
+      } else if (preferredClassId && preferredClassId === cls.id && cls.students && cls.students.length > 0) {
+        // Only when teacher explicitly tests homework inside a specific class context
+        targetStId = cls.students[0].id || cls.students[0].email;
       }
 
       if (targetStId) {
@@ -1621,17 +1615,22 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     if (!S_app.finance.studentFees) S_app.finance.studentFees = {};
     if (!cls.studentPayments) cls.studentPayments = {};
 
-    var cur = cls.studentPayments[stId] || S_app.finance.studentFees[stId] || { fee: 300000, paid: 0, status: 'unpaid' };
-    var feeVal = Number(cls.studentMonthlyFee) || 300000;
+    var cur = (cls.studentPayments && cls.studentPayments[stId]) ||
+      (S_app.finance.studentFees[stId] && (!S_app.finance.studentFees[stId].classId || S_app.finance.studentFees[stId].classId === cls.id) ? S_app.finance.studentFees[stId] : null) ||
+      { fee: Number(cls.studentMonthlyFee) || 300000, paid: 0, status: 'unpaid' };
+    var feeVal = Number(cur.fee) || Number(cls.studentMonthlyFee) || 300000;
     var nextStatus = (cur.status === 'paid') ? 'unpaid' : 'paid';
     var nextPaid = (nextStatus === 'paid') ? feeVal : 0;
+    var payDateIso = (typeof formatDateKey === 'function') ? formatDateKey(getUniversalToday()) : new Date().toISOString().split('T')[0];
 
     var upd = {
       fee: feeVal,
       paid: nextPaid,
       status: nextStatus,
       method: nextStatus === 'paid' ? 'Naqd (Admin kassa)' : '—',
-      date: nextStatus === 'paid' ? new Date().toISOString().split('T')[0] : 'To‘lanmagan'
+      date: nextStatus === 'paid' ? payDateIso : 'To‘lanmagan',
+      classId: cls.id,
+      updatedAt: Date.now()
     };
 
     cls.studentPayments[stId] = upd;
@@ -1736,45 +1735,62 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         '</div>' +
       '</div>';
 
-    // GRID OF TEACHER CARDS
-    h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;">';
+    // GRID OF TEACHER CARDS (auto-fill prevents 1-2 cards from stretching across full screen)
+    var dirIco = window.ethIcon ? window.ethIcon : function() { return ''; };
+    if (isAdmin) {
+      h += '<div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:14px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:8px;">' +
+        dirIco('arrowsH') +
+        '<span><b>Tartibni boshqarish:</b> O‘qituvchi kartochkalarini ham surib (Drag &amp; Drop) joyini o‘zgartirishingiz mumkin — tartib barcha foydalanuvchilar uchun saqlanadi.</span>' +
+      '</div>';
+    }
+    h += '<div id="eaTeachersDirGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;align-items:stretch;">';
     teachers.forEach(function(t) {
       var tClasses = getClassesForTeacher(t.id);
-      var totalStudents = tClasses.reduce(function(acc, c) { return acc + (c.students || []).length; }, 0);
+      var seenDirSt = {};
+      var totalStudents = 0;
       var paidStudents = 0;
+      var totalTuition = 0;
+      var S_dir = (window.EthithEnterprise && window.EthithEnterprise.getStore ? window.EthithEnterprise.getStore() : null) || window.S || {};
+      var studentFee = Number(t.studentMonthlyFee) || 300000;
       tClasses.forEach(function(c) {
         (c.students || []).forEach(function(st) {
+          if (!st || st.isTester || String(st.name || '').toLowerCase().indexOf('tester_') === 0) return;
           var stId = st.id || st.email;
-          if (c.studentPayments && c.studentPayments[stId] && c.studentPayments[stId].status === 'paid') {
+          if (!stId || seenDirSt[stId]) return;
+          seenDirSt[stId] = true;
+          totalStudents++;
+          var sf = S_dir.finance && S_dir.finance.studentFees && S_dir.finance.studentFees[stId];
+          var pInfo = (c.studentPayments && c.studentPayments[stId]) || (sf && (!sf.classId || sf.classId === c.id) ? sf : null);
+          if (pInfo && (pInfo.status === 'paid' || Number(pInfo.paid) > 0)) {
             paidStudents++;
+            totalTuition += (Number(pInfo.paid) || Number(pInfo.fee) || studentFee);
           }
         });
       });
       var sharePercent = (t.salarySharePercent !== undefined) ? Number(t.salarySharePercent) : 50;
-      var studentFee = Number(t.studentMonthlyFee) || 300000;
-      var totalTuition = paidStudents * studentFee;
       var computedSalary = Math.round(totalTuition * (sharePercent / 100));
       var isRootAdminTeacher = (t.id === 'admin_official_teacher');
-      var avChar = isRootAdminTeacher ? '👑' : (t.name ? t.name.charAt(0).toUpperCase() : 'U');
+      var avChar = isRootAdminTeacher ? dirIco('crown') : (t.name ? t.name.charAt(0).toUpperCase() : 'U');
 
-      h += '<div class="ea-teacher-card" data-tid="' + esc(t.id) + '" style="background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(30,41,59,0.85));border:1px solid ' + (isRootAdminTeacher ? 'rgba(245,158,11,0.45)' : 'rgba(255,255,255,0.1)') + ';border-radius:22px;padding:24px;box-shadow:0 12px 35px rgba(0,0,0,0.45);backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:space-between;transition:all 0.25s;" onmouseover="this.style.borderColor=\'rgba(56,189,248,0.5)\'" onmouseout="this.style.borderColor=\'' + (isRootAdminTeacher ? 'rgba(245,158,11,0.45)' : 'rgba(255,255,255,0.1)') + '\'">' +
+      h += '<div class="ea-teacher-card' + (isAdmin ? ' ea-draggable-teacher' : '') + '"' + (isAdmin ? ' draggable="true"' : '') + ' data-tid="' + esc(t.id) + '" style="background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(30,41,59,0.85));border:1px solid ' + (isRootAdminTeacher ? 'rgba(245,158,11,0.45)' : 'rgba(255,255,255,0.1)') + ';border-radius:22px;padding:24px;box-shadow:0 12px 35px rgba(0,0,0,0.45);backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:space-between;transition:all 0.25s;" onmouseover="this.style.borderColor=\'rgba(56,189,248,0.5)\'" onmouseout="this.style.borderColor=\'' + (isRootAdminTeacher ? 'rgba(245,158,11,0.45)' : 'rgba(255,255,255,0.1)') + '\'">' +
         '<div>' +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">' +
-            '<div style="display:flex;align-items:center;gap:14px;">' +
-              '<div style="width:48px;height:48px;border-radius:14px;background:' + (isRootAdminTeacher ? 'linear-gradient(135deg,#f59e0b,#d97706)' : 'linear-gradient(135deg,#0284c7,#2563eb)') + ';color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;box-shadow:0 6px 18px ' + (isRootAdminTeacher ? 'rgba(245,158,11,0.4)' : 'rgba(2,132,199,0.35)') + ';">' + avChar + '</div>' +
-              '<div>' +
-                '<h3 style="margin:0;font-size:17px;font-weight:900;color:#fff;">' + esc(t.name) + (isRootAdminTeacher ? ' <span style="font-size:11.5px;color:#fbbf24;font-weight:800;">(Bosh Admin / Rahbariyat)</span>' : '') + '</h3>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:8px;">' +
+            '<div style="display:flex;align-items:center;gap:12px;min-width:0;">' +
+              (isAdmin ? '<span style="color:#64748b;cursor:grab;display:inline-flex;flex-shrink:0;" title="Surib tartibni o‘zgartirish">' + dirIco('grip') + '</span>' : '') +
+              '<div style="width:46px;height:46px;border-radius:14px;background:' + (isRootAdminTeacher ? 'linear-gradient(135deg,#f59e0b,#d97706)' : 'linear-gradient(135deg,#0284c7,#2563eb)') + ';color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0;box-shadow:0 6px 18px ' + (isRootAdminTeacher ? 'rgba(245,158,11,0.4)' : 'rgba(2,132,199,0.35)') + ';">' + avChar + '</div>' +
+              '<div style="min-width:0;">' +
+                '<h3 style="margin:0;font-size:17px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(t.name) + (isRootAdminTeacher ? ' <span style="font-size:11.5px;color:#fbbf24;font-weight:800;">(Rahbariyat)</span>' : '') + '</h3>' +
                 '<div style="font-size:12px;color:#38bdf8;font-weight:700;margin-top:2px;">' + esc(t.subject || 'Ingliz tili') + '</div>' +
               '</div>' +
             '</div>' +
-            '<div style="display:flex;align-items:center;gap:8px;">' +
-              '<button type="button" class="ea-btn-edit-teacher" data-tid="' + esc(t.id) + '" title="O‘qituvchini tahrirlash (Ism, Fan, Oylik ulushi %)" style="background:rgba(255,255,255,0.08);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.15s;">' +
-                '✏️' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
+              '<button type="button" class="ea-btn-edit-teacher" data-tid="' + esc(t.id) + '" title="O‘qituvchini tahrirlash (Ism, Fan, Oylik ulushi %)" style="background:rgba(255,255,255,0.08);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;border-radius:10px;padding:6px 9px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.15s;">' +
+                dirIco('edit') +
               '</button>' +
-              '<button type="button" class="ea-btn-delete-teacher" data-tid="' + esc(t.id) + '" data-tname="' + esc(t.name) + '" title="O‘qituvchini tizimdan o‘chirish" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.35);color:#f87171;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.15s;">' +
-                '🗑️' +
+              '<button type="button" class="ea-btn-delete-teacher" data-tid="' + esc(t.id) + '" data-tname="' + esc(t.name) + '" title="O‘qituvchini tizimdan o‘chirish" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.35);color:#f87171;border-radius:10px;padding:6px 9px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.15s;">' +
+                dirIco('trash') +
               '</button>' +
-              (isRootAdminTeacher ? '<span style="background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);border-radius:10px;padding:4px 10px;font-size:11px;font-weight:800;">👑 Rahbariyat</span>' : '<span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:4px 10px;font-size:11px;font-weight:800;">Faol Ustoz</span>') +
+              (isRootAdminTeacher ? '<span style="background:rgba(245,158,11,0.18);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);border-radius:10px;padding:4px 9px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:4px;">' + dirIco('crown') + ' Rahbariyat</span>' : '<span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:4px 9px;font-size:11px;font-weight:800;">Faol Ustoz</span>') +
             '</div>' +
           '</div>' +
 
@@ -1816,7 +1832,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           '<div style="background:rgba(15,23,42,0.6);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:8px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;">' +
             '<div>' +
               '<span style="color:#94a3b8;">Ustoz Kodi:</span> <b style="color:#38bdf8;font-family:monospace;letter-spacing:1px;font-size:12.5px;">' + esc(t.inviteCode || t.login || '—') + '</b>' +
-              '<button type="button" class="ea-copy-code-btn" data-code="' + esc(t.inviteCode || t.login || '') + '" title="Kodni nusxalash" style="margin-left:6px;background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:800;cursor:pointer;">📋 Nusxa olish</button>' +
+              '<button type="button" class="ea-copy-code-btn" data-code="' + esc(t.inviteCode || t.login || '') + '" title="Kodni nusxalash" style="margin-left:6px;background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;">' + dirIco('copy') + ' Nusxa olish</button>' +
             '</div>' +
             '<div>' +
               '<span style="color:#94a3b8;">Login: <b style="color:#38bdf8;font-family:monospace;">' + esc(t.login || '—') + '</b></span> • ' +
@@ -1838,10 +1854,10 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         // Actions
         '<div style="display:flex;gap:10px;border-top:1px solid rgba(255,255,255,0.08);padding-top:16px;">' +
           '<button class="ea-btn-open-teacher" data-tid="' + esc(t.id) + '" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(2,132,199,0.3);">' +
-            '📂 Guruhlar &amp; Davomat &rarr;' +
+            dirIco('folder') + ' Guruhlar &amp; Davomat ' + dirIco('arrowRight') +
           '</button>' +
-          (isAdminRole() ? ('<button class="ea-btn-add-group-for-t" data-tid="' + esc(t.id) + '" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:800;cursor:pointer;" title="Shu o‘qituvchiga yangi guruh qo‘shish">' +
-            '➕ Guruh' +
+          (isAdminRole() ? ('<button class="ea-btn-add-group-for-t" data-tid="' + esc(t.id) + '" style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:10px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;" title="Shu o‘qituvchiga yangi guruh qo‘shish">' +
+            dirIco('plus') + ' Guruh' +
           '</button>') : '') +
         '</div>' +
 
@@ -1887,46 +1903,63 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     var isAdmin = isAdminRole() && !isStudent;
     var isTeacher = isTeacherRole() && !isStudent;
 
+    var grpIco = window.ethIcon ? window.ethIcon : function() { return ''; };
     var h = '<div class="ea-teacher-groups-wrap" style="max-width:1240px;margin:0 auto;padding:16px 20px 80px;">' +
       // BREADCRUMB & HEADER
       '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:20px;">' +
         '<div style="display:flex;align-items:center;gap:12px;">' +
-          (isAdmin ? '<button id="eaBtnBackToAllTeachers" style="background:rgba(255,255,255,0.06);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">&larr; Barcha O‘qituvchilar</button>' : '') +
+          (isAdmin ? '<button id="eaBtnBackToAllTeachers" style="background:rgba(255,255,255,0.06);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' + grpIco('arrowLeft') + ' Barcha O‘qituvchilar</button>' : '') +
           '<div>' +
             '<h2 style="margin:0;font-size:22px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;">' +
-              '👨‍🏫 ' + esc(t.name) + ' — O‘quv Guruhlari va Davomat' +
+              grpIco('teacher') + ' ' + esc(t.name) + ' — O‘quv Guruhlari va Davomat' +
             '</h2>' +
             '<div style="font-size:12.5px;color:#94a3b8;font-weight:600;margin-top:2px;">Fan: <b style="color:#38bdf8;">' + esc(t.subject || 'Ingliz tili') + '</b> | Ulush foizi: <b style="color:#34d399;">' + (t.salarySharePercent || 50) + '%</b></div>' +
           // TEACHER LIVE METRICS (Zero until admin marks paid)
           '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;">' +
             '<div style="background:rgba(15,23,42,0.8);border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:8px 16px;display:flex;align-items:center;gap:10px;">' +
-              '<span style="font-size:20px;">📚</span>' +
+              '<span style="color:#38bdf8;display:inline-flex;">' + grpIco('books') + '</span>' +
               '<div>' +
                 '<div style="font-size:11px;color:#94a3b8;font-weight:700;">Guruhlarim:</div>' +
                 '<div style="font-size:15px;font-weight:900;color:#38bdf8;">' + tClasses.length + ' ta Guruh</div>' +
               '</div>' +
             '</div>' +
             '<div style="background:rgba(15,23,42,0.8);border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:8px 16px;display:flex;align-items:center;gap:10px;">' +
-              '<span style="font-size:20px;">👥</span>' +
+              '<span style="color:#a78bfa;display:inline-flex;">' + grpIco('users') + '</span>' +
               '<div>' +
                 '<div style="font-size:11px;color:#94a3b8;font-weight:700;">O‘quvchilarim:</div>' +
                 '<div style="font-size:15px;font-weight:900;color:#fff;">' + (function() {
-                  return tClasses.reduce(function(acc, c) { return acc + (c.students || []).length; }, 0);
+                  var seenU = {};
+                  var cnt = 0;
+                  tClasses.forEach(function(c) {
+                    (c.students || []).forEach(function(st) {
+                      if (!st || st.isTester || String(st.name || '').toLowerCase().indexOf('tester_') === 0) return;
+                      var sid = st.id || st.email;
+                      if (!sid || seenU[sid]) return;
+                      seenU[sid] = true;
+                      cnt++;
+                    });
+                  });
+                  return cnt;
                 })() + ' ta O‘quvchi</div>' +
               '</div>' +
             '</div>' +
             '<div style="background:rgba(15,23,42,0.85);border:1.5px solid rgba(52,211,153,0.4);border-radius:14px;padding:10px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 18px rgba(16,185,129,0.25);">' +
-              '<span style="font-size:24px;">💰</span>' +
+              '<span style="color:#34d399;display:inline-flex;">' + grpIco('coin') + '</span>' +
               '<div>' +
                 '<div style="font-size:11px;color:#94a3b8;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;">Sizning Maoshingiz (Real-vaqt):</div>' +
                 '<div style="font-size:16px;font-weight:900;color:#34d399;">' + (function() {
                   var pCount = 0;
                   var tCollected = 0;
+                  var seenTSt = {};
                   var S_cur = (window.EthithEnterprise && window.EthithEnterprise.getStore ? window.EthithEnterprise.getStore() : null) || window.S || {};
                   tClasses.forEach(function(c) {
                     (c.students || []).forEach(function(st) {
+                      if (!st || st.isTester || String(st.name || '').toLowerCase().indexOf('tester_') === 0) return;
                       var stId = st.id || st.email;
-                      var pInfo = (c.studentPayments && c.studentPayments[stId]) || (S_cur.finance && S_cur.finance.studentFees && S_cur.finance.studentFees[stId]);
+                      if (!stId || seenTSt[stId]) return;
+                      seenTSt[stId] = true;
+                      var sf = S_cur.finance && S_cur.finance.studentFees && S_cur.finance.studentFees[stId];
+                      var pInfo = (c.studentPayments && c.studentPayments[stId]) || (sf && (!sf.classId || sf.classId === c.id) ? sf : null);
                       if (pInfo && (pInfo.status === 'paid' || Number(pInfo.paid) > 0)) {
                         pCount++;
                         var paidSum = Number(pInfo.paid) || Number(t.studentMonthlyFee) || 300000;
@@ -1978,7 +2011,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         '<span><b>Tartibni o‘zgartirish:</b> Istalgan guruh kartochkasini bosib turib suring (Drag &amp; Drop) — guruhlar tartibi avtomatik saqlanadi. Dastlab darajalar pastdan balandga qarab joylashtirilgan.</span>' +
       '</div>';
 
-      h += '<div id="eaTeacherGroupsGrid" class="ea-teacher-groups-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;">';
+      h += '<div id="eaTeacherGroupsGrid" class="ea-teacher-groups-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;align-items:stretch;">';
       tClasses.forEach(function(cls) {
         var ico = window.ethIcon ? window.ethIcon : function() { return ''; };
         var maxCap = cls.maxCapacity || 18;
@@ -2151,7 +2184,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           ta.remove();
         }
         var origText = btn.innerHTML;
-        btn.innerHTML = '✅ Nusxalandi!';
+        btn.innerHTML = (window.ethIcon ? window.ethIcon('check') : '') + ' Nusxalandi!';
         btn.style.background = '#10b981';
         btn.style.color = '#fff';
         setTimeout(function() {
@@ -2161,6 +2194,119 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         }, 1800);
       };
     });
+
+    // DRAG & DROP REORDERING FOR TEACHER DIRECTORY CARDS (Admin only, synced globally)
+    var dirGrid = container.querySelector('#eaTeachersDirGrid');
+    if (dirGrid && isAdminRole()) {
+      var draggedTCard = null;
+
+      function reorderTeachersDirectory(fromTid, toTid) {
+        if (!fromTid || !toTid || fromTid === toTid) return;
+        var teachers = getStoreTeachers();
+        var ids = teachers.map(function(x) { return x.id; });
+        var fromIdx = ids.indexOf(fromTid);
+        var toIdx = ids.indexOf(toTid);
+        if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return;
+
+        var moved = ids.splice(fromIdx, 1)[0];
+        ids.splice(toIdx, 0, moved);
+        var ordTs = Date.now();
+
+        var stores = [
+          window.S,
+          window.EthithApp && window.EthithApp.state,
+          window.ETHITH_INITIAL_STORE,
+          window.EthithEnterprise && window.EthithEnterprise.getStore && window.EthithEnterprise.getStore()
+        ];
+        stores.forEach(function(st) {
+          if (!st) return;
+          st.teacherOrder = ids.slice();
+          st.teacherOrderUpdatedAt = ordTs;
+          if (Array.isArray(st.teachers)) {
+            st.teachers.sort(function(a, b) {
+              var ia = ids.indexOf(a.id);
+              var ib = ids.indexOf(b.id);
+              if (ia !== -1 && ib !== -1) return ia - ib;
+              if (ia !== -1) return -1;
+              if (ib !== -1) return 1;
+              return 0;
+            });
+          }
+        });
+
+        try {
+          localStorage.setItem('ethith_teacher_dir_order_v1', JSON.stringify({ order: ids.slice(), ts: ordTs }));
+        } catch(e) {}
+
+        if (window.EthithEnterprise && window.EthithEnterprise.saveStore) {
+          window.EthithEnterprise.saveStore();
+        } else if (window.EthithApp && window.EthithApp.saveState) {
+          window.EthithApp.saveState();
+        }
+
+        if (window.EthithSync) {
+          if (typeof window.EthithSync.publishLive === 'function') {
+            window.EthithSync.publishLive({
+              type: 'TEACHER_ORDER_UPDATED',
+              teacherOrder: ids.slice(),
+              ts: ordTs
+            });
+          }
+          if (typeof window.EthithSync.pushRemoteStore === 'function') {
+            window.EthithSync.pushRemoteStore();
+          }
+        }
+        if (typeof window.showToast === 'function') {
+          window.showToast("O'qituvchilar tartibi saqlandi va barcha qurilmalarga sinxronlandi!");
+        }
+        EA.render(container);
+      }
+
+      dirGrid.querySelectorAll('.ea-draggable-teacher').forEach(function(card) {
+        card.addEventListener('dragstart', function(e) {
+          if (e.target && e.target.closest('button')) {
+            e.preventDefault();
+            return;
+          }
+          draggedTCard = card;
+          card.style.opacity = '0.45';
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', card.getAttribute('data-tid') || '');
+          }
+        });
+        card.addEventListener('dragend', function() {
+          card.style.opacity = '1';
+          dirGrid.querySelectorAll('.ea-draggable-teacher').forEach(function(c) {
+            c.style.transform = '';
+            c.style.boxShadow = '';
+          });
+          draggedTCard = null;
+        });
+        card.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          if (draggedTCard && draggedTCard !== card) {
+            card.style.borderColor = '#10b981';
+            card.style.transform = 'scale(1.015)';
+            card.style.boxShadow = '0 0 0 2px rgba(16,185,129,0.55), 0 12px 30px rgba(0,0,0,0.5)';
+          }
+        });
+        card.addEventListener('dragleave', function() {
+          if (draggedTCard !== card) {
+            card.style.borderColor = 'rgba(255,255,255,0.1)';
+            card.style.transform = '';
+            card.style.boxShadow = '';
+          }
+        });
+        card.addEventListener('drop', function(e) {
+          e.preventDefault();
+          var fromTid = (draggedTCard && draggedTCard.getAttribute('data-tid')) || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+          var toTid = card.getAttribute('data-tid');
+          reorderTeachersDirectory(fromTid, toTid);
+        });
+      });
+    }
   };
 
   EA.attachTeacherGroupsListeners = function(container, teacher) {
@@ -2180,7 +2326,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           ta.remove();
         }
         var origText = btn.innerHTML;
-        btn.innerHTML = '✅ Nusxalandi!';
+        btn.innerHTML = (window.ethIcon ? window.ethIcon('check') : '') + ' Nusxalandi!';
         btn.style.background = '#10b981';
         btn.style.color = '#fff';
         setTimeout(function() {
@@ -2300,6 +2446,31 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           }
         });
 
+        // ALSO reorder S.classes / state.classes in place so EVERY view (Chat tabs, Sinflar, Dashboard, Moliya) reflects the exact new order!
+        var allClassArrs = [
+          window.S && window.S.classes,
+          window.EthithApp && window.EthithApp.state && window.EthithApp.state.classes,
+          window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.classes
+        ];
+        allClassArrs.forEach(function(cArr) {
+          if (!Array.isArray(cArr)) return;
+          // Reorder slots belonging to this teacher while preserving other teachers' relative slots
+          var slotIndices = [];
+          var byId = {};
+          cArr.forEach(function(c, idx) {
+            if (c && ids.indexOf(c.id) !== -1) {
+              slotIndices.push(idx);
+              byId[c.id] = c;
+            }
+          });
+          var orderedObjs = ids.map(function(cid) { return byId[cid]; }).filter(Boolean);
+          if (slotIndices.length === orderedObjs.length) {
+            slotIndices.forEach(function(slotIdx, k) {
+              cArr[slotIdx] = orderedObjs[k];
+            });
+          }
+        });
+
         try {
           var ordMap = JSON.parse(localStorage.getItem('ethith_teacher_orders_v1') || '{}');
           ordMap[tObj.id] = { order: ids.slice(), ts: ordTs };
@@ -2326,16 +2497,23 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           }
         }
 
+        if (typeof window.showToast === 'function') {
+          window.showToast("Guruh tartibi saqlandi va barcha qurilmalarga sinxronlandi!");
+        }
         EA.render(container);
       }
 
       grid.querySelectorAll('.ea-draggable-class').forEach(function(card) {
         card.addEventListener('dragstart', function(e) {
+          if (e.target && e.target.closest('button')) {
+            e.preventDefault();
+            return;
+          }
           draggedEl = card;
-          card.style.opacity = '0.4';
+          card.style.opacity = '0.42';
           if (e.dataTransfer) {
             e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/plain', card.getAttribute('data-cid'));
+            e.dataTransfer.setData('text/plain', card.getAttribute('data-cid') || '');
           }
         });
 
@@ -2344,6 +2522,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           card.style.border = '1px solid rgba(56,189,248,0.25)';
           grid.querySelectorAll('.ea-draggable-class').forEach(function(c) {
             c.style.transform = '';
+            c.style.boxShadow = '';
             c.style.borderColor = 'rgba(56,189,248,0.25)';
           });
           draggedEl = null;
@@ -2355,6 +2534,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           if (draggedEl && draggedEl !== card) {
             card.style.borderColor = '#10b981';
             card.style.transform = 'scale(1.02)';
+            card.style.boxShadow = '0 0 0 2px rgba(16,185,129,0.55), 0 12px 30px rgba(0,0,0,0.45)';
           }
         });
 
@@ -2362,15 +2542,15 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           if (draggedEl !== card) {
             card.style.borderColor = 'rgba(56,189,248,0.25)';
             card.style.transform = '';
+            card.style.boxShadow = '';
           }
         });
 
         card.addEventListener('drop', function(e) {
           e.preventDefault();
-          if (!draggedEl || draggedEl === card) return;
-
-          var fromCid = draggedEl.getAttribute('data-cid');
+          var fromCid = (draggedEl && draggedEl.getAttribute('data-cid')) || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
           var toCid = card.getAttribute('data-cid');
+          if (!fromCid || !toCid || fromCid === toCid) return;
           reorderTeacherClasses(teacher, fromCid, toCid);
         });
 
@@ -5787,7 +5967,34 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       if (n) {
         var clean = cleanStName(n);
         var editTs = Date.now();
+        var oldName = (stObj && stObj.name) || (cls.customStudentNames && cls.customStudentNames[stId]) || '';
+        var oldLogin = (stObj && stObj.login) ? String(stObj.login).trim() : '';
+        var oldEmail = (stObj && stObj.email) ? String(stObj.email).trim() : '';
+        var oldPass = (stObj && stObj.password) ? String(stObj.password).trim() : '';
+        var nameChanged = oldName && (clean.toLowerCase().trim() !== oldName.toLowerCase().trim());
+
+        var newLogin = oldLogin;
+        var newPass = oldPass;
+        var newEmail = oldEmail;
+        var credsChanged = false;
+        var nParts = clean.split(/\s+/);
+        var newFn = nParts[0] || clean;
+        var newLn = nParts.slice(1).join(' ') || 'student';
+
+        if (nameChanged || !newLogin) {
+          var gen = EA.generateStudentCredentials(newFn, newLn, null, stId);
+          if (oldLogin && gen.login.toLowerCase() === oldLogin.toLowerCase()) {
+            gen = EA.generateStudentCredentials(newFn, newLn, Math.floor(1000 + Math.random() * 8999), stId);
+          }
+          newLogin = gen.login;
+          newPass = gen.password;
+          newEmail = newLogin + '@student.ethith';
+          credsChanged = true;
+        }
+
         cls.customStudentNames[stId] = clean;
+        if (oldLogin && cls.customStudentNames[oldLogin]) delete cls.customStudentNames[oldLogin];
+        if (newLogin) cls.customStudentNames[newLogin] = clean;
         if (!cls.customStudentPhones) cls.customStudentPhones = {};
         cls.customStudentPhones[stId] = phone;
         if (!cls.customStudentNamesTs) cls.customStudentNamesTs = {};
@@ -5796,17 +6003,54 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         if (cls.attendance) cls.attendance.updatedAt = editTs;
         if (stObj) {
           stObj.name = clean;
+          stObj.firstName = newFn;
+          stObj.lastName = newLn;
           stObj.parentPhone = phone;
+          stObj.phone = phone;
+          stObj.login = newLogin;
+          stObj.password = newPass;
+          stObj.email = newEmail;
           stObj.isTester = false;
           stObj.updatedAt = editTs;
+          stObj.credentialsVersion = editTs;
         }
         var S_app = (window.EthithApp && window.EthithApp.state) || {};
-        if (S_app.accounts) {
-          var acc = S_app.accounts.find(function(a) { return a.id === stId || (a.email && stObj && a.email === stObj.email); });
-          if (acc) {
-            acc.name = clean;
-            if (phone) acc.phone = phone;
+        if (credsChanged && oldLogin) {
+          if (!Array.isArray(S_app.revokedLogins)) S_app.revokedLogins = [];
+          var oldL = oldLogin.toLowerCase();
+          if (S_app.revokedLogins.indexOf(oldL) === -1) S_app.revokedLogins.push(oldL);
+          if (oldEmail) {
+            var oldE = oldEmail.toLowerCase();
+            if (S_app.revokedLogins.indexOf(oldE) === -1) S_app.revokedLogins.push(oldE);
           }
+          S_app.revokedLogins = S_app.revokedLogins.filter(function(r) { return r !== newLogin.toLowerCase() && r !== newEmail.toLowerCase(); });
+          try { localStorage.setItem('ethith_revoked_logins', JSON.stringify(S_app.revokedLogins)); } catch(e) {}
+        }
+        if (Array.isArray(S_app.accounts)) {
+          var preservedCoins = 150;
+          S_app.accounts = S_app.accounts.filter(function(a) {
+            if (!a) return false;
+            var isMatch = (a.id === stId) ||
+              (oldLogin && a.login && a.login.toLowerCase() === oldLogin.toLowerCase()) ||
+              (oldEmail && a.email && a.email.toLowerCase() === oldEmail.toLowerCase()) ||
+              (newLogin && a.login && a.login.toLowerCase() === newLogin.toLowerCase());
+            if (isMatch && a.coins !== undefined) preservedCoins = Math.max(preservedCoins, Number(a.coins) || 0);
+            return !isMatch;
+          });
+          S_app.accounts.push({
+            id: stId,
+            name: clean,
+            role: 'student',
+            login: newLogin,
+            password: newPass,
+            email: newEmail,
+            phone: phone,
+            parentPhone: phone,
+            classId: cls.id,
+            coins: preservedCoins,
+            updatedAt: editTs,
+            credentialsVersion: editTs
+          });
         }
         persistAttendance(cls);
         if (window.EthithEnterprise && window.EthithEnterprise.saveStore) {
@@ -5818,14 +6062,17 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
             classId: cls.id,
             studentId: stId,
             name: clean,
+            firstName: newFn,
+            lastName: newLn,
             phone: phone,
+            login: newLogin,
+            password: newPass,
+            email: newEmail,
+            oldLogin: oldLogin,
+            oldEmail: oldEmail,
+            credsChanged: credsChanged,
+            credentialsVersion: editTs,
             updatedAt: editTs
-          });
-          window.EthithSync.publishLive({
-            type: 'STATE_MUTATION',
-            mutationType: 'student_edit_name',
-            classes: (window.S && window.S.classes) || [],
-            accounts: (window.S && window.S.accounts) || []
           });
         }
         if (window.EthithSync && typeof window.EthithSync.pushRemoteStore === 'function') {
@@ -5833,7 +6080,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         }
         closeGlobalModal();
         if (window.EthithApp && window.EthithApp.toast) {
-          window.EthithApp.toast(clean + " ma'lumotlari saqlandi!");
+          window.EthithApp.toast(credsChanged ? (clean + " yangilandi! Yangi login: " + newLogin + " | Parol: " + newPass) : (clean + " ma'lumotlari saqlandi!"));
         }
         EA.render(container);
       }
@@ -8428,18 +8675,43 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
     var regenBtn = overlay.querySelector('#eaRegenCredsBtn');
 
     var currentNum = existingNum || Math.floor(100 + Math.random() * 900);
+    var origFn = fnInp.value.trim();
+    var origLn = lnInp.value.trim();
+    var origLogin = (curSt && curSt.login) ? String(curSt.login).trim() : '';
+    var origPass = (curSt && curSt.password) ? String(curSt.password).trim() : '';
+    var origEmail = (curSt && curSt.email) ? String(curSt.email).trim() : '';
+    var initialStudentPaid = isStudentPaid;
 
     function updateLiveCreds(forceNewNum) {
       if (forceNewNum) {
         currentNum = Math.floor(100 + Math.random() * 900);
       }
-      var c = EA.generateStudentCredentials(fnInp.value, lnInp.value, currentNum);
+      var c = EA.generateStudentCredentials(fnInp.value, lnInp.value, currentNum, curSt ? curSt.id : null);
+      if (isEdit && origLogin && c.login.toLowerCase() === origLogin.toLowerCase() &&
+          (fnInp.value.trim().toLowerCase() !== origFn.toLowerCase() || lnInp.value.trim().toLowerCase() !== origLn.toLowerCase())) {
+        currentNum = Math.floor(100 + Math.random() * 9000);
+        c = EA.generateStudentCredentials(fnInp.value, lnInp.value, currentNum, curSt ? curSt.id : null);
+      }
       loginInp.value = c.login;
       passInp.value = c.password;
     }
 
-    fnInp.oninput = function() { if (!isEdit || !curSt || !curSt.login) updateLiveCreds(false); };
-    lnInp.oninput = function() { if (!isEdit || !curSt || !curSt.login) updateLiveCreds(false); };
+    function onNameInputChange() {
+      var curFnVal = fnInp.value.trim();
+      var curLnVal = lnInp.value.trim();
+      if (!isEdit || !origLogin) {
+        updateLiveCreds(false);
+      } else if (curFnVal.toLowerCase() !== origFn.toLowerCase() || curLnVal.toLowerCase() !== origLn.toLowerCase()) {
+        // Ism yoki familiya o'zgarganda shu joyida yangi login va parol generatsiya qilinadi!
+        updateLiveCreds(true);
+      } else {
+        loginInp.value = origLogin;
+        passInp.value = origPass;
+      }
+    }
+
+    fnInp.oninput = onNameInputChange;
+    lnInp.oninput = onNameInputChange;
     regenBtn.onclick = function() { updateLiveCreds(true); };
 
     overlay.querySelector('#eaCloseEnrollModalBtn').onclick = function() { overlay.remove(); };
@@ -8521,44 +8793,100 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
 
       if (!chosenClass.students) chosenClass.students = [];
 
+      // Enforce credential regeneration if name/surname changed on edit
+      var nameWasEdited = isEdit && ((fn.toLowerCase() !== origFn.toLowerCase()) || (ln.toLowerCase() !== origLn.toLowerCase()));
+      if (nameWasEdited && origLogin && finalLogin.toLowerCase() === origLogin.toLowerCase()) {
+        var forcedCreds = EA.generateStudentCredentials(fn, ln, Math.floor(1000 + Math.random() * 8999), curSt ? curSt.id : null);
+        finalLogin = forcedCreds.login;
+        finalPass = forcedCreds.password;
+      }
+      var credsChanged = isEdit && (
+        (origLogin && origLogin.toLowerCase() !== finalLogin.toLowerCase()) ||
+        (origPass && origPass !== finalPass)
+      );
+
       var studentId = (curSt && isEdit) ? curSt.id : ('std_' + finalLogin);
       var nowTs = Date.now();
+      var newEmail = finalLogin + '@student.ethith';
       var studentObj = {
         id: studentId,
         name: fullName,
         firstName: fn,
         lastName: ln,
-        email: finalLogin + '@student.ethith',
+        email: newEmail,
         role: 'student',
         phone: pPhone,
         parentPhone: pPhone,
         login: finalLogin,
         password: finalPass,
-        joinedAt: (curSt && curSt.joinedAt) ? curSt.joinedAt : '2026-09-02',
+        joinedAt: (curSt && curSt.joinedAt) ? curSt.joinedAt : new Date().toISOString().split('T')[0],
         isTester: false,
         manuallyEnrolled: true,
-        isOnline: (curSt && curSt.isOnline) || false,
-        coins: (curSt && curSt.coins) || 150,
-        updatedAt: nowTs
+        isOnline: credsChanged ? false : ((curSt && curSt.isOnline) || false),
+        coins: (curSt && curSt.coins !== undefined) ? curSt.coins : 150,
+        updatedAt: nowTs,
+        credentialsVersion: nowTs
       };
       chosenClass.updatedAt = nowTs;
       if (!chosenClass.customStudentNamesTs) chosenClass.customStudentNamesTs = {};
       chosenClass.customStudentNamesTs[studentObj.id] = nowTs;
 
-      // If transferring from another class via dropdown
+      // Revoke old login/email so old credentials can NEVER log in again
+      var oldLoginLow = (origLogin && origLogin.toLowerCase() !== finalLogin.toLowerCase()) ? origLogin.toLowerCase() : '';
+      var oldEmailLow = (origEmail && origEmail.toLowerCase() !== newEmail.toLowerCase()) ? origEmail.toLowerCase() : '';
+      var allRevStores = [
+        window.S,
+        window.EthithApp && window.EthithApp.state,
+        window.ETHITH_INITIAL_STORE,
+        window.EthithEnterprise && window.EthithEnterprise.getStore && window.EthithEnterprise.getStore()
+      ];
+      allRevStores.forEach(function(st) {
+        if (!st) return;
+        if (!Array.isArray(st.revokedLogins)) st.revokedLogins = [];
+        if (oldLoginLow && st.revokedLogins.indexOf(oldLoginLow) === -1) st.revokedLogins.push(oldLoginLow);
+        if (oldEmailLow && st.revokedLogins.indexOf(oldEmailLow) === -1) st.revokedLogins.push(oldEmailLow);
+        st.revokedLogins = st.revokedLogins.filter(function(r) { return r !== finalLogin.toLowerCase() && r !== newEmail.toLowerCase(); });
+      });
+      try {
+        var lsRev = JSON.parse(localStorage.getItem('ethith_revoked_logins') || '[]');
+        if (!Array.isArray(lsRev)) lsRev = [];
+        if (oldLoginLow && lsRev.indexOf(oldLoginLow) === -1) lsRev.push(oldLoginLow);
+        if (oldEmailLow && lsRev.indexOf(oldEmailLow) === -1) lsRev.push(oldEmailLow);
+        lsRev = lsRev.filter(function(r) { return r !== finalLogin.toLowerCase() && r !== newEmail.toLowerCase(); });
+        localStorage.setItem('ethith_revoked_logins', JSON.stringify(lsRev));
+      } catch(e) {}
+
+      // Preserve existing payment object before moving/updating
+      var existingPayObj = (chosenClass.studentPayments && chosenClass.studentPayments[studentObj.id]) ||
+                           (curClass && curClass.studentPayments && curClass.studentPayments[studentObj.id]) ||
+                           (S_app_state.finance && S_app_state.finance.studentFees && S_app_state.finance.studentFees[studentObj.id]) ||
+                           null;
+
+      // Enforce strict single-group rule: remove any stale copies of this student from ALL other classes
       var movedFromOtherClass = false;
-      if (curClass && curClass.id !== chosenClass.id && curSt) {
-        curClass.students = (curClass.students || []).filter(function(s) {
+      classes.forEach(function(otherCls) {
+        if (!otherCls || otherCls.id === chosenClass.id) return;
+        if (!Array.isArray(otherCls.students)) return;
+        var beforeLen = otherCls.students.length;
+        otherCls.students = otherCls.students.filter(function(s) {
           if (!s) return false;
-          return !((s.id && s.id === curSt.id) || (s.login && s.login === curSt.login) || (s.email && curSt.email && s.email === curSt.email));
+          var isSame = (s.id && s.id === studentObj.id) ||
+                       (curSt && s.id && s.id === curSt.id) ||
+                       (origLogin && s.login && s.login.toLowerCase() === origLogin.toLowerCase()) ||
+                       (origEmail && s.email && s.email.toLowerCase() === origEmail.toLowerCase());
+          return !isSame;
         });
-        if (curClass.customStudentNames) delete curClass.customStudentNames[curSt.id];
-        if (curClass.customStudentPhones) delete curClass.customStudentPhones[curSt.id];
-        if (curClass.studentPayments) delete curClass.studentPayments[curSt.id];
-        curClass.updatedAt = nowTs;
-        if (typeof persistAttendance === 'function') persistAttendance(curClass);
-        movedFromOtherClass = true;
-      }
+        if (otherCls.students.length !== beforeLen) {
+          if (otherCls.customStudentNames) {
+            delete otherCls.customStudentNames[studentObj.id];
+            if (origLogin) delete otherCls.customStudentNames[origLogin];
+          }
+          if (otherCls.customStudentPhones) delete otherCls.customStudentPhones[studentObj.id];
+          if (otherCls.studentPayments) delete otherCls.studentPayments[studentObj.id];
+          otherCls.updatedAt = nowTs;
+          if (curClass && otherCls.id === curClass.id) movedFromOtherClass = true;
+        }
+      });
 
       // Clean from deletedStudentIds if previously deleted
       if (Array.isArray(chosenClass.deletedStudentIds)) {
@@ -8572,13 +8900,12 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         });
       }
 
-      // Update in chosen class
+      // Update in chosen class (and deduplicate any duplicate copy inside chosenClass)
       var targetIdx = chosenClass.students.findIndex(function(s) {
-        return s && ((s.id && s.id === studentId) || (s.login && s.login === finalLogin) || (curSt && s.id === curSt.id));
+        return s && ((s.id && s.id === studentId) || (s.login && s.login.toLowerCase() === finalLogin.toLowerCase()) || (curSt && s.id === curSt.id) || (origLogin && s.login && s.login.toLowerCase() === origLogin.toLowerCase()));
       });
 
       if (targetIdx === -1) {
-        // Find first tester slot to replace
         targetIdx = chosenClass.students.findIndex(function(s) {
           return s && (s.isTester === true || (s.name && s.name.toLowerCase().startsWith('tester_')));
         });
@@ -8591,18 +8918,35 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       }
 
       if (!chosenClass.customStudentNames) chosenClass.customStudentNames = {};
+      if (origLogin && origLogin !== finalLogin) {
+        delete chosenClass.customStudentNames[origLogin];
+        delete chosenClass.customStudentNames['std_' + origLogin];
+      }
       chosenClass.customStudentNames[studentObj.id] = fullName;
       if (!chosenClass.customStudentPhones) chosenClass.customStudentPhones = {};
       chosenClass.customStudentPhones[studentObj.id] = pPhone;
 
       if (!chosenClass.studentPayments) chosenClass.studentPayments = {};
-      chosenClass.studentPayments[studentObj.id] = {
-        fee: 300000,
-        paid: isStudentPaid ? 300000 : 0,
-        status: isStudentPaid ? 'paid' : 'unpaid',
-        method: isStudentPaid ? 'Online/Naqd' : '—',
-        date: isStudentPaid ? new Date().toLocaleDateString('uz-UZ') : 'To‘lanmagan'
-      };
+      var effectiveFee = (existingPayObj && Number(existingPayObj.fee) > 0) ? Number(existingPayObj.fee) : (Number(chosenClass.studentMonthlyFee) || 300000);
+      var todayIso = (typeof formatDateKey === 'function') ? formatDateKey(getUniversalToday()) : new Date().toISOString().split('T')[0];
+      if (isEdit && existingPayObj && isStudentPaid === initialStudentPaid) {
+        // Keep existing payment amount, method, and ISO date intact when editing student name/creds
+        chosenClass.studentPayments[studentObj.id] = Object.assign({}, existingPayObj, {
+          fee: effectiveFee,
+          classId: chosenClass.id,
+          updatedAt: existingPayObj.updatedAt || nowTs
+        });
+      } else {
+        chosenClass.studentPayments[studentObj.id] = {
+          fee: effectiveFee,
+          paid: isStudentPaid ? effectiveFee : 0,
+          status: isStudentPaid ? 'paid' : 'unpaid',
+          method: isStudentPaid ? 'Online/Naqd' : '—',
+          date: isStudentPaid ? todayIso : 'To‘lanmagan',
+          classId: chosenClass.id,
+          updatedAt: nowTs
+        };
+      }
       if (S_app_state.finance && S_app_state.finance.studentFees) {
         S_app_state.finance.studentFees[studentObj.id] = chosenClass.studentPayments[studentObj.id];
       }
@@ -8615,14 +8959,18 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         role: 'student',
         login: finalLogin,
         password: finalPass,
+        email: newEmail,
         phone: pPhone,
         parentPhone: pPhone,
         classId: chosenClass.id,
+        coins: studentObj.coins,
         isOnline: studentObj.isOnline,
-        lastLogin: null
+        lastLogin: credsChanged ? null : ((curSt && curSt.lastLogin) || null),
+        updatedAt: nowTs,
+        credentialsVersion: nowTs
       };
 
-      // Synchronize in-memory class sources
+      // Synchronize in-memory class sources (including removing stale copies from other classes!)
       var allClsSources = [
         window.S && window.S.classes,
         window.EthithApp && window.EthithApp.state && window.EthithApp.state.classes,
@@ -8631,6 +8979,16 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       ];
       allClsSources.forEach(function(arr) {
         if (!Array.isArray(arr)) return;
+        arr.forEach(function(c) {
+          if (!c || c.id === chosenClass.id) return;
+          if (Array.isArray(c.students)) {
+            c.students = c.students.filter(function(s) {
+              if (!s) return false;
+              return !((s.id && s.id === studentObj.id) || (curSt && s.id === curSt.id) || (origLogin && s.login && s.login.toLowerCase() === origLogin.toLowerCase()));
+            });
+          }
+          if (c.studentPayments) delete c.studentPayments[studentObj.id];
+        });
         var f = arr.find(function(c) { return c && c.id === chosenClass.id; });
         if (f) {
           f.students = JSON.parse(JSON.stringify(chosenClass.students));
@@ -8640,18 +8998,9 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         } else {
           arr.push(JSON.parse(JSON.stringify(chosenClass)));
         }
-        if (movedFromOtherClass && curClass) {
-          var fOld = arr.find(function(c) { return c && c.id === curClass.id; });
-          if (fOld && fOld !== curClass) {
-            fOld.students = JSON.parse(JSON.stringify(curClass.students || []));
-            fOld.customStudentNames = Object.assign({}, curClass.customStudentNames || {});
-            fOld.customStudentPhones = Object.assign({}, curClass.customStudentPhones || {});
-            fOld.studentPayments = Object.assign({}, curClass.studentPayments || {});
-          }
-        }
       });
 
-      // Synchronize in-memory account sources
+      // Synchronize in-memory account sources: PURGE ALL matching old/duplicate entries, keep strictly 1 fresh account!
       var allAccSources = [
         window.S && window.S.accounts,
         window.EthithApp && window.EthithApp.state && window.EthithApp.state.accounts,
@@ -8660,20 +9009,24 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       ];
       allAccSources.forEach(function(arr) {
         if (!Array.isArray(arr)) return;
-        var f = arr.find(function(a) { 
-          return a && (a.id === studentObj.id || (a.login && a.login.toLowerCase() === finalLogin.toLowerCase()) || (curSt && (a.id === curSt.id || (a.login && a.login === curSt.login)))); 
-        });
-        if (f) {
-          f.id = studentObj.id;
-          f.name = fullName;
-          f.login = finalLogin;
-          f.password = finalPass;
-          f.phone = pPhone;
-          f.parentPhone = pPhone;
-          f.classId = chosenClass.id;
-        } else {
-          arr.push(JSON.parse(JSON.stringify(acc)));
+        var keptCoins = acc.coins;
+        for (var ai = arr.length - 1; ai >= 0; ai--) {
+          var a = arr[ai];
+          if (!a) { arr.splice(ai, 1); continue; }
+          var isSameAcc = (a.id === studentObj.id) ||
+            (curSt && a.id === curSt.id) ||
+            (a.login && a.login.toLowerCase() === finalLogin.toLowerCase()) ||
+            (origLogin && a.login && a.login.toLowerCase() === origLogin.toLowerCase()) ||
+            (origEmail && a.email && a.email.toLowerCase() === origEmail.toLowerCase()) ||
+            (a.email && a.email.toLowerCase() === newEmail.toLowerCase());
+          if (isSameAcc) {
+            if (a.coins !== undefined && Number(a.coins) > 0) keptCoins = Number(a.coins);
+            arr.splice(ai, 1);
+          }
         }
+        var freshAcc = JSON.parse(JSON.stringify(acc));
+        freshAcc.coins = keptCoins;
+        arr.push(freshAcc);
       });
 
       try {
@@ -8691,6 +9044,10 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           classId: chosenClass.id,
           student: studentObj,
           account: acc,
+          oldLogin: origLogin,
+          oldEmail: origEmail,
+          credsChanged: !!credsChanged,
+          credentialsVersion: nowTs,
           customStudentNames: chosenClass.customStudentNames,
           customStudentPhones: chosenClass.customStudentPhones,
           studentPayments: chosenClass.studentPayments
@@ -8705,13 +9062,12 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           phone: pPhone,
           login: finalLogin,
           password: finalPass,
+          email: newEmail,
+          oldLogin: origLogin,
+          oldEmail: origEmail,
+          credsChanged: !!credsChanged,
+          credentialsVersion: nowTs,
           updatedAt: nowTs
-        });
-        window.EthithSync.publishLive({
-          type: 'STATE_MUTATION',
-          mutationType: 'student_save',
-          classes: (window.S && window.S.classes) || [],
-          accounts: (window.S && window.S.accounts) || []
         });
       }
 
@@ -8719,7 +9075,9 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
         window.EthithSync.pushRemoteStore();
       }
 
-      var msg = isEdit ? (fullName + " ma‘lumotlari muvaffaqiyatli saqlandi! ✓") : ("✓ " + fullName + " ro‘yxatga olindi! Serverga sinxronlandi.");
+      var msg = isEdit
+        ? (credsChanged ? (fullName + " yangilandi! Yangi login: " + finalLogin + " | Parol: " + finalPass + " (eski login bloklandi)") : (fullName + " ma‘lumotlari muvaffaqiyatli saqlandi!"))
+        : (fullName + " ro‘yxatga olindi! Serverga sinxronlandi.");
       if (window.EthithApp && window.EthithApp.toast) {
         window.EthithApp.toast(msg);
       } else {

@@ -1292,64 +1292,125 @@
 
         if (!Array.isArray(S.accounts)) S.accounts = [];
 
-        // Search account in S.accounts or remote store
+        // Gather all revoked logins (old logins after student account edit)
+        var revokedSet = {};
+        (S.revokedLogins || []).forEach(function(r) { if (r) revokedSet[String(r).toLowerCase().trim()] = true; });
+        try {
+          var lsRevLog = JSON.parse(localStorage.getItem('ethith_revoked_logins') || '[]');
+          if (Array.isArray(lsRevLog)) lsRevLog.forEach(function(r) { if (r) revokedSet[String(r).toLowerCase().trim()] = true; });
+        } catch(eRev) {}
+
+        // Always try fresh cloud store lookup so edited credentials / revoked logins apply immediately across all devices
+        var remoteData = null;
+        try {
+          if (window.EthithSync && typeof window.EthithSync.fetchRemoteStore === 'function') {
+            remoteData = await window.EthithSync.fetchRemoteStore();
+          } else {
+            var fetchRes = await fetch('shared_store.json?t=' + Date.now(), { cache: 'no-store' });
+            if (fetchRes.ok) remoteData = await fetchRes.json();
+          }
+          if (remoteData && Array.isArray(remoteData.revokedLogins)) {
+            remoteData.revokedLogins.forEach(function(r) { if (r) revokedSet[String(r).toLowerCase().trim()] = true; });
+          }
+        } catch(err) {}
+
+        // If login was revoked (replaced after name/account edit), block immediately!
+        if (revokedSet[login]) {
+          if (noticeBox) {
+            noticeBox.style.display = 'block';
+            noticeBox.style.background = 'rgba(239, 68, 68, 0.15)';
+            noticeBox.style.border = '1px solid #ef4444';
+            noticeBox.style.color = '#fca5a5';
+            noticeBox.innerHTML = '<b>Eski login bekor qilingan!</b><br>Sizning hisobingiz tahrirlangan. Iltimos, ustozingiz yoki administrator bergan <b>YANGI login va parol</b> bilan kiring.';
+          } else {
+            alert("Eski login bekor qilingan! Iltimos, yangi login va parol bilan kiring.");
+          }
+          return;
+        }
+
+        // Search account & student across local and remote, prioritizing the NEWEST updatedAt!
         var matchedAccount = null;
         var matchedClass = null;
         var matchedStudentObj = null;
 
-        // 1. Search in S.accounts
-        matchedAccount = S.accounts.find(function(a) {
-          if (!a) return false;
-          var aLog = (a.login || a.email || '').toLowerCase().trim();
-          return aLog === login;
-        });
+        function matchLoginExact(obj) {
+          if (!obj) return false;
+          var oLog = (obj.login || '').toLowerCase().trim();
+          var oEm = (obj.email || '').toLowerCase().trim();
+          return (oLog && oLog === login) || (oEm && oEm === login);
+        }
 
-        // 2. Search in all classes
-        var classesList = S.classes || [];
-        classesList.forEach(function(cls) {
+        function pickNewer(cur, cand) {
+          if (!cand) return cur;
+          if (!cur) return cand;
+          return (Number(cand.updatedAt || cand.credentialsVersion || 0) >= Number(cur.updatedAt || cur.credentialsVersion || 0)) ? cand : cur;
+        }
+
+        // 1. Search in local S.accounts & S.classes
+        (S.accounts || []).forEach(function(a) {
+          if (a && a.role !== 'admin' && matchLoginExact(a)) matchedAccount = pickNewer(matchedAccount, a);
+        });
+        (S.classes || []).forEach(function(cls) {
           (cls.students || []).forEach(function(st) {
-            var stLog = (st.login || st.name || st.id || st.email || '').toLowerCase().trim();
-            if (stLog === login) {
-              matchedStudentObj = st;
-              matchedClass = cls;
+            if (st && !st.isTester && matchLoginExact(st)) {
+              var chosen = pickNewer(matchedStudentObj, st);
+              if (chosen === st) { matchedStudentObj = st; matchedClass = cls; }
             }
           });
         });
 
-        // 3. If remote store needs check
-        if (!matchedAccount && !matchedStudentObj) {
-          try {
-            var fetchRes = await fetch('shared_store.json?t=' + Date.now());
-            if (fetchRes.ok) {
-              var remoteData = await fetchRes.json();
-              if (remoteData && Array.isArray(remoteData.accounts)) {
-                matchedAccount = remoteData.accounts.find(function(a) {
-                  return (a.login || a.email || '').toLowerCase().trim() === login;
-                });
+        // 2. Also inspect fresh remoteData to ensure we don't accept an old local login whose student record was already renamed on server!
+        if (remoteData) {
+          var remoteMatchedAcc = null;
+          var remoteMatchedSt = null;
+          var remoteMatchedCls = null;
+          (remoteData.accounts || []).forEach(function(a) {
+            if (a && a.role !== 'admin' && matchLoginExact(a)) remoteMatchedAcc = pickNewer(remoteMatchedAcc, a);
+          });
+          (remoteData.classes || []).forEach(function(rCls) {
+            (rCls.students || []).forEach(function(st) {
+              if (st && !st.isTester && matchLoginExact(st)) {
+                var chosen = pickNewer(remoteMatchedSt, st);
+                if (chosen === st) { remoteMatchedSt = st; remoteMatchedCls = rCls; }
               }
-              if (!matchedStudentObj && remoteData && remoteData.classes) {
-                for (var cid in remoteData.classes) {
-                  var rCls = remoteData.classes[cid];
-                  (rCls.students || []).forEach(function(st) {
-                    var stLog = (st.login || st.name || st.id || st.email || '').toLowerCase().trim();
-                    if (stLog === login) {
-                      matchedStudentObj = st;
-                      matchedClass = rCls;
-                    }
-                  });
-                }
-              }
+            });
+          });
+
+          // If local matched an ID, check if remote has that SAME ID with a DIFFERENT (newer) login!
+          var candidateId = (matchedStudentObj && matchedStudentObj.id) || (matchedAccount && matchedAccount.id) || null;
+          if (candidateId) {
+            var remoteSameId = null;
+            (remoteData.classes || []).forEach(function(rCls) {
+              (rCls.students || []).forEach(function(st) {
+                if (st && st.id === candidateId) remoteSameId = pickNewer(remoteSameId, st);
+              });
+            });
+            (remoteData.accounts || []).forEach(function(a) {
+              if (a && a.id === candidateId) remoteSameId = pickNewer(remoteSameId, a);
+            });
+            var localTs = Math.max(Number(matchedStudentObj && matchedStudentObj.updatedAt) || 0, Number(matchedAccount && matchedAccount.updatedAt) || 0);
+            var remoteTs = Number(remoteSameId && remoteSameId.updatedAt) || 0;
+            if (remoteSameId && remoteSameId.login && remoteSameId.login.toLowerCase().trim() !== login && remoteTs >= localTs) {
+              matchedAccount = null;
+              matchedStudentObj = null;
             }
-          } catch(err) {}
+          }
+
+          if (remoteMatchedAcc) matchedAccount = pickNewer(matchedAccount, remoteMatchedAcc);
+          if (remoteMatchedSt) {
+            var chosenSt = pickNewer(matchedStudentObj, remoteMatchedSt);
+            if (chosenSt === remoteMatchedSt) { matchedStudentObj = remoteMatchedSt; matchedClass = remoteMatchedCls; }
+          }
         }
 
-        // Verify password
-        var expectedPass = (matchedAccount && matchedAccount.password) || 
-                           (matchedStudentObj && matchedStudentObj.password) || 
-                           '12345'; // fallback for default tester
+        // Verify password strictly using the newest credential record (NO tester_ bypass!)
+        var stTs = Number(matchedStudentObj && (matchedStudentObj.updatedAt || matchedStudentObj.credentialsVersion)) || 0;
+        var accTs = Number(matchedAccount && (matchedAccount.updatedAt || matchedAccount.credentialsVersion)) || 0;
+        var expectedPass = (stTs >= accTs && matchedStudentObj && matchedStudentObj.password)
+          ? matchedStudentObj.password
+          : ((matchedAccount && matchedAccount.password) || (matchedStudentObj && matchedStudentObj.password) || '');
 
-        // Allow tester default logins (tester_1..18 with eth100pass or 12345)
-        var passMatches = (expectedPass === pass) || (login.startsWith('tester_'));
+        var passMatches = Boolean(expectedPass && String(expectedPass).trim() === pass);
 
         if ((!matchedAccount && !matchedStudentObj) || !passMatches) {
           if (noticeBox) {
@@ -1357,7 +1418,7 @@
             noticeBox.style.background = 'rgba(239, 68, 68, 0.15)';
             noticeBox.style.border = '1px solid #ef4444';
             noticeBox.style.color = '#fca5a5';
-            noticeBox.innerHTML = '❌ <b>Login yoki parol noto‘g‘ri!</b><br>O‘quvchilar ro‘yxatdan o‘tishi shart emas. Iltimos, ustozingiz yoki administrator bergan shaxsiy Login va Parolingizni to‘g‘ri kiriting.';
+            noticeBox.innerHTML = '<b>Login yoki parol noto‘g‘ri!</b><br>O‘quvchilar ro‘yxatdan o‘tishi shart emas. Iltimos, ustozingiz yoki administrator bergan shaxsiy Login va Parolingizni to‘g‘ri kiriting.';
           } else {
             alert("Login yoki parol noto‘g‘ri! Iltimos, ustozingiz bergan shaxsiy Login va Parolni kiriting.");
           }
@@ -1365,9 +1426,10 @@
         }
 
         // Successful authentication
-        var stId = (matchedAccount && matchedAccount.id) || (matchedStudentObj && matchedStudentObj.id) || ('std_' + login);
-        var stName = (matchedAccount && matchedAccount.name) || (matchedStudentObj && matchedStudentObj.name) || login;
-        var pPhone = (matchedAccount && (matchedAccount.parentPhone || matchedAccount.phone)) || (matchedStudentObj && (matchedStudentObj.parentPhone || matchedStudentObj.phone)) || '';
+        var stId = (matchedStudentObj && matchedStudentObj.id) || (matchedAccount && matchedAccount.id) || ('std_' + login);
+        var stName = (stTs >= accTs && matchedStudentObj && matchedStudentObj.name) ? matchedStudentObj.name : ((matchedAccount && matchedAccount.name) || (matchedStudentObj && matchedStudentObj.name) || login);
+        var pPhone = (matchedStudentObj && (matchedStudentObj.parentPhone || matchedStudentObj.phone)) || (matchedAccount && (matchedAccount.parentPhone || matchedAccount.phone)) || '';
+        var credsVer = Math.max(stTs, accTs) || Date.now();
 
         // Set Online status
         if (matchedAccount) {
@@ -1387,13 +1449,15 @@
           id: stId,
           name: stName,
           login: login,
+          email: (matchedStudentObj && matchedStudentObj.email) || (matchedAccount && matchedAccount.email) || (login + '@student.ethith'),
           role: 'student',
           phone: pPhone,
           parentPhone: pPhone,
           classId: matchedClass ? matchedClass.id : (matchedAccount ? matchedAccount.classId : null),
           isOnline: true,
           hasLoggedIn: true,
-          coins: (matchedAccount && matchedAccount.coins) || 150
+          credentialsVersion: credsVer,
+          coins: (matchedAccount && matchedAccount.coins !== undefined) ? matchedAccount.coins : ((matchedStudentObj && matchedStudentObj.coins !== undefined) ? matchedStudentObj.coins : 150)
         };
 
         S.user = studentUser;

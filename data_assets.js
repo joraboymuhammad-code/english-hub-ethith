@@ -1996,735 +1996,735 @@ window.ETHITH_FUNNY_PRIZES = [
     "id": 1,
     "name": "Eski Rezina Tapichka (43-razmer)",
     "desc": "Har qanday ko'chirgichga qarshi eng kuchli himoya vositasi!",
-    "icon": "🩴",
+    "icon": "crown",
     "rarity": "Legendary"
   },
   {
     "id": 2,
     "name": "Bolalar Tagligi (Pampers XXL)",
     "desc": "Testda hayajonlanib qo'yganlar uchun maxsus super-quruq vosita!",
-    "icon": "👶",
+    "icon": "crown",
     "rarity": "Legendary"
   },
   {
     "id": 3,
     "name": "Baland Poshnali Qizil Tufli (12 sm)",
     "desc": "To'ylarda eng zo'r raqsga tushish uchun maxsus baland poshna!",
-    "icon": "👠",
+    "icon": "crown",
     "rarity": "Legendary"
   },
   {
     "id": 4,
     "name": "Buvim To'qigan Jun Paypoq",
     "desc": "Katta barmog'ida ventilyatsiya teshigi bor qishki model!",
-    "icon": "🧦",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 5,
     "name": "Sehrli Yopishqoq Mo'ylov",
     "desc": "Test paytida birov tanib qolmasligi uchun Josus 007 aksessuari!",
-    "icon": "🥸",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 6,
     "name": "Teshik Qoshiq (Sho'rva uchun)",
     "desc": "Qat'iy parhez tutayotganlar uchun eng samarali oshxona quroli!",
-    "icon": "🥄",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 7,
     "name": "Qaynatilgan Tuxum Po'chog'i",
     "desc": "Kalsiyga boy, lekin yeb bo'lmaydigan qadimiy oq artefakt!",
-    "icon": "🥚",
+    "icon": "shield",
     "rarity": "Rare"
   },
   {
     "id": 8,
     "name": "Bir Hovuch Chaqilgan Pista Po'chog'i",
     "desc": "Televizor ko'rganda to'kilgan qimmatbaho xazina!",
-    "icon": "🌻",
+    "icon": "rocket",
     "rarity": "Rare"
   },
   {
     "id": 9,
     "name": "Supermen Plashchi (Oshxona Sochiq)",
     "desc": "Uchishga kafolat berilmaydi, lekin idish artishga zo'r yaraydi!",
-    "icon": "🦸",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 10,
     "name": "Sehrli Supurgi (Garri Potter)",
     "desc": "Tezligi soatiga 2 km, asosan xonadagi changlarni uchiradi!",
-    "icon": "🧹",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 11,
     "name": "Tugab Qolgan Yupqa Sovun",
     "desc": "Qo'ldan sirpanib ketish bo'yicha mutlaq jahon chempioni!",
-    "icon": "🧼",
+    "icon": "sparkles",
     "rarity": "Rare"
   },
   {
     "id": 12,
     "name": "Qotgan Buxanka Noni Ushog'i",
     "desc": "Tish bilan sindirib bo'lmaydigan toshdek mustahkam yodgorlik!",
-    "icon": "🥖",
+    "icon": "crystal",
     "rarity": "Rare"
   },
   {
     "id": 13,
     "name": "Zanglagan 100-talik Mix",
     "desc": "Devorga qoqsa egilib ketadigan qadimiy metallurgiya mo''jizasi!",
-    "icon": "🔩",
+    "icon": "gift",
     "rarity": "Rare"
   },
   {
     "id": 14,
     "name": "Bo'sh Shampun Shishasi (Suvli)",
     "desc": "Oxirgi tomchisigacha tejalgan haqiqiy talabalar boyligi!",
-    "icon": "🧴",
+    "icon": "sword",
     "rarity": "Rare"
   },
   {
     "id": 15,
     "name": "Choynakning Qopqog'i (Choynaksiz)",
     "desc": "Choynagi qayerdaligini hech kim bilmaydi, lekin qopqog'i bor!",
-    "icon": "🍵",
+    "icon": "phoenix",
     "rarity": "Rare"
   },
   {
     "id": 16,
     "name": "Yoriq Plastik Paqir",
     "desc": "Suvni 3 soniyada o'tkazib yuboradigan zamonaviy oqava filtr!",
-    "icon": "🪣",
+    "icon": "dragon",
     "rarity": "Rare"
   },
   {
     "id": 17,
     "name": "Achchiq Ko'zyosh Piyozi",
     "desc": "Har qanday ko'zdan bexato yosh chiqara oladigan super-sabzavot!",
-    "icon": "🧅",
+    "icon": "crown",
     "rarity": "Rare"
   },
   {
     "id": 18,
     "name": "Teshik Havo Shari",
     "desc": "Qancha puflasangiz ham shishmaydigan asab toblash vositasi!",
-    "icon": "🎈",
+    "icon": "gem",
     "rarity": "Rare"
   },
   {
     "id": 19,
     "name": "Bitta Oynagi Yo'q Ko'zoynak",
     "desc": "Dunyoni faqat 50% ko'rishni xohlovchilar uchun zamonaviy linza!",
-    "icon": "🕶️",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 20,
     "name": "Yog'och Bolta (O'yinchoq)",
     "desc": "O'tin yorishga mutlaqo yaramaydi, lekin qaltiratadi!",
-    "icon": "🪓",
+    "icon": "medal",
     "rarity": "Rare"
   },
   {
     "id": 21,
     "name": "Bitta Bokser Qo'lqopi (Chap qo'l)",
     "desc": "Faqat chap qo'lda jang qiladigan bir qo'lli boks ustasi sovg'asi!",
-    "icon": "🥊",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 22,
     "name": "Yarimta Banan Po'chog'i",
     "desc": "Yo'lingizdagi raqiblarni chalib yiqitish uchun klassik tuzoq!",
-    "icon": "🍌",
+    "icon": "wand",
     "rarity": "Rare"
   },
   {
     "id": 23,
     "name": "Tuklari To'kilgan Tish Cho'tkasi",
     "desc": "Tishni tozalash o'rniga milkni qitiqlaydigan yodgorlik!",
-    "icon": "🪥",
+    "icon": "shield",
     "rarity": "Rare"
   },
   {
     "id": 24,
     "name": "Yarimta Qizil G'isht",
     "desc": "Cho'ntakda olib yurish uchun juda og'ir, lekin ishonchli boylik!",
-    "icon": "🧱",
+    "icon": "rocket",
     "rarity": "Rare"
   },
   {
     "id": 25,
     "name": "Bo'sh Qog'oz Naychasi (Karton)",
     "desc": "Durbin qilib qarasa uzoqdagi kelajakni tumanli ko'rsatadi!",
-    "icon": "🧻",
+    "icon": "bolt",
     "rarity": "Rare"
   },
   {
     "id": 26,
     "name": "Singan Plastik Qalam",
     "desc": "Yozayotganda doim sinadigan eng asabiy o'quv quroli!",
-    "icon": "✏️",
+    "icon": "flame",
     "rarity": "Rare"
   },
   {
     "id": 27,
     "name": "Muddati O'tgan Chipta (2015)",
     "desc": "2015-yildagi avtobus uchun to'langan tarixiy hujjat!",
-    "icon": "🎟️",
+    "icon": "sparkles",
     "rarity": "Rare"
   },
   {
     "id": 28,
     "name": "Bir Dona Gugurt Cho'pi (Yongan)",
     "desc": "U bilan hech narsani yoqib bo'lmaydi, lekin qora iz qoldiradi!",
-    "icon": "🪵",
+    "icon": "crystal",
     "rarity": "Rare"
   },
   {
     "id": 29,
     "name": "O'chib Qolgan Batareyka",
     "desc": "Pultga urib-urib ishlatiladigan afsonaviy energiya manbai!",
-    "icon": "🔋",
+    "icon": "gift",
     "rarity": "Rare"
   },
   {
     "id": 30,
     "name": "Simi Uzilgan Quloqchin (Bir quloq)",
     "desc": "Faqat chap quloqda musiqa eshitadigan g'alati aksessuar!",
-    "icon": "🎧",
+    "icon": "sword",
     "rarity": "Rare"
   },
   {
     "id": 31,
     "name": "Teshik Soyabon",
     "desc": "Yomg'irda boshingizni emas, yelkangizni ho'l qiladigan maxsus model!",
-    "icon": "☂️",
+    "icon": "phoenix",
     "rarity": "Rare"
   },
   {
     "id": 32,
     "name": "Yopishqoq Saqich (Parta tagidan)",
     "desc": "Maktab partasining tagidan topilgan 10 yillik yodgorlik!",
-    "icon": "🍬",
+    "icon": "dragon",
     "rarity": "Rare"
   },
   {
     "id": 33,
     "name": "Plastik Qalpog'i Yo'q Ruchka",
     "desc": "Cho'ntakni ko'kartirib siyoh oqizish bo'yicha chempion!",
-    "icon": "🖊️",
+    "icon": "crown",
     "rarity": "Rare"
   },
   {
     "id": 34,
     "name": "Echki Shoxi (Bir dona)",
     "desc": "Devorga osib qo'ysa uyga hech kim kirmaydigan himoya vositasi!",
-    "icon": "🐐",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 35,
     "name": "Qaynona Ko'zoynagi",
     "desc": "Hamma narsadan kamchilik topib ko'rsatadigan super-mikroskop!",
-    "icon": "👵",
+    "icon": "crown",
     "rarity": "Legendary"
   },
   {
     "id": 36,
     "name": "Zanglagan Qulf (Kalitsiz)",
     "desc": "Uni ochishning iloji yo'q, yopishning ham iloji yo'q!",
-    "icon": "🔒",
+    "icon": "medal",
     "rarity": "Rare"
   },
   {
     "id": 37,
     "name": "Tugmasi Yo'q Ko'ylak",
     "desc": "Shamolda hilpirab turadigan erkin uslubdagi kiyim!",
-    "icon": "👔",
+    "icon": "star",
     "rarity": "Rare"
   },
   {
     "id": 38,
     "name": "Sovuq Choy Qoldig'i",
     "desc": "Kecha ertalab damlangan va unutilgan muzdek choy!",
-    "icon": "🫖",
+    "icon": "wand",
     "rarity": "Rare"
   },
   {
     "id": 39,
     "name": "Dumi Yo'q Qovoq",
     "desc": "Oshga solishga juda katta, pichoq kesmaydigan toshdek poliz ekani!",
-    "icon": "🎃",
+    "icon": "shield",
     "rarity": "Rare"
   },
   {
     "id": 40,
     "name": "Sho'r Suvli Muzqaymoq",
     "desc": "Yozda chanqaganda ichish mutlaqo tavsiya etilmaydi!",
-    "icon": "🍦",
+    "icon": "rocket",
     "rarity": "Rare"
   },
   {
     "id": 41,
     "name": "Singan Tishli Taroq",
     "desc": "Soch taraganda sochlarni gajak qilib chigallashtiradi!",
-    "icon": "🪮",
+    "icon": "bolt",
     "rarity": "Rare"
   },
   {
     "id": 42,
     "name": "Boshsiz Qo'g'irchoq",
     "desc": "Kechasi xonada qoldirish qo'rqinchli bo'lgan g'alati o'yinchoq!",
-    "icon": "🎎",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 43,
     "name": "Zanglagan Dazmol",
     "desc": "Kiyimni tekislash o'rniga qora dog' bosadigan antikvariat!",
-    "icon": "🪨",
+    "icon": "sparkles",
     "rarity": "Rare"
   },
   {
     "id": 44,
     "name": "Pechkadan Chiqqan Kuygan Kultepa",
     "desc": "Hidi 3 kunga yetadigan o'ta qarsildoq non!",
-    "icon": "🫓",
+    "icon": "crystal",
     "rarity": "Rare"
   },
   {
     "id": 45,
     "name": "Qo'li Yo'q Qorbobo",
     "desc": "Bahor kelganda erib bitadigan sovuq sovg'a!",
-    "icon": "⛄",
+    "icon": "gift",
     "rarity": "Rare"
   },
   {
     "id": 46,
     "name": "Singan Chaqmoqtosh (Zajigalka)",
     "desc": "Gazi to'la, lekin uchqun chiqarmaydigan asabiy narsa!",
-    "icon": "🔥",
+    "icon": "sword",
     "rarity": "Rare"
   },
   {
     "id": 47,
     "name": "Kiyilmagan 50-razmer Botinka",
     "desc": "Ichiga ikkita oyoq bemalol sig'adigan bahaybat poyabzal!",
-    "icon": "🥾",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 48,
     "name": "Dastasi Yo'q Bolg'a",
     "desc": "Faqat temir boshidan iborat og'ir vaznli mo''jiza!",
-    "icon": "🔨",
+    "icon": "dragon",
     "rarity": "Rare"
   },
   {
     "id": 49,
     "name": "G'ildiragi Yo'q Samokat",
     "desc": "Ustiga chiqib turish mumkin, lekin harakatlanmaydi!",
-    "icon": "🛴",
+    "icon": "crown",
     "rarity": "Rare"
   },
   {
     "id": 50,
     "name": "Pufagi Chiqib Ketgan Durbin",
     "desc": "Qaragan odam faqat qorong'ulikni ko'radigan optika!",
-    "icon": "🔭",
+    "icon": "gem",
     "rarity": "Rare"
   },
   {
     "id": 51,
     "name": "Tugab Qolgan Tasmali Kassetasi",
     "desc": "Qalam bilan aylantirib tasmolash kerak bo'lgan retro boylik!",
-    "icon": "📼",
+    "icon": "trophy",
     "rarity": "Rare"
   },
   {
     "id": 52,
     "name": "Bo'sh Paket (Salofan)",
     "desc": "Ichida faqat toza Toshkent havosi qolgan yengil sovg'a!",
-    "icon": "🛍️",
+    "icon": "medal",
     "rarity": "Rare"
   },
   {
     "id": 53,
     "name": "Qulog'i Kesilgan Krujka",
     "desc": "Ushlasangiz qo'lingiz kuyadigan qulay bo'lmagan idish!",
-    "icon": "☕",
+    "icon": "star",
     "rarity": "Rare"
   },
   {
     "id": 54,
     "name": "Simto'rli Chivin Urgich",
     "desc": "Chivinlar uning teshigidan bemalol o'tib ketadi!",
-    "icon": "🏸",
+    "icon": "wand",
     "rarity": "Rare"
   },
   {
     "id": 55,
     "name": "Zanglagan Velosiped Zanjiri",
     "desc": "Qo'lni qoraytirib kerosin hidi taratadigan ehtiyot qism!",
-    "icon": "⛓️",
+    "icon": "shield",
     "rarity": "Rare"
   },
   {
     "id": 56,
     "name": "Muzlagan Suvli Butilka",
     "desc": "Ichish uchun 5 soat kutish kerak bo'lgan aysberg!",
-    "icon": "🧊",
+    "icon": "rocket",
     "rarity": "Rare"
   },
   {
     "id": 57,
     "name": "Toshdek Qattiq Qurt",
     "desc": "Faqat bolg'a bilan urib maydalash mumkin bo'lgan ozuqa!",
-    "icon": "⚪",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 58,
     "name": "Ichida Ignasi Bor Qopqoq",
     "desc": "Tikuvchilik qutisini ochganda barmoqqa kiradigan narsa!",
-    "icon": "🪡",
+    "icon": "flame",
     "rarity": "Rare"
   },
   {
     "id": 59,
     "name": "Qurib Qolgan Kley (Yelim)",
     "desc": "Qog'ozni emas, faqat o'zining qopqog'ini yopishtirgan!",
-    "icon": "🧴",
+    "icon": "sparkles",
     "rarity": "Rare"
   },
   {
     "id": 60,
     "name": "Bitta Chap Qo'lqoq (Qishki)",
     "desc": "O'ng qo'li yo'qolib qolgan yolg'iz qolgan jun buyum!",
-    "icon": "🧤",
+    "icon": "crystal",
     "rarity": "Rare"
   },
   {
     "id": 61,
     "name": "Ipga Boylangan Qog'oz Samolyot",
     "desc": "Uchsa ham nariga ketolmaydigan qisqa masofali samolyot!",
-    "icon": "✈️",
+    "icon": "gift",
     "rarity": "Rare"
   },
   {
     "id": 62,
     "name": "Qotgan Konfet (Karamel)",
     "desc": "Plombani sug'urib olish uchun maxsus tish shifokori quroli!",
-    "icon": "🍬",
+    "icon": "sword",
     "rarity": "Rare"
   },
   {
     "id": 63,
     "name": "Tugmasi Yo'q Pult",
     "desc": "Kanalni almashtirish uchun gugurt cho'pi bilan bosiladigan pult!",
-    "icon": "📱",
+    "icon": "phoenix",
     "rarity": "Rare"
   },
   {
     "id": 64,
     "name": "Suvi Qochgan Limon",
     "desc": "Siqsa ham bir tomchi sharbat chiqmaydigan sarg'aygan meva!",
-    "icon": "🍋",
+    "icon": "dragon",
     "rarity": "Rare"
   },
   {
     "id": 65,
     "name": "Og'zi Keng Ko'za",
     "desc": "Ichiga tanga tashlasa chiqmaydigan g'alati idish!",
-    "icon": "🏺",
+    "icon": "crown",
     "rarity": "Rare"
   },
   {
     "id": 66,
     "name": "Singan Futbol To'pi (Yassi)",
     "desc": "Tepsa uchmaydigan, faqat yerda dumalaydigan charm qoplama!",
-    "icon": "⚽",
+    "icon": "gem",
     "rarity": "Rare"
   },
   {
     "id": 67,
     "name": "Bo'yoqli Shvabra",
     "desc": "Pol artganda oppoq laminatni yashil qilib ketadigan vosita!",
-    "icon": "🪠",
+    "icon": "trophy",
     "rarity": "Rare"
   },
   {
     "id": 68,
     "name": "Plastik Qirqilgan Bakalashka",
     "desc": "Tomchilab turgan kran ostiga qo'yish uchun xalqona vosita!",
-    "icon": "🍾",
+    "icon": "medal",
     "rarity": "Rare"
   },
   {
     "id": 69,
     "name": "Momiq Paxmoli Qolmagan Yostiq",
     "desc": "Taxtadek qattiq, ertalab bo'yinni qotiradigan yostiqcha!",
-    "icon": "🛏️",
+    "icon": "star",
     "rarity": "Rare"
   },
   {
     "id": 70,
     "name": "Eski Telefon Zaryadchik (Simi ochiq)",
     "desc": "Sal qimirlasa zaryad olmaydigan, burchakka qisib qo'yiladigan sim!",
-    "icon": "🔌",
+    "icon": "wand",
     "rarity": "Rare"
   },
   {
     "id": 71,
     "name": "Yamoqli Qora Kolgotki",
     "desc": "Tizzasida yashil 'zelenka' izi qolgan maktab davri libosi!",
-    "icon": "👖",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 72,
     "name": "Qo'shnining Adashib Chiqqan Tovuq Tuxumi",
     "desc": "Sizning hovlingizga tushib qolgan shubhali o'lja!",
-    "icon": "🥚",
+    "icon": "rocket",
     "rarity": "Rare"
   },
   {
     "id": 73,
     "name": "Baland Ovozli Budilnik (Qo'ng'irog'i sinib qolgan)",
     "desc": "O'z vaqtida jiringlamay, 2 soat kech chalinadigan soat!",
-    "icon": "⏰",
+    "icon": "bolt",
     "rarity": "Rare"
   },
   {
     "id": 74,
     "name": "Cho'ntagi Teshik Shim",
     "desc": "Tanga solsangiz to'g'ri paypog'ingizga tushadigan qulay kiyim!",
-    "icon": "👖",
+    "icon": "flame",
     "rarity": "Rare"
   },
   {
     "id": 75,
     "name": "To'kilgan Mayonez Qalpog'i",
     "desc": "Muzlatgich eshigiga yopishib qolgan sirli narsa!",
-    "icon": "🥫",
+    "icon": "sparkles",
     "rarity": "Rare"
   },
   {
     "id": 76,
     "name": "Chala Yeyilgan Xurmo",
     "desc": "Og'izni g'ijim qilib bog'laydigan mevali syurpriz!",
-    "icon": "🫐",
+    "icon": "crystal",
     "rarity": "Rare"
   },
   {
     "id": 77,
     "name": "Rangli Lenta (Sovg'asiz)",
     "desc": "Chiroyli tugilgan, lekin ichida hech narsa yo'q quti!",
-    "icon": "🎀",
+    "icon": "gift",
     "rarity": "Rare"
   },
   {
     "id": 78,
     "name": "Zanglagan Qaychi (Qog'ozni g'ajaydigan)",
     "desc": "Kesish o'rniga qog'ozni g'ijimlab yirtadigan asbob!",
-    "icon": "✂️",
+    "icon": "sword",
     "rarity": "Rare"
   },
   {
     "id": 79,
     "name": "Ichida Bo'shliq Bor Tarvuz",
     "desc": "Chertsa jaranglaydi, ochsa ichi g'ovak bo'shliq!",
-    "icon": "🍉",
+    "icon": "phoenix",
     "rarity": "Rare"
   },
   {
     "id": 80,
     "name": "To'xtab Qolgan Qumsoat",
     "desc": "Qumi tiqilib qolgan abadiy vaqt o'lchagich!",
-    "icon": "⏳",
+    "icon": "dragon",
     "rarity": "Rare"
   },
   {
     "id": 81,
     "name": "Plastik Qoraygan Qoshiqcha",
     "desc": "Issiq choyga solganda egilib qolgan bir martalik qoshiq!",
-    "icon": "🥄",
+    "icon": "crown",
     "rarity": "Rare"
   },
   {
     "id": 82,
     "name": "Yirtiq Quloqli Qoyoncha (O'yinchoq)",
     "desc": "Ko'zi tushib qolgan, lekin samimiy kulib turadigan quyon!",
-    "icon": "🐰",
+    "icon": "gem",
     "rarity": "Rare"
   },
   {
     "id": 83,
     "name": "Simyog'ochdagi E'lon Qog'ozi (Yirtilgan)",
     "desc": "'Sotiladi... kimga murojaat qilish' qismi yo'q qog'ozcha!",
-    "icon": "📄",
+    "icon": "trophy",
     "rarity": "Rare"
   },
   {
     "id": 84,
     "name": "Bir Dona Spichka Qutisi (Ichida 1 ta dona)",
     "desc": "Shamolda yoqishga urinib bo'lmaydigan yagona umid!",
-    "icon": "📦",
+    "icon": "medal",
     "rarity": "Rare"
   },
   {
     "id": 85,
     "name": "Chiqindisiz Qolgan Qalam Yo'ngich",
     "desc": "Ichida faqat yog'och qirindilari tiqilib qolgan ustaracha!",
-    "icon": "🗜️",
+    "icon": "star",
     "rarity": "Rare"
   },
   {
     "id": 86,
     "name": "Kamera Ko'zi Yopilgan Skotch",
     "desc": "Xavfsizlik uchun noutbuk kamerasiga yopishtirilgan qora lenta!",
-    "icon": "📹",
+    "icon": "wand",
     "rarity": "Rare"
   },
   {
     "id": 87,
     "name": "Yuvilgan Paypoqning Jufti (Qidirilmoqda)",
     "desc": "Kir yuvish mashinasi yutib yuborgan juftining akasi!",
-    "icon": "🧦",
+    "icon": "crown",
     "rarity": "Legendary"
   },
   {
     "id": 88,
     "name": "Qotgan Shirinlik (Xolva)",
     "desc": "1998-yildan beri xolodilnikda saqlanayotgan shirin tosh!",
-    "icon": "🥮",
+    "icon": "rocket",
     "rarity": "Rare"
   },
   {
     "id": 89,
     "name": "Ipiga Tugun Tushgan Naushnik",
     "desc": "Ochish uchun yarim soat vaqt va oliy ma'lumot talab qilinadigan sim!",
-    "icon": "🎧",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 90,
     "name": "Qulog'i Qaytgan Daftar Varonkasi",
     "desc": "Barcha varoqlari g'ijimlangan chiziqsiz daftar!",
-    "icon": "📓",
+    "icon": "flame",
     "rarity": "Rare"
   },
   {
     "id": 91,
     "name": "Sovun Ko'pigi Uchirish Quvurchasi",
     "desc": "Puflasangiz ko'zga sovun sepiladigan sho'x asbob!",
-    "icon": "🫧",
+    "icon": "sparkles",
     "rarity": "Rare"
   },
   {
     "id": 92,
     "name": "Suvi Qolmagan Marker",
     "desc": "Doskaga chizsa faqat qirilgan ovoz chiqaradigan quruq qalam!",
-    "icon": "🖊️",
+    "icon": "crystal",
     "rarity": "Rare"
   },
   {
     "id": 93,
     "name": "Eski CD Disk (Ustida tirnalgan izlar)",
     "desc": "Faqat 3-qo'shiqni chala o'qiydigan lazer disk!",
-    "icon": "💿",
+    "icon": "gift",
     "rarity": "Rare"
   },
   {
     "id": 94,
     "name": "Plastik Quti (Ichida ip-igna bor)",
     "desc": "Pechenye kutgan bolalarning eng katta umidsizlik qutisi!",
-    "icon": "🧵",
+    "icon": "crown",
     "rarity": "Legendary"
   },
   {
     "id": 95,
     "name": "Qovun Tilimi Po'chog'i",
     "desc": "Shirasini pashshalar aylanib yurgan yozgi qoldiq!",
-    "icon": "🍈",
+    "icon": "phoenix",
     "rarity": "Rare"
   },
   {
     "id": 96,
     "name": "Toshli Guruch Donasi",
     "desc": "Osh yeyayotganda tishga qirsillab tegadigan yagona donacha!",
-    "icon": "🍚",
+    "icon": "dragon",
     "rarity": "Rare"
   },
   {
     "id": 97,
     "name": "Kiyilmagan Galstuk (Eski maktab davri)",
     "desc": "Bo'yinga taqsa bo'g'ib qo'yadigan yaltiroq qizil lenta!",
-    "icon": "👔",
+    "icon": "crown",
     "rarity": "Rare"
   },
   {
     "id": 98,
     "name": "Bo'sh Qolgan Parfyum Flakoni",
     "desc": "Hidi qolgan, lekin ichidan havodan boshqa hech narsa chiqmaydi!",
-    "icon": "🧴",
+    "icon": "gem",
     "rarity": "Rare"
   },
   {
     "id": 99,
     "name": "Tugab Qolgan Tish Pastasi Tubiki",
     "desc": "Qoshiq bilan siqib ham chiqarib bo'lmaydigan quruq truba!",
-    "icon": "🪥",
+    "icon": "trophy",
     "rarity": "Rare"
   },
   {
     "id": 100,
     "name": "Oltin Qoshiqli Eski Choynak",
     "desc": "100-o'ringa beriladigan 'Super Kulgili Oltin Kubok'!",
-    "icon": "🏆",
+    "icon": "crown",
     "rarity": "Legendary"
   },
   {
     "id": 101,
     "name": "Sehrli Chorsu Shapkalari",
     "desc": "Boshga kiysa inglizcha so'zlarni unutdiradigan milliy do'ppi!",
-    "icon": "🧢",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 102,
     "name": "Singan Cho'p Muzqaymoq Cho'pi",
     "desc": "Ustida 'Yana bitta yuting' degan yozuvi o'chib ketgan cho'p!",
-    "icon": "🪵",
+    "icon": "wand",
     "rarity": "Rare"
   },
   {
     "id": 103,
     "name": "Teshik Rezina Etik (Yashil)",
     "desc": "Loy ko'lmakka tushganda ichiga loy to'ldiradigan poyabzal!",
-    "icon": "👢",
+    "icon": "gem",
     "rarity": "Epic"
   },
   {
     "id": 104,
     "name": "Qurigan Atirgul Bargi",
     "desc": "Kitob orasida unutilib ketgan romantik sarg'ish yaproq!",
-    "icon": "🥀",
+    "icon": "rocket",
     "rarity": "Rare"
   },
   {
     "id": 105,
     "name": "Sirli Oshxona Qozonchasi Qopqog'i",
     "desc": "Pildirab qaynab turganda ovoz chiqarib o'zini ko'rsatadigan qopqoq!",
-    "icon": "🍲",
+    "icon": "crown",
     "rarity": "Legendary"
   }
 ];
@@ -2814,7 +2814,7 @@ window.ETHITH_PACKS = [
     "type": "daily",
     "price": 0,
     "isFreeDaily": true,
-    "icon": "🎁",
+    "icon": "gift",
     "desc": "Har kuni soat 00:00 dan so'ng yangi kun boshlanishi bilan 1 marta bepul ochiladigan maxsus quti! Ichidan 50 - 250 Coin yoki sovrinlar chiqadi.",
     "badge": "KUNLIK 00:00 RESET",
     "gradient": "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
@@ -2826,7 +2826,7 @@ window.ETHITH_PACKS = [
     "name": "Omadli Sovrin Packi",
     "type": "prize",
     "price": 150,
-    "icon": "💎",
+    "icon": "gem",
     "desc": "Katalogdagi barcha o'zbekcha qiziqarli sovg'alar! Oddiy, Kamyob, Epik va eng baland Afsonaviy buyumlar tushishi mumkin.",
     "badge": "OMAD SINOVI",
     "gradient": "linear-gradient(135deg, #b45309 0%, #d97706 50%, #fbbf24 100%)",
@@ -2838,7 +2838,7 @@ window.ETHITH_PACKS = [
     "name": "Chat Emojilar Packi",
     "type": "emoji",
     "price": 80,
-    "icon": "⚡",
+    "icon": "chat",
     "desc": "Telegram chat va xabarlarga reaksiya bildirish uchun nodir emojilar! Kamdan-kam uchraydigan Epic va Legendary reaksiyalarni oching.",
     "badge": "CHAT & REAKSIYA",
     "gradient": "linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #60a5fa 100%)",
@@ -2850,7 +2850,7 @@ window.ETHITH_PACKS = [
     "name": "Boys Avatar Pack",
     "type": "avatar_boy",
     "price": 200,
-    "icon": "👑",
+    "icon": "crown",
     "desc": "Yigitlar uchun eksklyuziv fantastik, anime va cyberpunk qahramonlar! Tojdor qirollar, kiber-samuraylar va kosmik jangchilar.",
     "badge": "YIGITLAR AVATARI",
     "gradient": "linear-gradient(135deg, #3730a3 0%, #4f46e5 50%, #818cf8 100%)",
@@ -2862,7 +2862,7 @@ window.ETHITH_PACKS = [
     "name": "Girls Avatar Pack",
     "type": "avatar_girl",
     "price": 200,
-    "icon": "✨",
+    "icon": "sparkles",
     "desc": "Qizlar uchun sehrli, kinomatografik, kosmik va malika qahramonlar! Oltin tojli malikalar, kiber-valkiriyalar va ma'budalar.",
     "badge": "QIZLAR AVATARI",
     "gradient": "linear-gradient(135deg, #be185d 0%, #db2777 50%, #f472b6 100%)",
@@ -2874,7 +2874,7 @@ window.ETHITH_PACKS = [
     "name": "Universal Mega Pack",
     "type": "mega",
     "price": 250,
-    "icon": "🌌",
+    "icon": "galaxy",
     "desc": "Barcha narsalar jamlangan super pack! Ichidan istalgan narsa: Katta ETHITH Coinlar, nodir sovrinlar, chat emojilari, yigitlar va qizlar fantastik avatarlari chiqishi mumkin!",
     "badge": "HAMMASI BIRDA",
     "gradient": "linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #ec4899 100%)",
@@ -2886,7 +2886,7 @@ window.ETHITH_PACKS = [
     "name": "Cyberpunk Neon Elite Pack",
     "type": "cyber_neon",
     "price": 350,
-    "icon": "⚡",
+    "icon": "bolt",
     "desc": "Futuristik kiberpank neon ramkalar, kiber-samuray avatarlari, neon chat effektlari va katta coinlar to'plami!",
     "badge": "KIBER NEON",
     "gradient": "linear-gradient(135deg, #09090b 0%, #06b6d4 50%, #3b82f6 100%)",
@@ -2898,7 +2898,7 @@ window.ETHITH_PACKS = [
     "name": "Mythic Dragon Sovereign Pack",
     "type": "mythic_dragon",
     "price": 400,
-    "icon": "🐉",
+    "icon": "dragon",
     "desc": "Qadimiy olovli ajdarho auralari, afsonaviy personajlar, olovli qizil chat reaksiyalari va imperatorlik tangalari!",
     "badge": "AFSONAVIY AJDAR",
     "gradient": "linear-gradient(135deg, #450a0a 0%, #dc2626 50%, #f97316 100%)",
@@ -2910,7 +2910,7 @@ window.ETHITH_PACKS = [
     "name": "Galaxy Nebula Supreme Pack",
     "type": "galaxy_nebula",
     "price": 320,
-    "icon": "🌌",
+    "icon": "galaxy",
     "desc": "Fazoviy tumanliklar, kosmik sayohatchi avatarlari, super-portlash chaqnashlari va yulduzlar changi xazinasi!",
     "badge": "KOSMIK GALAXY",
     "gradient": "linear-gradient(135deg, #1e1b4b 0%, #6366f1 50%, #a855f7 100%)",
@@ -2922,7 +2922,7 @@ window.ETHITH_PACKS = [
     "name": "Royal Golden Crown Pack",
     "type": "royal_crown",
     "price": 450,
-    "icon": "👑",
+    "icon": "crown",
     "desc": "Shohona olmos tojlar, oliy hukmdorlik ramzlari, tillarang imperatorlik personajlari va eng baland sovrinlar!",
     "badge": "SHOHONA TOJ",
     "gradient": "linear-gradient(135deg, #78350f 0%, #f59e0b 50%, #fef08a 100%)",
@@ -2934,7 +2934,7 @@ window.ETHITH_PACKS = [
     "name": "Shadow Ninja Phantom Pack",
     "type": "shadow_ninja",
     "price": 380,
-    "icon": "🥷",
+    "icon": "ninja",
     "desc": "Tungi sharpalar, qora maskali afsonaviy nindzyalar, yashirin xanjarlar va sirli tungi tangalar!",
     "badge": "SOYA NINJASI",
     "gradient": "linear-gradient(135deg, #020617 0%, #1e293b 50%, #475569 100%)",
@@ -2946,7 +2946,7 @@ window.ETHITH_PACKS = [
     "name": "Ancient Pharaoh Relic Pack",
     "type": "ancient_pharaoh",
     "price": 420,
-    "icon": "🪙",
+    "icon": "pyramid",
     "desc": "Qadimgi Misr ehromlari xazinasi, tillo sarkofaglar, fir'avnlar toji va afsonaviy qadimiy boyliklar!",
     "badge": "MISR FIR'AVNI",
     "gradient": "linear-gradient(135deg, #3f2c1d 0%, #b45309 50%, #fde047 100%)",
@@ -2958,7 +2958,7 @@ window.ETHITH_PACKS = [
     "name": "Magic Wizard Arcana Pack",
     "type": "magic_wizard",
     "price": 360,
-    "icon": "🧙‍♂️",
+    "icon": "wand",
     "desc": "Qadimgi afsun kitoblari, sehrli tayoqchalar, afsungar avatarlar va billur shar sirlari to'plami!",
     "badge": "SEHRGAR AFSUN",
     "gradient": "linear-gradient(135deg, #2e1065 0%, #7e22ce 50%, #c084fc 100%)",
@@ -2970,7 +2970,7 @@ window.ETHITH_PACKS = [
     "name": "Steampunk Chrono Gear Pack",
     "type": "steampunk_clock",
     "price": 340,
-    "icon": "⚙️",
+    "icon": "settings",
     "desc": "Tishli g'ildiraklar, mis mexanizmlar, stimpank personajlar va kutilmagan retro xazina!",
     "badge": "STIMPANK",
     "gradient": "linear-gradient(135deg, #451a03 0%, #9a3412 50%, #f59e0b 100%)",
@@ -2982,7 +2982,7 @@ window.ETHITH_PACKS = [
     "name": "Oceanic Atlantis Leviathan Pack",
     "type": "atlantis_ocean",
     "price": 390,
-    "icon": "🔱",
+    "icon": "trident",
     "desc": "Atlantida qa'ridagi dengiz marvaridlari, trident chaqnashlari va moviy suv to'lqinlari qahramonlari!",
     "badge": "ATLANTIDA",
     "gradient": "linear-gradient(135deg, #083344 0%, #0891b2 50%, #67e8f9 100%)",
@@ -2994,7 +2994,7 @@ window.ETHITH_PACKS = [
     "name": "Cosmic Black Hole Singularity Pack",
     "type": "cosmic_blackhole",
     "price": 500,
-    "icon": "🌌",
+    "icon": "blackhole",
     "desc": "Gravitatsion to'lqinlar, sirli kvant portallari, qora tuynuk markazidagi ulkan boyliklar va personajlar!",
     "badge": "QORA TUYNUK",
     "gradient": "linear-gradient(135deg, #030712 0%, #312e81 50%, #a21caf 100%)",
@@ -3006,7 +3006,7 @@ window.ETHITH_PACKS = [
     "name": "Samurai Bushido Honor Pack",
     "type": "samurai_honor",
     "price": 410,
-    "icon": "⚔️",
+    "icon": "sword",
     "desc": "Yapon katanalari, samuray zirhlari, sharaf ramzlari va qizil quyosh jangchilari!",
     "badge": "SAMURAY QADRIYATI",
     "gradient": "linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #ffffff 100%)",
@@ -3018,7 +3018,7 @@ window.ETHITH_PACKS = [
     "name": "Cyberpunk 2099 Matrix Pack",
     "type": "cyberpunk_2099",
     "price": 440,
-    "icon": "🦾",
+    "icon": "cyborg",
     "desc": "Kelajak kiborik jangchilari, xakerlik kodlari va neon kiborg personajlar jamlanmasi!",
     "badge": "KIBERPANK 2099",
     "gradient": "linear-gradient(135deg, #042f2e 0%, #0d9488 50%, #a855f7 100%)",
@@ -3030,7 +3030,7 @@ window.ETHITH_PACKS = [
     "name": "Phoenix Eternal Flame Pack",
     "type": "phoenix_fire",
     "price": 480,
-    "icon": "🦅",
+    "icon": "phoenix",
     "desc": "Qayta tiriluvchi afsonaviy olovli qush, qanotli personajlar va chaqnoq alanga xazinasi!",
     "badge": "OLOVLI FENIKS",
     "gradient": "linear-gradient(135deg, #7c2d12 0%, #ea580c 50%, #fbbf24 100%)",
@@ -3042,7 +3042,7 @@ window.ETHITH_PACKS = [
     "name": "Immortal Olympus Gods Pack",
     "type": "immortal_gods",
     "price": 550,
-    "icon": "⚡",
+    "icon": "bolt",
     "desc": "Olimp ma'budlari, Zevs chaqmoqlari, oltin tojlari va oliy tangalar to'plami!",
     "badge": "BOQIYLAR ZEVS",
     "gradient": "linear-gradient(135deg, #713f12 0%, #ca8a04 50%, #fef08a 100%)",
@@ -3056,7 +3056,7 @@ window.ETHITH_BOOSTERS = [
     "id": "50_50",
     "name": "50/50 (Ikki xatoni o'chirish)",
     "price": 150,
-    "icon": "✂️",
+    "icon": "scissors",
     "desc": "Savoldagi 2 ta noto'g'ri javob variantini o'chirib tashlaydi. (Quiz va A1-C2 testlarida ishlaydi)",
     "badge": "KUCHAYTIRGICH",
     "gradient": "linear-gradient(135deg, #0284c7, #0369a1)",
@@ -3066,7 +3066,7 @@ window.ETHITH_BOOSTERS = [
     "id": "time_freeze",
     "name": "Vaqt muzlatgich (Time Freeze)",
     "price": 200,
-    "icon": "⏱️",
+    "icon": "snowflake",
     "desc": "Quiz bellashuvidagi 10 soniyalik taymerni 15 soniyaga to'xtatib / uzaytirib beradi.",
     "badge": "KUCHAYTIRGICH",
     "gradient": "linear-gradient(135deg, #0f766e, #0d9488)",
@@ -3076,7 +3076,7 @@ window.ETHITH_BOOSTERS = [
     "id": "shield",
     "name": "Qalqon (Shield)",
     "price": 250,
-    "icon": "🛡️",
+    "icon": "shield",
     "desc": "Quiz bellashuvida 1 marta xato qilganda, 500 ball jarima olib tashlanishidan saqlab qoladi.",
     "badge": "HIMOYA",
     "gradient": "linear-gradient(135deg, #4338ca, #3730a3)",
@@ -3086,7 +3086,7 @@ window.ETHITH_BOOSTERS = [
     "id": "booster_2x",
     "name": "2x Coin Booster (1 soat)",
     "price": 400,
-    "icon": "⚡",
+    "icon": "bolt",
     "desc": "Keyingi 1 soat ichida yechilgan barcha A1–C2 dars testlaridan 2 barobar ko'p tanga beriladi!",
     "badge": "DOUBLER",
     "gradient": "linear-gradient(135deg, #b45309, #d97706)",
@@ -3096,7 +3096,7 @@ window.ETHITH_BOOSTERS = [
     "id": "hint_master",
     "name": "Donishmand Maslahati (Smart Hint)",
     "price": 120,
-    "icon": "💡",
+    "icon": "bulb",
     "desc": "Savol bo'yicha to'g'ri javobga o'ta aniq mantiqiy ishora yoki tushuntirish beradi.",
     "badge": "YORDAM",
     "gradient": "linear-gradient(135deg, #d97706, #f59e0b)",
@@ -3106,7 +3106,7 @@ window.ETHITH_BOOSTERS = [
     "id": "second_chance",
     "name": "Ikkinchi Imkoniyat (Second Chance)",
     "price": 180,
-    "icon": "🔄",
+    "icon": "transfer",
     "desc": "Savolda adashib xato variant tanlansa, xatoni bekor qilib, yana 1 marta qayta tanlash imkonini beradi.",
     "badge": "IMKONIYAT",
     "gradient": "linear-gradient(135deg, #0284c7, #38bdf8)",
@@ -3116,7 +3116,7 @@ window.ETHITH_BOOSTERS = [
     "id": "skip_pass",
     "name": "Savoldan Sakrash (Skip Pass)",
     "price": 160,
-    "icon": "⏭️",
+    "icon": "skip",
     "desc": "O'ta qiyin savolni ball yo'qotmasdan o'tkazib yuboradi va savol uchun maksimal ballni taqdim etadi.",
     "badge": "SAKRASH",
     "gradient": "linear-gradient(135deg, #6366f1, #818cf8)",
@@ -3126,7 +3126,7 @@ window.ETHITH_BOOSTERS = [
     "id": "auto_solve",
     "name": "Avto-Yechim (AI Instasolve)",
     "price": 280,
-    "icon": "🤖",
+    "icon": "aiBot",
     "desc": "Sun'iy intellekt darhol ushbu savolning to'g'ri javobini avtomatik topib belgilaydi.",
     "badge": "AI YORDAM",
     "gradient": "linear-gradient(135deg, #7c3aed, #a855f7)",
@@ -3136,7 +3136,7 @@ window.ETHITH_BOOSTERS = [
     "id": "streak_protector",
     "name": "Streak Qutqaruvchi (Streak Saver)",
     "price": 140,
-    "icon": "🛡️",
+    "icon": "shield",
     "desc": "Xato javob berilganda ketma-ketlik (combo streak) uzilib 0 ga tushishining oldini oladi.",
     "badge": "STREAK",
     "gradient": "linear-gradient(135deg, #2563eb, #1d4ed8)",
@@ -3146,7 +3146,7 @@ window.ETHITH_BOOSTERS = [
     "id": "slow_motion",
     "name": "Sekinlashtirgich (Slow Mo)",
     "price": 130,
-    "icon": "⏳",
+    "icon": "hourglass",
     "desc": "Quiz bellashuvi taymerining yurish tezligini 2 barobar sekinlashtirib, o'ylashga ko'proq fursat beradi.",
     "badge": "SEKINLASHTIRISH",
     "gradient": "linear-gradient(135deg, #0d9488, #14b8a6)",
@@ -3156,7 +3156,7 @@ window.ETHITH_BOOSTERS = [
     "id": "time_bonus",
     "name": "Vaqt Qo'shimchasi (+20s)",
     "price": 110,
-    "icon": "⏱️",
+    "icon": "timer",
     "desc": "Quiz bellashuvi taymeriga darhol qo'shimcha +20 soniya vaqt qo'shib beradi.",
     "badge": "VAQT",
     "gradient": "linear-gradient(135deg, #059669, #10b981)",
@@ -3166,7 +3166,7 @@ window.ETHITH_BOOSTERS = [
     "id": "crit_strike",
     "name": "Kritik Zarba (2x Score Strike)",
     "price": 220,
-    "icon": "💥",
+    "icon": "burst",
     "desc": "Ushbu savolga to'g'ri javob berilsa, 2 barobar ko'p ball (1000 emas, 2000 ball) beradi.",
     "badge": "2X BALL",
     "gradient": "linear-gradient(135deg, #e11d48, #f43f5e)",
@@ -3176,7 +3176,7 @@ window.ETHITH_BOOSTERS = [
     "id": "coin_magnet",
     "name": "Tanga Magniti (Coin Magnet)",
     "price": 190,
-    "icon": "🧲",
+    "icon": "magnet",
     "desc": "Ushbu testdagi har bir to'g'ri javobdan qo'shimcha +5 tadan oltin tanga yig'ib beradi.",
     "badge": "TANGA",
     "gradient": "linear-gradient(135deg, #ea580c, #f97316)",
@@ -3186,7 +3186,7 @@ window.ETHITH_BOOSTERS = [
     "id": "ghost_shield",
     "name": "Arvoh Qalqoni (Double Shield)",
     "price": 320,
-    "icon": "👻",
+    "icon": "ghost",
     "desc": "Quiz bellashuvida 2 ta ketma-ket xatodan to'liq himoya qiladi (jarima olib tashlanmaydi).",
     "badge": "2X HIMOYA",
     "gradient": "linear-gradient(135deg, #475569, #64748b)",
@@ -3196,7 +3196,7 @@ window.ETHITH_BOOSTERS = [
     "id": "xp_booster",
     "name": "XP Bo'ron (2x Experience)",
     "price": 250,
-    "icon": "🚀",
+    "icon": "rocket",
     "desc": "Test yakunida beriladigan tajriba bali va reyting ochkolarini 2 barobar oshiradi.",
     "badge": "2X TAJRIBA",
     "gradient": "linear-gradient(135deg, #9333ea, #c026d3)",
@@ -3206,7 +3206,7 @@ window.ETHITH_BOOSTERS = [
     "id": "combo_fever",
     "name": "Super Kombo (3x Streak Fever)",
     "price": 210,
-    "icon": "🔥",
+    "icon": "flame",
     "desc": "Ketma-ket 3 ta to'g'ri javob uchun 3 barobar qo'shimcha bonus ballari hadya etadi.",
     "badge": "KOMBO",
     "gradient": "linear-gradient(135deg, #dc2626, #ef4444)",
@@ -3216,7 +3216,7 @@ window.ETHITH_BOOSTERS = [
     "id": "mind_reader",
     "name": "Fikr O'qish (Crowd Wisdom)",
     "price": 140,
-    "icon": "🔮",
+    "icon": "crystal",
     "desc": "Boshqa o'quvchilar ushbu savolda qaysi variantni tanlaganini foizlarda ko'rsatadi.",
     "badge": "FOIZLAR",
     "gradient": "linear-gradient(135deg, #4f46e5, #6366f1)",
@@ -3226,7 +3226,7 @@ window.ETHITH_BOOSTERS = [
     "id": "blessing_luck",
     "name": "Omad Barakoti (Lucky Blessing)",
     "price": 170,
-    "icon": "🍀",
+    "icon": "clover",
     "desc": "Test davomida har bir to'g'ri javobda tasodifiy oltin va kutilmagan bonuslar tushish imkoniyatini oshiradi.",
     "badge": "OMAD",
     "gradient": "linear-gradient(135deg, #15803d, #22c55e)",
@@ -3236,7 +3236,7 @@ window.ETHITH_BOOSTERS = [
     "id": "diamond_boost",
     "name": "Olmos Ko'paytirgich (Rating +50%)",
     "price": 300,
-    "icon": "💎",
+    "icon": "gem",
     "desc": "Quiz bellashuvida g'alaba qozonganda olinadigan reyting ballini +50% ga oshirib beradi.",
     "badge": "REYTING",
     "gradient": "linear-gradient(135deg, #0284c7, #0ea5e9)",
@@ -3248,1212 +3248,1377 @@ window.ETHITH_COSMETICS = {
   "nameStyles": [
     {
       "id": "flame",
-      "name": "🔥 Olovli Alanga",
+      "name": "Olovli Alanga",
       "price": 500,
       "desc": "Ismingiz atrofida olovli qizil yonuvchi aura effekti (7 kunlik)",
-      "className": "name-fx-flame"
+      "className": "name-fx-flame",
+      "iconKey": "flame"
     },
     {
       "id": "neon",
-      "name": "⚡ Kiber Neon",
+      "name": "Kiber Neon",
       "price": 500,
       "desc": "Ismingiz atrofida ko'k-kiber neon chaqnash effekti (7 kunlik)",
-      "className": "name-fx-neon"
+      "className": "name-fx-neon",
+      "iconKey": "bolt"
     },
     {
       "id": "gold",
-      "name": "✨ Shohona Oltin",
+      "name": "Shohona Oltin",
       "price": 750,
       "desc": "Ismingiz oltin shohona nur bilan tovlanib turadi (7 kunlik)",
-      "className": "name-fx-gold"
+      "className": "name-fx-gold",
+      "iconKey": "sparkles"
     },
     {
       "id": "emerald",
-      "name": "🟢 Zumrad Matritsa",
+      "name": "Zumrad Matritsa",
       "price": 450,
       "desc": "Yashil kiber matritsa oqimi effekti (7 kunlik)",
-      "className": "name-fx-emerald"
+      "className": "name-fx-emerald",
+      "iconKey": "gem"
     },
     {
       "id": "amethyst",
-      "name": "🟣 Suyuq Ametist",
+      "name": "Suyuq Ametist",
       "price": 550,
       "desc": "Sehrli binafsha suyuq plasma aulasi (7 kunlik)",
-      "className": "name-fx-amethyst"
+      "className": "name-fx-amethyst",
+      "iconKey": "crystal"
     },
     {
       "id": "crimson",
-      "name": "🔴 Qonli Qizil",
+      "name": "Qonli Qizil",
       "price": 600,
       "desc": "Qizil qotil chaqnashlar aulasi (7 kunlik)",
-      "className": "name-fx-crimson"
+      "className": "name-fx-crimson",
+      "iconKey": "flame"
     },
     {
       "id": "rainbow",
-      "name": "🌈 Kiber Kamalak",
+      "name": "Kiber Kamalak",
       "price": 800,
       "desc": "Rang-barang kamalak spektr tovlanishi (7 kunlik)",
-      "className": "name-fx-rainbow"
+      "className": "name-fx-rainbow",
+      "iconKey": "sparkles"
     },
     {
       "id": "ice",
-      "name": "❄️ Muzlagan Qirov",
+      "name": "Muzlagan Qirov",
       "price": 400,
       "desc": "Kristall ko'k muz porlashi (7 kunlik)",
-      "className": "name-fx-ice"
+      "className": "name-fx-ice",
+      "iconKey": "snowflake"
     },
     {
       "id": "lightning",
-      "name": "⚡ Moviy Chaqmoq",
+      "name": "Moviy Chaqmoq",
       "price": 650,
       "desc": "Elektr chaqmoqlar chaqnashi (7 kunlik)",
-      "className": "name-fx-lightning"
+      "className": "name-fx-lightning",
+      "iconKey": "bolt"
     },
     {
       "id": "sunset",
-      "name": "🌅 Oltin Quyosh Botishi",
+      "name": "Oltin Quyosh Botishi",
       "price": 500,
       "desc": "Quyosh botishi iliq to'q sariq nurlari (7 kunlik)",
-      "className": "name-fx-sunset"
+      "className": "name-fx-sunset",
+      "iconKey": "sun"
     },
     {
       "id": "starlight",
-      "name": "🌌 Yulduzli Galaktika",
+      "name": "Yulduzli Galaktika",
       "price": 700,
       "desc": "Koinot yulduzlari chaqnashi (7 kunlik)",
-      "className": "name-fx-starlight"
+      "className": "name-fx-starlight",
+      "iconKey": "galaxy"
     },
     {
       "id": "toxic",
-      "name": "🧪 Toksik Yashil",
+      "name": "Toksik Yashil",
       "price": 450,
       "desc": "Kislotali neono't kuchi effekti (7 kunlik)",
-      "className": "name-fx-toxic"
+      "className": "name-fx-toxic",
+      "iconKey": "flask"
     },
     {
       "id": "phantom",
-      "name": "👻 Sharpaviy Tutun",
+      "name": "Sharpaviy Tutun",
       "price": 500,
       "desc": "Sirli kumushrang tuman effekti (7 kunlik)",
-      "className": "name-fx-phantom"
+      "className": "name-fx-phantom",
+      "iconKey": "ghost"
     },
     {
       "id": "blazing",
-      "name": "💥 Qaynoq Magma",
+      "name": "Qaynoq Magma",
       "price": 750,
       "desc": "Vulqon lavasi portlashi (7 kunlik)",
-      "className": "name-fx-blazing"
+      "className": "name-fx-blazing",
+      "iconKey": "burst"
     },
     {
       "id": "diamond",
-      "name": "💎 Olmos Porlashi",
+      "name": "Olmos Porlashi",
       "price": 900,
       "desc": "Olmos yorug'lik sinishi effekti (7 kunlik)",
-      "className": "name-fx-diamond"
+      "className": "name-fx-diamond",
+      "iconKey": "gem"
     }
   ],
   "titles": [
     {
       "id": "title_0____ielts_qiroli",
-      "name": "👑 IELTS Qiroli",
+      "name": "IELTS Qiroli",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "👑 IELTS Qiroli"
+      "rawTitle": "👑 IELTS Qiroli",
+      "iconKey": "crown"
     },
     {
       "id": "title_1___grammatika_terminatori",
-      "name": "⚡ Grammatika Terminatori",
+      "name": "Grammatika Terminatori",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚡ Grammatika Terminatori"
+      "rawTitle": "⚡ Grammatika Terminatori",
+      "iconKey": "medal"
     },
     {
       "id": "title_2____a1_dan_c2_gacha_boss",
-      "name": "🦾 A1 dan C2 gacha Boss",
+      "name": "A1 dan C2 gacha Boss",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🦾 A1 dan C2 gacha Boss"
+      "rawTitle": "🦾 A1 dan C2 gacha Boss",
+      "iconKey": "trophy"
     },
     {
       "id": "title_3____cefr_afsonasi",
-      "name": "🌟 CEFR Afsonasi",
+      "name": "CEFR Afsonasi",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌟 CEFR Afsonasi"
+      "rawTitle": "🌟 CEFR Afsonasi",
+      "iconKey": "star"
     },
     {
       "id": "title_4____lug_at_dahosi",
-      "name": "🎯 Lug'at Dahosi",
+      "name": "Lug'at Dahosi",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎯 Lug'at Dahosi"
+      "rawTitle": "🎯 Lug'at Dahosi",
+      "iconKey": "shield"
     },
     {
       "id": "title_5____ielts_9_0_dahosi",
-      "name": "🔥 IELTS 9.0 Dahosi",
+      "name": "IELTS 9.0 Dahosi",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🔥 IELTS 9.0 Dahosi"
+      "rawTitle": "🔥 IELTS 9.0 Dahosi",
+      "iconKey": "bolt"
     },
     {
       "id": "title_6____reading_snayperi",
-      "name": "🦅 Reading Snayperi",
+      "name": "Reading Snayperi",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🦅 Reading Snayperi"
+      "rawTitle": "🦅 Reading Snayperi",
+      "iconKey": "gem"
     },
     {
       "id": "title_7____listening_masteri",
-      "name": "🎧 Listening Masteri",
+      "name": "Listening Masteri",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎧 Listening Masteri"
+      "rawTitle": "🎧 Listening Masteri",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_8_____speaking_fenomeni",
-      "name": "🎙️ Speaking Fenomeni",
+      "name": "Speaking Fenomeni",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎙️ Speaking Fenomeni"
+      "rawTitle": "🎙️ Speaking Fenomeni",
+      "iconKey": "crown"
     },
     {
       "id": "title_9____writing_aristokrati",
-      "name": "✍️ Writing Aristokrati",
+      "name": "Writing Aristokrati",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "✍️ Writing Aristokrati"
+      "rawTitle": "✍️ Writing Aristokrati",
+      "iconKey": "medal"
     },
     {
       "id": "title_10_____garvard_talabasi",
-      "name": "🏛️ Garvard Talabasi",
+      "name": "Garvard Talabasi",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏛️ Garvard Talabasi"
+      "rawTitle": "🏛️ Garvard Talabasi",
+      "iconKey": "trophy"
     },
     {
       "id": "title_11____kembrij_qiroli",
-      "name": "🎓 Kembrij Qiroli",
+      "name": "Kembrij Qiroli",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎓 Kembrij Qiroli"
+      "rawTitle": "🎓 Kembrij Qiroli",
+      "iconKey": "star"
     },
     {
       "id": "title_12____oksford_dahosi",
-      "name": "📜 Oksford Dahosi",
+      "name": "Oksford Dahosi",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "📜 Oksford Dahosi"
+      "rawTitle": "📜 Oksford Dahosi",
+      "iconKey": "shield"
     },
     {
       "id": "title_13____poliglot_lider",
-      "name": "🌐 Poliglot Lider",
+      "name": "Poliglot Lider",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌐 Poliglot Lider"
+      "rawTitle": "🌐 Poliglot Lider",
+      "iconKey": "bolt"
     },
     {
       "id": "title_14___tezkor_lug_at_ensiklopediyasi",
-      "name": "⚡ Tezkor Lug'at Ensiklopediyasi",
+      "name": "Tezkor Lug'at Ensiklopediyasi",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚡ Tezkor Lug'at Ensiklopediyasi"
+      "rawTitle": "⚡ Tezkor Lug'at Ensiklopediyasi",
+      "iconKey": "gem"
     },
     {
       "id": "title_15____ingliz_tili_bahodiri",
-      "name": "⚔️ Ingliz Tili Bahodiri",
+      "name": "Ingliz Tili Bahodiri",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚔️ Ingliz Tili Bahodiri"
+      "rawTitle": "⚔️ Ingliz Tili Bahodiri",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_16_____grammatika_qo_rg_oni",
-      "name": "🛡️ Grammatika Qo'rg'oni",
+      "name": "Grammatika Qo'rg'oni",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🛡️ Grammatika Qo'rg'oni"
+      "rawTitle": "🛡️ Grammatika Qo'rg'oni",
+      "iconKey": "crown"
     },
     {
       "id": "title_17____qadimiy_ajdar_boshlig_i",
-      "name": "🐉 Qadimiy Ajdar Boshlig'i",
+      "name": "Qadimiy Ajdar Boshlig'i",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🐉 Qadimiy Ajdar Boshlig'i"
+      "rawTitle": "🐉 Qadimiy Ajdar Boshlig'i",
+      "iconKey": "medal"
     },
     {
       "id": "title_18____olovli_so_z_ustasi",
-      "name": "🔥 Olovli So'z Ustasi",
+      "name": "Olovli So'z Ustasi",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🔥 Olovli So'z Ustasi"
+      "rawTitle": "🔥 Olovli So'z Ustasi",
+      "iconKey": "trophy"
     },
     {
       "id": "title_19_____frazalar_bo_roni",
-      "name": "🌪️ Frazalar Bo'roni",
+      "name": "Frazalar Bo'roni",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌪️ Frazalar Bo'roni"
+      "rawTitle": "🌪️ Frazalar Bo'roni",
+      "iconKey": "star"
     },
     {
       "id": "title_20___kiber_lingvist",
-      "name": "⚡ Kiber Lingvist",
+      "name": "Kiber Lingvist",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚡ Kiber Lingvist"
+      "rawTitle": "⚡ Kiber Lingvist",
+      "iconKey": "shield"
     },
     {
       "id": "title_21____quiz_galaktika_lideri",
-      "name": "🚀 Quiz Galaktika Lideri",
+      "name": "Quiz Galaktika Lideri",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🚀 Quiz Galaktika Lideri"
+      "rawTitle": "🚀 Quiz Galaktika Lideri",
+      "iconKey": "bolt"
     },
     {
       "id": "title_22____mutlaq_chempion",
-      "name": "🏆 Mutlaq Chempion",
+      "name": "Mutlaq Chempion",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏆 Mutlaq Chempion"
+      "rawTitle": "🏆 Mutlaq Chempion",
+      "iconKey": "gem"
     },
     {
       "id": "title_23____olmos_aql_sohibi",
-      "name": "💎 Olmos Aql Sohibi",
+      "name": "Olmos Aql Sohibi",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "💎 Olmos Aql Sohibi"
+      "rawTitle": "💎 Olmos Aql Sohibi",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_24____titan_miya",
-      "name": "🦾 Titan Miya",
+      "name": "Titan Miya",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🦾 Titan Miya"
+      "rawTitle": "🦾 Titan Miya",
+      "iconKey": "crown"
     },
     {
       "id": "title_25____neyron_vulqoni",
-      "name": "🧠 Neyron Vulqoni",
+      "name": "Neyron Vulqoni",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🧠 Neyron Vulqoni"
+      "rawTitle": "🧠 Neyron Vulqoni",
+      "iconKey": "medal"
     },
     {
       "id": "title_26____yulduzli_lider",
-      "name": "🌟 Yulduzli Lider",
+      "name": "Yulduzli Lider",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌟 Yulduzli Lider"
+      "rawTitle": "🌟 Yulduzli Lider",
+      "iconKey": "trophy"
     },
     {
       "id": "title_27_______qoidalar_sehrgari",
-      "name": "🧙‍♂️ Qoidalar Sehrgari",
+      "name": "Qoidalar Sehrgari",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🧙‍♂️ Qoidalar Sehrgari"
+      "rawTitle": "🧙‍♂️ Qoidalar Sehrgari",
+      "iconKey": "star"
     },
     {
       "id": "title_28____so_z_ninjasi",
-      "name": "🥷 So'z Ninjasi",
+      "name": "So'z Ninjasi",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🥷 So'z Ninjasi"
+      "rawTitle": "🥷 So'z Ninjasi",
+      "iconKey": "shield"
     },
     {
       "id": "title_29____xatosiz_mergan",
-      "name": "🎯 Xatosiz Mergan",
+      "name": "Xatosiz Mergan",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎯 Xatosiz Mergan"
+      "rawTitle": "🎯 Xatosiz Mergan",
+      "iconKey": "bolt"
     },
     {
       "id": "title_30____til_qiroli__lionheart_",
-      "name": "🦁 Til Qiroli (Lionheart)",
+      "name": "Til Qiroli (Lionheart)",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🦁 Til Qiroli (Lionheart)"
+      "rawTitle": "🦁 Til Qiroli (Lionheart)",
+      "iconKey": "gem"
     },
     {
       "id": "title_31____leopard_tezligi",
-      "name": "🐆 Leopard Tezligi",
+      "name": "Leopard Tezligi",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🐆 Leopard Tezligi"
+      "rawTitle": "🐆 Leopard Tezligi",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_32____imperator_aql",
-      "name": "⚜️ Imperator Aql",
+      "name": "Imperator Aql",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚜️ Imperator Aql"
+      "rawTitle": "⚜️ Imperator Aql",
+      "iconKey": "crown"
     },
     {
       "id": "title_33____shohona_so_z_ustasi",
-      "name": "👑 Shohona So'z Ustasi",
+      "name": "Shohona So'z Ustasi",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "👑 Shohona So'z Ustasi"
+      "rawTitle": "👑 Shohona So'z Ustasi",
+      "iconKey": "medal"
     },
     {
       "id": "title_34____1_o_rin_egasi",
-      "name": "🥇 1-O'rin Egasi",
+      "name": "1-O'rin Egasi",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🥇 1-O'rin Egasi"
+      "rawTitle": "🥇 1-O'rin Egasi",
+      "iconKey": "trophy"
     },
     {
       "id": "title_35_____turnir_qahramoni",
-      "name": "🎖️ Turnir Qahramoni",
+      "name": "Turnir Qahramoni",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎖️ Turnir Qahramoni"
+      "rawTitle": "🎖️ Turnir Qahramoni",
+      "iconKey": "star"
     },
     {
       "id": "title_36____kosmik_tafakkur",
-      "name": "🪐 Kosmik Tafakkur",
+      "name": "Kosmik Tafakkur",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🪐 Kosmik Tafakkur"
+      "rawTitle": "🪐 Kosmik Tafakkur",
+      "iconKey": "shield"
     },
     {
       "id": "title_37____so_z_otilishi",
-      "name": "🌋 So'z Otilishi",
+      "name": "So'z Otilishi",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌋 So'z Otilishi"
+      "rawTitle": "🌋 So'z Otilishi",
+      "iconKey": "bolt"
     },
     {
       "id": "title_38____bashoratchi_bilimdon",
-      "name": "🔮 Bashoratchi Bilimdon",
+      "name": "Bashoratchi Bilimdon",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🔮 Bashoratchi Bilimdon"
+      "rawTitle": "🔮 Bashoratchi Bilimdon",
+      "iconKey": "gem"
     },
     {
       "id": "title_39___chaqmoq_bilim",
-      "name": "⚡ Chaqmoq Bilim",
+      "name": "Chaqmoq Bilim",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚡ Chaqmoq Bilim"
+      "rawTitle": "⚡ Chaqmoq Bilim",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_40_____yengilmas_donishmand",
-      "name": "🛡️ Yengilmas Donishmand",
+      "name": "Yengilmas Donishmand",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🛡️ Yengilmas Donishmand"
+      "rawTitle": "🛡️ Yengilmas Donishmand",
+      "iconKey": "crown"
     },
     {
       "id": "title_41____lug_at_kamonchisi",
-      "name": "🏹 Lug'at Kamonchisi",
+      "name": "Lug'at Kamonchisi",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏹 Lug'at Kamonchisi"
+      "rawTitle": "🏹 Lug'at Kamonchisi",
+      "iconKey": "medal"
     },
     {
       "id": "title_42_____formula_1_tezkor_fikr",
-      "name": "🏎️ Formula-1 Tezkor Fikr",
+      "name": "Formula-1 Tezkor Fikr",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏎️ Formula-1 Tezkor Fikr"
+      "rawTitle": "🏎️ Formula-1 Tezkor Fikr",
+      "iconKey": "trophy"
     },
     {
       "id": "title_43____100__energetik_bilimdon",
-      "name": "🔋 100% Energetik Bilimdon",
+      "name": "100% Energetik Bilimdon",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🔋 100% Energetik Bilimdon"
+      "rawTitle": "🔋 100% Energetik Bilimdon",
+      "iconKey": "star"
     },
     {
       "id": "title_44____grammatika_to_lqini",
-      "name": "🌊 Grammatika To'lqini",
+      "name": "Grammatika To'lqini",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌊 Grammatika To'lqini"
+      "rawTitle": "🌊 Grammatika To'lqini",
+      "iconKey": "shield"
     },
     {
       "id": "title_45____idiomalar_hakkeri",
-      "name": "🧩 Idiomalar Hakkeri",
+      "name": "Idiomalar Hakkeri",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🧩 Idiomalar Hakkeri"
+      "rawTitle": "🧩 Idiomalar Hakkeri",
+      "iconKey": "bolt"
     },
     {
       "id": "title_46____bilim_dnksi",
-      "name": "🧬 Bilim DNKsi",
+      "name": "Bilim DNKsi",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🧬 Bilim DNKsi"
+      "rawTitle": "🧬 Bilim DNKsi",
+      "iconKey": "gem"
     },
     {
       "id": "title_47____ilhom_chashmasi",
-      "name": "💡 Ilhom Chashmasi",
+      "name": "Ilhom Chashmasi",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "💡 Ilhom Chashmasi"
+      "rawTitle": "💡 Ilhom Chashmasi",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_48_____everest_cho_qqisi",
-      "name": "🏔️ Everest Cho'qqisi",
+      "name": "Everest Cho'qqisi",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏔️ Everest Cho'qqisi"
+      "rawTitle": "🏔️ Everest Cho'qqisi",
+      "iconKey": "crown"
     },
     {
       "id": "title_49____kometaday_chaqnoq",
-      "name": "☄️ Kometaday Chaqnoq",
+      "name": "Kometaday Chaqnoq",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "☄️ Kometaday Chaqnoq"
+      "rawTitle": "☄️ Kometaday Chaqnoq",
+      "iconKey": "medal"
     },
     {
       "id": "title_50____oltin_medallovchi",
-      "name": "🌟 Oltin Medallovchi",
+      "name": "Oltin Medallovchi",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌟 Oltin Medallovchi"
+      "rawTitle": "🌟 Oltin Medallovchi",
+      "iconKey": "trophy"
     },
     {
       "id": "title_51____brilliant_mantiq",
-      "name": "💎 Brilliant Mantiq",
+      "name": "Brilliant Mantiq",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "💎 Brilliant Mantiq"
+      "rawTitle": "💎 Brilliant Mantiq",
+      "iconKey": "star"
     },
     {
       "id": "title_52____raketa_starti",
-      "name": "🚀 Raketa Starti",
+      "name": "Raketa Starti",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🚀 Raketa Starti"
+      "rawTitle": "🚀 Raketa Starti",
+      "iconKey": "shield"
     },
     {
       "id": "title_53____kamyob_mo_jiza",
-      "name": "🦄 Kamyob Mo'jiza",
+      "name": "Kamyob Mo'jiza",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🦄 Kamyob Mo'jiza"
+      "rawTitle": "🦄 Kamyob Mo'jiza",
+      "iconKey": "bolt"
     },
     {
       "id": "title_54____kiber_sayohat_masteri",
-      "name": "🦾 Kiber Sayohat Masteri",
+      "name": "Kiber Sayohat Masteri",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🦾 Kiber Sayohat Masteri"
+      "rawTitle": "🦾 Kiber Sayohat Masteri",
+      "iconKey": "gem"
     },
     {
       "id": "title_55____yovvoyi_ishtiyoq",
-      "name": "🔥 Yovvoyi Ishtiyoq",
+      "name": "Yovvoyi Ishtiyoq",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🔥 Yovvoyi Ishtiyoq"
+      "rawTitle": "🔥 Yovvoyi Ishtiyoq",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_56___nurli_kelajak",
-      "name": "✨ Nurli Kelajak",
+      "name": "Nurli Kelajak",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "✨ Nurli Kelajak"
+      "rawTitle": "✨ Nurli Kelajak",
+      "iconKey": "crown"
     },
     {
       "id": "title_57____janob_sherlock",
-      "name": "🎩 Janob Sherlock",
+      "name": "Janob Sherlock",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎩 Janob Sherlock"
+      "rawTitle": "🎩 Janob Sherlock",
+      "iconKey": "medal"
     },
     {
       "id": "title_58____til_detektivi",
-      "name": "🧐 Til Detektivi",
+      "name": "Til Detektivi",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🧐 Til Detektivi"
+      "rawTitle": "🧐 Til Detektivi",
+      "iconKey": "trophy"
     },
     {
       "id": "title_59____kitob_qurtlari_sardori",
-      "name": "📚 Kitob Qurtlari Sardori",
+      "name": "Kitob Qurtlari Sardori",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "📚 Kitob Qurtlari Sardori"
+      "rawTitle": "📚 Kitob Qurtlari Sardori",
+      "iconKey": "star"
     },
     {
       "id": "title_60____olimpiada_lovchini",
-      "name": "🏆 Olimpiada Lovchini",
+      "name": "Olimpiada Lovchini",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏆 Olimpiada Lovchini"
+      "rawTitle": "🏆 Olimpiada Lovchini",
+      "iconKey": "shield"
     },
     {
       "id": "title_61___zevs_chaqmog_i",
-      "name": "⚡ Zevs Chaqmog'i",
+      "name": "Zevs Chaqmog'i",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚡ Zevs Chaqmog'i"
+      "rawTitle": "⚡ Zevs Chaqmog'i",
+      "iconKey": "bolt"
     },
     {
       "id": "title_62____poseydon_hukmdori",
-      "name": "🔱 Poseydon Hukmdori",
+      "name": "Poseydon Hukmdori",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🔱 Poseydon Hukmdori"
+      "rawTitle": "🔱 Poseydon Hukmdori",
+      "iconKey": "gem"
     },
     {
       "id": "title_63____gladiator_bilim",
-      "name": "⚔️ Gladiator Bilim",
+      "name": "Gladiator Bilim",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚔️ Gladiator Bilim"
+      "rawTitle": "⚔️ Gladiator Bilim",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_64_____temur_vorisi",
-      "name": "🛡️ Temur Vorisi",
+      "name": "Temur Vorisi",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🛡️ Temur Vorisi"
+      "rawTitle": "🛡️ Temur Vorisi",
+      "iconKey": "crown"
     },
     {
       "id": "title_65____alpomish_ruhi",
-      "name": "🏹 Alpomish Ruhi",
+      "name": "Alpomish Ruhi",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏹 Alpomish Ruhi"
+      "rawTitle": "🏹 Alpomish Ruhi",
+      "iconKey": "medal"
     },
     {
       "id": "title_66____to_maris_matonati",
-      "name": "🦅 To'maris Matonati",
+      "name": "To'maris Matonati",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🦅 To'maris Matonati"
+      "rawTitle": "🦅 To'maris Matonati",
+      "iconKey": "trophy"
     },
     {
       "id": "title_67____bobur_merosi",
-      "name": "📜 Bobur Merosi",
+      "name": "Bobur Merosi",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "📜 Bobur Merosi"
+      "rawTitle": "📜 Bobur Merosi",
+      "iconKey": "star"
     },
     {
       "id": "title_68____ulug_bek_yulduzi",
-      "name": "🌟 Ulug'bek Yulduzi",
+      "name": "Ulug'bek Yulduzi",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌟 Ulug'bek Yulduzi"
+      "rawTitle": "🌟 Ulug'bek Yulduzi",
+      "iconKey": "shield"
     },
     {
       "id": "title_69____ibn_sino_tafakkuri",
-      "name": "💡 Ibn Sino Tafakkuri",
+      "name": "Ibn Sino Tafakkuri",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "💡 Ibn Sino Tafakkuri"
+      "rawTitle": "💡 Ibn Sino Tafakkuri",
+      "iconKey": "bolt"
     },
     {
       "id": "title_70____xorazmiy_mantiqi",
-      "name": "💎 Xorazmiy Mantiqi",
+      "name": "Xorazmiy Mantiqi",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "💎 Xorazmiy Mantiqi"
+      "rawTitle": "💎 Xorazmiy Mantiqi",
+      "iconKey": "gem"
     },
     {
       "id": "title_71____navoiy_so_z_sehri",
-      "name": "👑 Navoiy So'z Sehri",
+      "name": "Navoiy So'z Sehri",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "👑 Navoiy So'z Sehri"
+      "rawTitle": "👑 Navoiy So'z Sehri",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_72____buxoriy_xotirasi",
-      "name": "🎯 Buxoriy Xotirasi",
+      "name": "Buxoriy Xotirasi",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎯 Buxoriy Xotirasi"
+      "rawTitle": "🎯 Buxoriy Xotirasi",
+      "iconKey": "crown"
     },
     {
       "id": "title_73_____registon_mahobati",
-      "name": "🏛️ Registon Mahobati",
+      "name": "Registon Mahobati",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏛️ Registon Mahobati"
+      "rawTitle": "🏛️ Registon Mahobati",
+      "iconKey": "medal"
     },
     {
       "id": "title_74_____tyan_shan_qoyasi",
-      "name": "🏔️ Tyan-Shan Qoyasi",
+      "name": "Tyan-Shan Qoyasi",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏔️ Tyan-Shan Qoyasi"
+      "rawTitle": "🏔️ Tyan-Shan Qoyasi",
+      "iconKey": "trophy"
     },
     {
       "id": "title_75____amir_temur_zafari",
-      "name": "🌟 Amir Temur Zafari",
+      "name": "Amir Temur Zafari",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌟 Amir Temur Zafari"
+      "rawTitle": "🌟 Amir Temur Zafari",
+      "iconKey": "star"
     },
     {
       "id": "title_76___so_nggi_bosqich_yengilmasi",
-      "name": "⚡ So'nggi Bosqich Yengilmasi",
+      "name": "So'nggi Bosqich Yengilmasi",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚡ So'nggi Bosqich Yengilmasi"
+      "rawTitle": "⚡ So'nggi Bosqich Yengilmasi",
+      "iconKey": "shield"
     },
     {
       "id": "title_77____turnir_bo_roni",
-      "name": "🔥 Turnir Bo'roni",
+      "name": "Turnir Bo'roni",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🔥 Turnir Bo'roni"
+      "rawTitle": "🔥 Turnir Bo'roni",
+      "iconKey": "bolt"
     },
     {
       "id": "title_78____kiber_chempion",
-      "name": "🦾 Kiber Chempion",
+      "name": "Kiber Chempion",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🦾 Kiber Chempion"
+      "rawTitle": "🦾 Kiber Chempion",
+      "iconKey": "gem"
     },
     {
       "id": "title_79____yuzdan_yuz_natija",
-      "name": "🎯 Yuzdan Yuz Natija",
+      "name": "Yuzdan Yuz Natija",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎯 Yuzdan Yuz Natija"
+      "rawTitle": "🎯 Yuzdan Yuz Natija",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_80____qirollik_faxri",
-      "name": "👑 Qirollik Faxri",
+      "name": "Qirollik Faxri",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "👑 Qirollik Faxri"
+      "rawTitle": "👑 Qirollik Faxri",
+      "iconKey": "crown"
     },
     {
       "id": "title_81____millat_umidi",
-      "name": "🌟 Millat Umidi",
+      "name": "Millat Umidi",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌟 Millat Umidi"
+      "rawTitle": "🌟 Millat Umidi",
+      "iconKey": "medal"
     },
     {
       "id": "title_82____gran_pri_egasi",
-      "name": "🏆 Gran-Pri Egasi",
+      "name": "Gran-Pri Egasi",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏆 Gran-Pri Egasi"
+      "rawTitle": "🏆 Gran-Pri Egasi",
+      "iconKey": "trophy"
     },
     {
       "id": "title_83____bebaho_aql",
-      "name": "💎 Bebaho Aql",
+      "name": "Bebaho Aql",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "💎 Bebaho Aql"
+      "rawTitle": "💎 Bebaho Aql",
+      "iconKey": "star"
     },
     {
       "id": "title_84____mars_fathchisi",
-      "name": "🚀 Mars Fathchisi",
+      "name": "Mars Fathchisi",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🚀 Mars Fathchisi"
+      "rawTitle": "🚀 Mars Fathchisi",
+      "iconKey": "shield"
     },
     {
       "id": "title_85____koinot_bilimdoni",
-      "name": "🌌 Koinot Bilimdoni",
+      "name": "Koinot Bilimdoni",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌌 Koinot Bilimdoni"
+      "rawTitle": "🌌 Koinot Bilimdoni",
+      "iconKey": "bolt"
     },
     {
       "id": "title_86____yulduzlar_aro_master",
-      "name": "🪐 Yulduzlar Aro Master",
+      "name": "Yulduzlar Aro Master",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🪐 Yulduzlar Aro Master"
+      "rawTitle": "🪐 Yulduzlar Aro Master",
+      "iconKey": "gem"
     },
     {
       "id": "title_87___super_quvvat",
-      "name": "⚡ Super Quvvat",
+      "name": "Super Quvvat",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚡ Super Quvvat"
+      "rawTitle": "⚡ Super Quvvat",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_88____qahramon_qalb",
-      "name": "🔥 Qahramon Qalb",
+      "name": "Qahramon Qalb",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🔥 Qahramon Qalb"
+      "rawTitle": "🔥 Qahramon Qalb",
+      "iconKey": "crown"
     },
     {
       "id": "title_89_____po_lat_asab",
-      "name": "🛡️ Po'lat Asab",
+      "name": "Po'lat Asab",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🛡️ Po'lat Asab"
+      "rawTitle": "🛡️ Po'lat Asab",
+      "iconKey": "medal"
     },
     {
       "id": "title_90____mergan_nigoh",
-      "name": "🎯 Mergan Nigoh",
+      "name": "Mergan Nigoh",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🎯 Mergan Nigoh"
+      "rawTitle": "🎯 Mergan Nigoh",
+      "iconKey": "trophy"
     },
     {
       "id": "title_91____g_alaba_mash_ali",
-      "name": "🏆 G'alaba Mash'ali",
+      "name": "G'alaba Mash'ali",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🏆 G'alaba Mash'ali"
+      "rawTitle": "🏆 G'alaba Mash'ali",
+      "iconKey": "star"
     },
     {
       "id": "title_92____taxt_egasi",
-      "name": "👑 Taxt Egasi",
+      "name": "Taxt Egasi",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "👑 Taxt Egasi"
+      "rawTitle": "👑 Taxt Egasi",
+      "iconKey": "shield"
     },
     {
       "id": "title_93____quyosh_nuri",
-      "name": "🌟 Quyosh Nuri",
+      "name": "Quyosh Nuri",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌟 Quyosh Nuri"
+      "rawTitle": "🌟 Quyosh Nuri",
+      "iconKey": "bolt"
     },
     {
       "id": "title_94___millisekundlik_javob",
-      "name": "⚡ Millisekundlik Javob",
+      "name": "Millisekundlik Javob",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "⚡ Millisekundlik Javob"
+      "rawTitle": "⚡ Millisekundlik Javob",
+      "iconKey": "gem"
     },
     {
       "id": "title_95____sun_iy_intellekt_hamrohi",
-      "name": "🧠 Sun'iy Intellekt Hamrohi",
+      "name": "Sun'iy Intellekt Hamrohi",
       "price": 250,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🧠 Sun'iy Intellekt Hamrohi"
+      "rawTitle": "🧠 Sun'iy Intellekt Hamrohi",
+      "iconKey": "sparkles"
     },
     {
       "id": "title_96____algoritm_dahosi",
-      "name": "🤖 Algoritm Dahosi",
+      "name": "Algoritm Dahosi",
       "price": 300,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🤖 Algoritm Dahosi"
+      "rawTitle": "🤖 Algoritm Dahosi",
+      "iconKey": "crown"
     },
     {
       "id": "title_97____kiber_terminator",
-      "name": "💻 Kiber Terminator",
+      "name": "Kiber Terminator",
       "price": 350,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "💻 Kiber Terminator"
+      "rawTitle": "💻 Kiber Terminator",
+      "iconKey": "medal"
     },
     {
       "id": "title_98____global_sfera_lideri",
-      "name": "🌐 Global Sfera Lideri",
+      "name": "Global Sfera Lideri",
       "price": 400,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "🌐 Global Sfera Lideri"
+      "rawTitle": "🌐 Global Sfera Lideri",
+      "iconKey": "trophy"
     },
     {
       "id": "title_99____yashirin_xazina",
-      "name": "💎 Yashirin Xazina",
+      "name": "Yashirin Xazina",
       "price": 450,
       "desc": "Turnir jadvali, profil va chatda ismingiz yonida turuvchi oliy maqom (7 kunlik)",
-      "rawTitle": "💎 Yashirin Xazina"
+      "rawTitle": "💎 Yashirin Xazina",
+      "iconKey": "star"
     }
   ],
   "victorySounds": [
     {
       "id": "applause_stadium_4s",
-      "name": "👏 Stadion Qarsaklari (4s)",
+      "name": "Stadion Qarsaklari (4s)",
       "duration": "4 soniya",
       "price": 250,
       "type": "claps",
-      "desc": "Butun stadion gulduros qarsaklari bilan olqishlaydi"
+      "desc": "Butun stadion gulduros qarsaklari bilan olqishlaydi",
+      "iconKey": "megaphone"
     },
     {
       "id": "applause_huge_6s",
-      "name": "👏 Katta Zal Olqishlari (6s)",
+      "name": "Katta Zal Olqishlari (6s)",
       "duration": "6 soniya",
       "price": 300,
       "type": "claps",
-      "desc": "Zal to'la muxlislarning jo'shqin qarsaklari"
+      "desc": "Zal to'la muxlislarning jo'shqin qarsaklari",
+      "iconKey": "music"
     },
     {
       "id": "applause_standing_8s",
-      "name": "👏 Tik Turib Olqishlash (8s)",
+      "name": "Tik Turib Olqishlash (8s)",
       "duration": "8 soniya",
       "price": 350,
       "type": "claps",
-      "desc": "Hamma o'rnidan turib 8 soniya qarsak chaladi"
+      "desc": "Hamma o'rnidan turib 8 soniya qarsak chaladi",
+      "iconKey": "speaker"
     },
     {
       "id": "cheer_ura_loud_3s",
-      "name": "🗣️ Uuuuuraaaaa Baqiriq (3s)",
+      "name": "Uuuuuraaaaa Baqiriq (3s)",
       "duration": "3 soniya",
       "price": 250,
       "type": "ura",
-      "desc": "Stadion bo'ylab jo'shqin 'Uuuuraaaa!' ovozi yangraydi"
+      "desc": "Stadion bo'ylab jo'shqin 'Uuuuraaaa!' ovozi yangraydi",
+      "iconKey": "sparkles"
     },
     {
       "id": "cheer_ura_crowd_5s",
-      "name": "🗣️ Jamoaviy Uuuuraaa! (5s)",
+      "name": "Jamoaviy Uuuuraaa! (5s)",
       "duration": "5 soniya",
       "price": 300,
       "type": "ura",
-      "desc": "Butun guruh birgalikda 'Uuuuraaaaa!' deb nishonlaydi"
+      "desc": "Butun guruh birgalikda 'Uuuuraaaaa!' deb nishonlaydi",
+      "iconKey": "trophy"
     },
     {
       "id": "cheer_ura_stadium_7s",
-      "name": "🗣️ Chempionlik Uraaaaa! (7s)",
+      "name": "Chempionlik Uraaaaa! (7s)",
       "duration": "7 soniya",
       "price": 350,
       "type": "ura",
-      "desc": "G'alaba shukuhi va 7 soniyalik g'oliblik hayqirig'i"
+      "desc": "G'alaba shukuhi va 7 soniyalik g'oliblik hayqirig'i",
+      "iconKey": "megaphone"
     },
     {
       "id": "cheer_yes_champion_4s",
-      "name": "🙌 Yeeeeeesss! Chempion (4s)",
+      "name": "Yeeeeeesss! Chempion (4s)",
       "duration": "4 soniya",
       "price": 280,
       "type": "cheer",
-      "desc": "G'alaba qozonilgandagi 'Yeees, I did it!' ovozi"
+      "desc": "G'alaba qozonilgandagi 'Yeees, I did it!' ovozi",
+      "iconKey": "music"
     },
     {
       "id": "cheer_bravo_ovation_6s",
-      "name": "🎉 Bravo va Qarsaklar (6s)",
+      "name": "Bravo va Qarsaklar (6s)",
       "duration": "6 soniya",
       "price": 320,
       "type": "claps",
-      "desc": "'Bravo!' hayqiriqlari va kuchli qarsaklar to'lqini"
+      "desc": "'Bravo!' hayqiriqlari va kuchli qarsaklar to'lqini",
+      "iconKey": "speaker"
     },
     {
       "id": "cheer_stadium_roar_8s",
-      "name": "🏟️ Stadion Hayqirig'i (8s)",
+      "name": "Stadion Hayqirig'i (8s)",
       "duration": "8 soniya",
       "price": 380,
       "type": "claps",
-      "desc": "Butun stadion muxlislarining jo'shqin shovqini"
+      "desc": "Butun stadion muxlislarining jo'shqin shovqini",
+      "iconKey": "sparkles"
     },
     {
       "id": "cheer_fireworks_claps_10s",
-      "name": "🎆 Mushakbozlik & Qarsaklar (10s)",
+      "name": "Mushakbozlik & Qarsaklar (10s)",
       "duration": "10 soniya",
       "price": 450,
       "type": "fireworks",
-      "desc": "10 soniyalik otiluvchi salyutlar va tinimsiz qarsaklar"
+      "desc": "10 soniyalik otiluvchi salyutlar va tinimsiz qarsaklar",
+      "iconKey": "trophy"
     },
     {
       "id": "royal_fanfare_3s",
-      "name": "🎺 Shohona Karnay (3s)",
+      "name": "Shohona Karnay (3s)",
       "duration": "3 soniya",
       "price": 250,
       "type": "brass",
-      "desc": "Qisqa va tantanali qirollik karnayi"
+      "desc": "Qisqa va tantanali qirollik karnayi",
+      "iconKey": "megaphone"
     },
     {
       "id": "royal_fanfare_5s",
-      "name": "🎺 Qirollik Zafari (5s)",
+      "name": "Qirollik Zafari (5s)",
       "duration": "5 soniya",
       "price": 300,
       "type": "brass",
-      "desc": "Klassik tantanali oltin karnaylar sadolari"
+      "desc": "Klassik tantanali oltin karnaylar sadolari",
+      "iconKey": "music"
     },
     {
       "id": "royal_fanfare_8s",
-      "name": "🎺 Oliy Shohona Madhiya (8s)",
+      "name": "Oliy Shohona Madhiya (8s)",
       "duration": "8 soniya",
       "price": 380,
       "type": "brass",
-      "desc": "Saroy tantanasidagi to'liq 8 soniyalik madhiya"
+      "desc": "Saroy tantanasidagi to'liq 8 soniyalik madhiya",
+      "iconKey": "speaker"
     },
     {
       "id": "olympic_fanfare_6s",
-      "name": "🥇 Olimpiada Karnayi (6s)",
+      "name": "Olimpiada Karnayi (6s)",
       "duration": "6 soniya",
       "price": 320,
       "type": "brass",
-      "desc": "Olimpiada shohsupasida chalinadigan g'alaba ohangi"
+      "desc": "Olimpiada shohsupasida chalinadigan g'alaba ohangi",
+      "iconKey": "sparkles"
     },
     {
       "id": "caesar_march_7s",
-      "name": "⚔️ Rim Imperatori Zafari (7s)",
+      "name": "Rim Imperatori Zafari (7s)",
       "duration": "7 soniya",
       "price": 350,
       "type": "brass",
-      "desc": "Qadimgi Rim lashkarboshisi zafar marshi"
+      "desc": "Qadimgi Rim lashkarboshisi zafar marshi",
+      "iconKey": "trophy"
     },
     {
       "id": "triumphal_arch_5s",
-      "name": "🏛️ Zafar Arkasi Sadolari (5s)",
+      "name": "Zafar Arkasi Sadolari (5s)",
       "duration": "5 soniya",
       "price": 300,
       "type": "brass",
-      "desc": "Qahramonona tantana ohanglari"
+      "desc": "Qahramonona tantana ohanglari",
+      "iconKey": "megaphone"
     },
     {
       "id": "golden_horns_4s",
-      "name": "📯 Oltin Shox Sadolari (4s)",
+      "name": "Oltin Shox Sadolari (4s)",
       "duration": "4 soniya",
       "price": 270,
       "type": "brass",
-      "desc": "Qadimiy ovchi va jangchilarning oltin burg'usi"
+      "desc": "Qadimiy ovchi va jangchilarning oltin burg'usi",
+      "iconKey": "music"
     },
     {
       "id": "coronation_anthem_9s",
-      "name": "👑 Toj Kiyish Madhiyasi (9s)",
+      "name": "Toj Kiyish Madhiyasi (9s)",
       "duration": "9 soniya",
       "price": 420,
       "type": "anthem",
-      "desc": "Imperatorlik toji kiyilgandagi tantana musiqasi"
+      "desc": "Imperatorlik toji kiyilgandagi tantana musiqasi",
+      "iconKey": "speaker"
     },
     {
       "id": "knights_triumph_6s",
-      "name": "🛡️ Ritsarlar G'alabasi (6s)",
+      "name": "Ritsarlar G'alabasi (6s)",
       "duration": "6 soniya",
       "price": 320,
       "type": "brass",
-      "desc": "Turnirda g'olib chiqqan ritsarning g'alaba sadosi"
+      "desc": "Turnirda g'olib chiqqan ritsarning g'alaba sadosi",
+      "iconKey": "sparkles"
     },
     {
       "id": "grand_orchestra_10s",
-      "name": "🎻 Katta Simfoniya (10s)",
+      "name": "Katta Simfoniya (10s)",
       "duration": "10 soniya",
       "price": 450,
       "type": "anthem",
-      "desc": "10 soniyalik to'liq simfonik orkestr tantanasi"
+      "desc": "10 soniyalik to'liq simfonik orkestr tantanasi",
+      "iconKey": "trophy"
     },
     {
       "id": "drum_roll_cymbal_3s",
-      "name": "🥁 Nog'ora & Tarelkalar (3s)",
+      "name": "Nog'ora & Tarelkalar (3s)",
       "duration": "3 soniya",
       "price": 240,
       "type": "drums",
-      "desc": "Tezkor nog'ora aylanmasi va kuchli tarelka zarbasi"
+      "desc": "Tezkor nog'ora aylanmasi va kuchli tarelka zarbasi",
+      "iconKey": "megaphone"
     },
     {
       "id": "taiko_war_drums_5s",
-      "name": "🥁 Tayko Jang Nog'oralari (5s)",
+      "name": "Tayko Jang Nog'oralari (5s)",
       "duration": "5 soniya",
       "price": 300,
       "type": "drums",
-      "desc": "Yapon samuraylarining kuchli g'alaba nog'orasi"
+      "desc": "Yapon samuraylarining kuchli g'alaba nog'orasi",
+      "iconKey": "music"
     },
     {
       "id": "timpani_thunder_6s",
-      "name": "🥁 Timpani Momaqaldirog'i (6s)",
+      "name": "Timpani Momaqaldirog'i (6s)",
       "duration": "6 soniya",
       "price": 320,
       "type": "drums",
-      "desc": "Dahshatli orkestr timpanilari guldurashi"
+      "desc": "Dahshatli orkestr timpanilari guldurashi",
+      "iconKey": "speaker"
     },
     {
       "id": "stadium_stomp_4s",
-      "name": "👟 'We Will Rock You' Qarsak (4s)",
+      "name": "'We Will Rock You' Qarsak (4s)",
       "duration": "4 soniya",
       "price": 280,
       "type": "drums",
-      "desc": "Oyoq dupuri va ikki qarsakli stadion ritmi"
+      "desc": "Oyoq dupuri va ikki qarsakli stadion ritmi",
+      "iconKey": "sparkles"
     },
     {
       "id": "marching_band_drums_7s",
-      "name": "🥁 Harbiy Parad Nog'orasi (7s)",
+      "name": "Harbiy Parad Nog'orasi (7s)",
       "duration": "7 soniya",
       "price": 350,
       "type": "drums",
-      "desc": "Harbiy parad zafar nog'oralari marsh sadosi"
+      "desc": "Harbiy parad zafar nog'oralari marsh sadosi",
+      "iconKey": "trophy"
     },
     {
       "id": "african_djembe_5s",
-      "name": "🪘 Afrika Djembe Ritmi (5s)",
+      "name": "Afrika Djembe Ritmi (5s)",
       "duration": "5 soniya",
       "price": 290,
       "type": "drums",
-      "desc": "Afrika o'rmonlarining jo'shqin g'alaba raqsi"
+      "desc": "Afrika o'rmonlarining jo'shqin g'alaba raqsi",
+      "iconKey": "megaphone"
     },
     {
       "id": "brass_and_cymbals_6s",
-      "name": "💥 Karnay & Katta Zarba (6s)",
+      "name": "Karnay & Katta Zarba (6s)",
       "duration": "6 soniya",
       "price": 320,
       "type": "brass",
-      "desc": "Quloqni qomatga keltiruvchi mis tarelka zarbasi"
+      "desc": "Quloqni qomatga keltiruvchi mis tarelka zarbasi",
+      "iconKey": "music"
     },
     {
       "id": "gong_dynasty_4s",
-      "name": "🔔 Xitoy Gong Sadolari (4s)",
+      "name": "Xitoy Gong Sadolari (4s)",
       "duration": "4 soniya",
       "price": 260,
       "type": "bells",
-      "desc": "Qadimiy sulola muqaddas gong aks-sadosi"
+      "desc": "Qadimiy sulola muqaddas gong aks-sadosi",
+      "iconKey": "speaker"
     },
     {
       "id": "drum_solo_victory_8s",
-      "name": "🥁 Rok Baraban Solosi (8s)",
+      "name": "Rok Baraban Solosi (8s)",
       "duration": "8 soniya",
       "price": 380,
       "type": "drums",
-      "desc": "Geymerlar uchun 8 soniyalik baraban solosi"
+      "desc": "Geymerlar uchun 8 soniyalik baraban solosi",
+      "iconKey": "sparkles"
     },
     {
       "id": "heavy_bass_drop_5s",
-      "name": "💣 Chuqur Bass Portlashi (5s)",
+      "name": "Chuqur Bass Portlashi (5s)",
       "duration": "5 soniya",
       "price": 300,
       "type": "cyber",
-      "desc": "Sub-vufirni titratuvchi past chastotali bass drop"
+      "desc": "Sub-vufirni titratuvchi past chastotali bass drop",
+      "iconKey": "trophy"
     },
     {
       "id": "rock_guitar_riff_4s",
-      "name": "🎸 Elektrogitara Riffi (4s)",
+      "name": "Elektrogitara Riffi (4s)",
       "duration": "4 soniya",
       "price": 280,
       "type": "rock",
-      "desc": "Mashhur stadion rok gitara zarbasi"
+      "desc": "Mashhur stadion rok gitara zarbasi",
+      "iconKey": "megaphone"
     },
     {
       "id": "rock_power_chords_6s",
-      "name": "🎸 Kuchli Rok Akkordlari (6s)",
+      "name": "Kuchli Rok Akkordlari (6s)",
       "duration": "6 soniya",
       "price": 320,
       "type": "rock",
-      "desc": "G'alaba sharafiga yangrovchi rok akkordlari"
+      "desc": "G'alaba sharafiga yangrovchi rok akkordlari",
+      "iconKey": "music"
     },
     {
       "id": "rock_solo_legend_8s",
-      "name": "🎸 Afsonaviy Rok Solo (8s)",
+      "name": "Afsonaviy Rok Solo (8s)",
       "duration": "8 soniya",
       "price": 400,
       "type": "rock",
-      "desc": "8 soniyalik jo'shqin rok gitara yakkaxon ijrosi"
+      "desc": "8 soniyalik jo'shqin rok gitara yakkaxon ijrosi",
+      "iconKey": "speaker"
     },
     {
       "id": "cyber_synth_arp_3s",
-      "name": "⚡ Kiber Sintezator (3s)",
+      "name": "Kiber Sintezator (3s)",
       "duration": "3 soniya",
       "price": 250,
       "type": "cyber",
-      "desc": "Tezkor futuristik kiber-arpejjiolar"
+      "desc": "Tezkor futuristik kiber-arpejjiolar",
+      "iconKey": "sparkles"
     },
     {
       "id": "cyberwave_win_5s",
-      "name": "🚀 Kiberwave G'alabasi (5s)",
+      "name": "Kiberwave G'alabasi (5s)",
       "duration": "5 soniya",
       "price": 300,
       "type": "cyber",
-      "desc": "80-yillar kiber neon musiqiy g'alabasi"
+      "desc": "80-yillar kiber neon musiqiy g'alabasi",
+      "iconKey": "trophy"
     },
     {
       "id": "synthwave_anthem_7s",
-      "name": "🌌 Sintveyv Madhiyasi (7s)",
+      "name": "Sintveyv Madhiyasi (7s)",
       "duration": "7 soniya",
       "price": 360,
       "type": "cyber",
-      "desc": "Kosmik sintveyv to'lqinlari g'alabasi"
+      "desc": "Kosmik sintveyv to'lqinlari g'alabasi",
+      "iconKey": "megaphone"
     },
     {
       "id": "techno_drop_6s",
-      "name": "🎧 Texno Chempion (6s)",
+      "name": "Texno Chempion (6s)",
       "duration": "6 soniya",
       "price": 320,
       "type": "cyber",
-      "desc": "Tungi klub va e-sport arenasi drayv zarbasi"
+      "desc": "Tungi klub va e-sport arenasi drayv zarbasi",
+      "iconKey": "music"
     },
     {
       "id": "pixel_arcade_win_3s",
-      "name": "🕹️ 8-Bit Retro G'alaba (3s)",
+      "name": "8-Bit Retro G'alaba (3s)",
       "duration": "3 soniya",
       "price": 230,
       "type": "retro",
-      "desc": "Klassik Dendy/Sega o'yinlarining g'alaba sadosi"
+      "desc": "Klassik Dendy/Sega o'yinlarining g'alaba sadosi",
+      "iconKey": "speaker"
     },
     {
       "id": "arcade_level_up_5s",
-      "name": "🎮 16-Bit Level Up (5s)",
+      "name": "16-Bit Level Up (5s)",
       "duration": "5 soniya",
       "price": 280,
       "type": "retro",
-      "desc": "Eski arkada o'yinlarida bosqichdan o'tish sadolari"
+      "desc": "Eski arkada o'yinlarida bosqichdan o'tish sadolari",
+      "iconKey": "sparkles"
     },
     {
       "id": "chiptune_melody_7s",
-      "name": "👾 Chiptune Zafar Kuyi (7s)",
+      "name": "Chiptune Zafar Kuyi (7s)",
       "duration": "7 soniya",
       "price": 350,
       "type": "retro",
-      "desc": "Geymerlar uchun nostalgik 8-bit g'alaba musiqasi"
+      "desc": "Geymerlar uchun nostalgik 8-bit g'alaba musiqasi",
+      "iconKey": "trophy"
     },
     {
       "id": "golden_bells_3s",
-      "name": "🔔 Oltin Qo'ng'iroq (3s)",
+      "name": "Oltin Qo'ng'iroq (3s)",
       "duration": "3 soniya",
       "price": 240,
       "type": "bells",
-      "desc": "Sehrli oltin jiringlash aks-sadosi"
+      "desc": "Sehrli oltin jiringlash aks-sadosi",
+      "iconKey": "megaphone"
     },
     {
       "id": "church_chimes_5s",
-      "name": "⛪ Sobor Qo'ng'iroqlari (5s)",
+      "name": "Sobor Qo'ng'iroqlari (5s)",
       "duration": "5 soniya",
       "price": 300,
       "type": "bells",
-      "desc": "Katta bayramona sobor qo'ng'iroqlari jiringlashi"
+      "desc": "Katta bayramona sobor qo'ng'iroqlari jiringlashi",
+      "iconKey": "music"
     },
     {
       "id": "crystal_glockenspiel_4s",
-      "name": "✨ Billur Chimes (4s)",
+      "name": "Billur Chimes (4s)",
       "duration": "4 soniya",
       "price": 270,
       "type": "bells",
-      "desc": "Sehrli billur qo'ng'iroqchalar porlashi"
+      "desc": "Sehrli billur qo'ng'iroqchalar porlashi",
+      "iconKey": "speaker"
     },
     {
       "id": "harpa_heavenly_6s",
-      "name": "🪕 Samoviy Arfa (6s)",
+      "name": "Samoviy Arfa (6s)",
       "duration": "6 soniya",
       "price": 320,
       "type": "anthem",
-      "desc": "O'ta muloyim samoviy arfa akkordlari"
+      "desc": "O'ta muloyim samoviy arfa akkordlari",
+      "iconKey": "sparkles"
     },
     {
       "id": "victory_march_7s",
-      "name": "🎺 Shon-Sharaf Marshi (7s)",
+      "name": "Shon-Sharaf Marshi (7s)",
       "duration": "7 soniya",
       "price": 360,
       "type": "anthem",
-      "desc": "G'alaba qozongan jangchilar shon-sharaf marshi"
+      "desc": "G'alaba qozongan jangchilar shon-sharaf marshi",
+      "iconKey": "trophy"
     },
     {
       "id": "champions_league_8s",
-      "name": "🏆 Chempionlar Madhiyasi (8s)",
+      "name": "Chempionlar Madhiyasi (8s)",
       "duration": "8 soniya",
       "price": 400,
       "type": "anthem",
-      "desc": "Chempionlar Ligasi uslubidagi ulug'vor madhiya"
+      "desc": "Chempionlar Ligasi uslubidagi ulug'vor madhiya",
+      "iconKey": "megaphone"
     },
     {
       "id": "epic_trailer_hit_5s",
-      "name": "🎬 Gollivud Treyleri Zarbi (5s)",
+      "name": "Gollivud Treyleri Zarbi (5s)",
       "duration": "5 soniya",
       "price": 320,
       "type": "anthem",
-      "desc": "Gollivud blokbasterlari treyleri g'alaba zarbasi"
+      "desc": "Gollivud blokbasterlari treyleri g'alaba zarbasi",
+      "iconKey": "music"
     },
     {
       "id": "cosmic_ascension_6s",
-      "name": "🌠 Kosmik Yuksalish (6s)",
+      "name": "Kosmik Yuksalish (6s)",
       "duration": "6 soniya",
       "price": 340,
       "type": "cyber",
-      "desc": "Yulduzlarga ko'tarilish tuyg'usini beruvchi sado"
+      "desc": "Yulduzlarga ko'tarilish tuyg'usini beruvchi sado",
+      "iconKey": "speaker"
     },
     {
       "id": "superhero_theme_9s",
-      "name": "🦸 Superqahramon Madhiyasi (9s)",
+      "name": "Superqahramon Madhiyasi (9s)",
       "duration": "9 soniya",
       "price": 430,
       "type": "anthem",
-      "desc": "Dunyo qutqarilgandagi qahramonlik musiqasi"
+      "desc": "Dunyo qutqarilgandagi qahramonlik musiqasi",
+      "iconKey": "sparkles"
     },
     {
       "id": "ultimate_grand_win_10s",
-      "name": "👑 Mutlaq Buyuk Zafar (10s)",
+      "name": "Mutlaq Buyuk Zafar (10s)",
       "duration": "10 soniya",
       "price": 500,
       "type": "anthem",
-      "desc": "10 soniyalik qarsaklar, karnaylar va salyutlar uyg'unligi"
+      "desc": "10 soniyalik qarsaklar, karnaylar va salyutlar uyg'unligi",
+      "iconKey": "trophy"
     }
   ]
 };
@@ -7257,10 +7422,10 @@ window.ETHITH_OPEN_PACK = function(packId, user) {
     if (roll < 60) {
       var coinAmounts = (rarity === "Legendary") ? [1200, 1600, 2200] : ((rarity === "Epic") ? [500, 650, 850] : ((rarity === "Rare") ? [240, 320, 420] : [100, 160, 200]));
       var amount = coinAmounts[Math.floor(Math.random() * coinAmounts.length)];
-      return { type: "coins", rarity: rarity, amount: amount, name: amount + " ETHITH Coin!", desc: "Kunlik qutidan tushgan xazina! Hamyoningizga darhol qo'shildi!", icon: "🪙" };
+      return { type: "coins", rarity: rarity, amount: amount, name: amount + " ETHITH Coin!", desc: "Kunlik qutidan tushgan xazina! Hamyoningizga darhol qo'shildi!", icon: "coin" };
     } else if (roll < 85) {
       var pz = window.ETHITH_GET_RANDOM_PRIZE ? window.ETHITH_GET_RANDOM_PRIZE(rarity) : null;
-      return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Kutilmagan Sovg'a", desc: pz ? pz.desc : "Kunlik sovrin!", icon: pz ? pz.icon : "🎁" };
+      return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Kutilmagan Sovg'a", desc: pz ? pz.desc : "Kunlik sovrin!", icon: pz ? pz.icon : "gift" };
     } else {
       var unlEmojis = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault && (e.rarity === rarity || !rarity); });
       if (!unlEmojis.length) unlEmojis = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault; });
@@ -7272,7 +7437,7 @@ window.ETHITH_OPEN_PACK = function(packId, user) {
   // 2. PRIZE PACK
   if (pack.type === "prize") {
     var pz = window.ETHITH_GET_RANDOM_PRIZE ? window.ETHITH_GET_RANDOM_PRIZE(rarity) : null;
-    return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Omadli Sovg'a", desc: pz ? pz.desc : "Ajoyib sovrin!", icon: pz ? pz.icon : "💎", coinPrice: pz ? pz.price : (rarity === "Legendary" ? 1000 : (rarity === "Epic" ? 450 : (rarity === "Rare" ? 200 : 80))) };
+    return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Omadli Sovg'a", desc: pz ? pz.desc : "Ajoyib sovrin!", icon: pz ? pz.icon : "gem", coinPrice: pz ? pz.price : (rarity === "Legendary" ? 1000 : (rarity === "Epic" ? 450 : (rarity === "Rare" ? 200 : 80))) };
   }
 
   // 3. EMOJI PACK
@@ -7301,10 +7466,10 @@ window.ETHITH_OPEN_PACK = function(packId, user) {
     if (catRoll < 25) {
       var coinAmounts = (rarity === "Legendary") ? [1250, 1650, 2500] : ((rarity === "Epic") ? [600, 750, 950] : ((rarity === "Rare") ? [300, 420, 500] : [180, 220, 260]));
       var amount = coinAmounts[Math.floor(Math.random() * coinAmounts.length)];
-      return { type: "coins", rarity: rarity, amount: amount, name: amount + " ETHITH Coin!", desc: "Universal Mega Packdan xazina!", icon: "🪙" };
+      return { type: "coins", rarity: rarity, amount: amount, name: amount + " ETHITH Coin!", desc: "Universal Mega Packdan xazina!", icon: "coin" };
     } else if (catRoll < 50) {
       var pz = window.ETHITH_GET_RANDOM_PRIZE ? window.ETHITH_GET_RANDOM_PRIZE(rarity) : null;
-      return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Omadli Sovg'a", desc: pz ? pz.desc : "Mega Packdan tushgan maxsus sovrin!", icon: pz ? pz.icon : "💎", coinPrice: pz ? pz.price : (rarity === "Legendary" ? 1000 : (rarity === "Epic" ? 450 : 200)) };
+      return { type: "prize", rarity: (pz ? pz.rarity : rarity), item: pz, name: pz ? pz.name : "Omadli Sovg'a", desc: pz ? pz.desc : "Mega Packdan tushgan maxsus sovrin!", icon: pz ? pz.icon : "gem", coinPrice: pz ? pz.price : (rarity === "Legendary" ? 1000 : (rarity === "Epic" ? 450 : 200)) };
     } else if (catRoll < 70) {
       var matching = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault && (e.rarity === rarity || !rarity); });
       if (!matching.length) matching = (window.ETHITH_CHAT_EMOJIS || []).filter(function(e) { return !e.isDefault; });
@@ -7361,7 +7526,7 @@ window.ETHITH_OPEN_PACK = function(packId, user) {
       amount: amt,
       name: amt + " ETHITH Coin!",
       desc: pack.name + " maxsus xazinasidan chiqqan tangalar!",
-      icon: pack.icon || "🪙"
+      icon: pack.icon || "coin"
     };
   } else {
     // 25% chance Themed Emoji or Prize

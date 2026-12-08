@@ -984,6 +984,7 @@
     // Instant 0ms GROUP DRAG & DROP ORDER SYNC
     if (event.type === 'CLASS_ORDER_UPDATED' && event.teacherId && Array.isArray(event.classOrder)) {
       var ordTs = Number(event.ts || Date.now());
+      var ordIds = event.classOrder.slice();
       var allTStores = [
         S.teachers,
         window.S && window.S.teachers,
@@ -994,18 +995,61 @@
         if (!Array.isArray(arr)) return;
         var tObj = arr.find(function(t) { return t && t.id === event.teacherId; });
         if (tObj) {
-          tObj.classOrder = event.classOrder.slice();
-          tObj.assignedClasses = event.classOrder.slice();
+          tObj.classOrder = ordIds.slice();
+          tObj.assignedClasses = ordIds.slice();
           tObj.classOrderUpdatedAt = ordTs;
+        }
+      });
+      // Reorder class arrays in place so Chat tabs, Sinflar & Dashboard mirror the exact moved order
+      [S.classes, window.S && window.S.classes, window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.classes].forEach(function(cArr) {
+        if (!Array.isArray(cArr)) return;
+        var slotIndices = [];
+        var byId = {};
+        cArr.forEach(function(c, idx) {
+          if (c && ordIds.indexOf(c.id) !== -1) {
+            slotIndices.push(idx);
+            byId[c.id] = c;
+          }
+        });
+        var ordered = ordIds.map(function(cid) { return byId[cid]; }).filter(Boolean);
+        if (slotIndices.length === ordered.length) {
+          slotIndices.forEach(function(slotIdx, k) { cArr[slotIdx] = ordered[k]; });
         }
       });
       try {
         var ordMap = JSON.parse(localStorage.getItem('ethith_teacher_orders_v1') || '{}');
-        ordMap[event.teacherId] = { order: event.classOrder.slice(), ts: ordTs };
+        ordMap[event.teacherId] = { order: ordIds.slice(), ts: ordTs };
         localStorage.setItem('ethith_teacher_orders_v1', JSON.stringify(ordMap));
       } catch(e) {}
       if (window.EthithApp && typeof window.EthithApp.saveState === 'function') window.EthithApp.saveState();
-      refreshLiveViewsAfterSync({ attendance: true });
+      refreshLiveViewsAfterSync({ attendance: true, classes: true, finance: true, dash: true });
+      return;
+    }
+
+    // Instant 0ms TEACHER DIRECTORY DRAG & DROP ORDER SYNC
+    if (event.type === 'TEACHER_ORDER_UPDATED' && Array.isArray(event.teacherOrder)) {
+      var tOrdTs = Number(event.ts || Date.now());
+      var tOrdIds = event.teacherOrder.slice();
+      [S, window.S, window.ETHITH_INITIAL_STORE, window.EthithEnterprise && window.EthithEnterprise.getStore && window.EthithEnterprise.getStore()].forEach(function(st) {
+        if (!st) return;
+        st.teacherOrder = tOrdIds.slice();
+        st.teacherOrderUpdatedAt = tOrdTs;
+        if (Array.isArray(st.teachers)) {
+          st.teachers.sort(function(a, b) {
+            var ia = tOrdIds.indexOf(a.id);
+            var ib = tOrdIds.indexOf(b.id);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            return 0;
+          });
+        }
+      });
+      try {
+        localStorage.setItem('ethith_teacher_dir_order_v1', JSON.stringify({ order: tOrdIds.slice(), ts: tOrdTs }));
+      } catch(e) {}
+      if (window.EthithApp && typeof window.EthithApp.saveState === 'function') window.EthithApp.saveState();
+      refreshLiveViewsAfterSync({ attendance: true, classes: true, finance: true, dash: true });
       return;
     }
 
@@ -1045,8 +1089,12 @@
       return;
     }
 
-    if (event.type === 'TEACHER_PAYROLL_UPDATED' && event.teacherId && event.updates) {
-      var pUpd = event.updates;
+    if (event.type === 'TEACHER_PAYROLL_UPDATED' && event.teacherId) {
+      var pUpd = event.updates ? Object.assign({}, event.updates) : {};
+      // Also support flat fields emitted by Finance single-teacher pay toggle & payroll edit modal
+      ['name', 'subject', 'salarySharePercent', 'studentMonthlyFee', 'paidThisMonth', 'paidAt', 'paidDate', 'unpaidMonths', 'monthlySalary', 'teachingHours', 'hourlyRate', 'card', 'phone', 'login', 'password'].forEach(function(k) {
+        if (pUpd[k] === undefined && event[k] !== undefined) pUpd[k] = event[k];
+      });
       var pTs = Number(event.ts || Date.now());
       var allPT = [
         S.teachers,
@@ -1058,7 +1106,7 @@
         if (!Array.isArray(arr)) return;
         var tObj = arr.find(function(t) { return t && t.id === event.teacherId; });
         if (tObj) {
-          ['name', 'subject', 'salarySharePercent', 'studentMonthlyFee', 'paidThisMonth', 'unpaidMonths', 'monthlySalary', 'teachingHours', 'hourlyRate', 'card', 'phone', 'login', 'password'].forEach(function(k) {
+          ['name', 'subject', 'salarySharePercent', 'studentMonthlyFee', 'paidThisMonth', 'paidAt', 'paidDate', 'unpaidMonths', 'monthlySalary', 'teachingHours', 'hourlyRate', 'card', 'phone', 'login', 'password'].forEach(function(k) {
             if (pUpd[k] !== undefined) tObj[k] = pUpd[k];
           });
           tObj.updatedAt = Math.max(Number(tObj.updatedAt) || 0, pTs);
@@ -1076,6 +1124,40 @@
 
     if (event.type === 'FINANCE_UPDATED' || event.type === 'TARIFF_UPDATED' || event.type === 'MONTH_ADVANCED') {
       if (event.finance) mergeFinanceState(S, event.finance);
+      if (Array.isArray(event.teachers) && event.teachers.length > 0) {
+        var fTs = Number(event.ts || Date.now());
+        var allFT = [
+          S.teachers,
+          window.S && window.S.teachers,
+          window.ETHITH_INITIAL_STORE && window.ETHITH_INITIAL_STORE.teachers,
+          window.EthithEnterprise && window.EthithEnterprise.getStore && window.EthithEnterprise.getStore().teachers
+        ];
+        try {
+          var tMapF = JSON.parse(localStorage.getItem('ethith_teacher_settings') || '{}');
+          event.teachers.forEach(function(et) {
+            if (!et || !et.id) return;
+            allFT.forEach(function(arr) {
+              if (!Array.isArray(arr)) return;
+              var tObj = arr.find(function(t) { return t && t.id === et.id; });
+              if (tObj) {
+                if (et.paidThisMonth !== undefined) tObj.paidThisMonth = !!et.paidThisMonth;
+                if (et.paidAt !== undefined) tObj.paidAt = et.paidAt;
+                if (et.paidDate !== undefined) tObj.paidDate = et.paidDate;
+                if (et.unpaidMonths !== undefined) tObj.unpaidMonths = Number(et.unpaidMonths) || 0;
+                if (et.salarySharePercent !== undefined) tObj.salarySharePercent = Number(et.salarySharePercent);
+                if (et.studentMonthlyFee !== undefined) tObj.studentMonthlyFee = Number(et.studentMonthlyFee);
+                tObj.updatedAt = Math.max(Number(tObj.updatedAt) || 0, fTs);
+              }
+            });
+            tMapF[et.id] = Object.assign({}, tMapF[et.id] || {}, {
+              paidThisMonth: et.paidThisMonth !== undefined ? !!et.paidThisMonth : undefined,
+              unpaidMonths: et.unpaidMonths !== undefined ? Number(et.unpaidMonths) : undefined,
+              updatedAt: fTs
+            });
+          });
+          localStorage.setItem('ethith_teacher_settings', JSON.stringify(tMapF));
+        } catch(e) {}
+      }
       if (event.classPayments && typeof event.classPayments === 'object' && Array.isArray(S.classes)) {
         S.classes.forEach(function(c) {
           if (!c || !c.id || !event.classPayments[c.id]) return;
@@ -1294,7 +1376,8 @@
         if (row) {
           var txtEl = row.querySelector('.tg-msg-text');
           if (txtEl) {
-            txtEl.innerHTML = event.text + ' <span class="tg-edited-badge" style="font-size:10.5px;opacity:0.65;margin-left:4px;">(tahrirlangan)</span>';
+            var safeEditText = String(event.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/\n/g, '<br>');
+            txtEl.innerHTML = safeEditText + ' <span class="tg-edited-badge" style="font-size:10.5px;opacity:0.65;margin-left:4px;">(tahrirlangan)</span>';
           }
         }
       }
@@ -1386,15 +1469,65 @@
         Object.assign(targetCls.studentPayments, event.studentPayments);
       }
 
-      // Auto-register / update student account
-      if (event.account && Array.isArray(S.accounts)) {
-        var accIdx = S.accounts.findIndex(function(a) { 
-          return a.id === event.account.id || (a.login && event.account.login && a.login.toLowerCase() === event.account.login.toLowerCase()); 
+      // Enforce single-group rule: remove this student from any other class
+      if (event.student.id && Array.isArray(classes)) {
+        classes.forEach(function(otherC) {
+          if (!otherC || otherC.id === targetCls.id || !Array.isArray(otherC.students)) return;
+          otherC.students = otherC.students.filter(function(s) {
+            return !(s && s.id === event.student.id);
+          });
         });
-        if (accIdx === -1) {
-          S.accounts.push(event.account);
-        } else {
-          S.accounts[accIdx] = Object.assign({}, S.accounts[accIdx], event.account);
+      }
+
+      // Revoke oldLogin/oldEmail if student's name & credentials changed during edit
+      var enrOldLogin = String(event.oldLogin || '').trim().toLowerCase();
+      var enrOldEmail = String(event.oldEmail || '').trim().toLowerCase();
+      var enrNewLogin = String((event.student && event.student.login) || '').trim().toLowerCase();
+      if (enrOldLogin && enrOldLogin !== enrNewLogin) {
+        if (!Array.isArray(S.revokedLogins)) S.revokedLogins = [];
+        [enrOldLogin, enrOldEmail, enrOldLogin + '@student.ethith'].forEach(function(rv) {
+          if (rv && S.revokedLogins.indexOf(rv) === -1) S.revokedLogins.push(rv);
+        });
+        try {
+          var lsRevEnr = JSON.parse(localStorage.getItem('ethith_revoked_logins') || '[]');
+          if (!Array.isArray(lsRevEnr)) lsRevEnr = [];
+          [enrOldLogin, enrOldEmail, enrOldLogin + '@student.ethith'].forEach(function(rv) {
+            if (rv && lsRevEnr.indexOf(rv) === -1) lsRevEnr.push(rv);
+          });
+          localStorage.setItem('ethith_revoked_logins', JSON.stringify(lsRevEnr));
+        } catch(e) {}
+      }
+
+      // Auto-register / update student account (purging duplicates & old login)
+      if (event.account && Array.isArray(S.accounts)) {
+        S.accounts = S.accounts.filter(function(a) {
+          if (!a) return false;
+          if (a.id && event.account.id && a.id === event.account.id) return false;
+          if (enrOldLogin && a.login && String(a.login).trim().toLowerCase() === enrOldLogin) return false;
+          if (enrOldEmail && a.email && String(a.email).trim().toLowerCase() === enrOldEmail) return false;
+          if (event.account.login && a.login && String(a.login).trim().toLowerCase() === String(event.account.login).trim().toLowerCase()) return false;
+          return true;
+        });
+        S.accounts.push(event.account);
+      }
+
+      // Force logout if this device is currently logged in as this student using revoked old credentials
+      if (event.credsChanged && S.user && S.user.role === 'student') {
+        var curUid = String(S.user.id || '');
+        var curUlog = String(S.user.login || '').trim().toLowerCase();
+        var curUem = String(S.user.email || '').trim().toLowerCase();
+        var isSameSt = (curUid && event.student.id && curUid === String(event.student.id)) ||
+                       (enrOldLogin && (curUlog === enrOldLogin || curUem === enrOldEmail || curUem === enrOldLogin + '@student.ethith'));
+        if (isSameSt && curUlog !== enrNewLogin) {
+          try {
+            localStorage.removeItem('ethith_user');
+            localStorage.removeItem('ethith_active_user');
+            localStorage.removeItem('ethith_session');
+          } catch(e) {}
+          S.user = null;
+          alert("Sizning ism-familiyangiz tahrirlangani sababli login va parolingiz yangilandi. Iltimos, ustozingiz bergan yangi login va parol bilan qayta kiring!");
+          window.location.reload();
+          return;
         }
       }
       uiNeedsRefresh = true;
@@ -1403,104 +1536,184 @@
       }
     }
 
-    // E0. STUDENT EDITED (Instant Name / Phone / Credential update across all connected devices: Admin & Teacher)
+    // E0. STUDENT EDITED (Instant Name / Phone / Credential update + Revocation + Force-Logout; NEVER clones into unrelated classes!)
     else if (event.type === 'STUDENT_EDIT' && event.studentId) {
       var stId = event.studentId;
       var newName = event.name;
       var newPhone = event.phone || event.parentPhone || '';
       var newLogin = event.login || '';
       var newPass = event.password || '';
+      var newEmail = event.email || (newLogin ? (newLogin + '@student.ethith') : '');
+      var oldLoginLow = String(event.oldLogin || '').trim().toLowerCase();
+      var oldEmailLow = String(event.oldEmail || '').trim().toLowerCase();
+      var newLoginLow = String(newLogin || '').trim().toLowerCase();
+      var credsChanged = Boolean(event.credsChanged) || (oldLoginLow && newLoginLow && oldLoginLow !== newLoginLow);
       var upTs = event.updatedAt || Date.now();
 
-      classes.forEach(function(c) {
-        if (!event.classId || c.id === event.classId || c.code === event.classId) {
-          if (!c.customStudentNames) c.customStudentNames = {};
-          if (newName) {
-            c.customStudentNames[stId] = newName;
-            if (newLogin) c.customStudentNames[newLogin] = newName;
-            if (newLogin) c.customStudentNames['std_' + newLogin] = newName;
-          }
-          if (!c.customStudentPhones) c.customStudentPhones = {};
-          if (newPhone) c.customStudentPhones[stId] = newPhone;
-          if (!c.customStudentNamesTs) c.customStudentNamesTs = {};
-          c.customStudentNamesTs[stId] = upTs;
-
-          if (!Array.isArray(c.students)) c.students = [];
-          var sFound = c.students.find(function(s) {
-            return s && (s.id === stId || (newLogin && s.login && s.login.toLowerCase() === newLogin.toLowerCase()) || (s.email && event.email && s.email.toLowerCase() === event.email.toLowerCase()) || (s.name && newName && s.name.toLowerCase().trim() === newName.toLowerCase().trim()));
+      // Revoke old login/email permanently across S & localStorage
+      if (oldLoginLow && oldLoginLow !== newLoginLow) {
+        if (!Array.isArray(S.revokedLogins)) S.revokedLogins = [];
+        [oldLoginLow, oldEmailLow, oldLoginLow + '@student.ethith'].forEach(function(rv) {
+          if (rv && S.revokedLogins.indexOf(rv) === -1) S.revokedLogins.push(rv);
+        });
+        try {
+          var lsRevEd = JSON.parse(localStorage.getItem('ethith_revoked_logins') || '[]');
+          if (!Array.isArray(lsRevEd)) lsRevEd = [];
+          [oldLoginLow, oldEmailLow, oldLoginLow + '@student.ethith'].forEach(function(rv) {
+            if (rv && lsRevEd.indexOf(rv) === -1) lsRevEd.push(rv);
           });
+          localStorage.setItem('ethith_revoked_logins', JSON.stringify(lsRevEd));
+        } catch(e) {}
+      }
 
-          if (sFound) {
-            if (newName) {
-              sFound.name = newName;
-              var nParts = newName.trim().split(/\s+/);
-              sFound.firstName = nParts[0];
-              sFound.lastName = nParts.slice(1).join(' ');
-            }
-            if (newPhone) {
-              sFound.phone = newPhone;
-              sFound.parentPhone = newPhone;
-            }
-            if (newLogin) sFound.login = newLogin;
-            if (newPass) sFound.password = newPass;
-            sFound.isTester = false;
-            sFound.manuallyEnrolled = true;
-            sFound.updatedAt = upTs;
-          } else {
-            // If student was not found in array, add them directly and replace tester slot if available
-            var tIdx = c.students.findIndex(function(s) {
-              return s && (s.isTester || (s.name && s.name.toLowerCase().startsWith('tester_')));
-            });
-            var newStudentEntry = {
-              id: stId,
-              name: newName,
-              firstName: event.firstName || (newName ? newName.split(' ')[0] : ''),
-              lastName: event.lastName || (newName ? newName.split(' ').slice(1).join(' ') : ''),
-              login: newLogin,
-              password: newPass,
-              phone: newPhone,
-              parentPhone: newPhone,
-              email: (newLogin || stId) + '@student.ethith',
-              role: 'student',
-              isTester: false,
-              manuallyEnrolled: true,
-              updatedAt: upTs
-            };
-            if (tIdx !== -1) {
-              c.students[tIdx] = newStudentEntry;
-            } else {
-              c.students.push(newStudentEntry);
-            }
-          }
+      classes.forEach(function(c) {
+        if (!c) return;
+        var isTargetClass = Boolean(event.classId && (c.id === event.classId || c.code === event.classId));
+        if (!Array.isArray(c.students)) c.students = [];
+        var sFound = c.students.find(function(s) {
+          if (!s) return false;
+          var sl = String(s.login || '').trim().toLowerCase();
+          var se = String(s.email || '').trim().toLowerCase();
+          return s.id === stId ||
+                 (oldLoginLow && sl === oldLoginLow) ||
+                 (oldEmailLow && se === oldEmailLow) ||
+                 (newLoginLow && sl === newLoginLow) ||
+                 (newEmail && se === newEmail.toLowerCase());
+        });
 
-          // Filter out dummy tester slots if real students are now in the class
-          var hasReals = c.students.some(function(s) { return s && !s.isTester && s.name && !s.name.toLowerCase().startsWith('tester_'); });
-          if (hasReals) {
-            c.students = c.students.filter(function(s) { return s && !s.isTester && s.name && !s.name.toLowerCase().startsWith('tester_'); });
-          }
+        // CRITICAL ANTI-CLONING GUARD: Only touch classes where this student ALREADY exists OR strictly matches event.classId!
+        if (!isTargetClass && !sFound) return;
 
-          if (c.attendance) c.attendance.updatedAt = upTs;
+        if (!c.customStudentNames) c.customStudentNames = {};
+        if (newName) {
+          c.customStudentNames[stId] = newName;
+          if (newLogin) c.customStudentNames[newLogin] = newName;
+          if (newLogin) c.customStudentNames['std_' + newLogin] = newName;
         }
+        if (!c.customStudentPhones) c.customStudentPhones = {};
+        if (newPhone) c.customStudentPhones[stId] = newPhone;
+        if (!c.customStudentNamesTs) c.customStudentNamesTs = {};
+        c.customStudentNamesTs[stId] = upTs;
+
+        if (sFound) {
+          if (newName) {
+            sFound.name = newName;
+            var nParts = newName.trim().split(/\s+/);
+            sFound.firstName = nParts[0];
+            sFound.lastName = nParts.slice(1).join(' ');
+          }
+          if (newPhone) {
+            sFound.phone = newPhone;
+            sFound.parentPhone = newPhone;
+          }
+          if (newLogin) sFound.login = newLogin;
+          if (newPass) sFound.password = newPass;
+          if (newEmail) sFound.email = newEmail;
+          if (event.credentialsVersion) sFound.credentialsVersion = event.credentialsVersion;
+          sFound.isTester = false;
+          sFound.manuallyEnrolled = true;
+          sFound.updatedAt = upTs;
+        } else if (isTargetClass) {
+          // Only insert into the explicitly targeted classId if missing there
+          var tIdx = c.students.findIndex(function(s) {
+            return s && (s.isTester || (s.name && s.name.toLowerCase().startsWith('tester_')));
+          });
+          var newStudentEntry = {
+            id: stId,
+            name: newName,
+            firstName: event.firstName || (newName ? newName.split(' ')[0] : ''),
+            lastName: event.lastName || (newName ? newName.split(' ').slice(1).join(' ') : ''),
+            login: newLogin,
+            password: newPass,
+            phone: newPhone,
+            parentPhone: newPhone,
+            email: newEmail || ((newLogin || stId) + '@student.ethith'),
+            role: 'student',
+            isTester: false,
+            manuallyEnrolled: true,
+            credentialsVersion: event.credentialsVersion || upTs,
+            updatedAt: upTs
+          };
+          if (tIdx !== -1) {
+            c.students[tIdx] = newStudentEntry;
+          } else {
+            c.students.push(newStudentEntry);
+          }
+        }
+
+        // Filter out dummy tester slots if real students are now in the class
+        var hasReals = c.students.some(function(s) { return s && !s.isTester && s.name && !s.name.toLowerCase().startsWith('tester_'); });
+        if (hasReals) {
+          c.students = c.students.filter(function(s) { return s && !s.isTester && s.name && !s.name.toLowerCase().startsWith('tester_'); });
+        }
+
+        if (c.attendance) c.attendance.updatedAt = upTs;
       });
 
       if (Array.isArray(S.accounts)) {
-        var aFound = S.accounts.find(function(a) {
-          return a && (a.id === stId || (newLogin && a.login && a.login.toLowerCase() === newLogin.toLowerCase()) || (a.email && event.email && a.email.toLowerCase() === event.email.toLowerCase()));
+        var existingAcc = S.accounts.find(function(a) {
+          if (!a) return false;
+          var al = String(a.login || '').trim().toLowerCase();
+          var ae = String(a.email || '').trim().toLowerCase();
+          return a.id === stId ||
+                 (oldLoginLow && al === oldLoginLow) ||
+                 (oldEmailLow && ae === oldEmailLow) ||
+                 (newLoginLow && al === newLoginLow) ||
+                 (newEmail && ae === newEmail.toLowerCase());
         });
-        if (aFound) {
-          if (newName) aFound.name = newName;
-          if (newPhone) { aFound.phone = newPhone; aFound.parentPhone = newPhone; }
-          if (newLogin) aFound.login = newLogin;
-          if (newPass) aFound.password = newPass;
-          aFound.updatedAt = upTs;
-        }
+        // Purge any duplicate/old entries for this student before writing 1 clean record
+        S.accounts = S.accounts.filter(function(a) {
+          if (!a) return false;
+          var al = String(a.login || '').trim().toLowerCase();
+          var ae = String(a.email || '').trim().toLowerCase();
+          if (a.id === stId) return false;
+          if (oldLoginLow && al === oldLoginLow) return false;
+          if (oldEmailLow && ae === oldEmailLow) return false;
+          if (newLoginLow && al === newLoginLow) return false;
+          return true;
+        });
+        var mergedAcc = Object.assign({}, existingAcc || { id: stId, role: 'student', coins: 0 }, {
+          id: stId,
+          name: newName || (existingAcc && existingAcc.name) || '',
+          phone: newPhone || (existingAcc && existingAcc.phone) || '',
+          parentPhone: newPhone || (existingAcc && existingAcc.parentPhone) || '',
+          login: newLogin || (existingAcc && existingAcc.login) || '',
+          password: newPass || (existingAcc && existingAcc.password) || '',
+          email: newEmail || (existingAcc && existingAcc.email) || '',
+          classId: event.classId || (existingAcc && existingAcc.classId) || '',
+          credentialsVersion: event.credentialsVersion || upTs,
+          updatedAt: upTs
+        });
+        S.accounts.push(mergedAcc);
       }
 
-      if (S.user && (S.user.id === stId || (newLogin && S.user.login && S.user.login.toLowerCase() === newLogin.toLowerCase()))) {
-        if (newName) S.user.name = newName;
-        if (newPhone) { S.user.phone = newPhone; S.user.parentPhone = newPhone; }
-        if (newLogin) S.user.login = newLogin;
-        S.user.updatedAt = upTs;
+      if (S.user && S.user.role === 'student') {
+        var curUserId = String(S.user.id || '');
+        var curUserLogin = String(S.user.login || '').trim().toLowerCase();
+        var curUserEmail = String(S.user.email || '').trim().toLowerCase();
+        var matchesMe = (curUserId && curUserId === String(stId)) ||
+                        (oldLoginLow && curUserLogin === oldLoginLow) ||
+                        (oldEmailLow && curUserEmail === oldEmailLow) ||
+                        (newLoginLow && curUserLogin === newLoginLow);
+        if (matchesMe) {
+          if (credsChanged && newLoginLow && curUserLogin !== newLoginLow) {
+            try {
+              localStorage.removeItem('ethith_user');
+              localStorage.removeItem('ethith_active_user');
+              localStorage.removeItem('ethith_session');
+            } catch(e) {}
+            S.user = null;
+            alert("Sizning ism-familiyangiz o'zgartirilgani sababli login va parolingiz yangilandi. Eski login endi ishlamaydi — yangi login va parol bilan qayta kiring!");
+            window.location.reload();
+            return;
+          }
+          if (newName) S.user.name = newName;
+          if (newPhone) { S.user.phone = newPhone; S.user.parentPhone = newPhone; }
+          if (newLogin) S.user.login = newLogin;
+          if (newEmail) S.user.email = newEmail;
+          if (event.credentialsVersion) S.user.credentialsVersion = event.credentialsVersion;
+          S.user.updatedAt = upTs;
+        }
       }
 
       uiNeedsRefresh = true;
@@ -1854,7 +2067,7 @@
               }
             );
           }
-          if (window.EthithAttendance && typeof window.EthithAttendance.renderTeacherGroupsView === 'function') {
+          if (window.EthithAttendance && typeof window.EthithAttendance.renderTeacherGroups === 'function') {
             var apV = document.getElementById('apView');
             if (apV) window.EthithAttendance.render(apV);
           }
@@ -1994,8 +2207,8 @@
         var nParent = document.querySelector('.nav-curriculum-container').parentElement;
         if (nParent) window.renderNavigateView(nParent);
       }
-      if (window.EE && typeof window.EE.renderExplorerView === 'function' && document.getElementById('eeExplorerContainer')) {
-        window.EE.renderExplorerView(document.getElementById('eeExplorerContainer'));
+      if (window.EthithEnterprise && typeof window.EthithEnterprise.renderExplorerView === 'function' && document.getElementById('eeExplorerContainer')) {
+        window.EthithEnterprise.renderExplorerView(document.getElementById('eeExplorerContainer'));
       }
       // If student is currently taking this test, live patch pins in 0ms!
       var takeModal = document.getElementById('eeTakeVisualOverlay');
@@ -3530,10 +3743,13 @@
       } else {
         var rUpdated = Number(rAcc.updatedAt) || 0;
         var lUpdated = Number(existing.updatedAt) || 0;
-        if (rUpdated >= lUpdated || !existing.name || (rAcc.name && !existing.name) || (rAcc.coins !== undefined && Number(rAcc.coins) > Number(existing.coins || 0))) {
+        // Timestamp-authoritative merge so spent Market coins NEVER bounce back!
+        if (rUpdated >= lUpdated || !existing.name) {
           if (rAcc.name) existing.name = rAcc.name;
           if (rAcc.login) existing.login = rAcc.login;
           if (rAcc.password) existing.password = rAcc.password;
+          if (rAcc.email) existing.email = rAcc.email;
+          if (rAcc.credentialsVersion) existing.credentialsVersion = rAcc.credentialsVersion;
           if (rAcc.phone || rAcc.parentPhone) {
             existing.phone = rAcc.phone || rAcc.parentPhone;
             existing.parentPhone = rAcc.parentPhone || rAcc.phone;
@@ -3542,9 +3758,9 @@
           if (rAcc.coins !== undefined) existing.coins = Number(rAcc.coins);
           if (rAcc.avatar) existing.avatar = rAcc.avatar;
           if (rAcc.level) existing.level = rAcc.level;
-          if (rAcc.nameStyle) existing.nameStyle = rAcc.nameStyle;
-          if (rAcc.title) existing.title = rAcc.title;
-          if (rAcc.victorySound) existing.victorySound = rAcc.victorySound;
+          if (rAcc.nameStyle !== undefined) existing.nameStyle = rAcc.nameStyle;
+          if (rAcc.title !== undefined) existing.title = rAcc.title;
+          if (rAcc.victorySound !== undefined) existing.victorySound = rAcc.victorySound;
           if (rAcc.dailyMinutes !== undefined) existing.dailyMinutes = rAcc.dailyMinutes;
           existing.updatedAt = Math.max(lUpdated, rUpdated || Date.now());
           changed = true;
@@ -3554,10 +3770,12 @@
       if (activeUserEmail && rEmail === activeUserEmail && S && S.user && rAcc.coins !== undefined) {
         var rCoins = Number(rAcc.coins) || 0;
         var myCoins = Number(S.user.coins) || 0;
-        if (rCoins !== myCoins && ((Number(rAcc.updatedAt) || 0) >= (Number(S.user.updatedAt) || 0) || rCoins > myCoins)) {
+        var rAccTs = Number(rAcc.updatedAt) || 0;
+        var myTs = Number(S.user.updatedAt) || 0;
+        if (rCoins !== myCoins && rAccTs > myTs) {
           var diff = rCoins - myCoins;
           S.user.coins = rCoins;
-          S.user.updatedAt = Math.max(Number(S.user.updatedAt) || 0, Number(rAcc.updatedAt) || Date.now());
+          S.user.updatedAt = rAccTs;
           try {
             localStorage.setItem('ethith_active_user', JSON.stringify(S.user));
             localStorage.setItem('ethith_user', JSON.stringify(S.user));
@@ -4049,10 +4267,14 @@
           deletedTeacherIds: dtIds,
           deletedStudentIds: S.deletedStudentIds || [],
           deletedListingIds: S.deletedListingIds || [],
+          revokedLogins: Array.isArray(S.revokedLogins) ? S.revokedLogins : [],
+          teacherOrder: Array.isArray(S.teacherOrder) ? S.teacherOrder : [],
+          teacherOrderUpdatedAt: Number(S.teacherOrderUpdatedAt) || 0,
           accounts: cleanAccounts,
           p2pListings: S.p2pListings || [],
-          workbookOverrides: S.workbookOverrides || {},
-          workbookOverridesTs: S.workbookOverridesTs || {},
+          // workbookOverrides lives cleanly in workbook_overrides.json (never re-bloat shared_store.json!)
+          workbookOverrides: {},
+          workbookOverridesTs: {},
           centerSettings: S.centerSettings || null,
           teachers: cleanTeachers,
           fileExplorer: compactFileExplorer,
@@ -4274,27 +4496,68 @@
           if (S.deletedExamIds.indexOf(id) === -1) S.deletedExamIds.push(id);
         });
       }
+      // Sync revokedLogins & global teacherOrder from remote store
+      if (Array.isArray(remote.revokedLogins) && remote.revokedLogins.length > 0) {
+        if (!Array.isArray(S.revokedLogins)) S.revokedLogins = [];
+        try {
+          var lsRevSync = JSON.parse(localStorage.getItem('ethith_revoked_logins') || '[]');
+          if (!Array.isArray(lsRevSync)) lsRevSync = [];
+          remote.revokedLogins.forEach(function(rv) {
+            var k = String(rv || '').trim().toLowerCase();
+            if (!k) return;
+            if (S.revokedLogins.indexOf(k) === -1) S.revokedLogins.push(k);
+            if (lsRevSync.indexOf(k) === -1) lsRevSync.push(k);
+          });
+          localStorage.setItem('ethith_revoked_logins', JSON.stringify(lsRevSync));
+        } catch(e) {}
+      }
+      if (Array.isArray(remote.teacherOrder) && remote.teacherOrder.length > 0) {
+        var rTOrdTs = Number(remote.teacherOrderUpdatedAt) || 0;
+        var lTOrdTs = Number(S.teacherOrderUpdatedAt) || 0;
+        if (rTOrdTs >= lTOrdTs) {
+          S.teacherOrder = remote.teacherOrder.slice();
+          S.teacherOrderUpdatedAt = rTOrdTs;
+          try {
+            localStorage.setItem('ethith_teacher_dir_order_v1', JSON.stringify({ order: S.teacherOrder.slice(), ts: rTOrdTs }));
+          } catch(e) {}
+        }
+      }
+
       if (remote.accounts && Array.isArray(remote.accounts)) {
         if (!S.accounts) S.accounts = [];
         remote.accounts.forEach(function(rAcc) {
           if (!rAcc || !rAcc.email) return;
           var rEmail = rAcc.email.toLowerCase().trim();
+          var rId = rAcc.id ? String(rAcc.id) : '';
           var exists = S.accounts.find(function(a) {
-            return a.email && a.email.toLowerCase().trim() === rEmail;
+            return (rId && a.id && String(a.id) === rId) ||
+                   (a.email && a.email.toLowerCase().trim() === rEmail);
           });
           if (!exists) {
             S.accounts.push(rAcc);
           } else {
-            if (rAcc.name && !exists.name) exists.name = rAcc.name;
-            if (rAcc.coins !== undefined) {
-              exists.coins = Math.max(Number(exists.coins) || 0, Number(rAcc.coins) || 0);
+            var rUp = Number(rAcc.updatedAt) || 0;
+            var lUp = Number(exists.updatedAt) || 0;
+            if (rUp >= lUp) {
+              if (rAcc.name) exists.name = rAcc.name;
+              if (rAcc.login) exists.login = rAcc.login;
+              if (rAcc.password) exists.password = rAcc.password;
+              if (rAcc.email) exists.email = rAcc.email;
+              if (rAcc.credentialsVersion) exists.credentialsVersion = rAcc.credentialsVersion;
+              if (rAcc.coins !== undefined) exists.coins = Number(rAcc.coins) || 0;
+              if (rAcc.level) exists.level = rAcc.level;
+              if (rAcc.avatar !== undefined && rAcc.avatar !== null) exists.avatar = rAcc.avatar;
+              if (rAcc.title !== undefined && rAcc.title !== null) exists.title = rAcc.title;
+              exists.updatedAt = rUp;
+            } else if (rAcc.name && !exists.name) {
+              exists.name = rAcc.name;
             }
-            if (rAcc.level) exists.level = rAcc.level;
-            if (rAcc.avatar !== undefined && rAcc.avatar !== null) exists.avatar = rAcc.avatar;
-            if (rAcc.title !== undefined && rAcc.title !== null) exists.title = rAcc.title;
           }
 
-          var isCurrentActive = S.user && S.user.email && S.user.email.toLowerCase().trim() === rEmail;
+          var isCurrentActive = S.user && (
+            (S.user.id && rId && String(S.user.id) === rId) ||
+            (S.user.email && S.user.email.toLowerCase().trim() === rEmail)
+          );
           if (rEmail === 'admin_12038f1aq8syash@ethith.uz' || rAcc.role === 'admin') {
             rAcc.name = 'Bosh Admin';
             rAcc.id = 'admin_official_root';
@@ -4305,6 +4568,20 @@
             rAcc.role = 'teacher';
           }
           if (isCurrentActive) {
+            // Force logout if this student's login/credentials were changed remotely
+            if (S.user.role === 'student' && rAcc.login && S.user.login &&
+                String(rAcc.login).trim().toLowerCase() !== String(S.user.login).trim().toLowerCase() &&
+                (Number(rAcc.updatedAt) || 0) >= (Number(S.user.updatedAt) || 0)) {
+              try {
+                localStorage.removeItem('ethith_user');
+                localStorage.removeItem('ethith_active_user');
+                localStorage.removeItem('ethith_session');
+              } catch(e) {}
+              S.user = null;
+              alert("Sizning akkauntingiz tahrirlanib, login va parolingiz yangilangan. Iltimos, yangi login va parol bilan qayta kiring!");
+              window.location.reload();
+              return;
+            }
             if (rEmail === 'admin_12038f1aq8syash@ethith.uz' || S.user.role === 'admin') {
               S.user.name = 'Bosh Admin';
               S.user.id = 'admin_official_root';
@@ -4316,8 +4593,11 @@
             } else if (rAcc.name && !S.user.name) {
               S.user.name = rAcc.name;
             }
-            if (rAcc.coins !== undefined) {
-              S.user.coins = Math.max(Number(S.user.coins) || 0, Number(rAcc.coins) || 0);
+            var rCurUp = Number(rAcc.updatedAt) || 0;
+            var myCurUp = Number(S.user.updatedAt) || 0;
+            if (rAcc.coins !== undefined && rCurUp > myCurUp) {
+              S.user.coins = Number(rAcc.coins) || 0;
+              S.user.updatedAt = rCurUp;
             }
             if (rAcc.avatar && !S.user.avatar) {
               S.user.avatar = rAcc.avatar;
@@ -4339,14 +4619,19 @@
           }
         });
 
-        // Deduplicate S.accounts so each Gmail has strictly 1 account
+        // Deduplicate S.accounts by both ID and Email (keeping newest updatedAt)
         var dedupedAccounts = [];
         var seenEmails = {};
-        S.accounts.forEach(function(acc) {
+        var seenIds = {};
+        S.accounts.slice().sort(function(a, b) {
+          return (Number(b && b.updatedAt) || 0) - (Number(a && a.updatedAt) || 0);
+        }).forEach(function(acc) {
           if (!acc || !acc.email) return;
           var em = acc.email.toLowerCase().trim();
-          if (seenEmails[em]) return;
+          var aid = acc.id ? String(acc.id) : '';
+          if (seenEmails[em] || (aid && seenIds[aid])) return;
           seenEmails[em] = true;
+          if (aid) seenIds[aid] = true;
           if (em === 'muhammedjoraboyev1@gmail.com') {
             if (!acc.name) acc.name = 'Muhammadyusuf';
           }

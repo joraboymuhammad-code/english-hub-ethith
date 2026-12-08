@@ -70,7 +70,7 @@
       .toLowerCase();
   }
 
-  var BOOK_ENGINE_VERSION = 'v2026.12.08.1525';
+  var BOOK_ENGINE_VERSION = 'v2026.12.08.2055';
 
   // 5 distinct signature level palettes (each level has 4 harmonious variations cycling by unit)
   var LEVEL_PALETTES = {

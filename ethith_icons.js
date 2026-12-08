@@ -115,12 +115,123 @@
     rowsPlus: '<rect x="4" y="3" width="16" height="10.5" rx="2.2" fill="currentColor" fill-opacity="0.16"/><path d="M4 8.2h16M9.5 3v10.5M14.5 3v10.5"/><path d="M12 15.6v5.4M9.3 18.3h5.4" stroke-width="2.1"/>',
     tableGrid: '<rect x="3.2" y="3.8" width="17.6" height="16.4" rx="2.8" fill="currentColor" fill-opacity="0.15"/><path d="M3.2 9.2h17.6M3.2 14.6h17.6M9.1 3.8v16.4M14.9 3.8v16.4"/>',
     filePlus: '<path d="M5.2 3.8h8.8L18.8 8.6v11.6a1.8 1.8 0 0 1-1.8 1.8H7a1.8 1.8 0 0 1-1.8-1.8V3.8z" fill="currentColor" fill-opacity="0.16"/><path d="M14 3.8v4.8h4.8M12 12v5.2M9.4 14.6h5.2"/>',
-    excelDoc: '<rect x="4" y="3.2" width="16" height="17.6" rx="2.8" fill="currentColor" fill-opacity="0.18"/><path d="M11 3.2v17.6M11 8.8h9M11 13.8h9" stroke-opacity="0.7"/><path d="M6.4 9.5l2.8 5M9.2 9.5l-2.8 5" stroke-width="2.1"/>'
+    excelDoc: '<rect x="4" y="3.2" width="16" height="17.6" rx="2.8" fill="currentColor" fill-opacity="0.18"/><path d="M11 3.2v17.6M11 8.8h9M11 13.8h9" stroke-opacity="0.7"/><path d="M6.4 9.5l2.8 5M9.2 9.5l-2.8 5" stroke-width="2.1"/>',
+
+    // Bespoke Market, Packs, Boosters & VIP Cosmetics SVG Paths
+    tag: '<path d="M3.8 11.2V5.4A1.6 1.6 0 0 1 5.4 3.8h5.8l8.8 8.8a1.8 1.8 0 0 1 0 2.5l-4.9 4.9a1.8 1.8 0 0 1-2.5 0l-8.8-8.8z" fill="currentColor" fill-opacity="0.18"/><circle cx="8.2" cy="8.2" r="1.4" fill="currentColor"/>',
+    vault: '<rect x="3.5" y="4" width="17" height="16" rx="3" fill="currentColor" fill-opacity="0.16"/><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.2"/><path d="M12 7.8v2.2M12 14v2.2M7.8 12H10M14 12h2.2"/><path d="M6.5 20v1.5M17.5 20v1.5"/>',
+    auction: '<path d="M14.2 4.2l5.6 5.6-2.4 2.4-5.6-5.6 2.4-2.4z" fill="currentColor" fill-opacity="0.24"/><path d="M11.8 6.6L6.6 11.8l5.6 5.6 5.2-5.2" fill="currentColor" fill-opacity="0.14"/><path d="M9.4 14.6L4 20M3.5 20.5h7"/>',
+    sword: '<path d="M19.5 4.5l-2.2 6.8-6.4 6.4-3.6-3.6 6.4-6.4 5.8-3.2z" fill="currentColor" fill-opacity="0.22"/><path d="M6.2 12.6l5.2 5.2M4.5 19.5l3.2-3.2M19.5 4.5L9.5 14.5"/>',
+    dragon: '<path d="M5 17.5c1.2-4.8 4.4-8.8 9.2-10.5l-1.5-3 4.2 1.8 2.6-1.4-.6 3.5c1.1 1.4 1.4 3.4.5 5.1-1.3 2.6-4.4 3.3-7.4 3.2-1.9-.1-3.5.7-4.8 2.3H5z" fill="currentColor" fill-opacity="0.22"/><circle cx="15.2" cy="8.8" r="1" fill="currentColor"/><path d="M9.5 12.5c1.5-.8 3.2-.8 4.8-.2"/>',
+    galaxy: '<circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.28"/><path d="M3.5 14.8c1.2 2.4 5.2 2.6 10.1.5s7.8-5.5 6.9-7.9c-.9-2.4-5-2.6-9.9-.5S2.6 12.4 3.5 14.8z"/><circle cx="6.2" cy="6.4" r="1" fill="currentColor"/><circle cx="18.2" cy="17.8" r="1" fill="currentColor"/>',
+    ninja: '<circle cx="12" cy="12" r="8.2" fill="currentColor" fill-opacity="0.18"/><rect x="5.5" y="9.2" width="13" height="4.4" rx="2.2" fill="currentColor" fill-opacity="0.28"/><circle cx="9.2" cy="11.4" r="1.1" fill="currentColor"/><circle cx="14.8" cy="11.4" r="1.1" fill="currentColor"/><path d="M18.5 8.5l2.5-1.5M18.8 11l2.7.5"/>',
+    pyramid: '<path d="M12 4L3.2 19.2h17.6L12 4z" fill="currentColor" fill-opacity="0.2"/><path d="M12 4v15.2M6.2 14h11.6M8.6 10h6.8"/>',
+    wand: '<path d="M4.2 19.8L16.5 7.5l2.2 2.2-12.3 12.3-2.2-2.2z" fill="currentColor" fill-opacity="0.22"/><path d="M14.5 9.5l2.2 2.2M12 3.2v2.4M18.8 5.2l1.6-1.6M20.8 12h-2.4M7.2 6.8L5.6 5.2"/>',
+    trident: '<path d="M12 4v16.5M6.2 6.5v3.2a5.8 5.8 0 0 0 11.6 0V6.5" fill="none"/><path d="M12 3.2l-2 3.2h4l-2-3.2zM6.2 5.2L4.8 7.8h2.8L6.2 5.2zM17.8 5.2l-1.4 2.6h2.8l-1.4-2.6z" fill="currentColor" fill-opacity="0.28"/>',
+    blackhole: '<circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.32"/><path d="M3 12a9 9 0 0 1 14.5-7.1M21 12a9 9 0 0 1-14.5 7.1"/><ellipse cx="12" cy="12" rx="9.5" ry="3.4" transform="rotate(-22 12 12)"/>',
+    cyborg: '<rect x="5" y="5" width="14" height="14" rx="4" fill="currentColor" fill-opacity="0.18"/><path d="M8.5 10.2h7M9 14.5h6M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5"/><circle cx="9.6" cy="10.2" r="1.2" fill="currentColor"/><circle cx="14.4" cy="10.2" r="1.2" fill="currentColor"/>',
+    phoenix: '<path d="M12 4.5c1.8 2 2.4 4.2 1.8 6.5 2.4-2.2 5-3.2 7.2-2.5-1.2 3.8-4 6.6-7.6 7.5L12 20.5l-1.4-4.5C7 15.1 4.2 12.3 3 8.5c2.2-.7 4.8.3 7.2 2.5-.6-2.3 0-4.5 1.8-6.5z" fill="currentColor" fill-opacity="0.24"/>',
+    magnet: '<path d="M6 4.5v7a6 6 0 0 0 12 0v-7h-3.4v7a2.6 2.6 0 0 1-5.2 0v-7H6z" fill="currentColor" fill-opacity="0.2"/><path d="M6 8.5h3.4M14.6 8.5H18"/>',
+    ghost: '<path d="M5.5 19.5V11a6.5 6.5 0 0 1 13 0v8.5l-2.2-1.8-2.1 1.8-2.2-1.8-2.2 1.8-2.1-1.8-2.2 1.8z" fill="currentColor" fill-opacity="0.2"/><circle cx="9.6" cy="10.6" r="1.1" fill="currentColor"/><circle cx="14.4" cy="10.6" r="1.1" fill="currentColor"/>',
+    clover: '<circle cx="9.4" cy="8.8" r="3.4" fill="currentColor" fill-opacity="0.2"/><circle cx="14.6" cy="8.8" r="3.4" fill="currentColor" fill-opacity="0.2"/><circle cx="9.4" cy="13.8" r="3.4" fill="currentColor" fill-opacity="0.2"/><circle cx="14.6" cy="13.8" r="3.4" fill="currentColor" fill-opacity="0.2"/><path d="M12 15.5c0 2.5-.8 4.4-2.6 5.5"/>',
+    crystal: '<path d="M12 3l6.8 6.2L12 21 5.2 9.2 12 3z" fill="currentColor" fill-opacity="0.22"/><path d="M12 3v18M5.2 9.2h13.6"/>',
+    stop: '<rect x="5.5" y="5.5" width="13" height="13" rx="2.6" fill="currentColor" fill-opacity="0.28"/>',
+    megaphone: '<path d="M4 10.5v3a1.5 1.5 0 0 0 1.5 1.5H8l8.5 4V5L8 9H5.5A1.5 1.5 0 0 0 4 10.5z" fill="currentColor" fill-opacity="0.2"/><path d="M8 15l1.2 4.5M19 9.5a3.5 3.5 0 0 1 0 5"/>',
+    snowflake: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 5l2.5 2 2.5-2M9.5 19l2.5-2 2.5 2"/>',
+    flask: '<path d="M9.5 3.5h5M10.5 3.5v5.2l-5 8.8A2 2 0 0 0 7.2 20.5h9.6a2 2 0 0 0 1.7-3l-5-8.8V3.5" fill="currentColor" fill-opacity="0.18"/><path d="M7.8 14.5h8.4"/>',
+    sun: '<circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.24"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
+    burst: '<path d="M12 2.5l2.4 5.6 6-1.4-3.8 4.8 4.4 4.2-6-.8-.6 6.1-3.4-5-5.6 2.2 2.8-5.4-4.7-3.8 6-.4L12 2.5z" fill="currentColor" fill-opacity="0.24"/>'
   };
 
   function ethIcon(name, extraClass) {
     var path = ICONS[name] || ICONS.sparkles;
     return '<span class="eth-svg-ico' + (extraClass ? ' ' + extraClass : '') + '" aria-hidden="true">' + SVG_OPEN + path + SVG_CLOSE + '</span>';
+  }
+
+  // Strip raw Unicode emojis from UI labels (never used on intentional chat emoji messages)
+  function ethStripEmojis(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0E}\u{FE0F}\u{200D}]+/gu, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
+  // Bespoke glowing vector artwork emblems for Market Packs, Boosters, Prizes, Cosmetics & Vault
+  var PACK_ICON_MAP = {
+    daily_pack: { icon: 'gift', accent: '#34d399', bg1: '#065f46', bg2: '#10b981' },
+    lucky_prize_pack: { icon: 'gem', accent: '#fde047', bg1: '#92400e', bg2: '#f59e0b' },
+    chat_emoji_pack: { icon: 'chat', accent: '#93c5fd', bg1: '#1e3a8a', bg2: '#3b82f6' },
+    boys_avatar_pack: { icon: 'crown', accent: '#a5b4fc', bg1: '#312e81', bg2: '#6366f1' },
+    girls_avatar_pack: { icon: 'sparkles', accent: '#f9a8d4', bg1: '#831843', bg2: '#ec4899' },
+    mega_pack: { icon: 'galaxy', accent: '#e9d5ff', bg1: '#581c87', bg2: '#a855f7' },
+    cyber_neon_pack: { icon: 'bolt', accent: '#67e8f9', bg1: '#083344', bg2: '#06b6d4' },
+    mythic_dragon_pack: { icon: 'dragon', accent: '#fdba74', bg1: '#7f1d1d', bg2: '#ea580c' },
+    galaxy_nebula_pack: { icon: 'galaxy', accent: '#c4b5fd', bg1: '#1e1b4b', bg2: '#7c3aed' },
+    royal_crown_pack: { icon: 'crown', accent: '#fef08a', bg1: '#78350f', bg2: '#f59e0b' },
+    shadow_ninja_pack: { icon: 'ninja', accent: '#cbd5e1', bg1: '#0f172a', bg2: '#475569' },
+    ancient_pharaoh_pack: { icon: 'pyramid', accent: '#fde047', bg1: '#451a03', bg2: '#d97706' },
+    magic_wizard_pack: { icon: 'wand', accent: '#d8b4fe', bg1: '#3b0764', bg2: '#9333ea' },
+    steampunk_clock_pack: { icon: 'settings', accent: '#fcd34d', bg1: '#431407', bg2: '#c2410c' },
+    atlantis_ocean_pack: { icon: 'trident', accent: '#67e8f9', bg1: '#164e63', bg2: '#0891b2' },
+    cosmic_blackhole_pack: { icon: 'blackhole', accent: '#f0abfc', bg1: '#09090b', bg2: '#7e22ce' },
+    samurai_honor_pack: { icon: 'sword', accent: '#fecaca', bg1: '#7f1d1d', bg2: '#dc2626' },
+    cyberpunk_2099_pack: { icon: 'cyborg', accent: '#5eead4', bg1: '#042f2e', bg2: '#0d9488' },
+    phoenix_fire_pack: { icon: 'phoenix', accent: '#fed7aa', bg1: '#7c2d12', bg2: '#f97316' },
+    immortal_gods_pack: { icon: 'bolt', accent: '#fef08a', bg1: '#713f12', bg2: '#eab308' }
+  };
+
+  var BOOSTER_ICON_MAP = {
+    '50_50': { icon: 'scissors', accent: '#7dd3fc', bg1: '#0c4a6e', bg2: '#0284c7' },
+    time_freeze: { icon: 'snowflake', accent: '#5eead4', bg1: '#134e4a', bg2: '#0d9488' },
+    shield: { icon: 'shield', accent: '#a5b4fc', bg1: '#312e81', bg2: '#4f46e5' },
+    booster_2x: { icon: 'bolt', accent: '#fde047', bg1: '#78350f', bg2: '#d97706' },
+    hint_master: { icon: 'bulb', accent: '#fef08a', bg1: '#854d0e', bg2: '#eab308' },
+    second_chance: { icon: 'transfer', accent: '#bae6fd', bg1: '#075985', bg2: '#0ea5e9' },
+    skip_pass: { icon: 'skip', accent: '#c7d2fe', bg1: '#3730a3', bg2: '#6366f1' },
+    auto_solve: { icon: 'aiBot', accent: '#e9d5ff', bg1: '#581c87', bg2: '#9333ea' },
+    streak_protector: { icon: 'shield', accent: '#93c5fd', bg1: '#1e3a8a', bg2: '#2563eb' },
+    slow_motion: { icon: 'hourglass', accent: '#99f6e4', bg1: '#115e59', bg2: '#14b8a6' },
+    time_bonus: { icon: 'timer', accent: '#6ee7b7', bg1: '#064e3b', bg2: '#10b981' },
+    crit_strike: { icon: 'burst', accent: '#fda4af', bg1: '#881337', bg2: '#e11d48' },
+    coin_magnet: { icon: 'magnet', accent: '#fdba74', bg1: '#7c2d12', bg2: '#ea580c' },
+    ghost_shield: { icon: 'ghost', accent: '#cbd5e1', bg1: '#1e293b', bg2: '#475569' },
+    xp_booster: { icon: 'rocket', accent: '#f0abfc', bg1: '#581c87', bg2: '#c026d3' },
+    combo_fever: { icon: 'flame', accent: '#fca5a5', bg1: '#7f1d1d', bg2: '#dc2626' },
+    mind_reader: { icon: 'crystal', accent: '#c7d2fe', bg1: '#312e81', bg2: '#4f46e5' },
+    blessing_luck: { icon: 'clover', accent: '#86efac', bg1: '#14532d', bg2: '#16a34a' },
+    diamond_boost: { icon: 'gem', accent: '#7dd3fc', bg1: '#0c4a6e', bg2: '#0284c7' }
+  };
+
+  function ethMarketArtwork(kind, idOrIcon, opts) {
+    opts = opts || {};
+    var size = Number(opts.size || 56);
+    var cfg = null;
+    if (kind === 'pack') {
+      cfg = PACK_ICON_MAP[idOrIcon] || { icon: ICONS[idOrIcon] ? idOrIcon : 'gift', accent: '#fde047', bg1: '#1e293b', bg2: '#334155' };
+    } else if (kind === 'booster') {
+      cfg = BOOSTER_ICON_MAP[idOrIcon] || { icon: ICONS[idOrIcon] ? idOrIcon : 'bolt', accent: '#38bdf8', bg1: '#0f172a', bg2: '#0284c7' };
+    } else if (kind === 'prize' || kind === 'gift') {
+      var r = String(opts.rarity || 'Rare').toLowerCase();
+      var pal = r === 'legendary' || r === 'mythic'
+        ? { icon: 'crown', accent: '#fef08a', bg1: '#78350f', bg2: '#f59e0b' }
+        : (r === 'epic'
+          ? { icon: 'gem', accent: '#e9d5ff', bg1: '#4c1d95', bg2: '#9333ea' }
+          : (r === 'rare'
+            ? { icon: 'star', accent: '#93c5fd', bg1: '#1e3a8a', bg2: '#2563eb' }
+            : { icon: 'gift', accent: '#6ee7b7', bg1: '#064e3b', bg2: '#10b981' }));
+      var mapped = (idOrIcon && ICONS[idOrIcon]) ? idOrIcon : (EMOJI_MAP[idOrIcon] || pal.icon);
+      cfg = { icon: mapped, accent: pal.accent, bg1: pal.bg1, bg2: pal.bg2 };
+    } else {
+      var icoKey = (idOrIcon && ICONS[idOrIcon]) ? idOrIcon : (EMOJI_MAP[idOrIcon] || 'sparkles');
+      cfg = { icon: icoKey, accent: opts.accent || '#38bdf8', bg1: opts.bg1 || '#1e293b', bg2: opts.bg2 || '#0284c7' };
+    }
+    var path = ICONS[cfg.icon] || ICONS.sparkles;
+    var rad = Math.round(size * 0.28);
+    var icoSize = Math.round(size * 0.56);
+    return '<span class="eth-market-svg-emblem" style="display:inline-flex;align-items:center;justify-content:center;width:' + size + 'px;height:' + size + 'px;border-radius:' + rad + 'px;background:radial-gradient(circle at 28% 22%, ' + cfg.bg2 + ' 0%, ' + cfg.bg1 + ' 100%);border:1.5px solid ' + cfg.accent + '66;box-shadow:0 8px 20px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.28);color:' + cfg.accent + ';flex-shrink:0;" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" width="' + icoSize + '" height="' + icoSize + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 2px 6px rgba(0,0,0,0.45));">' + path + '</svg>' +
+    '</span>';
   }
 
   function ethTile(name, tone, size) {
@@ -290,9 +401,36 @@
     '🗓': 'calendar',
     '🛠️': 'settings',
     '🛠': 'settings',
-    '📣': 'bell',
+    '📣': 'megaphone',
     '💧': 'sparkles',
-    '🏢': 'bank'
+    '🏢': 'bank',
+    '🏷️': 'tag',
+    '🏷': 'tag',
+    '🏴‍☠️': 'auction',
+    '🎺': 'megaphone',
+    '🐉': 'dragon',
+    '🌌': 'galaxy',
+    '🥷': 'ninja',
+    '🧙‍♂️': 'wand',
+    '🧙': 'wand',
+    '🔱': 'trident',
+    '⚔️': 'sword',
+    '⚔': 'sword',
+    '🦾': 'cyborg',
+    '🦅': 'phoenix',
+    '💥': 'burst',
+    '🧲': 'magnet',
+    '👻': 'ghost',
+    '🔮': 'crystal',
+    '🍀': 'clover',
+    '❄️': 'snowflake',
+    '❄': 'snowflake',
+    '🧪': 'flask',
+    '🌈': 'sparkles',
+    '🌅': 'sun',
+    '🟣': 'crystal',
+    '⏹': 'stop',
+    '⏹️': 'stop'
   };
 
   // Build single compiled regex sorted longest-first (so ZWJ & FE0F sequences match whole)
@@ -325,6 +463,10 @@
     '.ea-teacher-groups-wrap',
     '.ea-journal-wrap',
     '.ap-card',
+    '.eth-market-screen',
+    '.eth-gift-modal-box',
+    '.eth-pack-arena',
+    '#ethBoosterDrawerModal',
     'label'
   ].join(',');
 
@@ -332,7 +474,7 @@
 
   function isInsideProtectedZone(el) {
     if (!el || el.nodeType !== 1) return true;
-    if (el.closest('#luckysheet, .luckysheet, .chat-msg-text, .eth-chat-bubble, [contenteditable="true"], .eth-no-icon-upgrade')) {
+    if (el.closest('#luckysheet, .luckysheet, .chat-msg-text, .eth-chat-bubble, [contenteditable="true"], .eth-no-icon-upgrade, .eth-chat-emoji-preview')) {
       return true;
     }
     return false;
@@ -447,6 +589,8 @@
   window.ethIcon = ethIcon;
   window.ethTile = ethTile;
   window.ethBookTile = ethBookTile;
+  window.ethMarketArtwork = ethMarketArtwork;
+  window.ethStripEmojis = ethStripEmojis;
   window.ETHITH_UPGRADE_UI_ICONS = upgradeRoot;
 
   if (document.readyState === 'loading') {
