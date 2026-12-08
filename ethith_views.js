@@ -9646,7 +9646,8 @@
         return (a.name && a.name.toLowerCase() === str.toLowerCase()) || (a.id && a.id === str);
       });
       if (foundAcc && foundAcc.avatar) {
-        var avObj = (window.ETHITH_AVATARS || []).find(function(av) { return av.id === foundAcc.avatar || (foundAcc.avatar.id && av.id === foundAcc.avatar.id); });
+        var avKeyQ = typeof foundAcc.avatar === 'string' ? foundAcc.avatar : foundAcc.avatar.id;
+        var avObj = (window.ETHITH_AVATAR_MAP && window.ETHITH_AVATAR_MAP[avKeyQ]) || (window.ETHITH_AVATARS || []).find(function(av) { return av.id === avKeyQ; });
         if (avObj) {
           return { id: avObj.id, name: avObj.name, emoji: '', isCustomAvatar: true, avatar: avObj, bg: avObj.bg || '#1e293b', border: avObj.border || '#38bdf8' };
         }
@@ -12903,6 +12904,7 @@
   var _activeP2pFilter = 'all'; // 'all', 'mine'
   var _activeBoutiqueCat = 'gifts'; // 'gifts', 'avatars', 'stickers', 'nameStyles', 'titles', 'sounds'
   var _activeBoutiqueRarity = 'all';
+  var _activeBoutiqueGender = 'all'; // 'all', 'boy', 'girl' (for Avatars)
   var _activeBoutiqueSearch = '';
   var _activeBoutiquePage = 1;
   var _currentlyPlayingPreview = null;
@@ -13484,7 +13486,7 @@
       } else if (_activeBoutiqueCat === 'avatars') {
         rawList = allAvatars.map(function(a) {
           var pts = Number(a.collectionPoints) || (window.ETHITH_GET_COLLECTION_POINTS ? window.ETHITH_GET_COLLECTION_POINTS('avatar', a.rarity) : 500);
-          return { kind: 'avatar', id: String(a.id), name: a.name, desc: a.tagline || '', rarity: a.rarity || 'Epic', pts: pts, price: pts, owned: ownedAvSet.has(String(a.id)), raw: a };
+          return { kind: 'avatar', id: String(a.id), name: a.name, desc: a.tagline || '', gender: a.gender || 'boy', rarity: a.rarity || 'Epic', pts: pts, price: pts, owned: ownedAvSet.has(String(a.id)), raw: a };
         });
       } else if (_activeBoutiqueCat === 'stickers') {
         rawList = allStickers.map(function(e) {
@@ -13512,10 +13514,18 @@
       }
 
       var q = (_activeBoutiqueSearch || '').trim().toLowerCase();
+      var avBoyCount = 0, avGirlCount = 0;
+      if (_activeBoutiqueCat === 'avatars') {
+        for (var gi = 0; gi < allAvatars.length; gi++) {
+          if (allAvatars[gi].gender === 'girl') avGirlCount++;
+          else avBoyCount++;
+        }
+      }
       var filteredBoutique = rawList.filter(function(item) {
+        if (_activeBoutiqueCat === 'avatars' && _activeBoutiqueGender !== 'all' && item.gender !== _activeBoutiqueGender) return false;
         if (_activeBoutiqueRarity !== 'all' && String(item.rarity || '').toLowerCase() !== _activeBoutiqueRarity.toLowerCase()) return false;
         if (q) {
-          var hay = (item.name + ' ' + item.desc + ' ' + (item.category || '') + ' ' + item.rarity).toLowerCase();
+          var hay = (item.name + ' ' + item.desc + ' ' + (item.category || '') + ' ' + item.rarity + ' ' + (item.gender === 'boy' ? 'yigit boy' : (item.gender === 'girl' ? 'qiz girl' : ''))).toLowerCase();
           if (hay.indexOf(q) === -1) return false;
         }
         return true;
@@ -13542,12 +13552,20 @@
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
           '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'gifts' ? 'active' : '') + '" data-boutique-cat="gifts">Sovg\'alar (' + allPrizes.length.toLocaleString() + ')</button>' +
-          '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'avatars' ? 'active' : '') + '" data-boutique-cat="avatars">Avatarlar (' + allAvatars.length + ')</button>' +
+          '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'avatars' ? 'active' : '') + '" data-boutique-cat="avatars">Avatarlar (' + allAvatars.length.toLocaleString() + ')</button>' +
           '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'stickers' ? 'active' : '') + '" data-boutique-cat="stickers">Chat Stikerlari (' + allStickers.length + ')</button>' +
           '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'nameStyles' ? 'active' : '') + '" data-boutique-cat="nameStyles">VIP Nikneym (' + allNS.length + ')</button>' +
           '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'titles' ? 'active' : '') + '" data-boutique-cat="titles">VIP Unvonlar (' + allTT.length + ')</button>' +
           '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueCat === 'sounds' ? 'active' : '') + '" data-boutique-cat="sounds">G\'alaba Ovozlar (' + allVS.length + ')</button>' +
         '</div>' +
+        (_activeBoutiqueCat === 'avatars' ? (
+          '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.2)">' +
+            '<span style="font-size:11.5px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.4px">Jins bo\'yicha:</span>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueGender === 'all' ? 'active' : '') + '" style="padding:6px 12px;font-size:12px" data-boutique-gender="all">Hammasi (' + allAvatars.length.toLocaleString() + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueGender === 'boy' ? 'active' : '') + '" style="padding:6px 12px;font-size:12px;' + (_activeBoutiqueGender === 'boy' ? 'background:#0284c7;border-color:#38bdf8;color:#fff' : 'border-color:rgba(56,189,248,0.35);color:#7dd3fc') + '" data-boutique-gender="boy">Yigitlar (' + avBoyCount.toLocaleString() + ')</button>' +
+            '<button type="button" class="eth-vault-filter-btn ' + (_activeBoutiqueGender === 'girl' ? 'active' : '') + '" style="padding:6px 12px;font-size:12px;' + (_activeBoutiqueGender === 'girl' ? 'background:#db2777;border-color:#f472b6;color:#fff' : 'border-color:rgba(244,114,182,0.35);color:#f9a8d4') + '" data-boutique-gender="girl">Qizlar (' + avGirlCount.toLocaleString() + ')</button>' +
+          '</div>'
+        ) : '') +
         '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
           '<input type="text" id="ethBoutiqueSearchInput" value="' + esc(_activeBoutiqueSearch) + '" placeholder="Nom, tema yoki kategoriya bo\'yicha qidirish..." style="flex:1;min-width:210px;padding:9px 14px;border-radius:12px;background:#030712;border:1px solid rgba(56,189,248,0.35);color:#fff;font-size:13px;outline:none" />' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
@@ -13578,9 +13596,16 @@
             visHtml = '<div style="width:52px;height:52px;border-radius:14px;background:rgba(168,85,247,0.2);border:1px solid #a855f7;color:#c084fc;display:flex;align-items:center;justify-content:center">' + _mIco(item.raw.iconKey || 'music') + '</div>';
           }
 
+          var genderPillHtml = (item.kind === 'avatar')
+            ? ('<span style="font-size:9px;font-weight:900;padding:2px 6px;border-radius:99px;letter-spacing:0.4px;' + (item.gender === 'girl' ? 'background:rgba(236,72,153,0.18);color:#f9a8d4;border:1px solid rgba(244,114,182,0.45)' : 'background:rgba(14,165,233,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.45)') + '">' + (item.gender === 'girl' ? 'QIZ' : 'YIGIT') + '</span>')
+            : '';
+
           html += '<div class="eth-boutique-card ' + (item.owned ? 'is-owned' : '') + '">' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">' +
-              '<span class="eth-rarity-badge eth-rarity-' + item.rarity + '" style="font-size:9.5px;padding:2px 7px">' + item.rarity + '</span>' +
+              '<div style="display:inline-flex;align-items:center;gap:4px">' +
+                '<span class="eth-rarity-badge eth-rarity-' + item.rarity + '" style="font-size:9.5px;padding:2px 7px">' + item.rarity + '</span>' +
+                genderPillHtml +
+              '</div>' +
               '<span class="eth-pts-pill">+' + item.pts.toLocaleString() + ' ball</span>' +
             '</div>' +
             '<div style="height:98px;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.55);border-radius:14px;border:1px solid rgba(255,255,255,0.06);padding:6px">' +
@@ -13655,7 +13680,7 @@
       var userAvatars = (S.user && Array.isArray(S.user.unlockedAvatars)) ? S.user.unlockedAvatars : [];
       userAvatars.forEach(function(avId) {
         if (avId !== (S.user && S.user.avatar)) {
-          var avObj = (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
+          var avObj = (window.ETHITH_AVATAR_MAP && window.ETHITH_AVATAR_MAP[avId]) || (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
           var rarity = avObj ? avObj.rarity : 'Epic';
           var val = (rarity === 'Legendary' ? 1200 : (rarity === 'Epic' ? 550 : 250));
           sellableItems.push({
@@ -13784,6 +13809,13 @@
     container.querySelectorAll('[data-boutique-rarity]').forEach(function(btn) {
       btn.onclick = function() {
         _activeBoutiqueRarity = btn.dataset.boutiqueRarity;
+        _activeBoutiquePage = 1;
+        renderMarketView(container);
+      };
+    });
+    container.querySelectorAll('[data-boutique-gender]').forEach(function(btn) {
+      btn.onclick = function() {
+        _activeBoutiqueGender = btn.dataset.boutiqueGender;
         _activeBoutiquePage = 1;
         renderMarketView(container);
       };
@@ -14453,7 +14485,7 @@
     });
     (S.user.unlockedAvatars || []).forEach(function(avId) {
       if (avId !== S.user.avatar) {
-        var avObj = (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
+        var avObj = (window.ETHITH_AVATAR_MAP && window.ETHITH_AVATAR_MAP[avId]) || (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
         myItems.push({ type: 'avatar', avatarId: avId, id: 'avatar_' + avId, name: avObj ? avObj.name : 'Avatar', svg: avObj ? avObj.svg : '', icon: 'user', rarity: avObj ? avObj.rarity : 'Epic', desc: avObj ? avObj.tagline : 'Personaj' });
       }
     });
@@ -15280,7 +15312,7 @@
       } else {
         html += '<div style="display:flex;gap:14px;flex-wrap:wrap">';
         unlockedAvatars.forEach(function(avId) {
-          var avObj = (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
+          var avObj = (window.ETHITH_AVATAR_MAP && window.ETHITH_AVATAR_MAP[avId]) || (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
           if (!avObj) return;
           var isCurrent = (user.avatar === avId) || (user.avatar && user.avatar.id === avId);
 
@@ -15803,7 +15835,7 @@
       '    </div>';
 
     unlocked.forEach(function(avId) {
-      var avObj = (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
+      var avObj = (window.ETHITH_AVATAR_MAP && window.ETHITH_AVATAR_MAP[avId]) || (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
       if (!avObj) return;
       var isCur = (S.user.avatar === avId) || (S.user.avatar && S.user.avatar.id === avId);
 
@@ -15931,7 +15963,7 @@
       '      </div>';
 
     unlocked.forEach(function(avId) {
-      var avObj = (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
+      var avObj = (window.ETHITH_AVATAR_MAP && window.ETHITH_AVATAR_MAP[avId]) || (window.ETHITH_AVATARS || []).find(function(a) { return a.id === avId; });
       if (!avObj) return;
       var isCur = (selectedAvatar === avObj.id);
       html += '<div class="avChoiceCardEdit" data-av-id="' + avObj.id + '" style="text-align:center;padding:10px 4px;border-radius:12px;background:#1e293b;border:2px solid ' + (isCur ? '#f59e0b' : 'transparent') + ';cursor:pointer">' +
