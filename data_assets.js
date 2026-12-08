@@ -7514,123 +7514,521 @@ window.ETHITH_RENDER_USER_AVATAR = function(user, size, extraClass, extraStyle) 
     return 'Common';
   }
 
-  // Avatars (Large: 200 / 500 / 1000 / 2000 / 4000) + MLBB ARTICULATED HERO ANIMATION UPGRADER
+  // ============================================================================
+  // 5-TIER ZERO-DUPLICATE MLBB ANIME/ESPORTS HERO PORTRAIT ENGINE (208 HEROES)
+  // Common = Clean Minimalist Student | Rare = Tactical Agent | Epic = Elite Warrior
+  // Legendary = Winged Sovereign | Mythic = 6-Winged Multiverse God (ZERO shared templates!)
+  // ============================================================================
+  function hashHeroSeed(str, salt) {
+    var h = (2166136261 ^ (salt || 0)) >>> 0;
+    var s = String(str || 'hero');
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h;
+  }
+
   function pickMlbbArchetype(av, idx) {
     var hay = ((av.id || '') + ' ' + (av.name || '') + ' ' + (av.tagline || '')).toLowerCase();
     if (/samurai|ninja|shinobi|katana|sword|blade|assassin|kage|spartan|viking|knight|rogue|gladiator|hunter|sniper/.test(hay)) return 'katana_slash';
-    if (/wizard|mage|sorcer|witch|magic|mystic|merlin|alchem|fairy|spirit|ghost|oracle|moon|enchant|priest/.test(hay)) return 'arcane_cast';
-    if (/dragon|phoenix|flame|blaze|fire|inferno|demon|titan|beast|wolf|lion|fighter|brawler|warrior|boxer|volcan/.test(hay)) return 'flame_punch';
-    if (/cyber|neon|mecha|matrix|hacker|coder|gamer|robot|droid|pilot|mechanic|medic|cadet|tech|dj|drone|chrono|steam/.test(hay)) return 'cyber_holo';
-    if (/emperor|king|queen|princess|prince|crown|royal|valkyrie|goddess|athena|zeus|pharaoh|cleopatra|sultan|angel|paladin|shield|god/.test(hay)) return 'royal_scepter';
+    if (/wizard|mage|sorcer|witch|magic|mystic|merlin|alchem|fairy|spirit|ghost|oracle|moon|enchant|priest|ice|muz|frost/.test(hay)) return 'arcane_cast';
+    if (/dragon|ajdar|phoenix|flame|blaze|fire|inferno|demon|titan|beast|wolf|lion|fighter|brawler|warrior|boxer|volcan/.test(hay)) return 'flame_punch';
+    if (/cyber|kiber|neon|mecha|matrix|hacker|coder|dastur|gamer|geymer|robot|droid|pilot|mechanic|medic|cadet|kadet|tech|dj|drone|chrono|steam/.test(hay)) return 'cyber_holo';
+    if (/emperor|imperator|king|qirol|queen|malika|princess|prince|crown|toj|royal|valkyrie|goddess|athena|zeus|pharaoh|cleopatra|sultan|angel|paladin|shield|god|xudo/.test(hay)) return 'royal_scepter';
     var pool = ['astral_nova', 'katana_slash', 'arcane_cast', 'flame_punch', 'cyber_holo', 'royal_scepter'];
     return pool[idx % pool.length];
   }
 
-  function pickAccentPair(av) {
-    var r = String(av.rarity || 'Rare');
-    var b = av.border || '#38bdf8';
-    if (r === 'Mythic') return { main: '#f43f5e', hi: '#fde047', glow: '#38bdf8' };
-    if (r === 'Legendary') return { main: '#f59e0b', hi: '#fef08a', glow: '#fb923c' };
-    if (r === 'Epic') return { main: '#a855f7', hi: '#f0abfc', glow: '#818cf8' };
-    if (r === 'Rare') return { main: b, hi: '#bae6fd', glow: '#38bdf8' };
-    return { main: b, hi: '#e2e8f0', glow: '#94a3b8' };
+  // Completely non-overlapping palettes per rarity tier!
+  var TIER_PALETTES = {
+    Common: [
+      { bg1: '#1e293b', bg2: '#0f172a', pri: '#475569', sec: '#94a3b8', hi: '#e2e8f0', hair: '#1e293b', eye: '#334155', skin: '#f6cfa6' },
+      { bg1: '#172554', bg2: '#0f172a', pri: '#3b82f6', sec: '#93c5fd', hi: '#dbeafe', hair: '#27272a', eye: '#1d4ed8', skin: '#f2c299' },
+      { bg1: '#14532d', bg2: '#052e16', pri: '#22c55e', sec: '#86efac', hi: '#dcfce7', hair: '#3f2a1d', eye: '#15803d', skin: '#e8b48a' },
+      { bg1: '#3f1d2e', bg2: '#1f1020', pri: '#ec4899', sec: '#f9a8d4', hi: '#fce7f3', hair: '#1c1917', eye: '#be185d', skin: '#f9d5b2' },
+      { bg1: '#431407', bg2: '#1c0f0a', pri: '#ea580c', sec: '#fdba74', hi: '#ffedd5', hair: '#292524', eye: '#c2410c', skin: '#ebb78c' },
+      { bg1: '#164e63', bg2: '#082f49', pri: '#06b6d4', sec: '#67e8f9', hi: '#cffafe', hair: '#3b2416', eye: '#0e7490', skin: '#f5cda4' },
+      { bg1: '#312e81', bg2: '#1e1b4b', pri: '#6366f1', sec: '#a5b4fc', hi: '#e0e7ff', hair: '#18181b', eye: '#4338ca', skin: '#f8d2ae' },
+      { bg1: '#3f3f46', bg2: '#18181b', pri: '#71717a', sec: '#d4d4d8', hi: '#f4f4f5', hair: '#451a03', eye: '#3f3f46', skin: '#e2a97e' }
+    ],
+    Rare: [
+      { bg1: '#0369a1', bg2: '#082f49', pri: '#0ea5e9', sec: '#38bdf8', hi: '#e0f2fe', hair: '#0c4a6e', eye: '#38bdf8', skin: '#f7d1ab' },
+      { bg1: '#047857', bg2: '#022c22', pri: '#10b981', sec: '#34d399', hi: '#d1fae5', hair: '#064e3b', eye: '#34d399', skin: '#f0bf94' },
+      { bg1: '#1d4ed8', bg2: '#0b183d', pri: '#2563eb', sec: '#60a5fa', hi: '#dbeafe', hair: '#1e293b', eye: '#60a5fa', skin: '#f5caa0' },
+      { bg1: '#0f766e', bg2: '#042f2e', pri: '#14b8a6', sec: '#5eead4', hi: '#ccfbf1', hair: '#134e4a', eye: '#2dd4bf', skin: '#eac096' },
+      { bg1: '#b45309', bg2: '#451a03', pri: '#f59e0b', sec: '#fbbf24', hi: '#fef3c7', hair: '#292524', eye: '#fbbf24', skin: '#e5ac7c' },
+      { bg1: '#4338ca', bg2: '#1e1b4b', pri: '#6366f1', sec: '#818cf8', hi: '#e0e7ff', hair: '#312e81', eye: '#a5b4fc', skin: '#f8d5b3' },
+      { bg1: '#be123c', bg2: '#4c0519', pri: '#f43f5e', sec: '#fb7185', hi: '#ffe4e6', hair: '#1f2937', eye: '#fb7185', skin: '#f5cca2' },
+      { bg1: '#6d28d9', bg2: '#2e1065', pri: '#8b5cf6', sec: '#c4b5fd', hi: '#ede9fe', hair: '#1e1b4b', eye: '#c4b5fd', skin: '#f2c49c' }
+    ],
+    Epic: [
+      { bg1: '#6b21a8', bg2: '#1e0536', pri: '#a855f7', sec: '#e879f9', hi: '#fae8ff', hair: '#f0abfc', eye: '#e879f9', skin: '#f6d2b0' },
+      { bg1: '#0e7490', bg2: '#041e2b', pri: '#06b6d4', sec: '#22d3ee', hi: '#ecfeff', hair: '#67e8f9', eye: '#22d3ee', skin: '#f2c59d' },
+      { bg1: '#9d174d', bg2: '#2b0618', pri: '#ec4899', sec: '#f472b6', hi: '#fdf2f8', hair: '#fbcfe8', eye: '#f472b6', skin: '#fae0c8' },
+      { bg1: '#065f46', bg2: '#021f18', pri: '#10b981', sec: '#6ee7b7', hi: '#ecfdf5', hair: '#a7f3d0', eye: '#34d399', skin: '#ecc096' },
+      { bg1: '#9a3412', bg2: '#290c04', pri: '#f97316', sec: '#fb923c', hi: '#fff7ed', hair: '#fdba74', eye: '#fb923c', skin: '#e8b284' },
+      { bg1: '#3730a3', bg2: '#0f0e38', pri: '#6366f1', sec: '#818cf8', hi: '#eef2ff', hair: '#c7d2fe', eye: '#818cf8', skin: '#f7d5b5' },
+      { bg1: '#991b1b', bg2: '#2b0707', pri: '#ef4444', sec: '#f87171', hi: '#fef2f2', hair: '#fca5a5', eye: '#f87171', skin: '#f1c298' },
+      { bg1: '#155e75', bg2: '#041621', pri: '#38bdf8', sec: '#a855f7', hi: '#e0f2fe', hair: '#bae6fd', eye: '#38bdf8', skin: '#f5cda7' }
+    ],
+    Legendary: [
+      { bg1: '#b45309', bg2: '#290c02', pri: '#f59e0b', sec: '#fde047', hi: '#fef9c3', hair: '#fef08a', eye: '#fde047', skin: '#f4c79c', wing: '#f97316' },
+      { bg1: '#991b1b', bg2: '#1a0202', pri: '#dc2626', sec: '#fbbf24', hi: '#fef08a', hair: '#fca5a5', eye: '#fde047', skin: '#f0be92', wing: '#ef4444' },
+      { bg1: '#0369a1', bg2: '#021024', pri: '#38bdf8', sec: '#fde047', hi: '#e0f2fe', hair: '#e0f2fe', eye: '#38bdf8', skin: '#f7d9bd', wing: '#0ea5e9' },
+      { bg1: '#6b21a8', bg2: '#120224', pri: '#c084fc', sec: '#fbbf24', hi: '#faf5ff', hair: '#f5d0fe', eye: '#fde047', skin: '#f8d5b8', wing: '#a855f7' },
+      { bg1: '#065f46', bg2: '#021a12', pri: '#10b981', sec: '#fde047', hi: '#d1fae5', hair: '#6ee7b7', eye: '#fde047', skin: '#eac095', wing: '#34d399' },
+      { bg1: '#831843', bg2: '#1c020e', pri: '#ec4899', sec: '#fde047', hi: '#fce7f3', hair: '#fbcfe8', eye: '#fde047', skin: '#fae0c8', wing: '#f43f5e' },
+      { bg1: '#1e3a8a', bg2: '#040b24', pri: '#60a5fa', sec: '#f59e0b', hi: '#eff6ff', hair: '#93c5fd', eye: '#fbbf24', skin: '#f4cca6', wing: '#3b82f6' },
+      { bg1: '#7c2d12', bg2: '#190601', pri: '#fb923c', sec: '#fef08a', hi: '#ffedd5', hair: '#ffffff', eye: '#fb923c', skin: '#e8b688', wing: '#f59e0b' }
+    ],
+    Mythic: [
+      { bg1: '#881337', bg2: '#05020b', pri: '#f43f5e', sec: '#fde047', hi: '#ffffff', glow: '#38bdf8', hair: '#fde047', eye: '#ffffff', skin: '#fde6d2', wing: '#f43f5e' },
+      { bg1: '#312e81', bg2: '#030112', pri: '#38bdf8', sec: '#e879f9', hi: '#ffffff', glow: '#fde047', hair: '#e0f2fe', eye: '#38bdf8', skin: '#fae4d0', wing: '#818cf8' },
+      { bg1: '#701a75', bg2: '#080114', pri: '#d946ef', sec: '#22d3ee', hi: '#ffffff', glow: '#fde047', hair: '#f5d0fe', eye: '#22d3ee', skin: '#fce3cc', wing: '#c026d3' },
+      { bg1: '#78350f', bg2: '#080301', pri: '#fbbf24', sec: '#38bdf8', hi: '#ffffff', glow: '#f43f5e', hair: '#ffffff', eye: '#fde047', skin: '#f6d1ad', wing: '#f59e0b' },
+      { bg1: '#064e3b', bg2: '#010c0b', pri: '#2dd4bf', sec: '#f43f5e', hi: '#ffffff', glow: '#fde047', hair: '#99f6e4', eye: '#fde047', skin: '#f3caa2', wing: '#14b8a6' },
+      { bg1: '#4c1d95', bg2: '#04010d', pri: '#a855f7', sec: '#fb7185', hi: '#ffffff', glow: '#38bdf8', hair: '#ffffff', eye: '#f43f5e', skin: '#fae0c8', wing: '#a855f7' }
+    ]
+  };
+
+  function buildCommonHeroSvg(av, idx, seed, p, delayAttr) {
+    var isGirl = av.gender === 'girl';
+    var hairVar = seed % 6;
+    var accVar = (seed >>> 4) % 5;
+    var uid = 'mc' + idx;
+    var hairBack = '';
+    var hairFront = '';
+    if (isGirl) {
+      if (hairVar === 0) { hairBack = '<path d="M28 48 Q26 76 34 80 L66 80 Q74 76 72 48 Z" fill="' + p.hair + '"/>'; hairFront = '<path d="M31 44 Q50 28 69 44 Q60 36 50 40 Q40 36 31 44 Z" fill="' + p.hair + '"/>'; }
+      else if (hairVar === 1) { hairBack = '<circle cx="26" cy="54" r="9" fill="' + p.hair + '"/><circle cx="74" cy="54" r="9" fill="' + p.hair + '"/>'; hairFront = '<path d="M30 45 Q50 24 70 45 Q58 34 50 38 Q42 34 30 45 Z" fill="' + p.hair + '"/>'; }
+      else if (hairVar === 2) { hairBack = '<path d="M32 34 Q50 20 68 34 L72 64 L28 64 Z" fill="' + p.hair + '"/>'; hairFront = '<path d="M32 42 Q44 31 54 37 Q62 31 68 42 Q58 36 50 39 Q40 36 32 42 Z" fill="' + p.hair + '"/>'; }
+      else if (hairVar === 3) { hairBack = '<path d="M29 44 Q24 68 32 76 L68 76 Q76 68 71 44 Z" fill="' + p.hair + '"/>'; hairFront = '<path d="M31 44 C36 27 64 27 69 44 C62 38 56 36 50 41 C44 36 38 38 31 44 Z" fill="' + p.hair + '"/>'; }
+      else if (hairVar === 4) { hairBack = '<circle cx="50" cy="24" r="10" fill="' + p.hair + '"/>'; hairFront = '<path d="M31 44 Q50 26 69 44 Q59 35 50 38 Q41 35 31 44 Z" fill="' + p.hair + '"/>'; }
+      else { hairBack = '<path d="M30 42 Q26 70 36 74 L64 74 Q74 70 70 42 Z" fill="' + p.hair + '"/>'; hairFront = '<path d="M30 45 Q50 26 70 45 L64 38 L50 42 L36 38 Z" fill="' + p.hair + '"/>'; }
+    } else {
+      if (hairVar === 0) hairFront = '<path d="M30 46 Q34 26 50 27 Q66 26 70 46 Q62 35 52 38 Q42 34 30 46 Z" fill="' + p.hair + '"/>';
+      else if (hairVar === 1) hairFront = '<path d="M31 46 L35 28 L44 35 L51 25 L58 35 L66 29 L69 46 Q58 37 50 39 Q41 37 31 46 Z" fill="' + p.hair + '"/>';
+      else if (hairVar === 2) hairFront = '<path d="M31 43 C32 24 68 24 69 43 Z" fill="' + p.pri + '"/><rect x="30" y="38" width="40" height="6" rx="3" fill="' + p.sec + '"/>';
+      else if (hairVar === 3) hairFront = '<path d="M30 45 Q36 27 50 28 Q66 28 70 45 Q60 36 47 36 Q38 36 30 45 Z" fill="' + p.hair + '"/><path d="M31 40 Q50 34 69 40" stroke="' + p.sec + '" stroke-width="2.6" fill="none"/>';
+      else if (hairVar === 4) hairFront = '<path d="M31 44 Q50 24 69 44 Q55 32 31 44 Z" fill="' + p.hair + '"/>';
+      else hairFront = '<path d="M30 44 C33 27 67 27 70 44 L64 36 L55 39 L47 34 L36 39 Z" fill="' + p.hair + '"/>';
+    }
+
+    var accHtml = '';
+    if (accVar === 0) accHtml = '<rect x="36" y="48" width="11" height="7" rx="2.5" fill="none" stroke="' + p.hi + '" stroke-width="1.5"/><rect x="53" y="48" width="11" height="7" rx="2.5" fill="none" stroke="' + p.hi + '" stroke-width="1.5"/><line x1="47" y1="51.5" x2="53" y2="51.5" stroke="' + p.hi + '" stroke-width="1.5"/>';
+    else if (accVar === 1) accHtml = '<path d="M29 46 C29 25 71 25 71 46" stroke="' + p.pri + '" stroke-width="3.6" fill="none"/><rect x="25" y="45" width="6" height="12" rx="3" fill="' + p.sec + '"/><rect x="69" y="45" width="6" height="12" rx="3" fill="' + p.sec + '"/>';
+    else if (accVar === 2) accHtml = '<path d="M36 70 Q50 76 64 70 L62 78 Q50 83 38 78 Z" fill="' + p.sec + '"/>';
+    else if (accVar === 3) accHtml = '<circle cx="50" cy="79" r="3.5" fill="' + p.hi + '"/>';
+
+    return '<svg class="mlbb-av-svg mlbb-arch-common mlbb-rar-Common" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+      '<defs><linearGradient id="' + uid + 'bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + p.bg1 + '"/><stop offset="100%" stop-color="' + p.bg2 + '"/></linearGradient></defs>' +
+      '<circle cx="50" cy="50" r="49" fill="url(#' + uid + 'bg)"/>' +
+      '<g class="mlbb-hero-body" style="' + delayAttr + '">' +
+        hairBack +
+        '<path d="M24 94 C24 75 36 69 50 69 C64 69 76 75 76 94 Z" fill="' + p.pri + '"/>' +
+        '<path d="M41 69 L50 81 L59 69 Z" fill="' + p.hi + '" opacity="0.88"/>' +
+        '<rect x="45" y="61" width="10" height="10" rx="4" fill="' + p.skin + '"/>' +
+        '<path d="M33 48 C33 34 67 34 67 48 C67 60 58 67 50 67 C42 67 33 60 33 48 Z" fill="' + p.skin + '"/>' +
+        '<circle cx="42.5" cy="51.5" r="2.7" fill="' + p.eye + '"/><circle cx="43.3" cy="50.7" r="0.9" fill="#fff"/>' +
+        '<circle cx="57.5" cy="51.5" r="2.7" fill="' + p.eye + '"/><circle cx="58.3" cy="50.7" r="0.9" fill="#fff"/>' +
+        '<path d="M46 60 Q50 63 54 60" stroke="#9a3412" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+        hairFront + accHtml +
+      '</g>' +
+      '<g class="mlbb-common-wave mlbb-arm-wave" style="' + delayAttr + '">' +
+        '<path d="M77 92 Q78 81 74 74" stroke="' + p.pri + '" stroke-width="6.5" stroke-linecap="round" fill="none"/>' +
+        '<circle cx="73" cy="72" r="4.2" fill="' + p.skin + '"/>' +
+      '</g>' +
+      '<g class="mlbb-vfx-spark" style="' + delayAttr + '"></g>' +
+    '</svg>';
   }
 
-  function buildMlbbRigLayers(arch, acc, delayAttr) {
+  function buildRareHeroSvg(av, idx, seed, p, arch, delayAttr) {
+    var isGirl = av.gender === 'girl';
+    var styleVar = seed % 5;
+    var uid = 'mr' + idx;
+    var headSvg = '';
+    if (styleVar === 0) {
+      headSvg = '<path d="M27 48 L33 25 L43 34 L50 22 L57 34 L67 25 L73 48 Q58 37 50 40 Q42 37 27 48 Z" fill="' + p.hair + '"/>' +
+        '<rect x="33" y="45" width="34" height="8" rx="3" fill="' + p.bg2 + '" stroke="' + p.sec + '" stroke-width="1.4"/>' +
+        '<line x1="37" y1="49" x2="46" y2="49" stroke="' + p.hi + '" stroke-width="2"/><line x1="54" y1="49" x2="63" y2="49" stroke="' + p.hi + '" stroke-width="2"/>';
+    } else if (styleVar === 1) {
+      headSvg = '<path d="M24 54 Q26 20 50 18 Q74 20 76 54 L68 46 Q50 32 32 46 Z" fill="' + p.pri + '" stroke="' + p.sec + '" stroke-width="1.5"/>';
+    } else if (styleVar === 2) {
+      headSvg = '<path d="M28 46 C30 22 70 22 72 46 Q60 34 50 38 Q40 34 28 46 Z" fill="' + p.hair + '"/>' +
+        '<path d="M31 38 L69 38" stroke="' + p.sec + '" stroke-width="4"/><polygon points="50,33 54,38 50,43 46,38" fill="' + p.hi + '"/>';
+    } else if (styleVar === 3) {
+      headSvg = '<path d="M29 48 C30 24 70 24 71 48 L64 36 L50 41 L36 36 Z" fill="' + p.hair + '"/>' +
+        '<path d="M33 57 L67 57 L63 67 Q50 71 37 67 Z" fill="' + p.bg2 + '" stroke="' + p.sec + '" stroke-width="1.3"/>';
+    } else {
+      headSvg = '<path d="M27 50 Q31 21 50 23 Q69 21 73 50 L65 39 L50 42 L35 39 Z" fill="' + p.hair + '"/>' +
+        '<polygon points="32,37 42,32 50,36 58,32 68,37 65,41 35,41" fill="' + p.sec + '"/>';
+    }
+    var girlLocks = isGirl ? '<path d="M27 46 Q21 74 31 82 L37 78 Q31 64 33 48 Z" fill="' + p.hair + '"/><path d="M73 46 Q79 74 69 82 L63 78 Q69 64 67 48 Z" fill="' + p.hair + '"/>' : '';
+    var rig = buildHeroWeaponRig(arch, p, 'Rare', delayAttr);
+
+    return '<svg class="mlbb-av-svg mlbb-arch-' + arch + ' mlbb-rar-Rare" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+      '<defs><radialGradient id="' + uid + 'bg" cx="50%" cy="32%" r="72%"><stop offset="0%" stop-color="' + p.bg1 + '"/><stop offset="100%" stop-color="' + p.bg2 + '"/></radialGradient></defs>' +
+      '<circle cx="50" cy="50" r="49" fill="url(#' + uid + 'bg)"/>' +
+      '<path d="M12 72 L40 16 M62 88 L90 28" stroke="' + p.sec + '" stroke-opacity="0.18" stroke-width="4"/>' +
+      '<circle class="mlbb-bg-ring" style="' + delayAttr + '" cx="50" cy="50" r="43" fill="none" stroke="' + p.sec + '" stroke-width="1.8" stroke-dasharray="16 10"/>' +
+      '<g class="mlbb-hero-body" style="' + delayAttr + '">' +
+        girlLocks +
+        '<path d="M18 94 L25 71 L39 67 L50 75 L61 67 L75 71 L82 94 Z" fill="' + p.pri + '" stroke="' + p.sec + '" stroke-width="1.4"/>' +
+        '<path d="M36 69 L50 86 L64 69 L57 67 L50 74 L43 67 Z" fill="' + p.bg2 + '"/>' +
+        '<polygon points="50,74 55,80 50,86 45,80" fill="' + p.hi + '"/>' +
+        '<rect x="45" y="61" width="10" height="9" rx="3" fill="' + p.skin + '"/>' +
+        '<path d="M33 47 C33 33 67 33 67 47 C67 59 58 66 50 66 C42 66 33 59 33 47 Z" fill="' + p.skin + '"/>' +
+        '<polygon points="38,49 46,48 45,53 39,53" fill="' + p.bg2 + '"/><circle cx="42.5" cy="50.8" r="1.9" fill="' + p.eye + '"/>' +
+        '<polygon points="62,49 54,48 55,53 61,53" fill="' + p.bg2 + '"/><circle cx="57.5" cy="50.8" r="1.9" fill="' + p.eye + '"/>' +
+        '<path d="M35 55 L40 57" stroke="' + p.sec + '" stroke-width="1.5"/><path d="M65 55 L60 57" stroke="' + p.sec + '" stroke-width="1.5"/>' +
+        '<path d="M46 60 Q50 62 54 60" stroke="#7c2d12" stroke-width="1.5" fill="none"/>' +
+        headSvg +
+        '<g class="mlbb-eye-flash" style="' + delayAttr + '"><circle cx="42.5" cy="50.8" r="2.6" fill="' + p.hi + '"/><circle cx="57.5" cy="50.8" r="2.6" fill="' + p.hi + '"/></g>' +
+      '</g>' +
+      rig +
+    '</svg>';
+  }
+
+  function buildEpicHeroSvg(av, idx, seed, p, arch, delayAttr) {
+    var isGirl = av.gender === 'girl';
+    var styleVar = seed % 5;
+    var uid = 'me' + idx;
+    var helmSvg = '';
+    if (styleVar === 0) {
+      // Samurai Kabuto Crescent Crest
+      helmSvg = '<path d="M25 48 C27 20 73 20 75 48 L67 40 Q50 32 33 40 Z" fill="' + p.bg2 + '" stroke="' + p.pri + '" stroke-width="1.8"/>' +
+        '<path d="M32 28 Q50 40 68 28 Q50 32 32 28 Z" fill="' + p.sec + '"/><polygon points="50,15 54,28 50,34 46,28" fill="' + p.hi + '"/>';
+    } else if (styleVar === 1) {
+      // Valkyrie / Archmage Winged Circlet
+      helmSvg = '<path d="M26 48 Q30 22 50 24 Q70 22 74 48 L65 37 L50 41 L35 37 Z" fill="' + p.hair + '"/>' +
+        '<path d="M28 36 L19 20 L35 30 L50 24 L65 30 L81 20 L72 36 Z" fill="' + p.sec + '" stroke="' + p.hi + '" stroke-width="1.2"/>';
+    } else if (styleVar === 2) {
+      // Cyber Mecha Visor Helm
+      helmSvg = '<path d="M26 50 L31 24 L50 18 L69 24 L74 50 L66 42 L34 42 Z" fill="' + p.bg2 + '" stroke="' + p.sec + '" stroke-width="1.8"/>' +
+        '<path d="M32 46 L50 49 L68 46 L65 54 L50 56 L35 54 Z" fill="' + p.pri + '" stroke="' + p.hi + '" stroke-width="1.3"/>';
+    } else if (styleVar === 3) {
+      // Shadow Assassin Oni Mask + Flowing Hair
+      helmSvg = '<path d="M25 46 L34 22 L45 31 L50 18 L55 31 L66 22 L75 46 L64 36 L50 40 L36 36 Z" fill="' + p.hair + '"/>' +
+        '<path d="M34 55 L50 58 L66 55 L62 67 L50 71 L38 67 Z" fill="' + p.bg2 + '" stroke="' + p.sec + '" stroke-width="1.5"/>' +
+        '<path d="M42 62 L50 65 L58 62" stroke="' + p.hi + '" stroke-width="1.6" fill="none"/>';
+    } else {
+      // Arcane Crown Hood + Gem
+      helmSvg = '<path d="M21 62 Q22 18 50 14 Q78 18 79 62 L69 47 Q50 31 31 47 Z" fill="' + p.bg2 + '" stroke="' + p.pri + '" stroke-width="1.8"/>' +
+        '<polygon points="50,22 56,31 50,38 44,31" fill="' + p.hi + '" stroke="' + p.sec + '" stroke-width="1.2"/>';
+    }
+    var girlHair = isGirl ? '<path d="M24 44 Q15 74 28 88 L37 82 Q29 64 32 46 Z" fill="' + p.hair + '"/><path d="M76 44 Q85 74 72 88 L63 82 Q71 64 68 46 Z" fill="' + p.hair + '"/>' : '';
+    var rig = buildHeroWeaponRig(arch, p, 'Epic', delayAttr);
+
+    return '<svg class="mlbb-av-svg mlbb-arch-' + arch + ' mlbb-rar-Epic" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="' + uid + 'bg" cx="50%" cy="35%" r="68%"><stop offset="0%" stop-color="' + p.bg1 + '"/><stop offset="100%" stop-color="' + p.bg2 + '"/></radialGradient>' +
+        '<linearGradient id="' + uid + 'ar" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + p.pri + '"/><stop offset="100%" stop-color="' + p.bg2 + '"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fff" stop-opacity="0.65"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<circle cx="50" cy="50" r="49" fill="url(#' + uid + 'bg)"/>' +
+      '<g class="mlbb-bg-ring" style="' + delayAttr + '">' +
+        '<circle cx="50" cy="50" r="43" fill="none" stroke="' + p.sec + '" stroke-width="2.2" stroke-dasharray="12 6 4 6"/>' +
+        '<polygon points="50,9 86,29 86,71 50,91 14,71 14,29" fill="none" stroke="' + p.pri + '" stroke-width="1.2" stroke-opacity="0.55"/>' +
+      '</g>' +
+      '<path class="mlbb-cape" style="' + delayAttr + '" d="M18 94 L27 64 L73 64 L82 94 Z" fill="' + p.pri + '" opacity="0.55"/>' +
+      '<g class="mlbb-hero-body" style="' + delayAttr + '">' +
+        girlHair +
+        '<path d="M14 95 L22 69 L36 64 L50 72 L64 64 L78 69 L86 95 Z" fill="url(#' + uid + 'ar)" stroke="' + p.sec + '" stroke-width="1.6"/>' +
+        '<path d="M18 71 L35 64 L32 76 L15 80 Z" fill="' + p.sec + '" opacity="0.85"/><path d="M82 71 L65 64 L68 76 L85 80 Z" fill="' + p.sec + '" opacity="0.85"/>' +
+        '<polygon points="50,71 57,80 50,89 43,80" fill="' + p.hi + '" stroke="' + p.sec + '" stroke-width="1.4"/>' +
+        '<path d="M33 48 C33 34 67 34 67 48 C67 60 58 67 50 67 C42 67 33 60 33 48 Z" fill="' + p.skin + '"/>' +
+        '<polygon points="37,49 46,47 45,53 38,52" fill="#09090b"/><circle cx="42" cy="50.5" r="2.2" fill="' + p.eye + '"/>' +
+        '<polygon points="63,49 54,47 55,53 62,52" fill="#09090b"/><circle cx="58" cy="50.5" r="2.2" fill="' + p.eye + '"/>' +
+        helmSvg +
+        '<g class="mlbb-eye-flash" style="' + delayAttr + '">' +
+          '<polygon points="42,46 43.2,49.5 46.8,50.5 43.2,51.5 42,55 40.8,51.5 37.2,50.5 40.8,49.5" fill="' + p.hi + '"/>' +
+          '<polygon points="58,46 59.2,49.5 62.8,50.5 59.2,51.5 58,55 56.8,51.5 53.2,50.5 56.8,49.5" fill="' + p.hi + '"/>' +
+        '</g>' +
+      '</g>' +
+      rig +
+      '<g class="mlbb-particles" style="' + delayAttr + '"><circle cx="20" cy="30" r="2" fill="' + p.hi + '"/><circle cx="82" cy="28" r="2" fill="' + p.sec + '"/><circle cx="78" cy="76" r="1.8" fill="' + p.hi + '"/></g>' +
+      '<rect class="mlbb-sheen" style="' + delayAttr + '" x="0" y="0" width="24" height="100" transform="skewX(-18)" fill="url(#' + uid + 'sh)"/>' +
+    '</svg>';
+  }
+
+  function buildLegendaryHeroSvg(av, idx, seed, p, arch, delayAttr) {
+    var isGirl = av.gender === 'girl';
+    var styleVar = seed % 5;
+    var wingVar = (seed >>> 3) % 3;
+    var uid = 'ml' + idx;
+    var wingColor = p.wing || p.pri;
+
+    // Spreading Articulated Wings (Exclusive to Legendary & Mythic!)
+    var wingsSvg = '';
+    if (wingVar === 0) {
+      // Dragon / Demon Bladed Wings
+      wingsSvg = '<g class="mlbb-wing-l" style="' + delayAttr + '"><path d="M44 58 L6 26 L16 44 L8 56 L22 60 L14 72 L40 68 Z" fill="' + wingColor + '" stroke="' + p.sec + '" stroke-width="1.5"/></g>' +
+                 '<g class="mlbb-wing-r" style="' + delayAttr + '"><path d="M56 58 L94 26 L84 44 L92 56 L78 60 L86 72 L60 68 Z" fill="' + wingColor + '" stroke="' + p.sec + '" stroke-width="1.5"/></g>';
+    } else if (wingVar === 1) {
+      // Phoenix / Valkyrie Feathered Flame Wings
+      wingsSvg = '<g class="mlbb-wing-l" style="' + delayAttr + '"><path d="M44 60 Q14 22 4 32 Q12 46 8 54 Q18 58 14 70 Q28 72 42 66 Z" fill="' + wingColor + '" stroke="' + p.hi + '" stroke-width="1.3"/></g>' +
+                 '<g class="mlbb-wing-r" style="' + delayAttr + '"><path d="M56 60 Q86 22 96 32 Q88 46 92 54 Q82 58 86 70 Q72 72 58 66 Z" fill="' + wingColor + '" stroke="' + p.hi + '" stroke-width="1.3"/></g>';
+    } else {
+      // Mecha Energy Blade Wings
+      wingsSvg = '<g class="mlbb-wing-l" style="' + delayAttr + '"><polygon points="44,58 7,24 22,48 6,54 24,62 12,74 42,66" fill="' + wingColor + '" stroke="' + p.hi + '" stroke-width="1.4"/></g>' +
+                 '<g class="mlbb-wing-r" style="' + delayAttr + '"><polygon points="56,58 93,24 78,48 94,54 76,62 88,74 58,66" fill="' + wingColor + '" stroke="' + p.hi + '" stroke-width="1.4"/></g>';
+    }
+
+    var crownSvg = '';
+    if (styleVar === 0) {
+      // Curved Sovereign Dragon Horns + Blazing Crown
+      crownSvg = '<path d="M31 36 Q18 20 26 9 Q30 22 38 30 Z" fill="' + p.sec + '" stroke="' + p.hi + '" stroke-width="1.2"/>' +
+                 '<path d="M69 36 Q82 20 74 9 Q70 22 62 30 Z" fill="' + p.sec + '" stroke="' + p.hi + '" stroke-width="1.2"/>' +
+                 '<polygon points="35,34 42,20 50,27 58,20 65,34" fill="' + p.pri + '" stroke="' + p.hi + '" stroke-width="1.3"/>';
+    } else if (styleVar === 1) {
+      // Imperial Spiked Gold Crown + Halo
+      crownSvg = '<circle cx="50" cy="24" r="14" fill="none" stroke="' + p.sec + '" stroke-width="1.8" stroke-dasharray="5 3"/>' +
+                 '<path d="M29 37 L34 17 L43 28 L50 11 L57 28 L66 17 L71 37 Z" fill="' + p.sec + '" stroke="' + p.hi + '" stroke-width="1.3"/>';
+    } else if (styleVar === 2) {
+      // Gundam / Mecha Sovereign V-Fin Crest
+      crownSvg = '<path d="M28 45 L32 22 L50 15 L68 22 L72 45 L62 36 L38 36 Z" fill="' + p.bg2 + '" stroke="' + p.sec + '" stroke-width="1.8"/>' +
+                 '<polygon points="50,33 17,15 26,30 50,39 74,30 83,15" fill="' + p.sec + '" stroke="' + p.hi + '" stroke-width="1.2"/>';
+    } else if (styleVar === 3) {
+      // Pharaoh / Sun-God Headdress
+      crownSvg = '<path d="M20 68 L28 24 Q50 12 72 24 L80 68 L68 62 L66 36 Q50 28 34 36 L32 62 Z" fill="' + p.pri + '" stroke="' + p.sec + '" stroke-width="1.8"/>' +
+                 '<circle cx="50" cy="22" r="6" fill="' + p.hi + '" stroke="' + p.sec + '" stroke-width="1.5"/>';
+    } else {
+      // Flaming Shogun Demon Crest + Hair
+      crownSvg = '<path d="M24 44 L31 18 L43 29 L50 10 L57 29 L69 18 L76 44 Q58 32 50 36 Q42 32 24 44 Z" fill="' + p.hair + '"/>' +
+                 '<path d="M26 30 Q50 44 74 30 Q50 34 26 30 Z" fill="' + p.sec + '"/>';
+    }
+    var girlHair = isGirl ? '<path d="M26 42 Q12 74 26 90 L38 82 Q29 62 34 45 Z" fill="' + p.hair + '"/><path d="M74 42 Q88 74 74 90 L62 82 Q71 62 66 45 Z" fill="' + p.hair + '"/>' : '';
+    var rig = buildHeroWeaponRig(arch, p, 'Legendary', delayAttr);
+
+    return '<svg class="mlbb-av-svg mlbb-arch-' + arch + ' mlbb-rar-Legendary" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="' + uid + 'bg" cx="50%" cy="38%" r="66%"><stop offset="0%" stop-color="' + p.bg1 + '"/><stop offset="60%" stop-color="' + p.bg2 + '"/><stop offset="100%" stop-color="#050308"/></radialGradient>' +
+        '<linearGradient id="' + uid + 'gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + p.sec + '"/><stop offset="50%" stop-color="' + p.pri + '"/><stop offset="100%" stop-color="' + p.bg2 + '"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#fef08a" stop-opacity="0.82"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<circle cx="50" cy="50" r="49" fill="url(#' + uid + 'bg)"/>' +
+      '<g class="mlbb-bg-ring" style="' + delayAttr + '">' +
+        '<circle cx="50" cy="50" r="44" fill="none" stroke="' + p.sec + '" stroke-width="2.4" stroke-dasharray="14 6 4 6"/>' +
+        '<circle cx="50" cy="50" r="36" fill="none" stroke="' + p.pri + '" stroke-width="1.3" stroke-dasharray="6 6"/>' +
+      '</g>' +
+      wingsSvg +
+      '<g class="mlbb-hero-body" style="' + delayAttr + '">' +
+        girlHair +
+        '<path d="M12 96 L20 66 L36 62 L50 71 L64 62 L80 66 L88 96 Z" fill="url(#' + uid + 'gd)" stroke="' + p.hi + '" stroke-width="1.6"/>' +
+        '<polygon points="15,69 36,61 32,77 12,82" fill="' + p.bg2 + '" stroke="' + p.sec + '" stroke-width="1.6"/>' +
+        '<polygon points="85,69 64,61 68,77 88,82" fill="' + p.bg2 + '" stroke="' + p.sec + '" stroke-width="1.6"/>' +
+        '<polygon points="50,69 59,80 50,91 41,80" fill="' + p.hi + '" stroke="' + p.sec + '" stroke-width="1.6"/>' +
+        '<circle cx="50" cy="80" r="4" fill="' + p.pri + '"/>' +
+        '<path d="M33 48 C33 34 67 34 67 48 C67 60 58 67 50 67 C42 67 33 60 33 48 Z" fill="' + p.skin + '" stroke="' + p.sec + '" stroke-width="0.9"/>' +
+        '<polygon points="36,48 47,46 45,53 38,52" fill="#09090b"/><polygon points="39,49 45,49 43,52 40,52" fill="' + p.eye + '"/>' +
+        '<polygon points="64,48 53,46 55,53 62,52" fill="#09090b"/><polygon points="61,49 55,49 57,52 60,52" fill="' + p.eye + '"/>' +
+        crownSvg +
+        '<g class="mlbb-eye-flash" style="' + delayAttr + '">' +
+          '<polygon points="42,44 43.8,49 49,50.5 43.8,52 42,57 40.2,52 35,50.5 40.2,49" fill="#ffffff"/>' +
+          '<polygon points="58,44 59.8,49 65,50.5 59.8,52 58,57 56.2,52 51,50.5 56.2,49" fill="#ffffff"/>' +
+        '</g>' +
+      '</g>' +
+      rig +
+      '<g class="mlbb-lightning" style="' + delayAttr + '">' +
+        '<polyline points="16,18 28,34 22,38 36,54" fill="none" stroke="' + p.hi + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<polyline points="84,18 72,34 78,38 64,54" fill="none" stroke="' + p.sec + '" stroke-width="2" stroke-linecap="round"/>' +
+      '</g>' +
+      '<g class="mlbb-particles" style="' + delayAttr + '"><circle cx="18" cy="26" r="2.4" fill="' + p.hi + '"/><circle cx="84" cy="24" r="2.4" fill="' + p.sec + '"/><circle cx="78" cy="78" r="2" fill="' + p.hi + '"/><circle cx="22" cy="78" r="2" fill="' + p.pri + '"/></g>' +
+      '<rect class="mlbb-sheen" style="' + delayAttr + '" x="0" y="0" width="28" height="100" transform="skewX(-18)" fill="url(#' + uid + 'sh)"/>' +
+    '</svg>';
+  }
+
+  function buildMythicHeroSvg(av, idx, seed, p, arch, delayAttr) {
+    var isGirl = av.gender === 'girl';
+    var styleVar = seed % 4;
+    var uid = 'mm' + idx;
+    var glowC = p.glow || '#38bdf8';
+
+    // MYTHIC EXCLUSIVE: 6-WINGED SERAPHIM / ABYSSAL COSMIC WINGS
+    var sixWings = '' +
+      '<g class="mlbb-wing-l" style="' + delayAttr + '">' +
+        '<path d="M44 52 L4 14 L22 36 L6 38 L24 50 L4 62 L28 62 L14 78 L42 66 Z" fill="url(#' + uid + 'wg)" stroke="#ffffff" stroke-width="1.3"/>' +
+        '<path d="M42 54 L14 26 M40 58 L14 48 M40 62 L20 68" stroke="' + p.sec + '" stroke-width="1.3"/>' +
+      '</g>' +
+      '<g class="mlbb-wing-r" style="' + delayAttr + '">' +
+        '<path d="M56 52 L96 14 L78 36 L94 38 L76 50 L96 62 L72 62 L86 78 L58 66 Z" fill="url(#' + uid + 'wg)" stroke="#ffffff" stroke-width="1.3"/>' +
+        '<path d="M58 54 L86 26 M60 58 L86 48 M60 62 L80 68" stroke="' + p.sec + '" stroke-width="1.3"/>' +
+      '</g>';
+
+    // MYTHIC EXCLUSIVE: 3 ORBITING DIMENSIONAL SWORDS / CRYSTALS
+    var orbitRelics = '<g class="mlbb-orbit-relics" style="' + delayAttr + '">' +
+      '<polygon points="50,3 54,11 50,18 46,11" fill="' + p.sec + '" stroke="#ffffff" stroke-width="1.1"/>' +
+      '<polygon points="90,50 82,54 75,50 82,46" fill="' + glowC + '" stroke="#ffffff" stroke-width="1.1"/>' +
+      '<polygon points="10,50 18,54 25,50 18,46" fill="' + p.pri + '" stroke="#ffffff" stroke-width="1.1"/>' +
+    '</g>';
+
+    // MYTHIC GOD-TIER CROWN / HORNS / SHATTERED HALO / THIRD EYE
+    var godHead = '';
+    if (styleVar === 0) {
+      // Abyssal Celestial Horns + Shattered Halo + Third Eye
+      godHead = '<path d="M29 36 Q12 18 22 4 Q28 19 39 29 Z" fill="' + p.pri + '" stroke="#ffffff" stroke-width="1.3"/>' +
+                '<path d="M71 36 Q88 18 78 4 Q72 19 61 29 Z" fill="' + p.pri + '" stroke="#ffffff" stroke-width="1.3"/>' +
+                '<path d="M32 16 Q50 5 68 16" fill="none" stroke="' + p.sec + '" stroke-width="2.4" stroke-dasharray="10 4"/>' +
+                '<polygon points="50,31 53.5,37 50,42 46.5,37" fill="#ffffff" stroke="' + glowC + '" stroke-width="1.2"/>';
+    } else if (styleVar === 1) {
+      // Transcendent Seraphim Eclipse Crown + Upward Energy Hair
+      godHead = '<path d="M22 42 L28 14 L40 28 L50 6 L60 28 L72 14 L78 42 Q58 30 50 35 Q42 30 22 42 Z" fill="url(#' + uid + 'wg)" stroke="#ffffff" stroke-width="1.3"/>' +
+                '<circle cx="50" cy="18" r="7" fill="#05020b" stroke="' + p.sec + '" stroke-width="2.2"/>' +
+                '<circle cx="50" cy="18" r="2.5" fill="#ffffff"/>';
+    } else if (styleVar === 2) {
+      // Cyber-God Dimensional Crest + Glowing Visor Aura
+      godHead = '<polygon points="50,7 60,26 84,18 69,37 74,47 50,36 26,47 31,37 16,18 40,26" fill="' + p.bg2 + '" stroke="' + glowC + '" stroke-width="1.8"/>' +
+                '<polygon points="50,16 55,28 50,34 45,28" fill="' + p.sec + '" stroke="#ffffff" stroke-width="1.2"/>';
+    } else {
+      // Supernova Empress / Emperor Twin Halo + Floating Spires
+      godHead = '<ellipse cx="50" cy="20" rx="22" ry="7" fill="none" stroke="' + p.sec + '" stroke-width="2.2"/>' +
+                '<path d="M27 42 L33 17 L44 29 L50 9 L56 29 L67 17 L73 42 Z" fill="' + p.sec + '" stroke="#ffffff" stroke-width="1.3"/>' +
+                '<polygon points="50,32 53,38 50,43 47,38" fill="' + p.pri + '" stroke="#ffffff" stroke-width="1"/>';
+    }
+
+    var girlHair = isGirl ? '<path d="M25 40 Q10 74 24 92 L38 82 Q28 60 34 44 Z" fill="url(#' + uid + 'wg)"/><path d="M75 40 Q90 74 76 92 L62 82 Q72 60 66 44 Z" fill="url(#' + uid + 'wg)"/>' : '';
+    var rig = buildHeroWeaponRig(arch, p, 'Mythic', delayAttr);
+
+    return '<svg class="mlbb-av-svg mlbb-arch-' + arch + ' mlbb-rar-Mythic" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="' + uid + 'bg" cx="50%" cy="42%" r="65%"><stop offset="0%" stop-color="' + p.bg1 + '"/><stop offset="55%" stop-color="#0b031a"/><stop offset="100%" stop-color="#020106"/></radialGradient>' +
+        '<linearGradient id="' + uid + 'wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + p.sec + '"/><stop offset="48%" stop-color="' + p.pri + '"/><stop offset="100%" stop-color="' + glowC + '"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'ar" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181b"/><stop offset="50%" stop-color="' + p.pri + '"/><stop offset="100%" stop-color="#09090b"/></linearGradient>' +
+        '<linearGradient id="' + uid + 'sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<circle cx="50" cy="50" r="49" fill="url(#' + uid + 'bg)"/>' +
+      '<g class="mlbb-mythic-vortex" style="' + delayAttr + '">' +
+        '<circle cx="50" cy="50" r="44" fill="none" stroke="url(#' + uid + 'wg)" stroke-width="3" stroke-dasharray="18 6 5 6"/>' +
+        '<ellipse cx="50" cy="50" rx="40" ry="18" transform="rotate(-32 50 50)" fill="none" stroke="' + glowC + '" stroke-width="1.5" stroke-opacity="0.75"/>' +
+        '<ellipse cx="50" cy="50" rx="40" ry="18" transform="rotate(32 50 50)" fill="none" stroke="' + p.sec + '" stroke-width="1.5" stroke-opacity="0.75"/>' +
+      '</g>' +
+      sixWings +
+      orbitRelics +
+      '<g class="mlbb-hero-body" style="' + delayAttr + '">' +
+        girlHair +
+        '<path d="M10 96 L18 64 L35 60 L50 70 L65 60 L82 64 L90 96 Z" fill="url(#' + uid + 'ar)" stroke="' + p.sec + '" stroke-width="1.8"/>' +
+        '<polygon points="12,67 36,59 31,78 10,83" fill="#09090b" stroke="url(#' + uid + 'wg)" stroke-width="1.8"/>' +
+        '<polygon points="88,67 64,59 69,78 90,83" fill="#09090b" stroke="url(#' + uid + 'wg)" stroke-width="1.8"/>' +
+        '<polygon points="50,67 61,80 50,93 39,80" fill="url(#' + uid + 'wg)" stroke="#ffffff" stroke-width="1.6"/>' +
+        '<circle cx="50" cy="80" r="4.5" fill="#ffffff"/>' +
+        '<path d="M33 48 C33 34 67 34 67 48 C67 60 58 67 50 67 C42 67 33 60 33 48 Z" fill="' + p.skin + '" stroke="' + p.sec + '" stroke-width="1.2"/>' +
+        '<polygon points="35,48 47,46 45,53 37,52" fill="#05020b"/><polygon points="38,49 45,49 43,52 39,52" fill="' + p.eye + '"/>' +
+        '<polygon points="65,48 53,46 55,53 63,52" fill="#05020b"/><polygon points="62,49 55,49 57,52 61,52" fill="' + p.eye + '"/>' +
+        godHead +
+        '<g class="mlbb-lens-flare" style="' + delayAttr + '">' +
+          '<ellipse cx="50" cy="50" rx="44" ry="2.6" fill="#ffffff" opacity="0.92"/>' +
+          '<ellipse cx="50" cy="50" rx="34" ry="5" fill="' + glowC + '" opacity="0.55"/>' +
+        '</g>' +
+      '</g>' +
+      rig +
+      '<g class="mlbb-lightning" style="' + delayAttr + '">' +
+        '<polyline points="12,16 26,32 18,38 36,56" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<polyline points="88,16 74,32 82,38 64,56" fill="none" stroke="' + p.sec + '" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="50" cy="50" r="34" fill="none" stroke="' + glowC + '" stroke-width="1.6" stroke-dasharray="4 6"/>' +
+      '</g>' +
+      '<g class="mlbb-particles" style="' + delayAttr + '"><polygon points="18,22 20,27 25,29 20,31 18,36 16,31 11,29 16,27" fill="#ffffff"/><polygon points="82,20 84,25 89,27 84,29 82,34 80,29 75,27 80,25" fill="' + p.sec + '"/><circle cx="78" cy="80" r="2.4" fill="' + glowC + '"/><circle cx="22" cy="80" r="2.4" fill="' + p.pri + '"/></g>' +
+      '<rect class="mlbb-sheen" style="' + delayAttr + '" x="0" y="0" width="32" height="100" transform="skewX(-18)" fill="url(#' + uid + 'sh)"/>' +
+    '</svg>';
+  }
+
+  function buildHeroWeaponRig(arch, p, rarity, delayAttr) {
     var d = delayAttr;
-    // Articulated Arm + Hand + Weapon/Magic + Synced Impact VFX
+    var mainC = p.pri || '#38bdf8';
+    var hiC = p.hi || '#ffffff';
+    var secC = p.sec || '#fde047';
+    var isBig = (rarity === 'Legendary' || rarity === 'Mythic');
+    var sw = isBig ? '3.4' : '2.4';
+
     if (arch === 'katana_slash') {
       return '' +
         '<g class="mlbb-arm-weapon" style="' + d + '">' +
-          '<path d="M16 86 Q21 75 28 69" stroke="#1e293b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
-          '<path d="M16 86 Q21 75 28 69" stroke="' + acc.main + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
-          '<circle cx="29" cy="68" r="4.5" fill="#fed7aa" stroke="' + acc.main + '" stroke-width="1.4"/>' +
-          '<line x1="27" y1="71" x2="54" y2="30" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>' +
-          '<line x1="29" y1="68" x2="56" y2="27" stroke="' + acc.hi + '" stroke-width="2.6" stroke-linecap="round"/>' +
-          '<line x1="30" y1="67" x2="56" y2="27" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>' +
-          '<rect x="24" y="65" width="9" height="3" rx="1.2" transform="rotate(34 28 66)" fill="' + acc.main + '"/>' +
+          '<path d="M14 90 Q20 77 28 70" stroke="#0f172a" stroke-width="7.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M14 90 Q20 77 28 70" stroke="' + mainC + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="29" cy="69" r="4.5" fill="' + p.skin + '" stroke="' + secC + '" stroke-width="1.5"/>' +
+          '<line x1="27" y1="72" x2="58" y2="22" stroke="' + mainC + '" stroke-width="' + (isBig ? '5.5' : '4') + '" stroke-linecap="round"/>' +
+          '<line x1="29" y1="69" x2="60" y2="20" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<rect x="24" y="66" width="10" height="3.2" rx="1.2" transform="rotate(34 28 67)" fill="' + secC + '"/>' +
         '</g>' +
         '<g class="mlbb-vfx-slash" style="' + d + '">' +
-          '<path d="M18 32 Q54 12 86 44 Q58 26 24 44 Z" fill="' + acc.hi + '" opacity="0.92"/>' +
-          '<path d="M22 36 Q55 18 82 46" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
-          '<polygon points="78,34 80,39 85,40 80,42 78,47 76,42 71,40 76,39" fill="#ffffff"/>' +
+          '<path d="M12 34 Q54 6 90 46 Q58 24 20 48 Z" fill="' + secC + '" opacity="0.92"/>' +
+          '<path d="M18 38 Q55 14 86 48" stroke="#ffffff" stroke-width="' + sw + '" stroke-linecap="round" fill="none"/>' +
         '</g>';
     }
     if (arch === 'arcane_cast') {
       return '' +
         '<g class="mlbb-arm-cast" style="' + d + '">' +
-          '<path d="M84 88 Q79 76 74 68" stroke="#1e1b4b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
-          '<path d="M84 88 Q79 76 74 68" stroke="' + acc.main + '" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-          '<circle cx="73" cy="66" r="4.6" fill="#fed7aa" stroke="' + acc.hi + '" stroke-width="1.3"/>' +
-          '<circle cx="73" cy="56" r="6.2" fill="' + acc.main + '" opacity="0.85"/>' +
-          '<circle cx="73" cy="56" r="3.2" fill="#ffffff"/>' +
+          '<path d="M86 90 Q80 77 73 68" stroke="#1e1b4b" stroke-width="7.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M86 90 Q80 77 73 68" stroke="' + mainC + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="72" cy="66" r="4.6" fill="' + p.skin + '" stroke="' + secC + '" stroke-width="1.4"/>' +
+          '<circle cx="72" cy="54" r="' + (isBig ? '7.5' : '5.5') + '" fill="' + mainC + '" opacity="0.9"/>' +
+          '<circle cx="72" cy="54" r="3.2" fill="#ffffff"/>' +
         '</g>' +
         '<g class="mlbb-vfx-rune" style="' + d + '">' +
-          '<circle cx="73" cy="40" r="14" fill="none" stroke="' + acc.hi + '" stroke-width="1.6" stroke-dasharray="4 2.5"/>' +
-          '<polygon points="73,27 84,46 62,46" fill="none" stroke="' + acc.main + '" stroke-width="1.4"/>' +
-          '<polygon points="73,53 84,34 62,34" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.85"/>' +
-          '<circle cx="73" cy="40" r="4" fill="#ffffff"/>' +
+          '<circle cx="72" cy="38" r="' + (isBig ? '17' : '13') + '" fill="none" stroke="' + secC + '" stroke-width="1.9" stroke-dasharray="4 2.5"/>' +
+          '<polygon points="72,22 86,46 58,46" fill="none" stroke="' + mainC + '" stroke-width="1.5"/>' +
+          '<polygon points="72,54 86,30 58,30" fill="none" stroke="#ffffff" stroke-width="1.3"/>' +
         '</g>';
     }
     if (arch === 'flame_punch') {
       return '' +
         '<g class="mlbb-arm-punch" style="' + d + '">' +
-          '<path d="M16 88 Q23 77 30 70" stroke="#450a0a" stroke-width="8" stroke-linecap="round" fill="none"/>' +
-          '<path d="M16 88 Q23 77 30 70" stroke="' + acc.main + '" stroke-width="3.6" stroke-linecap="round" fill="none"/>' +
-          '<rect x="24" y="60" width="13" height="12" rx="4" fill="' + acc.main + '" stroke="' + acc.hi + '" stroke-width="1.6"/>' +
-          '<path d="M26 60 Q31 50 36 60" fill="' + acc.hi + '" opacity="0.9"/>' +
-          '<circle cx="30" cy="66" r="2.8" fill="#ffffff"/>' +
+          '<path d="M14 90 Q22 78 30 70" stroke="#450a0a" stroke-width="8.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M14 90 Q22 78 30 70" stroke="' + mainC + '" stroke-width="3.8" stroke-linecap="round" fill="none"/>' +
+          '<rect x="23" y="59" width="14" height="13" rx="4" fill="' + mainC + '" stroke="' + secC + '" stroke-width="1.8"/>' +
+          '<path d="M24 59 Q30 46 37 59" fill="' + secC + '"/>' +
+          '<circle cx="30" cy="66" r="3" fill="#ffffff"/>' +
         '</g>' +
         '<g class="mlbb-vfx-shock" style="' + d + '">' +
-          '<circle cx="44" cy="52" r="22" fill="none" stroke="' + acc.hi + '" stroke-width="3.2"/>' +
-          '<circle cx="44" cy="52" r="14" fill="none" stroke="#ffffff" stroke-width="1.8"/>' +
-          '<path d="M44 26 L47 35 L56 32 L49 40" stroke="' + acc.main + '" stroke-width="2" fill="none"/>' +
+          '<circle cx="46" cy="52" r="' + (isBig ? '28' : '21') + '" fill="none" stroke="' + secC + '" stroke-width="' + sw + '"/>' +
+          '<circle cx="46" cy="52" r="' + (isBig ? '18' : '13') + '" fill="none" stroke="#ffffff" stroke-width="2"/>' +
         '</g>';
     }
     if (arch === 'cyber_holo') {
       return '' +
         '<g class="mlbb-arm-holo" style="' + d + '">' +
-          '<path d="M84 88 Q78 76 72 69" stroke="#0f172a" stroke-width="7" stroke-linecap="round" fill="none"/>' +
-          '<path d="M84 88 Q78 76 72 69" stroke="' + acc.glow + '" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-          '<rect x="66" y="63" width="11" height="9" rx="3" fill="#0284c7" stroke="' + acc.hi + '" stroke-width="1.3"/>' +
-          '<circle cx="71.5" cy="67.5" r="2" fill="#ffffff"/>' +
+          '<path d="M86 90 Q79 77 72 69" stroke="#0f172a" stroke-width="7.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M86 90 Q79 77 72 69" stroke="' + secC + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+          '<rect x="65" y="63" width="12" height="9" rx="3" fill="' + mainC + '" stroke="#ffffff" stroke-width="1.3"/>' +
         '</g>' +
         '<g class="mlbb-vfx-hud" style="' + d + '">' +
-          '<path d="M52 46 A20 20 0 0 1 84 46" fill="none" stroke="' + acc.glow + '" stroke-width="2.2" stroke-dasharray="5 3"/>' +
-          '<polygon points="68,30 82,40 77,54 59,54 54,40" fill="' + acc.glow + '" fill-opacity="0.24" stroke="' + acc.hi + '" stroke-width="1.5"/>' +
-          '<path d="M61 42 H75 M64 47 H72" stroke="#ffffff" stroke-width="1.4"/>' +
+          '<path d="M50 45 A22 22 0 0 1 86 45" fill="none" stroke="' + secC + '" stroke-width="2.4" stroke-dasharray="5 3"/>' +
+          '<polygon points="68,26 84,38 78,54 58,54 52,38" fill="' + mainC + '" fill-opacity="0.28" stroke="#ffffff" stroke-width="1.5"/>' +
         '</g>' +
-        '<rect class="mlbb-vfx-scan" style="' + d + '" x="47" y="42" width="6" height="14" rx="2" fill="#ffffff" opacity="0.85"/>';
+        '<rect class="mlbb-vfx-scan" style="' + d + '" x="47" y="42" width="6" height="15" rx="2" fill="#ffffff" opacity="0.88"/>';
     }
     if (arch === 'royal_scepter') {
       return '' +
         '<g class="mlbb-arm-scepter" style="' + d + '">' +
-          '<path d="M18 88 Q23 76 28 68" stroke="#78350f" stroke-width="7" stroke-linecap="round" fill="none"/>' +
-          '<path d="M18 88 Q23 76 28 68" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-          '<circle cx="29" cy="67" r="4.5" fill="#fed7aa" stroke="#fde047" stroke-width="1.4"/>' +
-          '<line x1="29" y1="74" x2="29" y2="30" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>' +
-          '<polygon points="29,20 35,29 29,36 23,29" fill="#fde047" stroke="#ffffff" stroke-width="1.3"/>' +
+          '<path d="M16 90 Q22 77 28 69" stroke="#451a03" stroke-width="7.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M16 90 Q22 77 28 69" stroke="' + secC + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="29" cy="68" r="4.5" fill="' + p.skin + '" stroke="' + secC + '" stroke-width="1.4"/>' +
+          '<line x1="29" y1="75" x2="29" y2="26" stroke="' + secC + '" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<polygon points="29,16 36,27 29,35 22,27" fill="' + hiC + '" stroke="' + mainC + '" stroke-width="1.5"/>' +
         '</g>' +
         '<g class="mlbb-vfx-halo" style="' + d + '">' +
-          '<circle cx="50" cy="34" r="18" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="6 4"/>' +
-          '<polygon points="50,12 52.5,19 60,20 53.5,24 55,31 50,26.5 45,31 46.5,24 40,20 47.5,19" fill="#ffffff" opacity="0.92"/>' +
+          '<circle cx="50" cy="34" r="' + (isBig ? '22' : '17') + '" fill="none" stroke="' + secC + '" stroke-width="2.2" stroke-dasharray="6 4"/>' +
+          '<polygon points="50,10 53,19 62,20 54,25 56,34 50,28 44,34 46,25 38,20 47,19" fill="#ffffff"/>' +
         '</g>';
     }
-    // astral_nova
     return '' +
       '<g class="mlbb-arm-nova" style="' + d + '">' +
-        '<path d="M84 86 Q77 75 70 68" stroke="#1e1b4b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
-        '<path d="M84 86 Q77 75 70 68" stroke="' + acc.main + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
-        '<circle cx="70" cy="67" r="4.5" fill="#fed7aa" stroke="' + acc.hi + '" stroke-width="1.4"/>' +
-        '<path d="M68 68 Q80 46 66 26" fill="none" stroke="' + acc.hi + '" stroke-width="2.8" stroke-linecap="round"/>' +
-        '<line x1="68" y1="68" x2="66" y2="26" stroke="#ffffff" stroke-width="1.1" opacity="0.8"/>' +
+        '<path d="M86 88 Q78 76 70 68" stroke="#1e1b4b" stroke-width="7.5" stroke-linecap="round" fill="none"/>' +
+        '<path d="M86 88 Q78 76 70 68" stroke="' + mainC + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+        '<circle cx="70" cy="67" r="4.5" fill="' + p.skin + '" stroke="' + secC + '" stroke-width="1.4"/>' +
+        '<path d="M68 68 Q83 44 65 22" fill="none" stroke="' + secC + '" stroke-width="3" stroke-linecap="round"/>' +
+        '<line x1="68" y1="68" x2="65" y2="22" stroke="#ffffff" stroke-width="1.2"/>' +
       '</g>' +
       '<g class="mlbb-vfx-nova" style="' + d + '">' +
-        '<ellipse cx="50" cy="48" rx="34" ry="12" transform="rotate(-26 50 48)" fill="none" stroke="' + acc.hi + '" stroke-width="2"/>' +
-        '<polygon points="24,26 26,31 31,33 26,35 24,40 22,35 17,33 22,31" fill="#ffffff"/>' +
-        '<polygon points="78,24 80,29 85,31 80,33 78,38 76,33 71,31 76,29" fill="' + acc.hi + '"/>' +
+        '<ellipse cx="50" cy="48" rx="36" ry="13" transform="rotate(-26 50 48)" fill="none" stroke="' + secC + '" stroke-width="2.2"/>' +
+        '<polygon points="22,24 25,30 31,32 25,34 22,40 19,34 13,32 19,30" fill="#ffffff"/>' +
+        '<polygon points="78,22 81,28 87,30 81,32 78,38 75,32 69,30 75,28" fill="' + secC + '"/>' +
       '</g>';
   }
+
+  var tierCounters = { Common: 0, Rare: 0, Epic: 0, Legendary: 0, Mythic: 0 };
+  var extraHairTints = ['#18181b', '#3b2416', '#1e3a8a', '#7c2d12', '#581c87', '#065f46', '#9f1239', '#e2e8f0', '#fde047', '#38bdf8', '#f472b6', '#fb923c'];
+  var extraSkinTints = ['#f9d8b8', '#f5cba0', '#ecc096', '#e4b082', '#fae2cc', '#f1c298'];
 
   (window.ETHITH_AVATARS || []).forEach(function(av, idx) {
     if (!av.rarity) av.rarity = (idx % 15 === 0) ? 'Mythic' : (idx % 5 === 0 ? 'Legendary' : (idx % 3 === 0 ? 'Epic' : 'Rare'));
@@ -7639,51 +8037,40 @@ window.ETHITH_RENDER_USER_AVATAR = function(user, size, extraClass, extraStyle) 
     av.collectionPoints = pts;
     av.diamondPrice = pts;
 
-    // Upgrade static SVG to MLBB Articulated Animated Hero Rig
-    if (av.svg && av.svg.indexOf('mlbb-av-svg') === -1) {
-      var arch = pickMlbbArchetype(av, idx);
-      av.mlbbArchetype = arch;
-      var acc = pickAccentPair(av);
-      // Organic non-uniform phase stagger across grids (golden-ratio distribution over 6.4s cycle)
-      var phaseSec = -(((idx * 1.6180339) % 1) * 5.8).toFixed(2);
-      var delayAttr = 'animation-delay:' + phaseSec + 's';
+    var tIdx = tierCounters[av.rarity] || 0;
+    tierCounters[av.rarity] = tIdx + 1;
 
-      var inner = av.svg.replace(/^<svg[^>]*>/i, '').replace(/<\/svg>\s*$/i, '');
-      // Keep the outer circular backdrop static behind the kinetic MLBB aura ring
-      var bgCircleMatch = inner.match(/^(\s*<circle\b[^>]*r="4[6789]"[^>]*\/?>)/i);
-      var staticBg = bgCircleMatch ? bgCircleMatch[1] : '<circle cx="50" cy="50" r="48" fill="#0f172a"/>';
-      var bodyLayers = bgCircleMatch ? inner.slice(bgCircleMatch[0].length) : inner;
-
-      var sheenGradId = 'mlSh' + idx;
-      var rigHtml = buildMlbbRigLayers(arch, acc, delayAttr);
-
-      av.svg = '<svg class="mlbb-av-svg mlbb-arch-' + arch + ' mlbb-rar-' + av.rarity + '" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
-        '<defs>' +
-          '<linearGradient id="' + sheenGradId + '" x1="0" y1="0" x2="1" y2="0">' +
-            '<stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>' +
-            '<stop offset="50%" stop-color="#ffffff" stop-opacity="0.72"/>' +
-            '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        staticBg +
-        '<circle class="mlbb-bg-ring" style="' + delayAttr + '" cx="50" cy="50" r="42" fill="none" stroke="' + acc.main + '" stroke-width="2.2" stroke-dasharray="14 8 4 8"/>' +
-        '<g class="mlbb-hero-body" style="' + delayAttr + '">' +
-          bodyLayers +
-          '<g class="mlbb-eye-flash" style="' + delayAttr + '">' +
-            '<polygon points="43,47 44.3,50.2 47.5,51.5 44.3,52.8 43,56 41.7,52.8 38.5,51.5 41.7,50.2" fill="' + acc.hi + '"/>' +
-            '<polygon points="57,47 58.3,50.2 61.5,51.5 58.3,52.8 57,56 55.7,52.8 52.5,51.5 55.7,50.2" fill="' + acc.hi + '"/>' +
-          '</g>' +
-        '</g>' +
-        rigHtml +
-        '<g class="mlbb-particles" style="' + delayAttr + '">' +
-          '<circle cx="20" cy="34" r="2" fill="' + acc.hi + '"/>' +
-          '<circle cx="82" cy="30" r="2.2" fill="#ffffff"/>' +
-          '<circle cx="76" cy="76" r="1.8" fill="' + acc.main + '"/>' +
-          '<circle cx="24" cy="74" r="1.6" fill="' + acc.glow + '"/>' +
-        '</g>' +
-        '<rect class="mlbb-sheen" style="' + delayAttr + '" x="0" y="0" width="28" height="100" transform="skewX(-18)" fill="url(#' + sheenGradId + ')"/>' +
-      '</svg>';
+    var arch = pickMlbbArchetype(av, idx);
+    av.mlbbArchetype = arch;
+    // Bijective mixed-radix seed guarantees 100% unique visual combination for all 208 avatars!
+    var palList = TIER_PALETTES[av.rarity] || TIER_PALETTES.Rare;
+    var palIdx = tIdx % palList.length;
+    var styleCycle = Math.floor(tIdx / palList.length);
+    var p = Object.assign({}, palList[palIdx]);
+    if (styleCycle >= 1) {
+      p.hair = extraHairTints[(tIdx * 5 + idx) % extraHairTints.length];
+      p.skin = extraSkinTints[(tIdx * 3 + idx) % extraSkinTints.length];
     }
+    if (styleCycle >= 2) {
+      var extraSecTints = ['#38bdf8', '#fde047', '#f472b6', '#34d399', '#fb923c', '#c084fc', '#22d3ee', '#f87171'];
+      p.sec = extraSecTints[(tIdx * 7 + idx) % extraSecTints.length];
+      p.eye = extraSecTints[(tIdx * 3 + 2) % extraSecTints.length];
+      p.glow = extraSecTints[(tIdx * 5 + 1) % extraSecTints.length];
+    }
+    // Ensure adjacent heroes in every tier ALSO vary headgear, horns, wings & accessories immediately!
+    var uniqueSeed = ((tIdx + styleCycle) % 6) + (((tIdx * 3 + styleCycle) % 5) << 4) + (((tIdx + styleCycle) % 3) << 3);
+
+    av.bg = 'radial-gradient(circle at 50% 35%, ' + p.bg1 + ', ' + p.bg2 + ')';
+    av.border = (av.rarity === 'Mythic') ? '#f43f5e' : ((av.rarity === 'Legendary') ? '#fbbf24' : ((av.rarity === 'Epic') ? '#c084fc' : ((av.rarity === 'Rare') ? '#38bdf8' : '#64748b')));
+
+    var phaseSec = -(((idx * 1.6180339) % 1) * 5.8).toFixed(2);
+    var delayAttr = 'animation-delay:' + phaseSec + 's';
+
+    if (av.rarity === 'Common') av.svg = buildCommonHeroSvg(av, idx, uniqueSeed, p, delayAttr);
+    else if (av.rarity === 'Rare') av.svg = buildRareHeroSvg(av, idx, uniqueSeed, p, arch, delayAttr);
+    else if (av.rarity === 'Epic') av.svg = buildEpicHeroSvg(av, idx, uniqueSeed, p, arch, delayAttr);
+    else if (av.rarity === 'Legendary') av.svg = buildLegendaryHeroSvg(av, idx, uniqueSeed, p, arch, delayAttr);
+    else av.svg = buildMythicHeroSvg(av, idx, uniqueSeed, p, arch, delayAttr);
   });
 
   // Chat Stickers / Emojis (Small: 50 / 100 / 150 / 200 / 300)

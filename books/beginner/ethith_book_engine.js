@@ -70,7 +70,7 @@
       .toLowerCase();
   }
 
-  var BOOK_ENGINE_VERSION = 'v2026.12.08.2225';
+  var BOOK_ENGINE_VERSION = 'v2026.12.08.2245';
 
   // 5 distinct signature level palettes (each level has 4 harmonious variations cycling by unit)
   var LEVEL_PALETTES = {
@@ -265,6 +265,59 @@
           var arr = JSON.parse(localStorage.getItem(HISTORY_PREFIX + uid) || '[]');
           return Array.isArray(arr) ? arr : [];
         } catch(e) { return []; }
+      }
+
+      function awardHomeworkCoins(lessonObj, correctCount) {
+        if (!currentUser || currentUser.role === 'teacher' || currentUser.role === 'admin') return 0;
+        var corr = Math.max(0, Number(correctCount) || 0);
+        if (corr <= 0) return 0;
+        var uid = getUserIdKey();
+        var rwLsKey = 'ethith_hw_rewarded_v1_' + uid;
+        var lesRwKey = 'book_' + String(levelKey || 'a1') + '_' + String(bookMode || 'workbook') + '_u' + String(unitData.unit || 1) + '_' + String((lessonObj && lessonObj.code) || '1');
+        var rwMap = {};
+        try { rwMap = JSON.parse(localStorage.getItem(rwLsKey) || '{}') || {}; } catch(e) { rwMap = {}; }
+        var prevBest = Number(rwMap[lesRwKey] || 0);
+        var newlyCorrect = Math.max(0, corr - prevBest);
+        if (newlyCorrect <= 0) return 0;
+
+        var earnedCoins = newlyCorrect * 5; // Exact: +5 ETHITH Coin per correct homework answer!
+        rwMap[lesRwKey] = corr;
+        try { localStorage.setItem(rwLsKey, JSON.stringify(rwMap)); } catch(e) {}
+
+        try {
+          var parentWin = (window.parent && window.parent !== window) ? window.parent : null;
+          var parentS = (parentWin && (parentWin.S || (parentWin.EthithApp && parentWin.EthithApp.state))) || null;
+          if (parentS && parentS.user && parentS.user.role !== 'teacher' && parentS.user.role !== 'admin') {
+            parentS.user.coins = Number(parentS.user.coins || 0) + earnedCoins;
+            parentS.user.updatedAt = Date.now();
+            if (Array.isArray(parentS.accounts)) {
+              var pAcc = parentS.accounts.find(function(a) {
+                return a && ((a.id && a.id === parentS.user.id) || (a.login && a.login === parentS.user.login) || (a.email && a.email === parentS.user.email));
+              });
+              if (pAcc) {
+                pAcc.coins = parentS.user.coins;
+                pAcc.updatedAt = parentS.user.updatedAt;
+              }
+            }
+            if (parentWin._ethithUpdateTopCoins) parentWin._ethithUpdateTopCoins();
+            if (parentWin.EthithApp && typeof parentWin.EthithApp.saveState === 'function') parentWin.EthithApp.saveState();
+            if (parentWin.EthithSync && typeof parentWin.EthithSync.broadcastUserState === 'function') parentWin.EthithSync.broadcastUserState();
+            else if (parentWin.EthithSync && typeof parentWin.EthithSync.pushRemoteStore === 'function') parentWin.EthithSync.pushRemoteStore();
+          } else {
+            // Standalone book page fallback: update ethith_active_user & ethith_state_v3 in localStorage
+            ['ethith_active_user', 'ethith_user'].forEach(function(k) {
+              try {
+                var uObj = JSON.parse(localStorage.getItem(k) || 'null');
+                if (uObj) {
+                  uObj.coins = Number(uObj.coins || 0) + earnedCoins;
+                  uObj.updatedAt = Date.now();
+                  localStorage.setItem(k, JSON.stringify(uObj));
+                }
+              } catch(e2) {}
+            });
+          }
+        } catch(e) {}
+        return earnedCoins;
       }
 
       function recordTestCompletion(lessonObj, correct, total) {
@@ -2045,10 +2098,17 @@
         });
         var totalErrorsAndBlanks = totalWrong + totalBlank;
 
+        var earnedHwCoins = currentUser ? awardHomeworkCoins(les, tot.correct) : 0;
         if (!state.savedLessons[les.code] && currentUser) {
           recordTestCompletion(les, tot.correct, tot.total);
           state.savedLessons[les.code] = true;
-          showToast('Natija (' + tot.pct + '%) tarixingizga saqlandi!', 'checkCircle');
+          if (earnedHwCoins > 0) {
+            showToast('Natija (' + tot.pct + '%) saqlandi! +' + earnedHwCoins + ' ETHITH Coin qo‘shildi (+5 Coin / to‘g‘ri javob)!', 'checkCircle');
+          } else {
+            showToast('Natija (' + tot.pct + '%) tarixingizga saqlandi!', 'checkCircle');
+          }
+        } else if (earnedHwCoins > 0) {
+          showToast('Yangi to‘g‘ri javoblar uchun +' + earnedHwCoins + ' ETHITH Coin qo‘shildi! (+5 Coin / javob)', 'checkCircle');
         }
 
         var nextLes = unitData.lessons[state.lessonIdx + 1];

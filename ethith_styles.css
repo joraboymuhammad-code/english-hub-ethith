@@ -990,6 +990,124 @@ html, body {
   animation: none !important;
 }
 
+/* 5-TIER EXCLUSIVE MLBB ANIMATION LAYERS (GPU-ONLY transform & opacity) */
+.mlbb-common-wave {
+  transform-origin: 78% 88%;
+  animation: mlbbCommonWave 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbCommonWave {
+  0%, 8%   { transform: rotate(0deg) translate3d(0, 0, 0); }
+  16%      { transform: rotate(-16deg) translate3d(-2px, -4px, 0); }
+  23%      { transform: rotate(10deg) translate3d(1px, -3px, 0); }
+  30%      { transform: rotate(-10deg) translate3d(-1px, -3px, 0); }
+  39%, 100%{ transform: rotate(0deg) translate3d(0, 0, 0); }
+}
+
+.mlbb-cape {
+  transform-origin: 50% 62%;
+  animation: mlbbCapeBillow 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbCapeBillow {
+  0%, 6%   { transform: scaleX(1) skewX(0deg); }
+  17%      { transform: scaleX(1.12) skewX(-5deg); }
+  29%      { transform: scaleX(1.06) skewX(3deg); }
+  43%, 100%{ transform: scaleX(1) skewX(0deg); }
+}
+
+/* LEGENDARY & MYTHIC SPREADING WINGS (Burst wide open on gesture, fold into stillness!) */
+.mlbb-wing-l {
+  transform-origin: 48% 58%;
+  animation: mlbbWingLeft 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbWingLeft {
+  0%, 6%   { transform: rotate(0deg) scale(0.94); opacity: 0.82; }
+  16%      { transform: rotate(-18deg) scale(1.16); opacity: 1; }
+  28%      { transform: rotate(-11deg) scale(1.1); opacity: 0.96; }
+  44%, 100%{ transform: rotate(0deg) scale(0.95); opacity: 0.85; }
+}
+.mlbb-wing-r {
+  transform-origin: 52% 58%;
+  animation: mlbbWingRight 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbWingRight {
+  0%, 6%   { transform: rotate(0deg) scale(0.94); opacity: 0.82; }
+  16%      { transform: rotate(18deg) scale(1.16); opacity: 1; }
+  28%      { transform: rotate(11deg) scale(1.1); opacity: 0.96; }
+  44%, 100%{ transform: rotate(0deg) scale(0.95); opacity: 0.85; }
+}
+
+/* MYTHIC EXCLUSIVE: MULTIVERSE VORTEX, ORBITING RELICS & HORIZONTAL GOD-EYE LENS FLARE */
+.mlbb-mythic-vortex {
+  transform-origin: 50% 50%;
+  animation: mlbbMythicVortex 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbMythicVortex {
+  0%, 5%   { transform: rotate(0deg) scale(0.96); opacity: 0.55; }
+  20%      { transform: rotate(140deg) scale(1.14); opacity: 1; }
+  36%      { transform: rotate(220deg) scale(1.04); opacity: 0.85; }
+  48%, 100%{ transform: rotate(240deg) scale(0.98); opacity: 0.58; }
+}
+
+.mlbb-orbit-relics {
+  transform-origin: 50% 50%;
+  animation: mlbbOrbitRelics 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbOrbitRelics {
+  0%, 6%   { transform: rotate(0deg) scale(0.96); opacity: 0.78; }
+  22%      { transform: rotate(-135deg) scale(1.12); opacity: 1; }
+  38%      { transform: rotate(-180deg) scale(1.02); opacity: 0.9; }
+  48%, 100%{ transform: rotate(-180deg) scale(0.98); opacity: 0.78; }
+}
+
+.mlbb-lens-flare {
+  transform-origin: 50% 47%;
+  opacity: 0;
+  animation: mlbbLensFlare 6.4s ease-out infinite;
+}
+@keyframes mlbbLensFlare {
+  0%, 11%  { opacity: 0; transform: scaleX(0.15) scaleY(0.4); }
+  19%      { opacity: 1; transform: scaleX(1.18) scaleY(1.2); }
+  30%      { opacity: 0.85; transform: scaleX(1.0) scaleY(0.9); }
+  40%, 100%{ opacity: 0; transform: scaleX(0.2) scaleY(0.3); }
+}
+
+.mlbb-lightning {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbLightningSnap 6.4s linear infinite;
+}
+@keyframes mlbbLightningSnap {
+  0%, 16%  { opacity: 0; }
+  18%      { opacity: 1; }
+  21%      { opacity: 0.25; }
+  24%      { opacity: 1; }
+  28%      { opacity: 0.6; }
+  33%, 100%{ opacity: 0; }
+}
+
+/* Rarity Tier Frame Distinctions */
+.eth-avatar-circle.eth-mlbb-rar-Common {
+  border-color: rgba(148, 163, 184, 0.45) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+}
+.eth-avatar-circle.eth-mlbb-rar-Mythic::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: conic-gradient(from 0deg, #f43f5e, #fde047, #38bdf8, #a855f7, #f43f5e) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: mlbbMythicRim 4s linear infinite;
+}
+@keyframes mlbbMythicRim {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 /* Leaderboard Search Bar inside .eth-lb-header */
 .eth-lb-search-wrap {
   max-width: 520px;
@@ -12630,6 +12748,124 @@ html, body {
 /* Instant click/hover replay burst helper */
 .mlbb-replay-pause * {
   animation: none !important;
+}
+
+/* 5-TIER EXCLUSIVE MLBB ANIMATION LAYERS (GPU-ONLY transform & opacity) */
+.mlbb-common-wave {
+  transform-origin: 78% 88%;
+  animation: mlbbCommonWave 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbCommonWave {
+  0%, 8%   { transform: rotate(0deg) translate3d(0, 0, 0); }
+  16%      { transform: rotate(-16deg) translate3d(-2px, -4px, 0); }
+  23%      { transform: rotate(10deg) translate3d(1px, -3px, 0); }
+  30%      { transform: rotate(-10deg) translate3d(-1px, -3px, 0); }
+  39%, 100%{ transform: rotate(0deg) translate3d(0, 0, 0); }
+}
+
+.mlbb-cape {
+  transform-origin: 50% 62%;
+  animation: mlbbCapeBillow 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbCapeBillow {
+  0%, 6%   { transform: scaleX(1) skewX(0deg); }
+  17%      { transform: scaleX(1.12) skewX(-5deg); }
+  29%      { transform: scaleX(1.06) skewX(3deg); }
+  43%, 100%{ transform: scaleX(1) skewX(0deg); }
+}
+
+/* LEGENDARY & MYTHIC SPREADING WINGS (Burst wide open on gesture, fold into stillness!) */
+.mlbb-wing-l {
+  transform-origin: 48% 58%;
+  animation: mlbbWingLeft 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbWingLeft {
+  0%, 6%   { transform: rotate(0deg) scale(0.94); opacity: 0.82; }
+  16%      { transform: rotate(-18deg) scale(1.16); opacity: 1; }
+  28%      { transform: rotate(-11deg) scale(1.1); opacity: 0.96; }
+  44%, 100%{ transform: rotate(0deg) scale(0.95); opacity: 0.85; }
+}
+.mlbb-wing-r {
+  transform-origin: 52% 58%;
+  animation: mlbbWingRight 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbWingRight {
+  0%, 6%   { transform: rotate(0deg) scale(0.94); opacity: 0.82; }
+  16%      { transform: rotate(18deg) scale(1.16); opacity: 1; }
+  28%      { transform: rotate(11deg) scale(1.1); opacity: 0.96; }
+  44%, 100%{ transform: rotate(0deg) scale(0.95); opacity: 0.85; }
+}
+
+/* MYTHIC EXCLUSIVE: MULTIVERSE VORTEX, ORBITING RELICS & HORIZONTAL GOD-EYE LENS FLARE */
+.mlbb-mythic-vortex {
+  transform-origin: 50% 50%;
+  animation: mlbbMythicVortex 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbMythicVortex {
+  0%, 5%   { transform: rotate(0deg) scale(0.96); opacity: 0.55; }
+  20%      { transform: rotate(140deg) scale(1.14); opacity: 1; }
+  36%      { transform: rotate(220deg) scale(1.04); opacity: 0.85; }
+  48%, 100%{ transform: rotate(240deg) scale(0.98); opacity: 0.58; }
+}
+
+.mlbb-orbit-relics {
+  transform-origin: 50% 50%;
+  animation: mlbbOrbitRelics 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbOrbitRelics {
+  0%, 6%   { transform: rotate(0deg) scale(0.96); opacity: 0.78; }
+  22%      { transform: rotate(-135deg) scale(1.12); opacity: 1; }
+  38%      { transform: rotate(-180deg) scale(1.02); opacity: 0.9; }
+  48%, 100%{ transform: rotate(-180deg) scale(0.98); opacity: 0.78; }
+}
+
+.mlbb-lens-flare {
+  transform-origin: 50% 47%;
+  opacity: 0;
+  animation: mlbbLensFlare 6.4s ease-out infinite;
+}
+@keyframes mlbbLensFlare {
+  0%, 11%  { opacity: 0; transform: scaleX(0.15) scaleY(0.4); }
+  19%      { opacity: 1; transform: scaleX(1.18) scaleY(1.2); }
+  30%      { opacity: 0.85; transform: scaleX(1.0) scaleY(0.9); }
+  40%, 100%{ opacity: 0; transform: scaleX(0.2) scaleY(0.3); }
+}
+
+.mlbb-lightning {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbLightningSnap 6.4s linear infinite;
+}
+@keyframes mlbbLightningSnap {
+  0%, 16%  { opacity: 0; }
+  18%      { opacity: 1; }
+  21%      { opacity: 0.25; }
+  24%      { opacity: 1; }
+  28%      { opacity: 0.6; }
+  33%, 100%{ opacity: 0; }
+}
+
+/* Rarity Tier Frame Distinctions */
+.eth-avatar-circle.eth-mlbb-rar-Common {
+  border-color: rgba(148, 163, 184, 0.45) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+}
+.eth-avatar-circle.eth-mlbb-rar-Mythic::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: conic-gradient(from 0deg, #f43f5e, #fde047, #38bdf8, #a855f7, #f43f5e) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: mlbbMythicRim 4s linear infinite;
+}
+@keyframes mlbbMythicRim {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 /* Leaderboard Search Bar inside .eth-lb-header */

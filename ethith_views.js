@@ -13567,7 +13567,7 @@
           if (item.kind === 'gift') {
             visHtml = _mGiftArt(item.raw, 62);
           } else if (item.kind === 'avatar') {
-            visHtml = '<div style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid rgba(56,189,248,0.5)">' + (item.raw.svg || '') + '</div>';
+            visHtml = '<div class="eth-avatar-circle eth-mlbb-avatar eth-mlbb-rar-' + (item.rarity || 'Rare') + '" onmouseenter="if(window.ETHITH_REPLAY_AVATAR_FX)window.ETHITH_REPLAY_AVATAR_FX(this)" style="width:86px;height:86px;border-radius:50%;overflow:hidden;border:2px solid ' + (item.raw.border || 'rgba(56,189,248,0.6)') + '">' + (item.raw.svg || '') + '</div>';
           } else if (item.kind === 'sticker') {
             visHtml = '<span class="eth-chat-emoji-preview" style="font-size:40px;line-height:1">' + esc(item.id) + '</span>';
           } else if (item.kind === 'nameStyle') {
@@ -13583,7 +13583,7 @@
               '<span class="eth-rarity-badge eth-rarity-' + item.rarity + '" style="font-size:9.5px;padding:2px 7px">' + item.rarity + '</span>' +
               '<span class="eth-pts-pill">+' + item.pts.toLocaleString() + ' ball</span>' +
             '</div>' +
-            '<div style="height:74px;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.55);border-radius:14px;border:1px solid rgba(255,255,255,0.06);padding:6px">' +
+            '<div style="height:98px;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.55);border-radius:14px;border:1px solid rgba(255,255,255,0.06);padding:6px">' +
               visHtml +
             '</div>' +
             '<div style="font-size:14px;font-weight:900;color:#ffffff;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="' + esc(item.name) + '">' + esc(item.name) + '</div>' +

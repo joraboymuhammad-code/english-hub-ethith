@@ -181741,17 +181741,46 @@
           }
 
           var coinsToAdd = 0;
-          if (pct >= 50 && window.EthithApp && window.EthithApp.state && window.EthithApp.state.user) {
-            coinsToAdd = Math.round(correctCount * 3);
-            if (window._ethithWbBooster2xActive) coinsToAdd *= 2;
-            if (window._ethithWbCoinMagnetActive) coinsToAdd += 50;
-            if (window._ethithWbDiamondActive) coinsToAdd = Math.round(coinsToAdd * 1.5);
-            window._ethithWbBooster2xActive = false;
-            window._ethithWbCoinMagnetActive = false;
-            window._ethithWbDiamondActive = false;
-            window.EthithApp.state.user.coins = (window.EthithApp.state.user.coins || 0) + coinsToAdd;
-            if (window.EthithSync && window.EthithSync.syncUser) window.EthithSync.syncUser(window.EthithApp.state.user);
-            if (window.toast) window.toast('Ajoyib natija! +' + coinsToAdd + ' ETHITH Coins qo‘shildi!');
+          var activeUser = (window.EthithApp && window.EthithApp.state && window.EthithApp.state.user) || (window.S && window.S.user) || null;
+          if (correctCount > 0 && activeUser && activeUser.role !== 'teacher' && activeUser.role !== 'admin') {
+            var hwUid = String(activeUser.id || activeUser.login || activeUser.email || activeUser.name || '').trim().toLowerCase();
+            var hwRewardLsKey = 'ethith_hw_rewarded_v1_' + (hwUid || 'student');
+            var hwLessonRewardKey = 'wb_' + String(bookLevel || 'a1') + '_' + String(unitNum || 1) + '_' + String(lessonCode || '1.1');
+            var rewardedMap = {};
+            try { rewardedMap = JSON.parse(localStorage.getItem(hwRewardLsKey) || '{}') || {}; } catch(eRw) { rewardedMap = {}; }
+            var prevBestCorrect = Number(rewardedMap[hwLessonRewardKey] || 0);
+            var newlyCorrect = Math.max(0, correctCount - prevBestCorrect);
+            if (newlyCorrect > 0) {
+              rewardedMap[hwLessonRewardKey] = correctCount;
+              try { localStorage.setItem(hwRewardLsKey, JSON.stringify(rewardedMap)); } catch(eRw2) {}
+              coinsToAdd = newlyCorrect * 5; // Exact: +5 ETHITH Coin per correct homework answer!
+              if (window._ethithWbBooster2xActive) coinsToAdd *= 2;
+              if (window._ethithWbCoinMagnetActive) coinsToAdd += 50;
+              if (window._ethithWbDiamondActive) coinsToAdd = Math.round(coinsToAdd * 1.5);
+              window._ethithWbBooster2xActive = false;
+              window._ethithWbCoinMagnetActive = false;
+              window._ethithWbDiamondActive = false;
+              activeUser.coins = Number(activeUser.coins || 0) + coinsToAdd;
+              activeUser.updatedAt = Date.now();
+              if (window.S && window.S.user && window.S.user !== activeUser) {
+                window.S.user.coins = activeUser.coins;
+                window.S.user.updatedAt = activeUser.updatedAt;
+              }
+              if (window.S && Array.isArray(window.S.accounts)) {
+                var accRw = window.S.accounts.find(function(a) {
+                  return a && ((a.id && activeUser.id && a.id === activeUser.id) || (a.login && activeUser.login && a.login === activeUser.login) || (a.email && activeUser.email && a.email === activeUser.email));
+                });
+                if (accRw) {
+                  accRw.coins = activeUser.coins;
+                  accRw.updatedAt = activeUser.updatedAt;
+                }
+              }
+              if (window._ethithUpdateTopCoins) window._ethithUpdateTopCoins();
+              if (window.EthithApp && typeof window.EthithApp.saveState === 'function') window.EthithApp.saveState();
+              if (window.EthithSync && window.EthithSync.broadcastUserState) window.EthithSync.broadcastUserState();
+              else if (window.EthithSync && window.EthithSync.syncUser) window.EthithSync.syncUser(activeUser);
+              if (window.toast) window.toast('Uy vazifasi uchun +' + coinsToAdd + ' ETHITH Coin qo‘shildi! (' + newlyCorrect + ' × 5 Coin)');
+            }
           }
 
           var isGuestSession = !!(window._ethithGuestMode || !(window.S && window.S.user));
