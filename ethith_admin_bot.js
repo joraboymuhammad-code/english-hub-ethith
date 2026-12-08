@@ -1767,7 +1767,21 @@ if (process.env.GITHUB_ACTIONS === 'true') {
   }, HARD_EXIT_MS);
 }
 
-console.log('[ETHITH ADMIN BOT] Starting @ETHITHCOINbot (24/7 Self-Healing GitHub Cloud Sync)...');
+console.log('[ETHITH ADMIN BOT] Starting @ETHITHCOINbot (24/7 Self-Healing GitHub Cloud Sync — Coin & ETHITH Olmos)...');
+// Register bot commands including ETHITH Olmos Donation commands
+tgCall('setMyCommands', {
+  commands: [
+    { command: 'start', description: 'Asosiy menyu (Coin & ETHITH Olmos)' },
+    { command: 'olmos', description: 'ETHITH Olmos donat o\'tkazish' },
+    { command: 'senddiamond', description: 'ETHITH Olmos berish / ayirish' },
+    { command: 'sendcoin', description: 'ETHITH Coin o\'tkazish' },
+    { command: 'search', description: 'O\'quvchini qidirish' },
+    { command: 'top', description: 'Top balanslar (Coin & Olmos)' },
+    { command: 'users', description: 'O\'quvchilar ro\'yxati' },
+    { command: 'status', description: 'GitHub & MQTT baza holati' },
+    { command: 'help', description: 'Barcha buyruqlar qo\'llanmasi' }
+  ]
+}).catch(() => {});
 // Ensure webhook is cleared so getUpdates works reliably
 tgCall('deleteWebhook', { drop_pending_updates: false }).then(() => {
   pollUpdates();

@@ -714,6 +714,318 @@ html, body {
   position: relative;
 }
 
+/* ============================================================================
+   MLBB-GRADE ARTICULATED HERO AVATAR CHOREOGRAPHY ENGINE (60-120fps GPU-ONLY)
+   Cycle: 0%-9% Anticipation -> 9%-28% Signature Hand/Weapon Gesture ->
+          20%-36% Synced Impact VFX -> 36%-48% Damped Settle ->
+          48%-100% Calm Heroic Stillness in Place!
+   Strictly animates composite-only properties (transform & opacity).
+   ============================================================================ */
+.eth-avatar-circle.eth-mlbb-avatar {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  transform: translateZ(0);
+}
+.eth-avatar-circle.eth-mlbb-avatar:hover {
+  transform: scale(1.07) translateZ(0);
+}
+.eth-avatar-circle.eth-mlbb-rar-Mythic {
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.85), 0 0 18px rgba(168, 85, 247, 0.75), 0 0 28px rgba(56, 189, 248, 0.45) !important;
+}
+.eth-avatar-circle.eth-mlbb-rar-Legendary {
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.9), 0 0 16px rgba(245, 158, 11, 0.72) !important;
+}
+.eth-avatar-circle.eth-mlbb-rar-Epic {
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.85), 0 0 14px rgba(147, 51, 234, 0.6) !important;
+}
+.eth-avatar-circle.eth-mlbb-rar-Rare {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.8), 0 0 12px rgba(14, 165, 233, 0.5) !important;
+}
+
+.mlbb-av-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.mlbb-av-svg * {
+  transform-box: fill-box;
+}
+
+/* Shared Heroic Torso Motion (Lead follow-through -> calm motionless rest 48%-100%) */
+.mlbb-hero-body {
+  transform-origin: 50% 82%;
+  animation: mlbbHeroBodyPose 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbHeroBodyPose {
+  0%, 4%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  9%       { transform: translate3d(-1.5px, 1.5px, 0) scale(0.97, 1.03) rotate(-3.5deg); }
+  18%      { transform: translate3d(2px, -3px, 0) scale(1.045) rotate(4deg); }
+  27%      { transform: translate3d(1px, -1.5px, 0) scale(1.02) rotate(1.5deg); }
+  38%      { transform: translate3d(0, 0.6px, 0) scale(0.995) rotate(-0.6deg); }
+  46%, 100%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+
+/* Heroic Eye Power Flash (Synced to peak gesture 14%-32%, then off during stillness) */
+.mlbb-eye-flash {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbEyePowerFlash 6.4s ease-out infinite;
+}
+@keyframes mlbbEyePowerFlash {
+  0%, 10%  { opacity: 0; transform: scale(0.5); }
+  17%      { opacity: 1; transform: scale(1.25); }
+  28%      { opacity: 0.85; transform: scale(1.05); }
+  38%, 100%{ opacity: 0; transform: scale(0.6); }
+}
+
+/* Background Energy Ring (Flares during action, settles calmly during stillness) */
+.mlbb-bg-ring {
+  transform-origin: 50% 50%;
+  animation: mlbbBgRingPulse 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbBgRingPulse {
+  0%, 8%   { transform: rotate(0deg) scale(0.96); opacity: 0.35; }
+  22%      { transform: rotate(110deg) scale(1.06); opacity: 0.95; }
+  38%      { transform: rotate(180deg) scale(1.0); opacity: 0.55; }
+  48%, 100%{ transform: rotate(180deg) scale(0.98); opacity: 0.32; }
+}
+
+/* Metallic Hero Card Sheen Sweep */
+.mlbb-sheen {
+  opacity: 0;
+  animation: mlbbSheenSweep 6.4s ease-out infinite;
+}
+@keyframes mlbbSheenSweep {
+  0%, 14%  { transform: translate3d(-110px, 0, 0); opacity: 0; }
+  22%      { opacity: 0.45; }
+  34%      { transform: translate3d(115px, 0, 0); opacity: 0; }
+  35%, 100%{ transform: translate3d(115px, 0, 0); opacity: 0; }
+}
+
+/* Floating Rarity Energy Motes (Burst on gesture, vanish/settle cleanly) */
+.mlbb-particles {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbParticlesBurst 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbParticlesBurst {
+  0%, 13%  { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.65); }
+  22%      { opacity: 1; transform: translate3d(0, -4px, 0) scale(1.08); }
+  36%      { opacity: 0.55; transform: translate3d(0, -10px, 0) scale(1.16); }
+  45%, 100%{ opacity: 0; transform: translate3d(0, -14px, 0) scale(0.8); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 1: KATANA SLASH (Arm draws sword, blazing crescent cleave -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-weapon {
+  transform-origin: 18% 82%;
+  animation: mlbbKatanaArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbKatanaArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  12%      { transform: translate3d(-4px, -10px, 0) rotate(-42deg); }
+  21%      { transform: translate3d(10px, 4px, 0) rotate(56deg) scale(1.08); }
+  29%      { transform: translate3d(7px, 2px, 0) rotate(38deg) scale(1.03); }
+  42%      { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  48%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-slash {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbSlashArc 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbSlashArc {
+  0%, 15%  { opacity: 0; transform: scale(0.55) rotate(-55deg); }
+  21%      { opacity: 1; transform: scale(1.12) rotate(12deg); }
+  29%      { opacity: 0.7; transform: scale(1.18) rotate(26deg); }
+  37%, 100%{ opacity: 0; transform: scale(1.24) rotate(36deg); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 2: ARCANE CAST (Hand lifts palm, sacred magic rune spins -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-cast {
+  transform-origin: 80% 85%;
+  animation: mlbbArcaneArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbArcaneArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  12%      { transform: translate3d(2px, -14px, 0) rotate(-26deg); }
+  24%      { transform: translate3d(0px, -18px, 0) rotate(-14deg) scale(1.06); }
+  34%      { transform: translate3d(1px, -8px, 0) rotate(-6deg); }
+  45%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-rune {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbRuneSpin 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbRuneSpin {
+  0%, 10%  { opacity: 0; transform: scale(0.35) rotate(0deg); }
+  20%      { opacity: 1; transform: scale(1.12) rotate(130deg); }
+  31%      { opacity: 0.9; transform: scale(1.02) rotate(240deg); }
+  40%, 100%{ opacity: 0; transform: scale(0.45) rotate(320deg); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 3: FLAME PUNCH (Gauntlet coils, explosive shockwave strike -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-punch {
+  transform-origin: 20% 80%;
+  animation: mlbbPunchArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbPunchArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  12%      { transform: translate3d(-8px, 5px, 0) scale(0.92) rotate(-22deg); }
+  20%      { transform: translate3d(16px, -12px, 0) scale(1.24) rotate(18deg); }
+  28%      { transform: translate3d(12px, -9px, 0) scale(1.14) rotate(12deg); }
+  43%      { transform: translate3d(-1px, 1px, 0) scale(0.98) rotate(-2deg); }
+  48%, 100%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+.mlbb-vfx-shock {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbShockRing 6.4s ease-out infinite;
+}
+@keyframes mlbbShockRing {
+  0%, 17%  { opacity: 0; transform: scale(0.3); }
+  22%      { opacity: 1; transform: scale(0.95); }
+  34%      { opacity: 0; transform: scale(1.55); }
+  35%, 100%{ opacity: 0; transform: scale(1.55); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 4: CYBER HOLO (Arm projects holographic fan + visor laser -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-holo {
+  transform-origin: 82% 84%;
+  animation: mlbbHoloArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbHoloArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  13%      { transform: translate3d(-6px, -13px, 0) rotate(-32deg); }
+  26%      { transform: translate3d(-8px, -14px, 0) rotate(-28deg) scale(1.06); }
+  38%      { transform: translate3d(-2px, -4px, 0) rotate(-8deg); }
+  46%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-hud {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbHudProject 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbHudProject {
+  0%, 11%  { opacity: 0; transform: scale(0.35) rotate(-18deg); }
+  19%      { opacity: 1; transform: scale(1.08) rotate(0deg); }
+  31%      { opacity: 0.92; transform: scale(1.02) rotate(4deg); }
+  39%, 100%{ opacity: 0; transform: scale(0.4) rotate(12deg); }
+}
+.mlbb-vfx-scan {
+  opacity: 0;
+  animation: mlbbVisorScan 6.4s linear infinite;
+}
+@keyframes mlbbVisorScan {
+  0%, 13%  { opacity: 0; transform: translate3d(-34px, 0, 0); }
+  18%      { opacity: 0.95; }
+  29%      { opacity: 0.95; transform: translate3d(34px, 0, 0); }
+  34%, 100%{ opacity: 0; transform: translate3d(34px, 0, 0); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 5: ROYAL SCEPTER (Hand flourishes golden scepter + halo -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-scepter {
+  transform-origin: 20% 84%;
+  animation: mlbbScepterArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbScepterArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  14%      { transform: translate3d(2px, -14px, 0) rotate(-18deg) scale(1.06); }
+  25%      { transform: translate3d(6px, -16px, 0) rotate(14deg) scale(1.1); }
+  36%      { transform: translate3d(1px, -4px, 0) rotate(2deg); }
+  46%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-halo {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbRoyalHalo 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbRoyalHalo {
+  0%, 12%  { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  22%      { opacity: 1; transform: scale(1.14) rotate(45deg); }
+  33%      { opacity: 0.85; transform: scale(1.06) rotate(90deg); }
+  42%, 100%{ opacity: 0; transform: scale(0.5) rotate(120deg); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 6: ASTRAL NOVA (Hand draws star-blade + supernova flash -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-nova {
+  transform-origin: 82% 80%;
+  animation: mlbbNovaArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbNovaArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  13%      { transform: translate3d(6px, -8px, 0) rotate(24deg); }
+  22%      { transform: translate3d(-12px, -14px, 0) rotate(-36deg) scale(1.12); }
+  33%      { transform: translate3d(-6px, -6px, 0) rotate(-14deg); }
+  46%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-nova {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbNovaFlash 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbNovaFlash {
+  0%, 16%  { opacity: 0; transform: scale(0.3) rotate(-40deg); }
+  23%      { opacity: 1; transform: scale(1.2) rotate(15deg); }
+  34%      { opacity: 0.7; transform: scale(1.32) rotate(55deg); }
+  41%, 100%{ opacity: 0; transform: scale(0.5) rotate(80deg); }
+}
+
+/* Instant click/hover replay burst helper */
+.mlbb-replay-pause * {
+  animation: none !important;
+}
+
+/* Leaderboard Search Bar inside .eth-lb-header */
+.eth-lb-search-wrap {
+  max-width: 520px;
+  margin: 14px auto 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.eth-lb-search-input {
+  width: 100%;
+  padding: 11px 42px 11px 40px;
+  border-radius: 14px;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  color: #f8fafc;
+  font-size: 13.5px;
+  font-weight: 700;
+  outline: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.eth-lb-search-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), 0 8px 24px rgba(14, 165, 233, 0.25);
+}
+.eth-lb-search-input::placeholder {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mlbb-av-svg * {
+    animation: none !important;
+  }
+}
+
 .ask-ai-main {
   flex: 1;
   display: flex;
@@ -12042,4 +12354,316 @@ html, body {
   color: #f8fafc;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
   position: relative;
+}
+
+/* ============================================================================
+   MLBB-GRADE ARTICULATED HERO AVATAR CHOREOGRAPHY ENGINE (60-120fps GPU-ONLY)
+   Cycle: 0%-9% Anticipation -> 9%-28% Signature Hand/Weapon Gesture ->
+          20%-36% Synced Impact VFX -> 36%-48% Damped Settle ->
+          48%-100% Calm Heroic Stillness in Place!
+   Strictly animates composite-only properties (transform & opacity).
+   ============================================================================ */
+.eth-avatar-circle.eth-mlbb-avatar {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  transform: translateZ(0);
+}
+.eth-avatar-circle.eth-mlbb-avatar:hover {
+  transform: scale(1.07) translateZ(0);
+}
+.eth-avatar-circle.eth-mlbb-rar-Mythic {
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.85), 0 0 18px rgba(168, 85, 247, 0.75), 0 0 28px rgba(56, 189, 248, 0.45) !important;
+}
+.eth-avatar-circle.eth-mlbb-rar-Legendary {
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.9), 0 0 16px rgba(245, 158, 11, 0.72) !important;
+}
+.eth-avatar-circle.eth-mlbb-rar-Epic {
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.85), 0 0 14px rgba(147, 51, 234, 0.6) !important;
+}
+.eth-avatar-circle.eth-mlbb-rar-Rare {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.8), 0 0 12px rgba(14, 165, 233, 0.5) !important;
+}
+
+.mlbb-av-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.mlbb-av-svg * {
+  transform-box: fill-box;
+}
+
+/* Shared Heroic Torso Motion (Lead follow-through -> calm motionless rest 48%-100%) */
+.mlbb-hero-body {
+  transform-origin: 50% 82%;
+  animation: mlbbHeroBodyPose 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbHeroBodyPose {
+  0%, 4%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  9%       { transform: translate3d(-1.5px, 1.5px, 0) scale(0.97, 1.03) rotate(-3.5deg); }
+  18%      { transform: translate3d(2px, -3px, 0) scale(1.045) rotate(4deg); }
+  27%      { transform: translate3d(1px, -1.5px, 0) scale(1.02) rotate(1.5deg); }
+  38%      { transform: translate3d(0, 0.6px, 0) scale(0.995) rotate(-0.6deg); }
+  46%, 100%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+
+/* Heroic Eye Power Flash (Synced to peak gesture 14%-32%, then off during stillness) */
+.mlbb-eye-flash {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbEyePowerFlash 6.4s ease-out infinite;
+}
+@keyframes mlbbEyePowerFlash {
+  0%, 10%  { opacity: 0; transform: scale(0.5); }
+  17%      { opacity: 1; transform: scale(1.25); }
+  28%      { opacity: 0.85; transform: scale(1.05); }
+  38%, 100%{ opacity: 0; transform: scale(0.6); }
+}
+
+/* Background Energy Ring (Flares during action, settles calmly during stillness) */
+.mlbb-bg-ring {
+  transform-origin: 50% 50%;
+  animation: mlbbBgRingPulse 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbBgRingPulse {
+  0%, 8%   { transform: rotate(0deg) scale(0.96); opacity: 0.35; }
+  22%      { transform: rotate(110deg) scale(1.06); opacity: 0.95; }
+  38%      { transform: rotate(180deg) scale(1.0); opacity: 0.55; }
+  48%, 100%{ transform: rotate(180deg) scale(0.98); opacity: 0.32; }
+}
+
+/* Metallic Hero Card Sheen Sweep */
+.mlbb-sheen {
+  opacity: 0;
+  animation: mlbbSheenSweep 6.4s ease-out infinite;
+}
+@keyframes mlbbSheenSweep {
+  0%, 14%  { transform: translate3d(-110px, 0, 0); opacity: 0; }
+  22%      { opacity: 0.45; }
+  34%      { transform: translate3d(115px, 0, 0); opacity: 0; }
+  35%, 100%{ transform: translate3d(115px, 0, 0); opacity: 0; }
+}
+
+/* Floating Rarity Energy Motes (Burst on gesture, vanish/settle cleanly) */
+.mlbb-particles {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbParticlesBurst 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbParticlesBurst {
+  0%, 13%  { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.65); }
+  22%      { opacity: 1; transform: translate3d(0, -4px, 0) scale(1.08); }
+  36%      { opacity: 0.55; transform: translate3d(0, -10px, 0) scale(1.16); }
+  45%, 100%{ opacity: 0; transform: translate3d(0, -14px, 0) scale(0.8); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 1: KATANA SLASH (Arm draws sword, blazing crescent cleave -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-weapon {
+  transform-origin: 18% 82%;
+  animation: mlbbKatanaArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbKatanaArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  12%      { transform: translate3d(-4px, -10px, 0) rotate(-42deg); }
+  21%      { transform: translate3d(10px, 4px, 0) rotate(56deg) scale(1.08); }
+  29%      { transform: translate3d(7px, 2px, 0) rotate(38deg) scale(1.03); }
+  42%      { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  48%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-slash {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbSlashArc 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbSlashArc {
+  0%, 15%  { opacity: 0; transform: scale(0.55) rotate(-55deg); }
+  21%      { opacity: 1; transform: scale(1.12) rotate(12deg); }
+  29%      { opacity: 0.7; transform: scale(1.18) rotate(26deg); }
+  37%, 100%{ opacity: 0; transform: scale(1.24) rotate(36deg); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 2: ARCANE CAST (Hand lifts palm, sacred magic rune spins -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-cast {
+  transform-origin: 80% 85%;
+  animation: mlbbArcaneArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbArcaneArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  12%      { transform: translate3d(2px, -14px, 0) rotate(-26deg); }
+  24%      { transform: translate3d(0px, -18px, 0) rotate(-14deg) scale(1.06); }
+  34%      { transform: translate3d(1px, -8px, 0) rotate(-6deg); }
+  45%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-rune {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbRuneSpin 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbRuneSpin {
+  0%, 10%  { opacity: 0; transform: scale(0.35) rotate(0deg); }
+  20%      { opacity: 1; transform: scale(1.12) rotate(130deg); }
+  31%      { opacity: 0.9; transform: scale(1.02) rotate(240deg); }
+  40%, 100%{ opacity: 0; transform: scale(0.45) rotate(320deg); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 3: FLAME PUNCH (Gauntlet coils, explosive shockwave strike -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-punch {
+  transform-origin: 20% 80%;
+  animation: mlbbPunchArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbPunchArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  12%      { transform: translate3d(-8px, 5px, 0) scale(0.92) rotate(-22deg); }
+  20%      { transform: translate3d(16px, -12px, 0) scale(1.24) rotate(18deg); }
+  28%      { transform: translate3d(12px, -9px, 0) scale(1.14) rotate(12deg); }
+  43%      { transform: translate3d(-1px, 1px, 0) scale(0.98) rotate(-2deg); }
+  48%, 100%{ transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+.mlbb-vfx-shock {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbShockRing 6.4s ease-out infinite;
+}
+@keyframes mlbbShockRing {
+  0%, 17%  { opacity: 0; transform: scale(0.3); }
+  22%      { opacity: 1; transform: scale(0.95); }
+  34%      { opacity: 0; transform: scale(1.55); }
+  35%, 100%{ opacity: 0; transform: scale(1.55); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 4: CYBER HOLO (Arm projects holographic fan + visor laser -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-holo {
+  transform-origin: 82% 84%;
+  animation: mlbbHoloArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbHoloArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  13%      { transform: translate3d(-6px, -13px, 0) rotate(-32deg); }
+  26%      { transform: translate3d(-8px, -14px, 0) rotate(-28deg) scale(1.06); }
+  38%      { transform: translate3d(-2px, -4px, 0) rotate(-8deg); }
+  46%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-hud {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbHudProject 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbHudProject {
+  0%, 11%  { opacity: 0; transform: scale(0.35) rotate(-18deg); }
+  19%      { opacity: 1; transform: scale(1.08) rotate(0deg); }
+  31%      { opacity: 0.92; transform: scale(1.02) rotate(4deg); }
+  39%, 100%{ opacity: 0; transform: scale(0.4) rotate(12deg); }
+}
+.mlbb-vfx-scan {
+  opacity: 0;
+  animation: mlbbVisorScan 6.4s linear infinite;
+}
+@keyframes mlbbVisorScan {
+  0%, 13%  { opacity: 0; transform: translate3d(-34px, 0, 0); }
+  18%      { opacity: 0.95; }
+  29%      { opacity: 0.95; transform: translate3d(34px, 0, 0); }
+  34%, 100%{ opacity: 0; transform: translate3d(34px, 0, 0); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 5: ROYAL SCEPTER (Hand flourishes golden scepter + halo -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-scepter {
+  transform-origin: 20% 84%;
+  animation: mlbbScepterArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbScepterArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  14%      { transform: translate3d(2px, -14px, 0) rotate(-18deg) scale(1.06); }
+  25%      { transform: translate3d(6px, -16px, 0) rotate(14deg) scale(1.1); }
+  36%      { transform: translate3d(1px, -4px, 0) rotate(2deg); }
+  46%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-halo {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbRoyalHalo 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbRoyalHalo {
+  0%, 12%  { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  22%      { opacity: 1; transform: scale(1.14) rotate(45deg); }
+  33%      { opacity: 0.85; transform: scale(1.06) rotate(90deg); }
+  42%, 100%{ opacity: 0; transform: scale(0.5) rotate(120deg); }
+}
+
+/* ----------------------------------------------------------------------------
+   ARCHETYPE 6: ASTRAL NOVA (Hand draws star-blade + supernova flash -> rest)
+   ---------------------------------------------------------------------------- */
+.mlbb-arm-nova {
+  transform-origin: 82% 80%;
+  animation: mlbbNovaArm 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbNovaArm {
+  0%, 5%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  13%      { transform: translate3d(6px, -8px, 0) rotate(24deg); }
+  22%      { transform: translate3d(-12px, -14px, 0) rotate(-36deg) scale(1.12); }
+  33%      { transform: translate3d(-6px, -6px, 0) rotate(-14deg); }
+  46%, 100%{ transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.mlbb-vfx-nova {
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: mlbbNovaFlash 6.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+@keyframes mlbbNovaFlash {
+  0%, 16%  { opacity: 0; transform: scale(0.3) rotate(-40deg); }
+  23%      { opacity: 1; transform: scale(1.2) rotate(15deg); }
+  34%      { opacity: 0.7; transform: scale(1.32) rotate(55deg); }
+  41%, 100%{ opacity: 0; transform: scale(0.5) rotate(80deg); }
+}
+
+/* Instant click/hover replay burst helper */
+.mlbb-replay-pause * {
+  animation: none !important;
+}
+
+/* Leaderboard Search Bar inside .eth-lb-header */
+.eth-lb-search-wrap {
+  max-width: 520px;
+  margin: 14px auto 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.eth-lb-search-input {
+  width: 100%;
+  padding: 11px 42px 11px 40px;
+  border-radius: 14px;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  color: #f8fafc;
+  font-size: 13.5px;
+  font-weight: 700;
+  outline: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.eth-lb-search-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22), 0 8px 24px rgba(14, 165, 233, 0.25);
+}
+.eth-lb-search-input::placeholder {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mlbb-av-svg * {
+    animation: none !important;
+  }
 }

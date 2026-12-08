@@ -1675,65 +1675,97 @@ font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;col
     var myLogin = (curUser.login || (curUser.id ? String(curUser.id).replace(/^std_/, '') : '') || (curUser.email ? curUser.email.split('@')[0] : '') || curUser.name || 'azimjon_848_toirov').toLowerCase().trim();
     if (myLogin.indexOf('@') !== -1) myLogin = myLogin.split('@')[0];
 
-    var coinSvg = '<svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align:middle;display:inline-block"><circle cx="12" cy="12" r="10" fill="#f59e0b"/><circle cx="12" cy="12" r="7.5" stroke="#fbbf24" stroke-width="1.5"/><text x="12" y="15.5" font-size="11" font-weight="900" fill="#78350f" text-anchor="middle">¢</text></svg>';
-    var bigCoinSvg = '<svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f59e0b"/><circle cx="12" cy="12" r="7.5" stroke="#fbbf24" stroke-width="1.5"/><text x="12" y="15.5" font-size="11" font-weight="900" fill="#78350f" text-anchor="middle">¢</text></svg>';
+    var coinSvg = window.ETHITH_COIN_SVG ? window.ETHITH_COIN_SVG(19) : '<svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align:middle;display:inline-block"><circle cx="12" cy="12" r="10" fill="#f59e0b"/><circle cx="12" cy="12" r="7.5" stroke="#fbbf24" stroke-width="1.5"/><text x="12" y="15.5" font-size="11" font-weight="900" fill="#78350f" text-anchor="middle">¢</text></svg>';
+    var bigCoinSvg = window.ETHITH_COIN_SVG ? window.ETHITH_COIN_SVG(28) : '<svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f59e0b"/><circle cx="12" cy="12" r="7.5" stroke="#fbbf24" stroke-width="1.5"/><text x="12" y="15.5" font-size="11" font-weight="900" fill="#78350f" text-anchor="middle">¢</text></svg>';
+    var diamSvg = window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(19) : '💎';
+    var bigDiamSvg = window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(26) : '💎';
+    var tgIconSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>';
 
     var html = '' +
-      '<div style="background:#0f172a;border:1.5px solid #f59e0b;border-radius:24px;padding:28px 24px;max-width:520px;width:100%;color:#ffffff !important;box-shadow:0 25px 60px rgba(0,0,0,0.85);position:relative;animation:popIn 0.25s ease">' +
+      '<div style="background:#0f172a;border:1.5px solid #38bdf8;border-radius:24px;padding:24px 22px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;color:#ffffff !important;box-shadow:0 25px 60px rgba(0,0,0,0.85);position:relative;animation:popIn 0.25s ease">' +
       '  <button type="button" id="btnCloseBuyCoinsModal" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:24px;color:#94a3b8;cursor:pointer;line-height:1">&times;</button>' +
-      '  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">' +
-      '    <div style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#b45309);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(245,158,11,0.4)">' + bigCoinSvg + '</div>' +
+      '  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">' +
+      '    <div style="width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#0284c7,#6366f1,#f59e0b);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(56,189,248,0.4)">' + bigDiamSvg + '</div>' +
       '    <div>' +
-      '      <h3 style="margin:0;font-size:20px;font-weight:900;color:#fde047">Rasmiy ETHITH Coin Xaridi</h3>' +
-      '      <span style="font-size:12px;color:#38bdf8;font-weight:800;display:inline-flex;align-items:center;gap:4px">🛡️ 100% Rasmiy & Xavfsiz Xizmat</span>' +
+      '      <h3 style="margin:0;font-size:19.5px;font-weight:900;color:#fde047">Rasmiy ETHITH Coin &amp; Olmos Xaridi</h3>' +
+      '      <span style="font-size:12px;color:#38bdf8;font-weight:800;display:inline-flex;align-items:center;gap:4px">100% Rasmiy &amp; Xavfsiz Donat Xizmati</span>' +
       '    </div>' +
       '  </div>' +
-      '  <div style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(5,150,105,0.15));border:1.5px solid #10b981;border-radius:16px;padding:14px 16px;margin-bottom:16px">' +
-      '    <div style="font-size:13.5px;font-weight:900;color:#34d399;margin-bottom:6px;display:flex;align-items:center;gap:6px">✅ 100% KAFOLAT:</div>' +
-      '    <div style="font-size:13.5px;color:#ffffff !important;line-height:1.5;font-weight:700">' +
-      '      Sizlar uchun faqat sifatli coin beramiz 100% kafolat bilan agar coin o\'tmasa pulingiz 100% qaytarib beriladi.' +
+      '  <div style="background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(5,150,105,0.15));border:1.5px solid #10b981;border-radius:14px;padding:12px 14px;margin-bottom:14px">' +
+      '    <div style="font-size:13px;font-weight:900;color:#34d399;margin-bottom:4px;display:flex;align-items:center;gap:6px">100% KAFOLAT:</div>' +
+      '    <div style="font-size:12.5px;color:#ffffff !important;line-height:1.45;font-weight:700">' +
+      '      Sizlar uchun faqat sifatli Coin va ETHITH Olmos beramiz — 100% kafolat bilan, agar o\'tmasa pulingiz 100% qaytarib beriladi.' +
       '    </div>' +
       '  </div>' +
-      '  <div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:14px;margin-bottom:16px">' +
-      '    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">' +
-      '      <span style="font-size:13px;font-weight:800;color:#cbd5e1 !important">Narxlar tarifi:</span>' +
-      '      <span style="font-size:13px;font-weight:900;color:#f59e0b">' + coinSvg + ' 100 ta Coin = 2,000 so\'m</span>' +
+      '  <div style="background:linear-gradient(160deg,rgba(14,165,233,0.16),rgba(99,102,241,0.14));border:1.5px solid rgba(56,189,248,0.55);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 0 20px rgba(56,189,248,0.15)">' +
+      '    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">' +
+      '      <span style="font-size:13px;font-weight:900;color:#e0f2fe !important;display:inline-flex;align-items:center;gap:6px">' + diamSvg + ' ETHITH OLMOS TARIFI (DONAT):</span>' +
+      '      <span style="font-size:13px;font-weight:900;color:#7dd3fc;background:rgba(14,165,233,0.25);padding:3px 10px;border-radius:999px;border:1px solid rgba(125,211,252,0.4)">100 ta Olmos = 5,000 so\'m</span>' +
       '    </div>' +
       '    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
-      '      <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;text-align:center">' +
-      '        <div style="font-size:14px;font-weight:900;color:#fde047;display:flex;align-items:center;justify-content:center;gap:4px">' + coinSvg + ' 100 Coin</div>' +
+      '      <div style="background:#0f172a;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:10px;text-align:center">' +
+      '        <div style="font-size:14px;font-weight:900;color:#7dd3fc;display:flex;align-items:center;justify-content:center;gap:5px">' + diamSvg + ' 100 Olmos</div>' +
+      '        <div style="font-size:12.5px;font-weight:800;color:#34d399">5,000 so\'m</div>' +
+      '      </div>' +
+      '      <div style="background:#0f172a;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:10px;text-align:center">' +
+      '        <div style="font-size:14px;font-weight:900;color:#7dd3fc;display:flex;align-items:center;justify-content:center;gap:5px">' + diamSvg + ' 500 Olmos</div>' +
+      '        <div style="font-size:12.5px;font-weight:800;color:#34d399">25,000 so\'m</div>' +
+      '      </div>' +
+      '      <div style="background:#0f172a;border:1px solid rgba(56,189,248,0.45);border-radius:10px;padding:10px;text-align:center">' +
+      '        <div style="font-size:14px;font-weight:900;color:#7dd3fc;display:flex;align-items:center;justify-content:center;gap:5px">' + diamSvg + ' 1,000 Olmos</div>' +
+      '        <div style="font-size:12.5px;font-weight:800;color:#34d399">50,000 so\'m</div>' +
+      '      </div>' +
+      '      <div style="background:#0f172a;border:1.5px solid #38bdf8;border-radius:10px;padding:10px;text-align:center;box-shadow:0 0 14px rgba(56,189,248,0.3)">' +
+      '        <div style="font-size:14px;font-weight:900;color:#e0f2fe;display:flex;align-items:center;justify-content:center;gap:5px">' + diamSvg + ' 4,000 Olmos VIP</div>' +
+      '        <div style="font-size:12.5px;font-weight:800;color:#34d399">200,000 so\'m</div>' +
+      '      </div>' +
+      '    </div>' +
+      '    <div style="font-size:11.5px;color:#bae6fd;margin-top:8px;text-align:center;font-weight:700">Umrbod VIP pardozlar va Olmos Do\'konidagi istalgan kolleksiya buyumlari faqat ETHITH Olmosga olinadi!</div>' +
+      '  </div>' +
+      '  <div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:14px;margin-bottom:14px">' +
+      '    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">' +
+      '      <span style="font-size:13px;font-weight:800;color:#cbd5e1 !important;display:inline-flex;align-items:center;gap:6px">' + coinSvg + ' ETHITH COIN TARIFI:</span>' +
+      '      <span style="font-size:13px;font-weight:900;color:#f59e0b">100 ta Coin = 2,000 so\'m</span>' +
+      '    </div>' +
+      '    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">' +
+      '      <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:9px;text-align:center">' +
+      '        <div style="font-size:13.5px;font-weight:900;color:#fde047;display:flex;align-items:center;justify-content:center;gap:4px">' + coinSvg + ' 100 Coin</div>' +
       '        <div style="font-size:12px;font-weight:800;color:#22c55e">2,000 so\'m</div>' +
       '      </div>' +
-      '      <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;text-align:center">' +
-      '        <div style="font-size:14px;font-weight:900;color:#fde047;display:flex;align-items:center;justify-content:center;gap:4px">' + coinSvg + ' 500 Coin</div>' +
+      '      <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:9px;text-align:center">' +
+      '        <div style="font-size:13.5px;font-weight:900;color:#fde047;display:flex;align-items:center;justify-content:center;gap:4px">' + coinSvg + ' 500 Coin</div>' +
       '        <div style="font-size:12px;font-weight:800;color:#22c55e">10,000 so\'m</div>' +
       '      </div>' +
-      '      <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;text-align:center">' +
-      '        <div style="font-size:14px;font-weight:900;color:#fde047;display:flex;align-items:center;justify-content:center;gap:4px">' + coinSvg + ' 1,000 Coin</div>' +
+      '      <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:9px;text-align:center">' +
+      '        <div style="font-size:13.5px;font-weight:900;color:#fde047;display:flex;align-items:center;justify-content:center;gap:4px">' + coinSvg + ' 1,000 Coin</div>' +
       '        <div style="font-size:12px;font-weight:800;color:#22c55e">20,000 so\'m</div>' +
       '      </div>' +
-      '      <div style="background:#0f172a;border:1.5px solid rgba(245,158,11,0.5);border-radius:10px;padding:10px;text-align:center;box-shadow:0 0 10px rgba(245,158,11,0.2)">' +
-      '        <div style="font-size:14px;font-weight:900;color:#fde047;display:flex;align-items:center;justify-content:center;gap:4px">' + coinSvg + ' 5,000 Coin 🔥</div>' +
+      '      <div style="background:#0f172a;border:1.5px solid rgba(245,158,11,0.5);border-radius:10px;padding:9px;text-align:center;box-shadow:0 0 10px rgba(245,158,11,0.2)">' +
+      '        <div style="font-size:13.5px;font-weight:900;color:#fde047;display:flex;align-items:center;justify-content:center;gap:4px">' + coinSvg + ' 5,000 Coin</div>' +
       '        <div style="font-size:12px;font-weight:800;color:#22c55e">100,000 so\'m</div>' +
       '      </div>' +
       '    </div>' +
       '  </div>' +
-      '  <div style="background:rgba(239,68,68,0.15);border:1.5px solid rgba(239,68,68,0.4);border-radius:14px;padding:12px 14px;margin-bottom:16px">' +
-      '    <div style="font-size:12.5px;font-weight:800;color:#fca5a5;line-height:1.4">' +
-      '      ⚠️ DIQQAT: Faqatgina manashu Admindan coin olishingiz mumkin, boshqalarga ishonmang!' +
+      '  <div style="background:rgba(239,68,68,0.15);border:1.5px solid rgba(239,68,68,0.4);border-radius:14px;padding:11px 14px;margin-bottom:14px">' +
+      '    <div style="font-size:12px;font-weight:800;color:#fca5a5;line-height:1.4">' +
+      '      DIQQAT: Faqatgina manashu Admindan Coin va ETHITH Olmos olishingiz mumkin, boshqalarga ishonmang!' +
       '    </div>' +
-      '    <div style="font-size:12.5px;color:#e2e8f0 !important;margin-top:6px;font-weight:700">' +
+      '    <div style="font-size:12.5px;color:#e2e8f0 !important;margin-top:4px;font-weight:700">' +
       '      Rasmiy Admin: <b style="color:#38bdf8;font-size:13px">@Mu_striker</b>' +
       '    </div>' +
       '  </div>' +
-      '  <div style="font-size:12.5px;color:#cbd5e1 !important;margin-bottom:18px;text-align:center;line-height:1.5;font-weight:600">' +
-      '    Sizning Hisob ID (Login): <b style="color:#fbbf24;font-size:14px;background:rgba(245,158,11,0.2);padding:3px 10px;border-radius:8px;border:1.5px solid rgba(245,158,11,0.4);letter-spacing:0.5px;font-family:monospace">@' + esc(myLogin) + '</b><br>' +
-      '    Adminga ushbu Hisob ID (Login)ingizni yozsangiz, bot orqali darhol hisobingizga coinlar o‘tkaziladi.' +
+      '  <div style="font-size:12px;color:#cbd5e1 !important;margin-bottom:14px;text-align:center;line-height:1.5;font-weight:600">' +
+      '    Sizning Hisob ID (Login): <b style="color:#fbbf24;font-size:13.5px;background:rgba(245,158,11,0.2);padding:3px 10px;border-radius:8px;border:1.5px solid rgba(245,158,11,0.4);letter-spacing:0.5px;font-family:monospace">@' + esc(myLogin) + '</b><br>' +
+      '    Adminga ushbu Hisob ID (Login)ingizni yozsangiz, bot orqali darhol hisobingizga Coin yoki Olmos o‘tkaziladi.' +
       '  </div>' +
-      '  <a href="https://t.me/Mu_striker?text=' + encodeURIComponent("Assalomu alaykum, ETHITH Coin sotib olmoqchiman. Mening Hisob ID (Login)im: @" + myLogin) + '" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 20px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#ffffff !important;border-radius:16px;font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 10px 25px rgba(2,132,199,0.4);box-sizing:border-box;text-align:center">' +
-      '    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>' +
-      '    Coin olish uchun adminga murojaat qiling' +
-      '  </a>' +
+      '  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+      '    <a href="https://t.me/Mu_striker?text=' + encodeURIComponent("Assalomu alaykum, ETHITH Olmos (100 Olmos = 5,000 so'm) sotib olmoqchiman. Mening Hisob ID (Login)im: @" + myLogin) + '" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 12px;background:linear-gradient(135deg,#0284c7,#6366f1);color:#ffffff !important;border-radius:14px;font-size:13.5px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px rgba(56,189,248,0.4);box-sizing:border-box;text-align:center">' +
+             diamSvg + ' Olmos olish' +
+      '    </a>' +
+      '    <a href="https://t.me/Mu_striker?text=' + encodeURIComponent("Assalomu alaykum, ETHITH Coin (100 Coin = 2,000 so'm) sotib olmoqchiman. Mening Hisob ID (Login)im: @" + myLogin) + '" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 12px;background:linear-gradient(135deg,#d97706,#b45309);color:#ffffff !important;border-radius:14px;font-size:13.5px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px rgba(245,158,11,0.35);box-sizing:border-box;text-align:center">' +
+             tgIconSvg + ' Coin olish' +
+      '    </a>' +
+      '  </div>' +
       '</div>';
 
     overlay.innerHTML = html;

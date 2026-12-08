@@ -7454,6 +7454,19 @@ window.ETHITH_AVATARS = [
 // ====================================================
 // UNIVERSAL AVATAR RENDERER
 // ====================================================
+window.ETHITH_REPLAY_AVATAR_FX = function(el) {
+  if (!el) return;
+  try {
+    var svg = el.classList && el.classList.contains('mlbb-av-svg') ? el : (el.querySelector ? el.querySelector('.mlbb-av-svg') : null);
+    if (!svg) return;
+    svg.classList.add('mlbb-replay-pause');
+    // Force single synchronous reflow on this tiny SVG node so animation restarts cleanly from 0ms
+    void svg.getBoundingClientRect();
+    svg.querySelectorAll('[style*="animation-delay"]').forEach(function(n) { n.style.animationDelay = '0s'; });
+    svg.classList.remove('mlbb-replay-pause');
+  } catch(e) {}
+};
+
 window.ETHITH_RENDER_USER_AVATAR = function(user, size, extraClass, extraStyle) {
   var s = size || 36;
   var cls = extraClass || "";
@@ -7470,7 +7483,8 @@ window.ETHITH_RENDER_USER_AVATAR = function(user, size, extraClass, extraStyle) 
   }
 
   if (avatarObj && avatarObj.svg) {
-    return '<div class="eth-avatar-circle ' + cls + '" style="width:' + s + 'px;height:' + s + 'px;border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.18);display:inline-flex;align-items:center;justify-content:center;background:' + (avatarObj.bg || '#1e293b') + ';border:2px solid ' + (avatarObj.border || 'rgba(255,255,255,0.25)') + ';' + st + '" title="' + (avatarObj.name || '') + '">' +
+    var rarCls = 'eth-mlbb-rar-' + (avatarObj.rarity || 'Rare');
+    return '<div class="eth-avatar-circle eth-mlbb-avatar ' + rarCls + ' ' + cls + '" onmouseenter="if(window.ETHITH_REPLAY_AVATAR_FX)window.ETHITH_REPLAY_AVATAR_FX(this)" style="width:' + s + 'px;height:' + s + 'px;border-radius:50%;overflow:hidden;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.28);display:inline-flex;align-items:center;justify-content:center;background:' + (avatarObj.bg || '#1e293b') + ';border:2px solid ' + (avatarObj.border || 'rgba(255,255,255,0.25)') + ';' + st + '" title="' + (avatarObj.name || '') + ' (' + (avatarObj.rarity || 'Rare') + ' • MLBB Animatsiya)">' +
       avatarObj.svg +
     '</div>';
   }
@@ -7500,13 +7514,176 @@ window.ETHITH_RENDER_USER_AVATAR = function(user, size, extraClass, extraStyle) 
     return 'Common';
   }
 
-  // Avatars (Large: 200 / 500 / 1000 / 2000 / 4000)
+  // Avatars (Large: 200 / 500 / 1000 / 2000 / 4000) + MLBB ARTICULATED HERO ANIMATION UPGRADER
+  function pickMlbbArchetype(av, idx) {
+    var hay = ((av.id || '') + ' ' + (av.name || '') + ' ' + (av.tagline || '')).toLowerCase();
+    if (/samurai|ninja|shinobi|katana|sword|blade|assassin|kage|spartan|viking|knight|rogue|gladiator|hunter|sniper/.test(hay)) return 'katana_slash';
+    if (/wizard|mage|sorcer|witch|magic|mystic|merlin|alchem|fairy|spirit|ghost|oracle|moon|enchant|priest/.test(hay)) return 'arcane_cast';
+    if (/dragon|phoenix|flame|blaze|fire|inferno|demon|titan|beast|wolf|lion|fighter|brawler|warrior|boxer|volcan/.test(hay)) return 'flame_punch';
+    if (/cyber|neon|mecha|matrix|hacker|coder|gamer|robot|droid|pilot|mechanic|medic|cadet|tech|dj|drone|chrono|steam/.test(hay)) return 'cyber_holo';
+    if (/emperor|king|queen|princess|prince|crown|royal|valkyrie|goddess|athena|zeus|pharaoh|cleopatra|sultan|angel|paladin|shield|god/.test(hay)) return 'royal_scepter';
+    var pool = ['astral_nova', 'katana_slash', 'arcane_cast', 'flame_punch', 'cyber_holo', 'royal_scepter'];
+    return pool[idx % pool.length];
+  }
+
+  function pickAccentPair(av) {
+    var r = String(av.rarity || 'Rare');
+    var b = av.border || '#38bdf8';
+    if (r === 'Mythic') return { main: '#f43f5e', hi: '#fde047', glow: '#38bdf8' };
+    if (r === 'Legendary') return { main: '#f59e0b', hi: '#fef08a', glow: '#fb923c' };
+    if (r === 'Epic') return { main: '#a855f7', hi: '#f0abfc', glow: '#818cf8' };
+    if (r === 'Rare') return { main: b, hi: '#bae6fd', glow: '#38bdf8' };
+    return { main: b, hi: '#e2e8f0', glow: '#94a3b8' };
+  }
+
+  function buildMlbbRigLayers(arch, acc, delayAttr) {
+    var d = delayAttr;
+    // Articulated Arm + Hand + Weapon/Magic + Synced Impact VFX
+    if (arch === 'katana_slash') {
+      return '' +
+        '<g class="mlbb-arm-weapon" style="' + d + '">' +
+          '<path d="M16 86 Q21 75 28 69" stroke="#1e293b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+          '<path d="M16 86 Q21 75 28 69" stroke="' + acc.main + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="29" cy="68" r="4.5" fill="#fed7aa" stroke="' + acc.main + '" stroke-width="1.4"/>' +
+          '<line x1="27" y1="71" x2="54" y2="30" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<line x1="29" y1="68" x2="56" y2="27" stroke="' + acc.hi + '" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<line x1="30" y1="67" x2="56" y2="27" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>' +
+          '<rect x="24" y="65" width="9" height="3" rx="1.2" transform="rotate(34 28 66)" fill="' + acc.main + '"/>' +
+        '</g>' +
+        '<g class="mlbb-vfx-slash" style="' + d + '">' +
+          '<path d="M18 32 Q54 12 86 44 Q58 26 24 44 Z" fill="' + acc.hi + '" opacity="0.92"/>' +
+          '<path d="M22 36 Q55 18 82 46" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+          '<polygon points="78,34 80,39 85,40 80,42 78,47 76,42 71,40 76,39" fill="#ffffff"/>' +
+        '</g>';
+    }
+    if (arch === 'arcane_cast') {
+      return '' +
+        '<g class="mlbb-arm-cast" style="' + d + '">' +
+          '<path d="M84 88 Q79 76 74 68" stroke="#1e1b4b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+          '<path d="M84 88 Q79 76 74 68" stroke="' + acc.main + '" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="73" cy="66" r="4.6" fill="#fed7aa" stroke="' + acc.hi + '" stroke-width="1.3"/>' +
+          '<circle cx="73" cy="56" r="6.2" fill="' + acc.main + '" opacity="0.85"/>' +
+          '<circle cx="73" cy="56" r="3.2" fill="#ffffff"/>' +
+        '</g>' +
+        '<g class="mlbb-vfx-rune" style="' + d + '">' +
+          '<circle cx="73" cy="40" r="14" fill="none" stroke="' + acc.hi + '" stroke-width="1.6" stroke-dasharray="4 2.5"/>' +
+          '<polygon points="73,27 84,46 62,46" fill="none" stroke="' + acc.main + '" stroke-width="1.4"/>' +
+          '<polygon points="73,53 84,34 62,34" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.85"/>' +
+          '<circle cx="73" cy="40" r="4" fill="#ffffff"/>' +
+        '</g>';
+    }
+    if (arch === 'flame_punch') {
+      return '' +
+        '<g class="mlbb-arm-punch" style="' + d + '">' +
+          '<path d="M16 88 Q23 77 30 70" stroke="#450a0a" stroke-width="8" stroke-linecap="round" fill="none"/>' +
+          '<path d="M16 88 Q23 77 30 70" stroke="' + acc.main + '" stroke-width="3.6" stroke-linecap="round" fill="none"/>' +
+          '<rect x="24" y="60" width="13" height="12" rx="4" fill="' + acc.main + '" stroke="' + acc.hi + '" stroke-width="1.6"/>' +
+          '<path d="M26 60 Q31 50 36 60" fill="' + acc.hi + '" opacity="0.9"/>' +
+          '<circle cx="30" cy="66" r="2.8" fill="#ffffff"/>' +
+        '</g>' +
+        '<g class="mlbb-vfx-shock" style="' + d + '">' +
+          '<circle cx="44" cy="52" r="22" fill="none" stroke="' + acc.hi + '" stroke-width="3.2"/>' +
+          '<circle cx="44" cy="52" r="14" fill="none" stroke="#ffffff" stroke-width="1.8"/>' +
+          '<path d="M44 26 L47 35 L56 32 L49 40" stroke="' + acc.main + '" stroke-width="2" fill="none"/>' +
+        '</g>';
+    }
+    if (arch === 'cyber_holo') {
+      return '' +
+        '<g class="mlbb-arm-holo" style="' + d + '">' +
+          '<path d="M84 88 Q78 76 72 69" stroke="#0f172a" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+          '<path d="M84 88 Q78 76 72 69" stroke="' + acc.glow + '" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+          '<rect x="66" y="63" width="11" height="9" rx="3" fill="#0284c7" stroke="' + acc.hi + '" stroke-width="1.3"/>' +
+          '<circle cx="71.5" cy="67.5" r="2" fill="#ffffff"/>' +
+        '</g>' +
+        '<g class="mlbb-vfx-hud" style="' + d + '">' +
+          '<path d="M52 46 A20 20 0 0 1 84 46" fill="none" stroke="' + acc.glow + '" stroke-width="2.2" stroke-dasharray="5 3"/>' +
+          '<polygon points="68,30 82,40 77,54 59,54 54,40" fill="' + acc.glow + '" fill-opacity="0.24" stroke="' + acc.hi + '" stroke-width="1.5"/>' +
+          '<path d="M61 42 H75 M64 47 H72" stroke="#ffffff" stroke-width="1.4"/>' +
+        '</g>' +
+        '<rect class="mlbb-vfx-scan" style="' + d + '" x="47" y="42" width="6" height="14" rx="2" fill="#ffffff" opacity="0.85"/>';
+    }
+    if (arch === 'royal_scepter') {
+      return '' +
+        '<g class="mlbb-arm-scepter" style="' + d + '">' +
+          '<path d="M18 88 Q23 76 28 68" stroke="#78350f" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+          '<path d="M18 88 Q23 76 28 68" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="29" cy="67" r="4.5" fill="#fed7aa" stroke="#fde047" stroke-width="1.4"/>' +
+          '<line x1="29" y1="74" x2="29" y2="30" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<polygon points="29,20 35,29 29,36 23,29" fill="#fde047" stroke="#ffffff" stroke-width="1.3"/>' +
+        '</g>' +
+        '<g class="mlbb-vfx-halo" style="' + d + '">' +
+          '<circle cx="50" cy="34" r="18" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="6 4"/>' +
+          '<polygon points="50,12 52.5,19 60,20 53.5,24 55,31 50,26.5 45,31 46.5,24 40,20 47.5,19" fill="#ffffff" opacity="0.92"/>' +
+        '</g>';
+    }
+    // astral_nova
+    return '' +
+      '<g class="mlbb-arm-nova" style="' + d + '">' +
+        '<path d="M84 86 Q77 75 70 68" stroke="#1e1b4b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+        '<path d="M84 86 Q77 75 70 68" stroke="' + acc.main + '" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+        '<circle cx="70" cy="67" r="4.5" fill="#fed7aa" stroke="' + acc.hi + '" stroke-width="1.4"/>' +
+        '<path d="M68 68 Q80 46 66 26" fill="none" stroke="' + acc.hi + '" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<line x1="68" y1="68" x2="66" y2="26" stroke="#ffffff" stroke-width="1.1" opacity="0.8"/>' +
+      '</g>' +
+      '<g class="mlbb-vfx-nova" style="' + d + '">' +
+        '<ellipse cx="50" cy="48" rx="34" ry="12" transform="rotate(-26 50 48)" fill="none" stroke="' + acc.hi + '" stroke-width="2"/>' +
+        '<polygon points="24,26 26,31 31,33 26,35 24,40 22,35 17,33 22,31" fill="#ffffff"/>' +
+        '<polygon points="78,24 80,29 85,31 80,33 78,38 76,33 71,31 76,29" fill="' + acc.hi + '"/>' +
+      '</g>';
+  }
+
   (window.ETHITH_AVATARS || []).forEach(function(av, idx) {
     if (!av.rarity) av.rarity = (idx % 15 === 0) ? 'Mythic' : (idx % 5 === 0 ? 'Legendary' : (idx % 3 === 0 ? 'Epic' : 'Rare'));
     if (idx % 14 === 0 && av.rarity === 'Legendary') av.rarity = 'Mythic';
     var pts = getPts('avatar', av.rarity);
     av.collectionPoints = pts;
     av.diamondPrice = pts;
+
+    // Upgrade static SVG to MLBB Articulated Animated Hero Rig
+    if (av.svg && av.svg.indexOf('mlbb-av-svg') === -1) {
+      var arch = pickMlbbArchetype(av, idx);
+      av.mlbbArchetype = arch;
+      var acc = pickAccentPair(av);
+      // Organic non-uniform phase stagger across grids (golden-ratio distribution over 6.4s cycle)
+      var phaseSec = -(((idx * 1.6180339) % 1) * 5.8).toFixed(2);
+      var delayAttr = 'animation-delay:' + phaseSec + 's';
+
+      var inner = av.svg.replace(/^<svg[^>]*>/i, '').replace(/<\/svg>\s*$/i, '');
+      // Keep the outer circular backdrop static behind the kinetic MLBB aura ring
+      var bgCircleMatch = inner.match(/^(\s*<circle\b[^>]*r="4[6789]"[^>]*\/?>)/i);
+      var staticBg = bgCircleMatch ? bgCircleMatch[1] : '<circle cx="50" cy="50" r="48" fill="#0f172a"/>';
+      var bodyLayers = bgCircleMatch ? inner.slice(bgCircleMatch[0].length) : inner;
+
+      var sheenGradId = 'mlSh' + idx;
+      var rigHtml = buildMlbbRigLayers(arch, acc, delayAttr);
+
+      av.svg = '<svg class="mlbb-av-svg mlbb-arch-' + arch + ' mlbb-rar-' + av.rarity + '" viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + sheenGradId + '" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>' +
+            '<stop offset="50%" stop-color="#ffffff" stop-opacity="0.72"/>' +
+            '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        staticBg +
+        '<circle class="mlbb-bg-ring" style="' + delayAttr + '" cx="50" cy="50" r="42" fill="none" stroke="' + acc.main + '" stroke-width="2.2" stroke-dasharray="14 8 4 8"/>' +
+        '<g class="mlbb-hero-body" style="' + delayAttr + '">' +
+          bodyLayers +
+          '<g class="mlbb-eye-flash" style="' + delayAttr + '">' +
+            '<polygon points="43,47 44.3,50.2 47.5,51.5 44.3,52.8 43,56 41.7,52.8 38.5,51.5 41.7,50.2" fill="' + acc.hi + '"/>' +
+            '<polygon points="57,47 58.3,50.2 61.5,51.5 58.3,52.8 57,56 55.7,52.8 52.5,51.5 55.7,50.2" fill="' + acc.hi + '"/>' +
+          '</g>' +
+        '</g>' +
+        rigHtml +
+        '<g class="mlbb-particles" style="' + delayAttr + '">' +
+          '<circle cx="20" cy="34" r="2" fill="' + acc.hi + '"/>' +
+          '<circle cx="82" cy="30" r="2.2" fill="#ffffff"/>' +
+          '<circle cx="76" cy="76" r="1.8" fill="' + acc.main + '"/>' +
+          '<circle cx="24" cy="74" r="1.6" fill="' + acc.glow + '"/>' +
+        '</g>' +
+        '<rect class="mlbb-sheen" style="' + delayAttr + '" x="0" y="0" width="28" height="100" transform="skewX(-18)" fill="url(#' + sheenGradId + ')"/>' +
+      '</svg>';
+    }
   });
 
   // Chat Stickers / Emojis (Small: 50 / 100 / 150 / 200 / 300)

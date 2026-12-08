@@ -11983,10 +11983,13 @@
     });
 
     if (!window._ethActiveLbSort) window._ethActiveLbSort = 'coins';
+    if (window._ethActiveLbSearch === undefined) window._ethActiveLbSearch = '';
     var lbSort = window._ethActiveLbSort;
+    var lbSearch = String(window._ethActiveLbSearch || '').trim();
+    var lbSearchLower = lbSearch.toLowerCase();
 
-    var students = uniqueStudents;
-    students.sort(function(a, b) {
+    var allRankedStudents = uniqueStudents.slice();
+    allRankedStudents.sort(function(a, b) {
       if (lbSort === 'collection') {
         if ((b.collectionPoints || 0) !== (a.collectionPoints || 0)) return (b.collectionPoints || 0) - (a.collectionPoints || 0);
         return (b.coins || 0) - (a.coins || 0);
@@ -11995,28 +11998,41 @@
       if ((b.collectionPoints || 0) !== (a.collectionPoints || 0)) return (b.collectionPoints || 0) - (a.collectionPoints || 0);
       return (b.dailyMinutes || 0) - (a.dailyMinutes || 0);
     });
-
-    students = students.slice(0, 80);
+    // Stamp true global rank (#1..#N) before filtering!
+    allRankedStudents.forEach(function(st, i) { st._globalRank = i + 1; });
 
     var myRank = -1;
     var myColPtsLb = (S.user && window.ETHITH_CALC_COLLECTION) ? window.ETHITH_CALC_COLLECTION(S.user).totalPoints : 0;
     if (S.user && S.user.role !== 'teacher') {
       var myKey = ((S.user.email && S.user.email.trim().toLowerCase()) || (S.user.id || S.user.name || '').toLowerCase()).trim();
-      myRank = students.findIndex(function(s) {
+      myRank = allRankedStudents.findIndex(function(s) {
         return (s.email && s.email.toLowerCase() === myKey) || (s.id && s.id.toLowerCase() === myKey) || (s.name.toLowerCase() === S.user.name.toLowerCase());
       }) + 1;
     }
 
-    var first = students[0] || null;
-    var second = students[1] || null;
-    var third = students[2] || null;
+    var isSearchingLb = lbSearchLower.length > 0;
+    var students = isSearchingLb
+      ? allRankedStudents.filter(function(st) {
+          var hay = ((st.name || '') + ' ' + (st.login || '') + ' ' + (st.email || '') + ' ' + (st.level || '') + ' #' + st._globalRank).toLowerCase();
+          return hay.indexOf(lbSearchLower) !== -1;
+        })
+      : allRankedStudents.slice(0, 80);
+
+    var first = !isSearchingLb ? (students[0] || null) : null;
+    var second = !isSearchingLb ? (students[1] || null) : null;
+    var third = !isSearchingLb ? (students[2] || null) : null;
 
     var html = '<div class="eth-leaderboard-screen animate-fade-in">';
 
-    // Header + Sort Switcher (Coins vs Collection)
+    // Header + Real-Time Student Search Bar + Sort Switcher (Coins vs Collection)
     html += '<div class="eth-lb-header">' +
       '<div class="eth-lb-title">' + _mIco('trophy') + ' ETHITH REYTING & KOLLEKSIYA LEADERBOARD</div>' +
       '<p class="eth-lb-subtitle">Istalgan o\'quvchi ustiga bosib uning shaxsiy profili va to\'plagan barcha kolleksiyasini ko\'rishingiz mumkin!</p>' +
+      '<div class="eth-lb-search-wrap">' +
+        '<span style="position:absolute;left:13px;color:#38bdf8;display:inline-flex;pointer-events:none">' + _mIco('search') + '</span>' +
+        '<input type="text" id="ethLbSearchInput" class="eth-lb-search-input" value="' + esc(lbSearch) + '" placeholder="O\'quvchi ismi, login yoki darajasini qidiring... (' + allRankedStudents.length + ' ta o\'quvchi)" />' +
+        (isSearchingLb ? '<button type="button" id="btnLbClearSearch" style="position:absolute;right:10px;background:rgba(255,255,255,0.12);border:none;color:#e2e8f0;width:24px;height:24px;border-radius:8px;cursor:pointer;font-weight:900;line-height:1" title="Tozalash">&times;</button>' : '') +
+      '</div>' +
       '<div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap">' +
         '<button type="button" class="eth-vault-filter-btn ' + (lbSort === 'coins' ? 'active' : '') + '" data-lb-sort="coins">' + window.ETHITH_COIN_SVG(15) + ' Coinlar Bo\'yicha</button>' +
         '<button type="button" class="eth-vault-filter-btn ' + (lbSort === 'collection' ? 'active' : '') + '" data-lb-sort="collection">' + (window.ETHITH_DIAMOND_SVG ? window.ETHITH_DIAMOND_SVG(15) : '') + ' Kolleksiya Balli Bo\'yicha</button>' +
@@ -12036,7 +12052,7 @@
         html += '<div class="eth-lb-card-2" style="cursor:pointer" data-lb-profile="' + esc(second.id || second.name) + '" title="Profil va kolleksiyani ochish">' +
           '<div style="font-size:13px;font-weight:900;color:#cbd5e1;margin-bottom:6px">#2 KUMUSH</div>' +
           '<div style="display:flex;justify-content:center;margin-bottom:10px">' +
-            window.ETHITH_RENDER_USER_AVATAR(second, 56) +
+            window.ETHITH_RENDER_USER_AVATAR(second, 60) +
           '</div>' +
           '<div style="font-weight:800;font-size:16px;color:#f8fafc;margin-bottom:4px">' + (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(second) : esc(second.name)) + '</div>' +
           '<div style="font-size:12px;color:#94a3b8;margin-bottom:8px">' + (second.level || 'A1') + ' Daraja</div>' +
@@ -12052,7 +12068,7 @@
       html += '<div class="eth-lb-card-1" style="cursor:pointer" data-lb-profile="' + esc(first.id || first.name) + '" title="Profil va kolleksiyani ochish">' +
         '<div class="eth-crown-badge">' + _mIco('crown') + '</div>' +
         '<div style="display:flex;justify-content:center;margin-bottom:12px;margin-top:8px">' +
-          window.ETHITH_RENDER_USER_AVATAR(first, 68, '', 'box-shadow: 0 0 20px #f59e0b') +
+          window.ETHITH_RENDER_USER_AVATAR(first, 74, '', 'box-shadow: 0 0 22px #f59e0b') +
         '</div>' +
         '<div style="font-weight:900;font-size:18px;color:#fde047;margin-bottom:4px">' + (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(first) : esc(first.name)) + '</div>' +
         '<div style="font-size:12.5px;color:#fef08a;margin-bottom:10px;font-weight:700">1-O\'RIN CHEMPION (' + (first.level || 'A1') + ')</div>' +
@@ -12068,7 +12084,7 @@
         html += '<div class="eth-lb-card-3" style="cursor:pointer" data-lb-profile="' + esc(third.id || third.name) + '" title="Profil va kolleksiyani ochish">' +
           '<div style="font-size:13px;font-weight:900;color:#f59e0b;margin-bottom:6px">#3 BRONZA</div>' +
           '<div style="display:flex;justify-content:center;margin-bottom:10px">' +
-            window.ETHITH_RENDER_USER_AVATAR(third, 56) +
+            window.ETHITH_RENDER_USER_AVATAR(third, 60) +
           '</div>' +
           '<div style="font-weight:800;font-size:16px;color:#f8fafc;margin-bottom:4px">' + (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(third) : esc(third.name)) + '</div>' +
           '<div style="font-size:12px;color:#94a3b8;margin-bottom:8px">' + (third.level || 'A1') + ' Daraja</div>' +
@@ -12084,18 +12100,25 @@
       html += '</div>';
     }
 
-    // Remaining Ranks 4+ (Every row clickable -> opens Public Profile!)
-    var restStudents = students.slice(3);
-    if (restStudents.length > 0) {
+    // Remaining Ranks 4+ OR Full Search Results (preserving exact global rank!)
+    var restStudents = isSearchingLb ? students : students.slice(3);
+    if (isSearchingLb && restStudents.length === 0) {
+      html += '<div class="eth-vault-empty" style="margin-top:16px">' +
+        '<h3 style="color:#cbd5e1;margin:0 0 6px">"' + esc(lbSearch) + '" bo\'yicha o\'quvchi topilmadi</h3>' +
+        '<p style="color:#94a3b8;margin:0;font-size:13px">Boshqa ism, login yoki darajani (masalan: B1+, A2) yozib ko\'ring.</p>' +
+      '</div>';
+    } else if (restStudents.length > 0) {
       html += '<div class="eth-lb-list">';
-      html += '<div style="font-weight:800;font-size:14px;color:var(--muted);margin-bottom:8px;padding-left:4px">BOSHQA O\'QUVCHILAR (Profilini ko\'rish uchun bosing):</div>';
+      html += '<div style="font-weight:800;font-size:14px;color:var(--muted);margin-bottom:8px;padding-left:4px">' +
+        (isSearchingLb ? ('QIDIRUV NATIJALARI (' + restStudents.length + ' ta topildi):') : 'BOSHQA O\'QUVCHILAR (Profilini ko\'rish uchun bosing):') +
+      '</div>';
       restStudents.forEach(function(st, idx) {
-        var rank = idx + 4;
+        var rank = st._globalRank || (idx + 4);
         var isMe = S.user && ((st.email && S.user.email && st.email.toLowerCase() === S.user.email.toLowerCase()) || st.name.toLowerCase() === S.user.name.toLowerCase());
         html += '<div class="eth-lb-row ' + (isMe ? 'is-me' : '') + '" style="cursor:pointer" data-lb-profile="' + esc(st.id || st.name) + '" title="Profil va kolleksiyani ochish">' +
           '<div class="eth-lb-rank-num">#' + rank + '</div>' +
           '<div class="eth-lb-user-info">' +
-            window.ETHITH_RENDER_USER_AVATAR(st, 36) +
+            window.ETHITH_RENDER_USER_AVATAR(st, 40) +
             '<div style="min-width:0;flex:1">' +
               '<div class="eth-lb-name">' + (window.ETHITH_RENDER_USER_NAME_HTML ? window.ETHITH_RENDER_USER_NAME_HTML(st) : esc(st.name)) + (isMe ? ' <span style="font-size:11px;color:#f59e0b;font-weight:800">(Siz)</span>' : '') + '</div>' +
               '<div style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
@@ -12116,7 +12139,30 @@
     html += '</div>';
     container.innerHTML = html;
 
-    // Bind Sort & Public Profile clicks
+    // Bind Search, Sort & Public Profile clicks
+    var lbSearchInput = container.querySelector('#ethLbSearchInput');
+    if (lbSearchInput) {
+      lbSearchInput.oninput = function() {
+        window._ethActiveLbSearch = lbSearchInput.value || '';
+        clearTimeout(window._ethLbSearchTimer);
+        window._ethLbSearchTimer = setTimeout(function() {
+          renderLeaderboardView(container);
+          var rf = container.querySelector('#ethLbSearchInput');
+          if (rf) {
+            rf.focus();
+            var len = rf.value.length;
+            try { rf.setSelectionRange(len, len); } catch(e) {}
+          }
+        }, 160);
+      };
+    }
+    var lbClearBtn = container.querySelector('#btnLbClearSearch');
+    if (lbClearBtn) {
+      lbClearBtn.onclick = function() {
+        window._ethActiveLbSearch = '';
+        renderLeaderboardView(container);
+      };
+    }
     container.querySelectorAll('[data-lb-sort]').forEach(function(btn) {
       btn.onclick = function() {
         window._ethActiveLbSort = btn.dataset.lbSort;
@@ -12126,7 +12172,7 @@
     container.querySelectorAll('[data-lb-profile]').forEach(function(el) {
       el.onclick = function() {
         var key = el.dataset.lbProfile;
-        var stObj = students.find(function(x) { return String(x.id || x.name) === String(key); });
+        var stObj = allRankedStudents.find(function(x) { return String(x.id || x.name) === String(key); });
         if (window.ETHITH_OPEN_PUBLIC_PROFILE) {
           window.ETHITH_OPEN_PUBLIC_PROFILE(stObj || key);
         }
