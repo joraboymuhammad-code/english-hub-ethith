@@ -2168,12 +2168,33 @@
       name: S.user.name,
       email: S.user.email || (studentId + '@student.ethith'),
       phone: stPhone,
+      classId: found.id,
       joinedAt: joinDateStr,
+      enrolledAt: Date.now(),
+      updatedAt: Date.now(),
       lastActive: Date.now(),
       dailyMinutes: S.user.dailyMinutes || 0,
       mistakes: (S.mistakes || []).length,
       isTester: false
     };
+
+    // Strict single-group invariant: remove student from ALL other classes before adding here
+    (S.classes || []).forEach(function(otherC) {
+      if (!otherC || otherC.id === found.id || !Array.isArray(otherC.students)) return;
+      var bLen = otherC.students.length;
+      otherC.students = otherC.students.filter(function(s) {
+        if (!s) return false;
+        return s.id !== studentId && (!S.user.email || !s.email || s.email.toLowerCase() !== S.user.email.toLowerCase());
+      });
+      if (otherC.students.length !== bLen) {
+        if (!Array.isArray(otherC.deletedStudentIds)) otherC.deletedStudentIds = [];
+        if (studentId && otherC.deletedStudentIds.indexOf(studentId) === -1) otherC.deletedStudentIds.push(studentId);
+      }
+    });
+    if (Array.isArray(found.deletedStudentIds)) {
+      found.deletedStudentIds = found.deletedStudentIds.filter(function(did) { return did !== studentId && did !== S.user.email; });
+    }
+    if (S.user) S.user.classId = found.id;
 
     if (!already) {
       if (testerSlotIdx !== -1) {

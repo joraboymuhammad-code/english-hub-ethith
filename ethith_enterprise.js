@@ -805,26 +805,36 @@ function persistCompactActiveFinance(st) {
     var rev = 0;
     var payout = 0;
 
+    var seenArchSt = {};
     (S.classes || []).forEach(function(cls) {
       (cls.students || []).forEach(function(st) {
+        if (!st || st.isTester || String(st.name || '').toLowerCase().indexOf('tester_') === 0) return;
         var stId = st.id || st.email;
-        var p = (cls.studentPayments && cls.studentPayments[stId]) ||
-                (S.finance.studentFees && S.finance.studentFees[stId]) ||
-                { fee: 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
+        if (!stId || seenArchSt[stId]) return;
+        seenArchSt[stId] = true;
+        var sf = S.finance.studentFees && S.finance.studentFees[stId];
+        var validSf = (sf && (!sf.classId || sf.classId === cls.id)) ? sf : null;
+        var p = (cls.studentPayments && cls.studentPayments[stId]) || validSf ||
+                { fee: Number(cls.studentMonthlyFee) || 300000, paid: 0, status: 'unpaid', method: '—', date: 'To‘lanmagan' };
         if (p.status === 'paid' || Number(p.paid) > 0) rev += (Number(p.paid) || 0);
-        octPayments[stId] = Object.assign({}, p, { classId: cls.id, className: cls.name, studentName: st.name });
+        octPayments[stId] = Object.assign({}, p, { classId: cls.id, className: cls.name, teacherId: cls.teacherId || '', studentName: st.name });
       });
     });
 
     (S.teachers || []).forEach(function(t) {
-      var sal = Number(t.computedLiveSalary) || Number(t.monthlySalary) || 0;
-      var share = (t.salarySharePercent !== undefined) ? Number(t.salarySharePercent) : 50;
-      var coll = Number(t.liveCollectedRevenue) || (share > 0 ? Math.round(sal / (share / 100)) : 0);
-      var retain = Number(t.centerRetainedShare) || (coll - sal);
+      var share = (t.salarySharePercent !== undefined && t.salarySharePercent !== null && t.salarySharePercent !== '') ? Number(t.salarySharePercent) : 50;
+      var coll = 0;
+      Object.keys(octPayments).forEach(function(sid) {
+        var op = octPayments[sid];
+        if (op && op.teacherId === t.id && Number(op.paid) > 0) coll += Number(op.paid);
+      });
+      var sal = Math.round(coll * (share / 100));
+      var retain = coll - sal;
       if (t.paidThisMonth === true) payout += sal;
       octSalaries[t.id] = {
         name: t.name,
         email: t.email || '',
+        salarySharePercent: share,
         paidThisMonth: (t.paidThisMonth === true),
         amount: sal,
         collectedRevenue: coll,
@@ -4259,10 +4269,12 @@ function persistCompactActiveFinance(st) {
       displayTeachers = (S.teachers || []).map(function(t) {
         addedArchT[t.id] = true;
         var at = archTMap[t.id] || {};
+        var archShare = (at.salarySharePercent !== undefined) ? Number(at.salarySharePercent) : ((t.salarySharePercent !== undefined) ? Number(t.salarySharePercent) : 50);
         return Object.assign({}, t, {
+          salarySharePercent: archShare,
           computedLiveSalary: at.amount !== undefined ? at.amount : 0,
-          liveCollectedRevenue: at.collectedRevenue !== undefined ? at.collectedRevenue : (at.amount ? at.amount * 2 : 0),
-          centerRetainedShare: at.centerRetainedShare !== undefined ? at.centerRetainedShare : (at.amount ? at.amount : 0),
+          liveCollectedRevenue: at.collectedRevenue !== undefined ? at.collectedRevenue : 0,
+          centerRetainedShare: at.centerRetainedShare !== undefined ? at.centerRetainedShare : 0,
           paidThisMonth: at.paidThisMonth === true,
           unpaidMonths: at.unpaidMonths || 0
         });
@@ -4279,10 +4291,14 @@ function persistCompactActiveFinance(st) {
           centerRetainedShare: Number(at.centerRetainedShare) || 0,
           paidThisMonth: at.paidThisMonth === true,
           unpaidMonths: Number(at.unpaidMonths) || 0,
-          salarySharePercent: 50
+          salarySharePercent: (at.salarySharePercent !== undefined) ? Number(at.salarySharePercent) : 50
         });
       });
     } else {
+      // Enforce global single-group student invariant before computing Finance totals
+      if (typeof window.ethithEnforceSingleGroupInvariant === 'function') {
+        window.ethithEnforceSingleGroupInvariant(S.classes, S.accounts);
+      }
       // LIVE REALTIME CURRENT MONTH (Strict per-student deduplication + class-scoped payment lookup!)
       // Prevents a student appearing in multiple classes from multiplying 300,000 into millions!
       var seenStudentMap = {};
@@ -4347,19 +4363,34 @@ function persistCompactActiveFinance(st) {
       totalRevenue = studentList.reduce(function(acc, s) { return acc + (Number(s.paid) || 0); }, 0);
       totalExpected = studentList.reduce(function(acc, s) { return acc + (Number(s.fee) || 0); }, 0);
 
-      // Realtime Teacher Payroll: Derived directly from deduplicated studentList for each teacher!
+      // Realtime Teacher Payroll: Strict 1-to-1 class->teacher mapping so every paid student's EXACT
+      // paid amount is multiplied strictly by THEIR teacher's configured salarySharePercent!
+      var classOwnerTeacherId = {};
+      (S.classes || []).forEach(function(cls) {
+        if (!cls || !cls.id) return;
+        var owner = (S.teachers || []).find(function(t) {
+          if (!t) return false;
+          if (cls.teacherId && t.id === cls.teacherId) return true;
+          if (Array.isArray(t.assignedClasses) && t.assignedClasses.indexOf(cls.id) !== -1) return true;
+          var tn = String(t.name || '').trim().toLowerCase();
+          var cn = String(cls.teacherName || cls.teacher || '').trim().toLowerCase();
+          return !!(tn && cn && tn === cn);
+        });
+        if (owner) classOwnerTeacherId[cls.id] = owner.id;
+      });
+
       (S.teachers || []).forEach(function(t) {
         var tPaidCount = 0;
         var tCollectedSum = 0;
-        var tShare = (t.salarySharePercent !== undefined) ? Number(t.salarySharePercent) : 50;
-        var tClassIds = {};
-        (S.classes || []).forEach(function(cls) {
-          if (cls && (cls.teacherId === t.id || (t.name && cls.teacherName && cls.teacherName.toLowerCase() === t.name.toLowerCase()))) {
-            tClassIds[cls.id] = true;
-          }
-        });
+        var tShare = (t.salarySharePercent !== undefined && t.salarySharePercent !== null && t.salarySharePercent !== '')
+          ? Number(t.salarySharePercent)
+          : 50;
+        if (isNaN(tShare) || tShare < 0) tShare = 0;
+        if (tShare > 100) tShare = 100;
+
         studentList.forEach(function(st) {
-          if (tClassIds[st.classId] && Number(st.paid) > 0) {
+          var ownerTid = classOwnerTeacherId[st.classId] || st.teacherId;
+          if (ownerTid === t.id && Number(st.paid) > 0) {
             tPaidCount++;
             tCollectedSum += Number(st.paid);
           }
@@ -4609,25 +4640,39 @@ function persistCompactActiveFinance(st) {
         }
       });
 
-      // 3. Compute Net Daily Flow
+      // 3. Compute Running Cumulative Monthly Revenue (grows monotonically as payments come in!) + Net Flow
+      var cumRevenue = new Array(daysInMonth).fill(0);
+      var runningRev = 0;
       var maxAbsVal = 0;
+      var activeEndDay = chartOpts.isArchive ? daysInMonth : Math.min(daysInMonth, Math.max(1, fallbackTodayDay));
       for (var i = 0; i < daysInMonth; i++) {
+        runningRev += dailyRevenue[i];
+        cumRevenue[i] = (i < activeEndDay || dailyRevenue[i] > 0) ? runningRev : null;
         dailyNet[i] = dailyRevenue[i] - dailyExpenses[i];
-        maxAbsVal = Math.max(maxAbsVal, dailyRevenue[i], dailyExpenses[i], Math.abs(dailyNet[i]));
+        maxAbsVal = Math.max(maxAbsVal, runningRev, dailyRevenue[i], dailyExpenses[i], Math.abs(dailyNet[i]));
       }
 
-      // Dynamic Y-axis scaling: reacts immediately whether daily flow is 300k, 2 mln, or 50 mln!
-      var yMax = 1000000;
-      if (maxAbsVal > 0) {
-        var padded = maxAbsVal * 1.25;
-        if (padded <= 500000) yMax = Math.ceil(padded / 100000) * 100000;
-        else if (padded <= 2000000) yMax = Math.ceil(padded / 250000) * 250000;
-        else if (padded <= 10000000) yMax = Math.ceil(padded / 1000000) * 1000000;
-        else yMax = Math.ceil(padded / 5000000) * 5000000;
+      // Unlimited Dynamic Y-Axis Scaling (auto-grows seamlessly: 300 ming -> 1 mln -> 15 mln -> 100 mln -> 1 mlrd+!)
+      function niceScaleCeil(val) {
+        if (!val || val <= 0) return 1000000;
+        var padded = val * 1.22;
+        var exp = Math.floor(Math.log10(padded));
+        var base = Math.pow(10, Math.max(4, exp - 1));
+        var steps = [1, 2, 2.5, 5, 10];
+        var ratio = padded / base;
+        for (var s = 0; s < steps.length; s++) {
+          if (ratio <= steps[s] * 10) {
+            var unit = steps[s] * base;
+            return Math.ceil(padded / unit) * unit;
+          }
+        }
+        return Math.ceil(padded / (base * 10)) * (base * 10);
       }
+
+      var yMax = maxAbsVal > 0 ? niceScaleCeil(maxAbsVal) : 1000000;
       var hasNegativeNet = dailyNet.some(function(v) { return v < 0; });
       var minNetVal = Math.min.apply(null, dailyNet.concat([0]));
-      var yMin = hasNegativeNet ? -Math.ceil(Math.abs(minNetVal) * 1.25 / 100000) * 100000 : 0;
+      var yMin = hasNegativeNet ? -niceScaleCeil(Math.abs(minNetVal)) : 0;
 
       // Update live flow badge if present
       var statusPill = document.getElementById('eeFinChartFlowStatus');
@@ -4654,11 +4699,11 @@ function persistCompactActiveFinance(st) {
 
       // Create glowing gradients for areas
       var gradRev = ctxL.createLinearGradient(0, 0, 0, 240);
-      gradRev.addColorStop(0, 'rgba(16, 185, 129, 0.38)');
-      gradRev.addColorStop(1, 'rgba(16, 185, 129, 0.01)');
+      gradRev.addColorStop(0, 'rgba(16, 185, 129, 0.36)');
+      gradRev.addColorStop(1, 'rgba(16, 185, 129, 0.02)');
 
       var gradExp = ctxL.createLinearGradient(0, 0, 0, 240);
-      gradExp.addColorStop(0, 'rgba(244, 63, 94, 0.28)');
+      gradExp.addColorStop(0, 'rgba(244, 63, 94, 0.25)');
       gradExp.addColorStop(1, 'rgba(244, 63, 94, 0.01)');
 
       _eeFinBarChartInst = new window.Chart(ctxL, {
@@ -4671,13 +4716,27 @@ function persistCompactActiveFinance(st) {
               data: dailyRevenue,
               borderColor: '#10b981',
               backgroundColor: gradRev,
-              borderWidth: 2.8,
+              borderWidth: 2.6,
               fill: true,
-              tension: 0.32,
+              tension: 0.3,
               pointBackgroundColor: '#10b981',
               pointBorderColor: '#fff',
-              pointRadius: function(ctx) { return ctx.raw > 0 ? 5 : 2.5; },
+              pointRadius: function(ctx) { return ctx.raw > 0 ? 5 : 2; },
               pointHoverRadius: 7
+            },
+            {
+              label: 'Oylik Jamlangan Tushum (so‘m)',
+              data: cumRevenue,
+              borderColor: '#38bdf8',
+              backgroundColor: 'transparent',
+              borderWidth: 2.4,
+              fill: false,
+              tension: 0.25,
+              spanGaps: false,
+              pointBackgroundColor: '#38bdf8',
+              pointBorderColor: '#fff',
+              pointRadius: function(ctx) { return ctx.raw > 0 ? 3.5 : 1.5; },
+              pointHoverRadius: 6
             },
             {
               label: 'Kunlik Chiqim (so‘m)',
@@ -4686,25 +4745,11 @@ function persistCompactActiveFinance(st) {
               backgroundColor: gradExp,
               borderWidth: 2.2,
               fill: true,
-              tension: 0.32,
+              tension: 0.3,
               pointBackgroundColor: '#f43f5e',
               pointBorderColor: '#fff',
-              pointRadius: function(ctx) { return ctx.raw > 0 ? 5 : 2.5; },
+              pointRadius: function(ctx) { return ctx.raw > 0 ? 5 : 2; },
               pointHoverRadius: 7
-            },
-            {
-              label: 'Sof Oqim (Tushum - Chiqim)',
-              data: dailyNet,
-              borderColor: '#38bdf8',
-              backgroundColor: 'transparent',
-              borderWidth: 2,
-              borderDash: [5, 4],
-              fill: false,
-              tension: 0.32,
-              pointBackgroundColor: '#38bdf8',
-              pointBorderColor: '#fff',
-              pointRadius: function(ctx) { return ctx.raw !== 0 ? 4 : 2; },
-              pointHoverRadius: 6
             }
           ]
         },
@@ -4743,15 +4788,16 @@ function persistCompactActiveFinance(st) {
             },
             y: {
               min: yMin,
-              suggestedMax: yMax,
+              max: yMax,
               grid: { color: 'rgba(255,255,255,0.06)' },
               ticks: {
                 color: '#94a3b8',
-                maxTicksLimit: 6,
+                maxTicksLimit: 7,
                 callback: function(v) {
                   if (v === 0) return '0 so‘m';
                   var av = Math.abs(v);
                   var sgn = v < 0 ? '-' : '';
+                  if (av >= 1000000000) return sgn + (av / 1000000000).toFixed(av % 1000000000 === 0 ? 0 : 2) + ' mlrd';
                   if (av >= 1000000) return sgn + (av / 1000000).toFixed(av % 1000000 === 0 ? 0 : 1) + ' mln';
                   if (av >= 1000) return sgn + Math.round(av / 1000) + ' ming';
                   return v + ' so‘m';
@@ -4774,19 +4820,39 @@ function persistCompactActiveFinance(st) {
       var expSum = Number(totalExpenses) || 0;
       var salPaid = Number(paidTeacherPayout) || 0;
       var radarStudents = Array.isArray(chartOpts.studentList) ? chartOpts.studentList : [];
+      var radarTeachers = Array.isArray(chartOpts.teachers) ? chartOpts.teachers : (S.teachers || []);
+
+      // Per-teacher exact percentage-based payroll metrics for Radar & live breakdown
+      var totalTeacherEarned = 0;
+      var activeTeacherBreakdown = [];
+      radarTeachers.forEach(function(t) {
+        if (!t) return;
+        var col = Number(t.liveCollectedRevenue) || 0;
+        var share = (t.salarySharePercent !== undefined && t.salarySharePercent !== null && t.salarySharePercent !== '')
+          ? Number(t.salarySharePercent)
+          : 50;
+        var earned = (t.computedLiveSalary !== undefined) ? Number(t.computedLiveSalary) : Math.round(col * (share / 100));
+        totalTeacherEarned += earned;
+        if (col > 0) {
+          activeTeacherBreakdown.push({
+            name: t.name || 'Ustoz',
+            paidCount: Number(t.livePaidStudents) || 0,
+            collected: col,
+            sharePct: share,
+            salary: earned,
+            centerShare: col - earned,
+            paidThisMonth: t.paidThisMonth === true
+          });
+        }
+      });
 
       var totalStudents = radarStudents.length;
       var totalPaidCount = radarStudents.filter(function(s) { return Number(s && s.paid) > 0; }).length;
-      var totalCap = 0;
       var totalPresent = 0;
       var totalLessonRecords = 0;
       if (S && Array.isArray(S.classes)) {
         S.classes.forEach(function(c) {
           if (!c) return;
-          var activeInCls = radarStudents.filter(function(s) { return s.classId === c.id; }).length;
-          if (activeInCls > 0) {
-            totalCap += (Number(c.maxCapacity || c.capacity) || 18);
-          }
           if (c.attendance && c.attendance.records) {
             for (var dk in c.attendance.records) {
               var dayRecs = c.attendance.records[dk] || {};
@@ -4803,22 +4869,40 @@ function persistCompactActiveFinance(st) {
         });
       }
 
-      // 100% REAL DATA ONLY — ZERO fake hardcoded fallback scores!
-      var sigimScore = totalCap > 0 ? Math.min(100, Math.round((totalStudents / totalCap) * 100)) : 0;
+      // 100% REAL PER-TEACHER & FINANCIAL RADAR SCORES (ZERO hardcoded fallbacks!)
       var intizomScore = totalStudents > 0 ? Math.min(100, Math.round((totalPaidCount / totalStudents) * 100)) : 0;
+      // Weighted teacher share % from actual paid students & each teacher's configured salarySharePercent!
+      var teacherShareScore = rev > 0 ? Math.min(100, Math.round((totalTeacherEarned / rev) * 100)) : 0;
       var davomatScore = totalLessonRecords > 0 ? Math.min(100, Math.round((totalPresent / totalLessonRecords) * 100)) : 0;
       var netP = rev - salPaid - expSum;
       var rentabellikScore = rev > 0 ? Math.min(100, Math.max(0, Math.round((netP / rev) * 100))) : 0;
       var xarajatScore = rev > 0 ? Math.min(100, Math.max(0, Math.round(100 - ((expSum + salPaid) / rev) * 100))) : 0;
-      var kpiScore = (rev > 0 || totalLessonRecords > 0) ? Math.min(100, Math.round((intizomScore * 0.5) + (davomatScore * 0.5))) : 0;
+      var payrollPaidPct = totalTeacherEarned > 0 ? Math.min(100, Math.round((salPaid / totalTeacherEarned) * 100)) : 0;
+
+      // Render live per-teacher percentage salary pills right beneath the Radar canvas
+      var breakdownEl = document.getElementById('eeFinRadarTeacherBreakdown');
+      if (breakdownEl) {
+        if (activeTeacherBreakdown.length === 0) {
+          breakdownEl.innerHTML = '<span style="font-size:11px;color:#64748b;font-weight:700;">Hozircha oylik to‘lov tushgan ustoz yo‘q — o‘quvchi to‘laganda ustozning belgilangan % ulushi avtomatik hisoblanadi.</span>';
+        } else {
+          breakdownEl.innerHTML = activeTeacherBreakdown.map(function(tb) {
+            return '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;color:#e2e8f0;">' +
+              '<b style="color:#38bdf8;">' + esc(tb.name) + '</b>' +
+              '<span style="color:#c084fc;">(' + tb.sharePct + '%)</span>:' +
+              '<b style="color:#34d399;font-family:monospace;">' + fmtUZS(tb.salary) + '</b>' +
+              '<span style="color:#94a3b8;font-size:10px;">/ ' + fmtUZS(tb.collected) + '</span>' +
+            '</span>';
+          }).join('');
+        }
+      }
 
       _eeFinRadarChartInst = new window.Chart(ctxR, {
         type: 'radar',
         data: {
-          labels: ['To‘lov Intizomi', 'O‘qituvchi KPI', 'Davomat', 'Rentabellik', 'Xarajat Nazorati', 'Guruh Sig‘imi'],
+          labels: ['To‘lov Intizomi', 'Ustozlar Ulushi (%)', 'Davomat', 'Rentabellik', 'Xarajat Nazorati', 'Oylik To‘lanishi'],
           datasets: [{
-            label: 'Markaz Samaradorlik Radari (%)',
-            data: [intizomScore, kpiScore, davomatScore, rentabellikScore, xarajatScore, sigimScore],
+            label: 'Moliya & Ustoz Foiz Radari (%)',
+            data: [intizomScore, teacherShareScore, davomatScore, rentabellikScore, xarajatScore, payrollPaidPct],
             backgroundColor: 'rgba(56, 189, 248, 0.25)',
             borderColor: '#38bdf8',
             pointBackgroundColor: '#38bdf8',
@@ -4839,7 +4923,22 @@ function persistCompactActiveFinance(st) {
             tooltip: {
               callbacks: {
                 label: function(c) {
+                  var idx = c.dataIndex;
+                  if (idx === 0) return ' To‘lov Intizomi: ' + c.raw + '% (' + totalPaidCount + '/' + totalStudents + ' ta, ' + fmtUZS(rev) + ')';
+                  if (idx === 1) return ' Ustozlar Ulushi: ' + c.raw + '% (Jami hisoblangan maosh: ' + fmtUZS(totalTeacherEarned) + ')';
+                  if (idx === 2) return ' Davomat: ' + c.raw + '% (' + totalPresent + '/' + totalLessonRecords + ')';
+                  if (idx === 3) return ' Rentabellik: ' + c.raw + '% (Sof foyda: ' + fmtUZS(netP) + ')';
+                  if (idx === 4) return ' Xarajat Nazorati: ' + c.raw + '% (Xarajatlar: ' + fmtUZS(expSum) + ')';
+                  if (idx === 5) return ' Oylik To‘lanishi: ' + c.raw + '% (' + fmtUZS(salPaid) + ' / ' + fmtUZS(totalTeacherEarned) + ')';
                   return ' ' + c.dataset.label + ': ' + c.raw + '%';
+                },
+                afterLabel: function(c) {
+                  if (c.dataIndex === 1 && activeTeacherBreakdown.length > 0) {
+                    return activeTeacherBreakdown.map(function(tb) {
+                      return '  • ' + tb.name + ': ' + fmtUZS(tb.collected) + ' × ' + tb.sharePct + '% = ' + fmtUZS(tb.salary);
+                    });
+                  }
+                  return '';
                 }
               }
             }
@@ -4940,10 +5039,11 @@ function persistCompactActiveFinance(st) {
       '</div>' +
       '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:22px;backdrop-filter:blur(20px);">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">' +
-          '<h3 style="margin:0;font-size:15.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;">' + oIco('target') + ' 360° Moliya va Markaz Rentabellik Radari</h3>' +
-          '<span style="font-size:11px;font-weight:800;color:#10b981;background:rgba(16,185,129,0.15);padding:3px 9px;border-radius:6px;border:1px solid rgba(16,185,129,0.3);">6 O‘Q TIZIMI</span>' +
+          '<h3 style="margin:0;font-size:15.5px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;">' + oIco('target') + ' 360° Moliya va Ustoz Foiz Radari</h3>' +
+          '<span style="font-size:11px;font-weight:800;color:#10b981;background:rgba(16,185,129,0.15);padding:3px 9px;border-radius:6px;border:1px solid rgba(16,185,129,0.3);">FOIZLI OYLIK</span>' +
         '</div>' +
         '<div style="position:relative;height:250px;width:100%;"><canvas id="eeFinanceRadarChart"></canvas></div>' +
+        '<div id="eeFinRadarTeacherBreakdown" style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.1);display:flex;flex-wrap:wrap;gap:6px;align-items:center;"></div>' +
       '</div>' +
     '</div>';
 
@@ -5206,7 +5306,7 @@ function persistCompactActiveFinance(st) {
             '<span style="display:inline-flex;align-items:center;gap:8px;">' + eIco('receipt') + ' Markaz Xarajatlari Boshqaruvi</span>' +
             '<span style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.4);color:#fca5a5;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:800;">Jami: ' + fmtUZS(totalExp) + '</span>' +
           '</h3>' +
-          '<div style="font-size:12.5px;color:#94a3b8;margin-top:4px;">Tok, ijara, kommunal, internet va boshqa moddiy xarajatlar real vaqtda saqlanadi.</div>' +
+          '<div style="font-size:12.5px;color:#94a3b8;margin-top:4px;">Tok, ijara, kommunal, internet va boshqa moddiy xarajatlar doimiy saqlanadi (kiritilgan xarajatni o‘chirib bo‘lmaydi).</div>' +
         '</div>' +
         (!isArchive
           ? '<button id="eeBtnAddExpenseInner" style="background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(239,68,68,0.4);display:inline-flex;align-items:center;gap:6px;">' + eIco('plus') + ' Yangi Xarajat Kiritish</button>'
@@ -5239,7 +5339,7 @@ function persistCompactActiveFinance(st) {
                 '<div style="font-size:11px;color:#94a3b8;font-weight:700;margin-top:3px;text-transform:uppercase;letter-spacing:0.5px;">' + esc(catName) + '</div>' +
               '</div>' +
             '</div>' +
-            (!isArchive ? '<button class="ee-fin-del-exp-btn" data-eid="' + esc(e.id) + '" title="Xarajatni o‘chirish" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;">' + eIco('trash') + '</button>' : '') +
+            '<span title="Xarajatlar himoyalangan — o‘chirib bo‘lmaydi" style="background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.28);color:#94a3b8;border-radius:8px;padding:4px 8px;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">' + eIco('lock') + ' Himoyalangan</span>' +
           '</div>' +
           '<div style="display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;margin-top:2px;">' +
             '<div>' +
@@ -5516,29 +5616,7 @@ function persistCompactActiveFinance(st) {
       }
     });
 
-    container.querySelectorAll('.ee-fin-del-exp-btn').forEach(function(btn) {
-      btn.onclick = function() {
-        if (isViewingArchive) return;
-        var eid = btn.getAttribute('data-eid');
-        if (!eid || !S.finance || !Array.isArray(S.finance.expenses)) return;
-        if (!confirm("Ushbu xarajatni joriy oydan o‘chirmoqchimisiz?")) return;
-        S.finance.expenses = S.finance.expenses.filter(function(ex) { return ex && ex.id !== eid; });
-        if (!Array.isArray(S.finance.deletedExpenseIds)) S.finance.deletedExpenseIds = [];
-        if (S.finance.deletedExpenseIds.indexOf(eid) === -1) S.finance.deletedExpenseIds.push(eid);
-        try {
-          var delArr = JSON.parse(localStorage.getItem('ethith_deleted_expense_ids') || '[]');
-          if (!Array.isArray(delArr)) delArr = [];
-          if (delArr.indexOf(eid) === -1) delArr.push(eid);
-          localStorage.setItem('ethith_deleted_expense_ids', JSON.stringify(delArr));
-        } catch(e) {}
-        saveStore();
-        if (window.EthithSync && typeof window.EthithSync.publishLive === 'function') {
-          window.EthithSync.publishLive({ type: 'EXPENSE_DELETED', expenseId: eid });
-        }
-        showToast("Xarajat joriy oydan o‘chirildi");
-        EE.renderFinanceUnifiedView(container, 'expenses');
-      };
-    });
+    // Expenses are permanently protected and CANNOT be deleted (audit-safe ledger)
 
     // Export to Excel
     var exportBtn = container.querySelector('#eeBtnExportFinExcel');
@@ -6649,14 +6727,15 @@ function persistCompactActiveFinance(st) {
             c.students = c.students.filter(function(s) {
               return (s.id && s.id !== curU.id) && (!s.email || !curU.email || s.email.toLowerCase().trim() !== curU.email.toLowerCase().trim());
             });
-            if (c.students.length !== beforeLen && window.ethithReplenishTesterSlots) {
-              window.ethithReplenishTesterSlots(c);
+            if (c.students.length !== beforeLen) {
+              if (!Array.isArray(c.deletedStudentIds)) c.deletedStudentIds = [];
+              if (curU.id && c.deletedStudentIds.indexOf(curU.id) === -1) c.deletedStudentIds.push(curU.id);
             }
           }
         });
 
         if (!cls.students) cls.students = [];
-        var stRec = { id: curU.id, name: curU.name, email: curU.email, isTester: false, joinedAt: new Date().toISOString().split('T')[0] };
+        var stRec = { id: curU.id, name: curU.name, email: curU.email, classId: cls.id, isTester: false, joinedAt: new Date().toISOString().split('T')[0], enrolledAt: Date.now(), updatedAt: Date.now() };
         if (testerSlotIdx !== -1) {
           cls.students[testerSlotIdx] = stRec;
         } else {
@@ -7000,8 +7079,9 @@ function persistCompactActiveFinance(st) {
           other.students = other.students.filter(function(s) {
             return (s.id && s.id !== stId) && (!s.email || s.email.toLowerCase().trim() !== nEmail);
           });
-          if (other.students.length !== beforeLen && window.ethithReplenishTesterSlots) {
-            window.ethithReplenishTesterSlots(other);
+          if (other.students.length !== beforeLen) {
+            if (!Array.isArray(other.deletedStudentIds)) other.deletedStudentIds = [];
+            if (stId && other.deletedStudentIds.indexOf(stId) === -1) other.deletedStudentIds.push(stId);
           }
         }
       });
@@ -7017,8 +7097,11 @@ function persistCompactActiveFinance(st) {
           id: stId,
           name: nName,
           email: nEmail,
+          classId: cls.id,
           role: 'student',
           joinedAt: new Date().toISOString().split('T')[0],
+          enrolledAt: Date.now(),
+          updatedAt: Date.now(),
           isTester: false
         };
         var testerIdx = cls.students.findIndex(function(s) {
@@ -7178,8 +7261,9 @@ function persistCompactActiveFinance(st) {
               other.students = other.students.filter(function(s) {
                 return (s.id && s.id !== acc.id) && (!s.email || !acc.email || s.email.toLowerCase().trim() !== acc.email.toLowerCase().trim());
               });
-              if (other.students.length !== beforeLen && window.ethithReplenishTesterSlots) {
-                window.ethithReplenishTesterSlots(other);
+              if (other.students.length !== beforeLen) {
+                if (!Array.isArray(other.deletedStudentIds)) other.deletedStudentIds = [];
+                if (acc.id && other.deletedStudentIds.indexOf(acc.id) === -1) other.deletedStudentIds.push(acc.id);
               }
             }
           });
@@ -7189,8 +7273,11 @@ function persistCompactActiveFinance(st) {
             id: acc.id,
             name: acc.name,
             email: acc.email,
+            classId: cls.id,
             role: 'student',
             joinedAt: new Date().toISOString().split('T')[0],
+            enrolledAt: Date.now(),
+            updatedAt: Date.now(),
             isTester: false
           };
           var testerIdx = cls.students.findIndex(function(s) {
@@ -7224,12 +7311,13 @@ function persistCompactActiveFinance(st) {
           var oldCls = (S.classes || []).find(function(c) { return c.id === oldClsId; });
           if (!acc) return;
 
-          // Remove from old class and replenish tester slot so it keeps 18
+          // Remove from old class cleanly (NO fake tester slots + record in deletedStudentIds!)
           if (oldCls && Array.isArray(oldCls.students)) {
             oldCls.students = oldCls.students.filter(function(s) {
               return (s.id && s.id !== acc.id) && (!s.email || !acc.email || s.email.toLowerCase().trim() !== acc.email.toLowerCase().trim());
             });
-            if (window.ethithReplenishTesterSlots) window.ethithReplenishTesterSlots(oldCls);
+            if (!Array.isArray(oldCls.deletedStudentIds)) oldCls.deletedStudentIds = [];
+            if (acc.id && oldCls.deletedStudentIds.indexOf(acc.id) === -1) oldCls.deletedStudentIds.push(acc.id);
           }
 
           // Strict Single Group Rule: remove from any other class too
@@ -7239,8 +7327,9 @@ function persistCompactActiveFinance(st) {
               other.students = other.students.filter(function(s) {
                 return (s.id && s.id !== acc.id) && (!s.email || !acc.email || s.email.toLowerCase().trim() !== acc.email.toLowerCase().trim());
               });
-              if (other.students.length !== beforeLen && window.ethithReplenishTesterSlots) {
-                window.ethithReplenishTesterSlots(other);
+              if (other.students.length !== beforeLen) {
+                if (!Array.isArray(other.deletedStudentIds)) other.deletedStudentIds = [];
+                if (acc.id && other.deletedStudentIds.indexOf(acc.id) === -1) other.deletedStudentIds.push(acc.id);
               }
             }
           });
@@ -7250,8 +7339,11 @@ function persistCompactActiveFinance(st) {
             id: acc.id,
             name: acc.name,
             email: acc.email,
+            classId: cls.id,
             role: 'student',
             joinedAt: new Date().toISOString().split('T')[0],
+            transferredAt: Date.now(),
+            updatedAt: Date.now(),
             isTester: false
           };
           var testerIdx = cls.students.findIndex(function(s) {

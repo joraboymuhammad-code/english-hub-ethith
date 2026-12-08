@@ -1069,23 +1069,7 @@
     }
 
     if (event.type === 'EXPENSE_DELETED' && event.expenseId) {
-      if (!S.finance) S.finance = { studentFees: {}, expenses: [], lastActiveMonthKey: '', monthlyHistory: {} };
-      if (!Array.isArray(S.finance.deletedExpenseIds)) S.finance.deletedExpenseIds = [];
-      if (S.finance.deletedExpenseIds.indexOf(event.expenseId) === -1) S.finance.deletedExpenseIds.push(event.expenseId);
-      if (Array.isArray(S.finance.expenses)) {
-        S.finance.expenses = S.finance.expenses.filter(function(ex) { return ex && ex.id !== event.expenseId; });
-      }
-      try {
-        var delExp = JSON.parse(localStorage.getItem('ethith_deleted_expense_ids') || '[]');
-        if (!Array.isArray(delExp)) delExp = [];
-        if (delExp.indexOf(event.expenseId) === -1) delExp.push(event.expenseId);
-        localStorage.setItem('ethith_deleted_expense_ids', JSON.stringify(delExp));
-      } catch(e) {}
-      if (window.EthithEnterprise && typeof window.EthithEnterprise.persistCompactActiveFinance === 'function') {
-        window.EthithEnterprise.persistCompactActiveFinance(S);
-      }
-      if (window.EthithApp && typeof window.EthithApp.saveState === 'function') window.EthithApp.saveState();
-      refreshLiveViewsAfterSync({ finance: true });
+      // Expenses are permanently protected against deletion across all devices
       return;
     }
 
@@ -1469,15 +1453,21 @@
         Object.assign(targetCls.studentPayments, event.studentPayments);
       }
 
-      // Enforce single-group rule: remove this student from any other class
+      // Enforce single-group rule: remove this student from ALL other classes AND record in deletedStudentIds
       if (event.student.id && Array.isArray(classes)) {
         classes.forEach(function(otherC) {
           if (!otherC || otherC.id === targetCls.id || !Array.isArray(otherC.students)) return;
+          var bLen = otherC.students.length;
           otherC.students = otherC.students.filter(function(s) {
-            return !(s && s.id === event.student.id);
+            return !(s && (s.id === event.student.id || (event.student.login && s.login && s.login.toLowerCase() === event.student.login.toLowerCase())));
           });
+          if (otherC.students.length !== bLen) {
+            if (!Array.isArray(otherC.deletedStudentIds)) otherC.deletedStudentIds = [];
+            if (otherC.deletedStudentIds.indexOf(event.student.id) === -1) otherC.deletedStudentIds.push(event.student.id);
+          }
         });
       }
+      event.student.classId = targetCls.id;
 
       // Revoke oldLogin/oldEmail if student's name & credentials changed during edit
       var enrOldLogin = String(event.oldLogin || '').trim().toLowerCase();
@@ -1797,9 +1787,16 @@
         fromCls.students = fromCls.students.filter(function(s) {
           return s.id !== trStId && (!trStObj || s.email !== trStObj.email);
         });
-        if (window.ethithReplenishTesterSlots) window.ethithReplenishTesterSlots(fromCls);
+        if (!Array.isArray(fromCls.deletedStudentIds)) fromCls.deletedStudentIds = [];
+        if (trStId && fromCls.deletedStudentIds.indexOf(trStId) === -1) fromCls.deletedStudentIds.push(trStId);
       }
       if (toCls && trStObj) {
+        trStObj.classId = toCls.id;
+        trStObj.transferredAt = event.ts || Date.now();
+        trStObj.updatedAt = event.ts || Date.now();
+        if (Array.isArray(toCls.deletedStudentIds)) {
+          toCls.deletedStudentIds = toCls.deletedStudentIds.filter(function(did) { return did !== trStId && did !== trStObj.email && did !== trStObj.login; });
+        }
         if (!toCls.students) toCls.students = [];
         var tIdx = toCls.students.findIndex(function(s) {
           return s.isTester || (s.name && s.name.startsWith('tester_'));
@@ -1808,6 +1805,9 @@
           toCls.students[tIdx] = trStObj;
         } else if (!toCls.students.some(function(s) { return s.id === trStId; })) {
           toCls.students.push(trStObj);
+        }
+        if (typeof window.ethithEnforceSingleGroupInvariant === 'function') {
+          window.ethithEnforceSingleGroupInvariant(classes, S.accounts);
         }
       }
       uiNeedsRefresh = true;
@@ -3321,13 +3321,29 @@
         rc.students.forEach(function(rStudent) {
           if (!rStudent) return;
           var isTester = rStudent.isTester || (rStudent.name && rStudent.name.toLowerCase().startsWith('tester_'));
-          if (remoteHasReal && isTester) return; // Never add tester slots if real students exist!
+          if (isTester) return; // NEVER inject fake tester_ ghost slots during sync!
 
           var isDel = (rStudent.id && allDels.indexOf(rStudent.id) !== -1) ||
                       (rStudent.email && allDels.indexOf(rStudent.email) !== -1) ||
                       (rStudent.login && allDels.indexOf(rStudent.login) !== -1) ||
                       (rStudent.name && allDels.indexOf(rStudent.name) !== -1);
           if (isDel) return;
+
+          // GLOBAL SINGLE-GROUP GUARD: Never push rStudent into localCls if they belong to ANOTHER class with a newer/equal timestamp!
+          var rTs = Math.max(Number(rStudent.transferredAt) || 0, Number(rStudent.enrolledAt) || 0, Number(rStudent.updatedAt) || 0);
+          var ownedElsewhere = localClasses.some(function(otherC) {
+            if (!otherC || otherC.id === localCls.id || !Array.isArray(otherC.students)) return false;
+            return otherC.students.some(function(os) {
+              if (!os) return false;
+              var same = (rStudent.id && os.id === rStudent.id) ||
+                         (rStudent.login && os.login && os.login.toLowerCase() === rStudent.login.toLowerCase()) ||
+                         (rStudent.email && os.email && os.email.toLowerCase() === rStudent.email.toLowerCase());
+              if (!same) return false;
+              var oTs = Math.max(Number(os.transferredAt) || 0, Number(os.enrolledAt) || 0, Number(os.updatedAt) || 0);
+              return oTs >= rTs || (os.classId && os.classId === otherC.id && rStudent.classId !== localCls.id);
+            });
+          });
+          if (ownedElsewhere) return;
 
           var exists = localCls.students.find(function(s) {
             return (s.email && s.email === rStudent.email) ||
@@ -3337,6 +3353,7 @@
           });
 
           if (!exists) {
+            rStudent.classId = localCls.id;
             localCls.students.push(rStudent);
             changed = true;
           } else {
@@ -3574,6 +3591,12 @@
         }
       }
     });
+
+    // Enforce strict global 1-student = 1-group invariant after merging all classes!
+    if (typeof window.ethithEnforceSingleGroupInvariant === 'function') {
+      var invChanged = window.ethithEnforceSingleGroupInvariant(localClasses, window.S && window.S.accounts);
+      if (invChanged) changed = true;
+    }
 
     return changed;
   }
@@ -4256,6 +4279,11 @@
           }) : []
         };
 
+        // Enforce strict global 1-student = 1-group invariant before pushing to shared_store.json!
+        if (typeof window.ethithEnforceSingleGroupInvariant === 'function') {
+          window.ethithEnforceSingleGroupInvariant(cleanClasses, cleanAccounts);
+        }
+
         var contentObj = {
           classes: cleanClasses,
           exams: cleanExams,
@@ -4409,21 +4437,7 @@
     } catch(e) {}
 
     if (remoteFin && typeof remoteFin === 'object') {
-      if (Array.isArray(remoteFin.deletedExpenseIds)) {
-        remoteFin.deletedExpenseIds.forEach(function(id) {
-          if (S.finance.deletedExpenseIds.indexOf(id) === -1) {
-            S.finance.deletedExpenseIds.push(id);
-            fChanged = true;
-          }
-        });
-      }
-      var delExpIds = S.finance.deletedExpenseIds;
-      if (delExpIds.length > 0) {
-        var beforeLen = S.finance.expenses.length;
-        S.finance.expenses = S.finance.expenses.filter(function(ex) { return ex && delExpIds.indexOf(ex.id) === -1; });
-        if (S.finance.expenses.length !== beforeLen) fChanged = true;
-      }
-
+      // Expenses are permanently protected against deletion — merge additively, NEVER strip existing expenses!
       if (remoteFin.monthlyHistory && typeof remoteFin.monthlyHistory === 'object') {
         Object.keys(remoteFin.monthlyHistory).forEach(function(mk) {
           var rArch = remoteFin.monthlyHistory[mk];
@@ -4458,7 +4472,7 @@
       }
       if (Array.isArray(remoteFin.expenses)) {
         remoteFin.expenses.forEach(function(re) {
-          if (re && re.id && delExpIds.indexOf(re.id) === -1 && !S.finance.expenses.some(function(le) { return le && le.id === re.id; })) {
+          if (re && re.id && !S.finance.expenses.some(function(le) { return le && le.id === re.id; })) {
             S.finance.expenses.push(re);
             fChanged = true;
           }

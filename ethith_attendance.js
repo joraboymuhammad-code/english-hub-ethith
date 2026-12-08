@@ -946,10 +946,177 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       }
     });
 
+    // GLOBAL IRONCLAD INVARIANT: 1 real student = strictly 1 group (0 cross-group leaks, 0 fake tester_ ghosts!)
+    enforceSingleGroupInvariant(sClasses, S.accounts);
+
     if (window.S) window.S.classes = sClasses;
     if (window.EthithApp && window.EthithApp.state) window.EthithApp.state.classes = sClasses;
     return sClasses;
   }
+
+  function enforceSingleGroupInvariant(classes, accounts) {
+    if (!Array.isArray(classes) || classes.length === 0) return false;
+    var mutated = false;
+
+    // Build account classId lookup
+    var accClassById = {};
+    var accClassByLogin = {};
+    var accClassByEmail = {};
+    if (Array.isArray(accounts)) {
+      accounts.forEach(function(a) {
+        if (!a || !a.classId) return;
+        if (a.id) accClassById[String(a.id)] = a.classId;
+        if (a.login) accClassByLogin[String(a.login).trim().toLowerCase()] = a.classId;
+        if (a.email) accClassByEmail[String(a.email).trim().toLowerCase()] = a.classId;
+      });
+    }
+
+    // Pass 1: Purge ALL fake tester_ slots & build canonical identity -> best class map
+    var bestOwner = {}; // canonicalKey -> { clsId, ts, score }
+    function getStudentKeys(st) {
+      var keys = [];
+      if (st.id) keys.push('id:' + String(st.id).trim());
+      var lg = String(st.login || '').trim().toLowerCase();
+      if (lg && lg.indexOf('tester_') !== 0) keys.push('login:' + lg);
+      var em = String(st.email || '').trim().toLowerCase();
+      if (em && em.indexOf('tester_') !== 0 && em.indexOf('@') !== -1) keys.push('email:' + em);
+      var nm = String(st.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      var ph = String(st.phone || st.parentPhone || '').replace(/\D+/g, '');
+      if (nm && nm.length >= 3 && ph.length >= 7) {
+        keys.push('namephone:' + nm + '|' + ph.slice(-9));
+      }
+      return keys;
+    }
+
+    classes.forEach(function(cls) {
+      if (!cls || !Array.isArray(cls.students)) return;
+      var beforeLen = cls.students.length;
+      // Strip dummy tester_ slots & broken nulls
+      cls.students = cls.students.filter(function(st) {
+        if (!st || typeof st !== 'object') return false;
+        var nm = String(st.name || '').trim().toLowerCase();
+        var idLow = String(st.id || '').trim().toLowerCase();
+        if (st.isTester === true || nm.indexOf('tester_') === 0 || idLow.indexOf('std_tester_') === 0) return false;
+        return true;
+      });
+      if (cls.students.length !== beforeLen) mutated = true;
+
+      cls.students.forEach(function(st) {
+        var ts = Math.max(
+          Number(st.transferredAt) || 0,
+          Number(st.enrolledAt) || 0,
+          Number(st.updatedAt) || 0,
+          st.joinedAt ? (Date.parse(st.joinedAt) || 0) : 0
+        );
+        var hasPay = !!(cls.studentPayments && st.id && cls.studentPayments[st.id] && Number(cls.studentPayments[st.id].paid) > 0);
+        var explicitMatch = (st.classId && st.classId === cls.id) ? 1 : 0;
+        var accCid = (st.id && accClassById[String(st.id)]) ||
+                     (st.login && accClassByLogin[String(st.login).trim().toLowerCase()]) ||
+                     (st.email && accClassByEmail[String(st.email).trim().toLowerCase()]) || '';
+        var accMatch = (accCid && accCid === cls.id) ? 1 : 0;
+        var score = (hasPay ? 4 : 0) + (explicitMatch ? 2 : 0) + (accMatch ? 1 : 0);
+
+        var keys = getStudentKeys(st);
+        // Find if any key already has an owner
+        var existingBest = null;
+        for (var i = 0; i < keys.length; i++) {
+          if (bestOwner[keys[i]]) {
+            existingBest = bestOwner[keys[i]];
+            break;
+          }
+        }
+        var win = !existingBest ||
+                  (ts > existingBest.ts) ||
+                  (ts === existingBest.ts && score > existingBest.score);
+        if (win) {
+          var rec = { clsId: cls.id, ts: ts, score: score };
+          for (var j = 0; j < keys.length; j++) bestOwner[keys[j]] = rec;
+        }
+      });
+    });
+
+    // Pass 2: Enforce strictly 1 class per student + clean orphan customStudentNames/Phones
+    classes.forEach(function(cls) {
+      if (!cls || !Array.isArray(cls.students)) return;
+      var seenInThisClass = {};
+      var cleaned = [];
+      cls.students.forEach(function(st) {
+        var keys = getStudentKeys(st);
+        var belongsHere = true;
+        for (var i = 0; i < keys.length; i++) {
+          var owner = bestOwner[keys[i]];
+          if (owner && owner.clsId !== cls.id) {
+            belongsHere = false;
+            break;
+          }
+        }
+        if (!belongsHere) {
+          mutated = true;
+          return;
+        }
+        // Also deduplicate inside the SAME class
+        var dupLocal = false;
+        for (var k = 0; k < keys.length; k++) {
+          if (seenInThisClass[keys[k]]) { dupLocal = true; break; }
+        }
+        if (dupLocal) {
+          mutated = true;
+          return;
+        }
+        for (var m = 0; m < keys.length; m++) seenInThisClass[keys[m]] = true;
+        st.classId = cls.id;
+        cleaned.push(st);
+      });
+      if (cleaned.length !== cls.students.length) {
+        cls.students = cleaned;
+        mutated = true;
+      }
+
+      // Clean orphan customStudentNames & customStudentPhones so ghost keys never linger
+      var validKeys = {};
+      cls.students.forEach(function(st) {
+        if (st.id) validKeys[st.id] = true;
+        if (st.login) {
+          validKeys[st.login] = true;
+          validKeys['std_' + st.login] = true;
+        }
+        if (st.email) validKeys[st.email] = true;
+      });
+      if (cls.customStudentNames && typeof cls.customStudentNames === 'object') {
+        Object.keys(cls.customStudentNames).forEach(function(ck) {
+          if (!validKeys[ck]) {
+            delete cls.customStudentNames[ck];
+            mutated = true;
+          }
+        });
+      }
+      if (cls.customStudentPhones && typeof cls.customStudentPhones === 'object') {
+        Object.keys(cls.customStudentPhones).forEach(function(ck) {
+          if (!validKeys[ck]) {
+            delete cls.customStudentPhones[ck];
+            mutated = true;
+          }
+        });
+      }
+    });
+
+    // Keep S.accounts classId synchronized with canonical class
+    if (Array.isArray(accounts)) {
+      accounts.forEach(function(a) {
+        if (!a || a.role === 'admin' || a.role === 'teacher') return;
+        var owner = (a.id && bestOwner['id:' + String(a.id).trim()]) ||
+                    (a.login && bestOwner['login:' + String(a.login).trim().toLowerCase()]) ||
+                    (a.email && bestOwner['email:' + String(a.email).trim().toLowerCase()]);
+        if (owner && a.classId !== owner.clsId) {
+          a.classId = owner.clsId;
+        }
+      });
+    }
+
+    return mutated;
+  }
+  EA.enforceSingleGroupInvariant = enforceSingleGroupInvariant;
+  window.ethithEnforceSingleGroupInvariant = enforceSingleGroupInvariant;
 
   function ensureClassAttendance(cls) {
     if (!cls) return;
@@ -1274,22 +1441,11 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
   EA.cleanStName = cleanStName;
 
   function replenishTesterSlots(cls) {
-    if (!cls || !cls.students) return;
-    var max = cls.maxCapacity || 18;
-    for (var i = 1; i <= max; i++) {
-      var slotId = 'std_tester_' + i;
-      var slotName = 'tester_' + i;
-      var exists = cls.students.some(function(s) { return s.id === slotId || (s.name && s.name.toLowerCase() === slotName); });
-      if (!exists && cls.students.length < max) {
-        cls.students.push({
-          id: slotId,
-          name: slotName,
-          joinedAt: '2026-09-02'
-        });
-      }
-    }
+    // Permanently disabled: NEVER inject fake tester_1..tester_18 ghost students into any class!
+    return;
   }
   EA.replenishTesterSlots = replenishTesterSlots;
+  window.ethithReplenishTesterSlots = replenishTesterSlots;
 
   function broadcastStudentExpulsion(clsId, stId, email, phone, name) {
     try {
@@ -3618,24 +3774,6 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       };
     }
     ensureClassAttendance(cls);
-
-    // Student isolation: students only see their own class, never cross-pollinated into other classes
-    if (isStudent && curUser && cls.id === 'cls_urolov_azizbek_upper') {
-      if (!Array.isArray(cls.students)) cls.students = [];
-      var alreadyIn = cls.students.some(function(s) {
-        return (curUser.id && s.id === curUser.id) || (curUser.login && s.login && s.login.toLowerCase() === curUser.login.toLowerCase());
-      });
-      if (!alreadyIn && curUser.name && curUser.name.toLowerCase().includes('azimjon')) {
-        cls.students.push({
-          id: curUser.id || 'std_azimjon_848_toirov',
-          name: curUser.name || 'Azimjon Toirov',
-          login: curUser.login || '',
-          email: curUser.email || '',
-          role: 'student',
-          coins: curUser.coins || 150
-        });
-      }
-    }
 
     if (window.EthithSync && typeof window.EthithSync.subscribeClass === 'function') {
       window.EthithSync.subscribeClass(cls.code || cls.id);
@@ -7957,6 +8095,7 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
       movingSt.isTester = false;
       movingSt.manuallyEnrolled = true;
       movingSt.classId = targetClass.id;
+      movingSt.transferredAt = nowTs;
       movingSt.updatedAt = nowTs;
 
       // Preserve custom name, phone, payment from ownerCls
@@ -7977,23 +8116,46 @@ var EA = window.EthithAttendance = window.EA = window.EthithAttendance || {};
           targetClass.customStudentPhones[stKey] = movingSt.parentPhone || movingSt.phone;
         }
         if (ownerCls.studentPayments && ownerCls.studentPayments[stKey]) {
-          targetClass.studentPayments[stKey] = Object.assign({}, ownerCls.studentPayments[stKey]);
+          targetClass.studentPayments[stKey] = Object.assign({}, ownerCls.studentPayments[stKey], { classId: targetClass.id, updatedAt: nowTs });
           delete ownerCls.studentPayments[stKey];
         }
+        if (window.S && window.S.finance && window.S.finance.studentFees && window.S.finance.studentFees[stKey]) {
+          window.S.finance.studentFees[stKey].classId = targetClass.id;
+          window.S.finance.studentFees[stKey].updatedAt = nowTs;
+        }
 
-        // Remove cleanly from source class (no fake tester_ slots!)
+        // Remove cleanly from source class AND record in deletedStudentIds so stale sync NEVER resurrects them there!
         if (Array.isArray(ownerCls.students)) {
           ownerCls.students = ownerCls.students.filter(function(s) {
             if (!s) return false;
             return !matchesStudent(s, movingSt) && s.id !== stKey && s.email !== stKey && s.login !== stKey;
           });
         }
+        if (!Array.isArray(ownerCls.deletedStudentIds)) ownerCls.deletedStudentIds = [];
+        [movingSt.id, movingSt.login, movingSt.email].forEach(function(dk) {
+          if (dk && ownerCls.deletedStudentIds.indexOf(dk) === -1) ownerCls.deletedStudentIds.push(dk);
+        });
         ownerCls.updatedAt = nowTs;
         touchedSourceClasses[ownerCls.id] = ownerCls;
       } else {
         if (movingSt.name) targetClass.customStudentNames[stKey] = movingSt.name;
         if (movingSt.parentPhone || movingSt.phone) targetClass.customStudentPhones[stKey] = movingSt.parentPhone || movingSt.phone;
       }
+
+      // Sweep ALL other classes to guarantee zero duplicate copies anywhere
+      allClasses.forEach(function(otherC) {
+        if (!otherC || otherC.id === targetClass.id || !Array.isArray(otherC.students)) return;
+        var bLen = otherC.students.length;
+        otherC.students = otherC.students.filter(function(s) {
+          return s && !matchesStudent(s, movingSt) && s.id !== stKey;
+        });
+        if (otherC.students.length !== bLen) {
+          if (!Array.isArray(otherC.deletedStudentIds)) otherC.deletedStudentIds = [];
+          if (movingSt.id && otherC.deletedStudentIds.indexOf(movingSt.id) === -1) otherC.deletedStudentIds.push(movingSt.id);
+          otherC.updatedAt = nowTs;
+          touchedSourceClasses[otherC.id] = otherC;
+        }
+      });
 
       // Clean from targetClass.deletedStudentIds if previously removed
       if (Array.isArray(targetClass.deletedStudentIds)) {
