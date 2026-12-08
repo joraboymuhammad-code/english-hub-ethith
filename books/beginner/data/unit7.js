@@ -15,40 +15,6 @@ window.ETHITH_UNIT_DATA = {
       ],
       "exercises": [
         {
-          "type": "dialogue",
-          "shortTitle": "Karishma fili",
-          "category": "Vocabulary · skills",
-          "title": "3. Complete the text about Karishma the elephant with the verbs in the box.",
-          "hint": "Tepadagi fe’llarni mos bo‘sh joylarga tortib qo‘ying.",
-          "bank": [
-            "drive",
-            "paint",
-            "play",
-            {
-              "text": "remember",
-              "example": true
-            },
-            "understand",
-            "use"
-          ],
-          "lines": [
-            {
-              "speaker": "Whipsnade Zoo",
-              "side": "a",
-              "text": "Elephants are very clever animals. They {{ex:remember}} things and they also {{2}} easy instructions. But elephants aren't usually good artists or musicians; they don't often {{3}} pictures or {{4}} a musical instrument. Karishma is an Asian elephant at Whipsnade Zoo in the UK. She's different because she can {{5}} a paintbrush. Her pictures are very famous and a lot of people {{6}} to Whipsnade Zoo to see them."
-            }
-          ],
-          "key": {
-            "2": "understand",
-            "3": "paint",
-            "4": "play",
-            "5": "use",
-            "6": "drive"
-          },
-          "figureImg": "assets/p52_1.jpg",
-          "figureCaption": "Oxford Navigate A1 · 52-bet rasmi"
-        },
-        {
           "type": "circle_opt",
           "shortTitle": "Qaysi so‘z ortiqcha?",
           "category": "Vocabulary · skills collocations",
@@ -131,6 +97,40 @@ window.ETHITH_UNIT_DATA = {
           ],
           "figureImg": "assets/p53_1.jpg",
           "figureCaption": "Oxford Navigate A1 · 53-bet rasmi"
+        },
+        {
+          "type": "dialogue",
+          "shortTitle": "Karishma fili",
+          "category": "Vocabulary · skills",
+          "title": "3. Complete the text about Karishma the elephant with the verbs in the box.",
+          "hint": "Tepadagi fe’llarni mos bo‘sh joylarga tortib qo‘ying.",
+          "bank": [
+            "drive",
+            "paint",
+            "play",
+            {
+              "text": "remember",
+              "example": true
+            },
+            "understand",
+            "use"
+          ],
+          "lines": [
+            {
+              "speaker": "Whipsnade Zoo",
+              "side": "a",
+              "text": "Elephants are very clever animals. They {{ex:remember}} things and they also {{2}} easy instructions. But elephants aren't usually good artists or musicians; they don't often {{3}} pictures or {{4}} a musical instrument. Karishma is an Asian elephant at Whipsnade Zoo in the UK. She's different because she can {{5}} a paintbrush. Her pictures are very famous and a lot of people {{6}} to Whipsnade Zoo to see them."
+            }
+          ],
+          "key": {
+            "2": "understand",
+            "3": "paint",
+            "4": "play",
+            "5": "use",
+            "6": "drive"
+          },
+          "figureImg": "assets/p52_1.jpg",
+          "figureCaption": "Oxford Navigate A1 · 52-bet rasmi"
         },
         {
           "type": "dialogue",

@@ -1350,7 +1350,7 @@ window.ETHITH_UNIT_DATA = {
           "type": "circle_opt",
           "shortTitle": "Review 1-2",
           "category": "Review · Units 1 and 2",
-          "title": "Review: Circle the correct prepositions (Page 19).",
+          "title": "Review 1. Circle the correct prepositions (Page 19).",
           "hint": "Shahar, ko‘cha va joylar uchun to‘g‘ri predlogni belgilang.",
           "items": [
             {

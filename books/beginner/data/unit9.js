@@ -86,6 +86,23 @@ window.ETHITH_UNIT_DATA = {
           "figureCaption": "Oxford Navigate A1 · 68-bet rasmi"
         },
         {
+          "type": "fill_blank",
+          "shortTitle": "O‘tgan zamon (2)",
+          "category": "Grammar · past simple irregular verbs",
+          "title": "2. Write the sentences in the past.",
+          "hint": "Gaplardagi fe’llarni o‘tgan zamon (Past Simple) shakliga o‘zgartirib yozing.",
+          "items": [
+            { "prompt": "We sometimes have lunch with our friends.", "before": "We", "example": "had lunch", "after": "with our friends yesterday." },
+            { "prompt": "I see my parents every Saturday.", "before": "I", "ans": "saw my parents", "after": "on Sunday last weekend.", "wide": true },
+            { "prompt": "Ahmed can play golf very well.", "before": "He", "ans": "could play golf", "after": "when he was five.", "wide": true },
+            { "prompt": "My partner comes home late every evening.", "before": "She", "ans": "came home", "after": "early yesterday evening.", "wide": true },
+            { "prompt": "That shop sells cheap clothes in January.", "before": "It", "ans": "sold cheap clothes", "after": "in February, too.", "wide": true },
+            { "prompt": "I often lose my keys.", "before": "I", "ans": "lost my keys", "after": "this morning.", "wide": true },
+            { "prompt": "My husband always says hello to our neighbours.", "before": "He", "ans": "said hello", "after": "to them this morning.", "wide": true },
+            { "prompt": "Kate sometimes writes an email to her brother.", "before": "She", "ans": "wrote an email", "after": "to him last night.", "wide": true }
+          ]
+        },
+        {
           "type": "dialogue",
           "shortTitle": "Nadia hikoyasi",
           "category": "Grammar · past simple irregular verbs",
@@ -110,6 +127,21 @@ window.ETHITH_UNIT_DATA = {
           },
           "figureImg": "assets/p69_1.jpg",
           "figureCaption": "Oxford Navigate A1 · 69-bet rasmi"
+        },
+        {
+          "type": "word_order",
+          "shortTitle": "Sifat + ot tartibi (4a)",
+          "category": "Vocabulary · adjective + noun phrases",
+          "title": "4a. Put the words in order to make adjective + noun phrases.",
+          "hint": "Artikl/olmosh + sifat + ot tartibida joylashtiring.",
+          "items": [
+            { "words": ["easy", "an", "life"], "example": "an easy life" },
+            { "words": ["a", "time", "happy"], "ans": "a happy time" },
+            { "words": ["ending", "sad", "a"], "ans": "a sad ending" },
+            { "words": ["new", "a", "friend"], "ans": "a new friend" },
+            { "words": ["book", "interesting", "an"], "ans": "an interesting book" },
+            { "words": ["my", "life", "old"], "ans": "my old life" }
+          ]
         },
         {
           "type": "circle_opt",
@@ -170,6 +202,29 @@ window.ETHITH_UNIT_DATA = {
           ],
           "figureImg": "assets/p69_2.jpg",
           "figureCaption": "Oxford Navigate A1 · 69-bet rasmi"
+        },
+        {
+          "type": "drag_fill",
+          "shortTitle": "Daniel Tammet (6)",
+          "category": "Vocabulary · adjective + noun phrases",
+          "title": "6. Complete the text about Daniel Tammet with the phrases in the box.",
+          "hint": "Qutidagi iboralarni Daniel Tammet haqidagi matnga joylashtiring.",
+          "bank": [
+            { "text": "an interesting story", "example": true },
+            "a difficult life",
+            "an easy time",
+            "a new friend",
+            "a happy ending",
+            "his new life"
+          ],
+          "items": [
+            { "before": "Daniel Tammet is very good with numbers, especially the number pi. Daniel also writes books. His books tell", "example": "an interesting story", "after": ": the story of his life." },
+            { "before": "As a child, Daniel had", "ans": "a difficult life", "after": "because he was different. He didn't understand the other children, so he didn't have any friends." },
+            { "before": "He didn't have", "ans": "an easy time", "after": "at school, and he was very sad. But Daniel was clever, so he passed his exams and he learnt to understand people." },
+            { "before": "When he left school, he met", "ans": "a new friend", "after": "who helped him a lot." },
+            { "before": "Daniel's story has", "ans": "a happy ending", "after": "because he has a lot of friends now." },
+            { "before": "He likes", "ans": "his new life", "after": "a lot because he is more open and he feels good about meeting new people." }
+          ]
         }
       ]
     },
@@ -336,6 +391,76 @@ window.ETHITH_UNIT_DATA = {
           "figureCaption": "Oxford Navigate A1 · 71-bet rasmi"
         },
         {
+          "type": "circle_opt",
+          "shortTitle": "Qisqa javoblar (2b)",
+          "category": "Grammar · past simple short answers",
+          "title": "2b. Complete the short answers with did or didn't.",
+          "hint": "Yes bilan did, No bilan didn't tanlang.",
+          "items": [
+            { "before": "a) Yes, it", "options": ["did", "didn't"], "after": ". We went to bed at 2 a.m.", "ans": "did", "example": true },
+            { "before": "b) No, she", "options": ["did", "didn't"], "after": ". She was ill.", "ans": "didn't" },
+            { "before": "c) No, he", "options": ["did", "didn't"], "after": ". It was a holiday.", "ans": "didn't" },
+            { "before": "d) Yes, I", "options": ["did", "didn't"], "after": ". It was great.", "ans": "did" },
+            { "before": "e) No, they", "options": ["did", "didn't"], "after": ". They went by car.", "ans": "didn't" },
+            { "before": "f) Yes, we", "options": ["did", "didn't"], "after": ". We were in the same maths class.", "ans": "did" }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "shortTitle": "Menorca suhbati (3)",
+          "category": "Grammar · past simple questions",
+          "title": "3. Complete the conversation. Write questions using the words in (brackets).",
+          "hint": "Savol so‘zi + did + you + fe’l tartibida yozing.",
+          "lines": [
+            { "speaker": "A", "side": "a", "text": "Nicole, {{ex:where did you go}} on holiday last year? (where / go)" },
+            { "speaker": "B", "side": "b", "text": "We went to Menorca, in the Mediterranean Sea." },
+            { "speaker": "A", "side": "a", "text": "I know Menorca. We went there last month. {{2}}? (Where / stay)" },
+            { "speaker": "B", "side": "b", "text": "We stayed in a hotel in Ciutadella." },
+            { "speaker": "A", "side": "a", "text": "Oh. We were near Mahon. {{3}} to Menorca? (How / get)" },
+            { "speaker": "B", "side": "b", "text": "We flew to Barcelona, and then we went to Menorca by ferry." },
+            { "speaker": "A", "side": "a", "text": "Right. {{4}}? (When / go)" },
+            { "speaker": "B", "side": "b", "text": "In August. I went for two weeks." },
+            { "speaker": "A", "side": "a", "text": "Nice. {{5}}? (Who / go with)" },
+            { "speaker": "B", "side": "b", "text": "My sister and her family. There were six of us." },
+            { "speaker": "A", "side": "a", "text": "Really? {{6}} of Menorca? (What / think)" },
+            { "speaker": "B", "side": "b", "text": "I loved it. It's a beautiful island." }
+          ],
+          "key": {
+            "2": ["Where did you stay", "where did you stay"],
+            "3": ["How did you get", "how did you get"],
+            "4": ["When did you go", "when did you go"],
+            "5": ["Who did you go with", "who did you go with"],
+            "6": ["What did you think", "what did you think"]
+          }
+        },
+        {
+          "type": "drag_fill",
+          "shortTitle": "Fe’l iboralari (4a)",
+          "category": "Vocabulary · verb phrases (1)",
+          "title": "4a. Complete the phrases with the verbs in the box.",
+          "hint": "Qutidagi fe’llarni mos so‘zlar oldiga qo‘ying.",
+          "bank": [
+            { "text": "go", "example": true },
+            "sleep",
+            "meet",
+            "miss",
+            "fall",
+            "have",
+            "forget",
+            "feel"
+          ],
+          "items": [
+            { "before": "", "example": "go", "after": "to the doctor" },
+            { "before": "", "ans": "sleep", "after": "badly" },
+            { "before": "", "ans": "meet", "after": "an old friend" },
+            { "before": "", "ans": "miss", "after": "my train" },
+            { "before": "", "ans": "fall", "after": "in the shower" },
+            { "before": "", "ans": "have", "after": "a headache" },
+            { "before": "", "ans": "forget", "after": "the time" },
+            { "before": "", "ans": "feel", "after": "sick" }
+          ]
+        },
+        {
           "type": "drag_fill",
           "shortTitle": "Bahonalar",
           "category": "Vocabulary · verb phrases (past simple)",
@@ -481,6 +606,23 @@ window.ETHITH_UNIT_DATA = {
           ],
           "figureImg": "assets/p72_1.jpg",
           "figureCaption": "Oxford Navigate A1 · 72-bet rasmi"
+        },
+        {
+          "type": "fill_blank",
+          "shortTitle": "Last time savollar (3)",
+          "category": "Grammar · ago & past simple questions",
+          "title": "3. Complete the conversations with the questions. Use the words in (brackets).",
+          "hint": "When did you last + fe’l ... shaklida savollar tuzing.",
+          "items": [
+            { "before": "1A:", "example": "When did you last leave a tip?", "after": "(when / last / leave)  B: About three days ago." },
+            { "before": "1A:", "ans": ["How much did you leave", "How much did you leave?"], "after": "? (how much / leave)  B: €2.", "wide": true },
+            { "before": "2A:", "ans": "When did you last get", "after": "a present? (when / last / get)  B: About two weeks ago.", "wide": true },
+            { "before": "2A:", "ans": "Who did you get", "after": "it from? (who / get)  B: I got some flowers from my husband.", "wide": true },
+            { "before": "3A:", "ans": "When did you last read", "after": "a book? (when / last / read)  B: About six months ago.", "wide": true },
+            { "before": "3A:", "ans": ["What book did you read", "What book did you read?"], "after": "? (what book / read)  B: I read The Rosie Project.", "wide": true },
+            { "before": "4A:", "ans": "When did you last eat", "after": "Chinese food? (when / last / eat)  B: About a week ago.", "wide": true },
+            { "before": "4A:", "ans": "Where did you eat", "after": "it? (where / eat)  B: In a restaurant near my house.", "wide": true }
+          ]
         },
         {
           "type": "reading_qa",

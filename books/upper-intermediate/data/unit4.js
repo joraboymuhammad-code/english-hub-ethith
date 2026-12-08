@@ -378,7 +378,22 @@ window.ETHITH_UNIT_DATA = {
             { l: 'f', text: "Yes, but on the other hand, if people write essays at home, how does the teacher know they didn't get help?" }
           ],
           key: { 1: 'b', 2: 'd', 3: 'c', 4: 'f', 5: 'a', 6: 'e' }
-        },
+        }
+      ]
+    },
+
+    // ==================== 4.5 ====================
+    {
+      code: '4.5',
+      title: 'Listening for pleasure & Review: Units 3 and 4',
+      pages: '30-31',
+      desc: 'Telling a white lie (p.30) & Grammar, Vocabulary & Speaking Review for Units 3 and 4 (p.31)',
+      ican: [
+        'talk about telling white lies and exaggerating.',
+        'review future forms, passive voice and causative have/get.',
+        'review Units 3 and 4 vocabulary and opinion phrases.'
+      ],
+      exercises: [
         {
           type: 'drag_fill',
           shortTitle: 'Yolg‘on turlari (p.30 Ex 1)',
@@ -396,26 +411,12 @@ window.ETHITH_UNIT_DATA = {
             { before: 'Telling a', ans: 'white', after: "lie, like saying you love a present when you really don't like it, is just being kind." },
             { before: "There's no", ans: 'harm', after: 'in it.' }
           ]
-        }
-      ]
-    },
-
-    // ==================== 4.5 ====================
-    {
-      code: '4.5',
-      title: 'Review: Units 3 and 4',
-      pages: '31',
-      desc: 'Grammar, Vocabulary & Speaking Review for Units 3 and 4',
-      ican: [
-        'review future forms, passive voice and causative have/get.',
-        'review Units 3 and 4 vocabulary and opinion phrases.'
-      ],
-      exercises: [
+        },
         {
           type: 'fill_blank',
           shortTitle: 'Grammatik xato (Review 1)',
           category: 'Review: Units 3 & 4 · Grammar',
-          title: '1. Correct the grammatical error in each sentence (write the corrected verb phrase).',
+          title: 'Review 1. Correct the grammatical error in each sentence (write the corrected verb phrase).',
           hint: 'Qavs ichidagi xato qismning to‘g‘ri grammatik shaklini yozing.',
           items: [
             { before: "I won't ring him later because he [will have] ->", example: 'will be having', after: 'dinner.' },
@@ -431,7 +432,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'circle_opt',
           shortTitle: 'Onlayn imtihon (Review 2)',
           category: 'Review: Units 3 & 4 · Grammar',
-          title: '2. Choose the best options to complete the text about taking an online exam at home.',
+          title: 'Review 2. Choose the best options to complete the text about taking an online exam at home.',
           hint: 'Kelasi zamon, passive va causative qoidalariga qarab to‘g‘ri variantni tanlang.',
           items: [
             { before: 'Will you', options: ['pass', 'be passing'], after: '? What if you miss your bus or get sick?', ans: 'pass', example: true },
@@ -447,7 +448,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'fill_blank',
           shortTitle: 'So‘z shakllari (Review 3)',
           category: 'Review: Units 3 & 4 · Vocabulary',
-          title: '3. Complete the sentences with the correct form of the words in brackets.',
+          title: 'Review 3. Complete the sentences with the correct form of the words in brackets.',
           hint: 'Qavsdagi o‘zak so‘zdan gapga mos ot yoki sifat yasang.',
           items: [
             { before: 'There is a', example: 'scarcity', after: '(scarce) of affordable housing in this area.' },
@@ -462,7 +463,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'drag_fill',
           shortTitle: 'Robotlar ijodkorligi (Review 4)',
           category: 'Review: Units 3 & 4 · Vocabulary',
-          title: '4. Complete "CAN ROBOTS BE CREATIVE?" with words from the box.',
+          title: 'Review 4. Complete "CAN ROBOTS BE CREATIVE?" with words from the box.',
           hint: 'Turing va Lovelace 2.0 testlari haqidagi matnni qutidagi so‘zlar bilan to‘ldiring.',
           bank: [{ text: 'measurement', example: true }, 'confuse', 'conversation', 'achievement', 'ability', 'unimaginative', 'entertaining', 'civilization'],
           items: [
@@ -480,7 +481,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'word_order',
           shortTitle: 'Gap tuzish (Review 5a)',
           category: 'Review: Units 3 & 4 · Speaking',
-          title: '5a. Put the words in the correct order to make useful speaking phrases.',
+          title: 'Review 5a. Put the words in the correct order to make useful speaking phrases.',
           hint: 'So‘zlarni ketma-ket bosib to‘g‘ri ibora tuzing.',
           items: [
             { words: ['I', 'surprised', 'be', 'if', 'it', "wouldn't", 'happened'], ans: "I wouldn't be surprised if it happened." },

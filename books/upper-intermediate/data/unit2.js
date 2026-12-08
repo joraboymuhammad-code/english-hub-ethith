@@ -382,7 +382,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'drag_fill',
           shortTitle: 'Sayohat blogi (Review 1)',
           category: 'Review: Units 1 & 2 · Vocabulary',
-          title: '1. Complete the blog post "Why Travel Makes You Awesome" with words from the box.',
+          title: 'Review 1. Complete the blog post "Why Travel Makes You Awesome" with words from the box.',
           hint: 'Qutidagi 12 ta so‘zni matndagi mos bo‘sh joylarga joylashtiring.',
           bank: [{ text: 'awkward', example: true }, 'ease', 'small', 'coped', 'adapt', 'cross', 'encounters', 'remotest', 'tougher', 'comfort', 'roughing', 'satisfied'],
           items: [
@@ -404,7 +404,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'word_order',
           shortTitle: 'Savol tartibi (Review 2)',
           category: 'Review: Units 1 & 2 · Grammar',
-          title: '2. Put the words in the correct order to make questions.',
+          title: 'Review 2. Put the words in the correct order to make questions.',
           hint: 'So‘zlarni ketma-ket bosib to‘g‘ri savol gap tuzing.',
           items: [
             { words: ['password', 'Do', 'know', 'you', 'what', 'is', 'the'], example: 'Do you know what the password is?' },
@@ -419,7 +419,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'fill_blank',
           shortTitle: 'Present perfect (Review 3)',
           category: 'Review: Units 1 & 2 · Grammar',
-          title: '3. Complete the sentences with the present perfect simple or present perfect continuous form of the verbs in brackets.',
+          title: 'Review 3. Complete the sentences with the present perfect simple or present perfect continuous form of the verbs in brackets.',
           hint: 'Qavs ichidagi fe’lni present perfect simple yoki continuous shakliga qo‘ying.',
           items: [
             { before: 'I', example: "haven't seen", after: '(not see) Kate this week.' },
@@ -433,7 +433,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'fill_blank',
           shortTitle: 'Xato gaplarni tuzatish (Review 4)',
           category: 'Review: Units 1 & 2 · Grammar',
-          title: '4. Correct the three wrong sentences (items 1 and 5 are already correct).',
+          title: 'Review 4. Correct the three wrong sentences (items 1 and 5 are already correct).',
           hint: '2, 3 va 4-gaplardagi zamon xatosini to‘g‘rilab yozing.',
           items: [
             { prompt: 'How long had you waited before they let you onto the ferry?', before: '', example: 'How long had you been waiting before they let you onto the ferry?', after: '' },
@@ -445,7 +445,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'fill_blank',
           shortTitle: 'Tushib qolgan so‘z (Review 5)',
           category: 'Review: Units 1 & 2 · Speaking',
-          title: '5. Add the missing word from the box (have, long, you, with) to each sentence.',
+          title: 'Review 5. Add the missing word from the box (have, long, you, with) to each sentence.',
           hint: 'Har bir gapda tushib qolgan so‘zni qo‘shib to‘g‘ri iborani yozing.',
           tip: 'Box: have · long · you · with',
           items: [

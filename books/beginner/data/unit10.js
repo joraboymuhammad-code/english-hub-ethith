@@ -143,6 +143,23 @@ window.ETHITH_UNIT_DATA = {
           "figureCaption": "Oxford Navigate A1 · 76-bet rasmi"
         },
         {
+          "type": "fill_blank",
+          "shortTitle": "Josh gaplari (4)",
+          "category": "Grammar · going to positive and negative",
+          "title": "4. Look at your answers in exercise 3. Write sentences about Josh and the volunteers with going to.",
+          "hint": "Josh va volontyorlar haqida bo‘lishli yoki bo‘lishsiz going to gaplarini yozing.",
+          "items": [
+            { "prompt": "1. be a volunteer in the Philippines", "example": "Josh is going to be a volunteer in the Philippines." },
+            { "prompt": "2. work in a hospital", "before": "He", "ans": ["isn't going to work in a hospital.", "isn't going to work in a hospital", "is not going to work in a hospital.", "is not going to work in a hospital"], "wide": true },
+            { "prompt": "3. stay there for two months", "before": "He", "ans": ["'s going to stay there for two months.", "'s going to stay there for two months", "is going to stay there for two months.", "is going to stay there for two months"], "wide": true },
+            { "prompt": "4. live abroad for a year", "before": "He", "ans": ["isn't going to live abroad for a year.", "isn't going to live abroad for a year", "is not going to live abroad for a year.", "is not going to live abroad for a year"], "wide": true },
+            { "prompt": "5. be teachers", "before": "The volunteers", "ans": ["aren't going to be teachers.", "aren't going to be teachers", "are not going to be teachers.", "are not going to be teachers"], "wide": true },
+            { "prompt": "6. paint the classrooms", "before": "They", "ans": ["'re going to paint the classrooms.", "'re going to paint the classrooms", "are going to paint the classrooms.", "are going to paint the classrooms"], "wide": true },
+            { "prompt": "7. cook for the children", "before": "They", "ans": ["aren't going to cook for the children.", "aren't going to cook for the children", "are not going to cook for the children.", "are not going to cook for the children"], "wide": true },
+            { "prompt": "8. play games with the children", "before": "They", "ans": ["'re going to play games with the children.", "'re going to play games with the children", "are going to play games with the children.", "are going to play games with the children"], "wide": true }
+          ]
+        },
+        {
           "type": "dialogue",
           "shortTitle": "Kelajak vaqti",
           "category": "Vocabulary · future time phrases",
@@ -192,6 +209,21 @@ window.ETHITH_UNIT_DATA = {
         "use prepositions of time (in, on, at)."
       ],
       "exercises": [
+        {
+          "type": "circle_opt",
+          "shortTitle": "Mos kelmaydigan so‘z (1a)",
+          "category": "Vocabulary · verb phrases (2)",
+          "title": "1a. Circle the word that isn't possible with each verb.",
+          "hint": "Katta harfdagi fe’l bilan birga kela olmaydigan ortiqcha so‘zni tanlang.",
+          "items": [
+            { "stem": "BUY ___", "options": ["a house", "a flat", "jobs"], "ans": "c", "example": true },
+            { "stem": "CHANGE ___", "options": ["schools", "jobs", "abroad"], "ans": "c" },
+            { "stem": "FINISH ___", "options": ["school", "exams", "a baby"], "ans": "c" },
+            { "stem": "HAVE ___", "options": ["a baby", "a child", "university"], "ans": "c" },
+            { "stem": "MOVE ___", "options": ["to another city", "to another country", "a car"], "ans": "c" },
+            { "stem": "LEARN ___", "options": ["Chinese", "a new language", "to another city"], "ans": "c" }
+          ]
+        },
         {
           "type": "word_order",
           "shortTitle": "Savollar",
@@ -257,6 +289,34 @@ window.ETHITH_UNIT_DATA = {
           ],
           "figureImg": "assets/p79_1.jpg",
           "figureCaption": "Oxford Navigate A1 · 79-bet rasmi"
+        },
+        {
+          "type": "dialogue",
+          "shortTitle": "Sam suhbati (4a)",
+          "category": "Grammar · going to questions",
+          "title": "4a. Complete the conversation. Write questions with going to and the verbs in (brackets).",
+          "hint": "are you going to + fe’l shaklida savollarni to‘ldiring.",
+          "lines": [
+            { "speaker": "A", "side": "a", "text": "Sam, what {{ex:are you going to do}} (do) when you finish university?" },
+            { "speaker": "B", "side": "b", "text": "I'm not really sure." },
+            { "speaker": "A", "side": "a", "text": "Well, {{2}} (get) a job?" },
+            { "speaker": "B", "side": "b", "text": "Yes, of course, but first I want to go travelling." },
+            { "speaker": "A", "side": "a", "text": "Really? Where {{3}} (go)?" },
+            { "speaker": "B", "side": "b", "text": "I want to go to India." },
+            { "speaker": "A", "side": "a", "text": "How interesting! What {{4}} (see) in India?" },
+            { "speaker": "B", "side": "b", "text": "I don't really know. I want to travel around and see all the country." },
+            { "speaker": "A", "side": "a", "text": "Great! Who {{5}} (travel) with?" },
+            { "speaker": "B", "side": "b", "text": "That's the problem. My friends aren't interested." },
+            { "speaker": "A", "side": "a", "text": "Oh. So, what {{6}} (do)?" },
+            { "speaker": "B", "side": "b", "text": "I think I'm probably going to go on my own." }
+          ],
+          "key": {
+            "2": "are you going to get",
+            "3": "are you going to go",
+            "4": "are you going to see",
+            "5": "are you going to travel",
+            "6": "are you going to do"
+          }
         },
         {
           "type": "word_classify",
@@ -526,6 +586,23 @@ window.ETHITH_UNIT_DATA = {
           ],
           "figureImg": "assets/p81_2.jpg",
           "figureCaption": "Oxford Navigate A1 · 81-bet rasmi"
+        },
+        {
+          "type": "fill_blank",
+          "shortTitle": "Restoran suhbatlari (5)",
+          "category": "Grammar · would like",
+          "title": "5. Complete the conversations with the correct form of would like. Use contractions and write to where necessary.",
+          "hint": "'d like, 'd like to, Would you like yoki Would you like to yozing.",
+          "items": [
+            { "before": "1A: Good evening. Can I help you?  B: Hello. Yes, we", "example": "'d like", "after": "a table for two, please." },
+            { "before": "2A:", "ans": "Would you like to", "after": "see the menu?  B: Yes, please. Thank you.", "wide": true },
+            { "before": "3A: Excuse me. We", "ans": ["'d like to", "would like to"], "after": "order now.  B: Just a moment." },
+            { "before": "4A: Yes?  B: I", "ans": ["'d like", "would like"], "after": "a coffee, please." },
+            { "before": "5A: Anything else?  B: Yes, I", "ans": ["'d like", "would like"], "after": "a salad, please." },
+            { "before": "6A:", "ans": "Would you like", "after": "an orange juice?  B: No, thanks. That's fine.", "wide": true },
+            { "before": "7A:", "ans": "Would you like to", "after": "try the cake?  B: No, thanks. I'm not hungry.", "wide": true },
+            { "before": "8A: Excuse me. We", "ans": ["'d like", "would like"], "after": "the bill, please.  B: Yes, of course." }
+          ]
         }
       ]
     },
@@ -599,10 +676,63 @@ window.ETHITH_UNIT_DATA = {
           "figureCaption": "Oxford Navigate A1 · 82-bet rasmi"
         },
         {
-          "type": "word_order",
-          "shortTitle": "Review: tartib",
+          "type": "fill_blank",
+          "shortTitle": "Review 1: Past simple",
           "category": "Review · Units 9 and 10",
-          "title": "Review 4: Put the words in the correct order (Page 83).",
+          "title": "Review 1. Complete the sentences with the past simple form of the verbs in the box (get up, go, have, meet, leave, see).",
+          "hint": "Qutidagi fe’llarning o‘tgan zamon shaklini yozing (Page 83).",
+          "items": [
+            { "before": "We", "example": "had", "after": "lunch with friends yesterday." },
+            { "before": "I", "ans": "saw", "after": "a good film on TV last night." },
+            { "before": "Josh", "ans": "met", "after": "his partner in Vietnam six years ago." },
+            { "before": "You", "ans": "left", "after": "your phone in my car." },
+            { "before": "Millie", "ans": "went", "after": "to Amsterdam last weekend." },
+            { "before": "We", "ans": "got up", "after": "late this morning." }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "shortTitle": "Review 2: Thailand",
+          "category": "Review · Units 9 and 10",
+          "title": "Review 2. Complete the conversation with the correct past simple form of the verbs in (brackets).",
+          "hint": "O‘tgan zamon so‘roq, inkor va darak shakllarini yozing (Page 83).",
+          "lines": [
+            { "speaker": "A", "side": "a", "text": "Hi, Beth. {{ex:Did you enjoy}} (enjoy) your trip to Thailand?" },
+            { "speaker": "B", "side": "b", "text": "Very much! I {{2}} (not want) to come home." },
+            { "speaker": "A", "side": "a", "text": "What {{3}} you {{4}} (do) there?" },
+            { "speaker": "B", "side": "b", "text": "I {{5}} (work) in a school. It was great!" },
+            { "speaker": "A", "side": "a", "text": "{{6}} you {{7}} (see) a lot of the country?" },
+            { "speaker": "B", "side": "b", "text": "No, I {{8}} (not have) time. I was only there for a month." }
+          ],
+          "key": {
+            "2": ["didn't want", "did not want"],
+            "3": "did",
+            "4": "do",
+            "5": "worked",
+            "6": "Did",
+            "7": "see",
+            "8": ["didn't have", "did not have"]
+          }
+        },
+        {
+          "type": "fill_blank",
+          "shortTitle": "Review 3: going to",
+          "category": "Review · Units 9 and 10",
+          "title": "Review 3. Complete the sentences with the correct form of going to and the words in (brackets).",
+          "hint": "going to bilan to‘g‘ri darak, inkor va savol shakllarini yozing (Page 83).",
+          "items": [
+            { "before": "", "example": "My parents are going to call", "after": "tonight. (my parents / call)" },
+            { "before": "", "ans": "Is Cal going to sell", "after": "his old car? (Cal / sell)", "wide": true },
+            { "before": "What time", "ans": "are you going to arrive", "after": "in Milan? (you / arrive)", "wide": true },
+            { "before": "", "ans": ["Kate isn't going to go", "Kate is not going to go"], "after": "to the football match. (Kate / not go)", "wide": true },
+            { "before": "", "ans": ["I'm going to visit", "I am going to visit"], "after": "friends next weekend. (I / visit)", "wide": true }
+          ]
+        },
+        {
+          "type": "word_order",
+          "shortTitle": "Review 4: tartib",
+          "category": "Review · Units 9 and 10",
+          "title": "Review 4. Put the words in the correct order to make sentences (Page 83).",
           "hint": "Would like bilan to‘g‘ri gap va savollar tuzing.",
           "items": [
             {
@@ -663,10 +793,48 @@ window.ETHITH_UNIT_DATA = {
           "figureCaption": "Oxford Navigate A1 · 82-bet rasmi"
         },
         {
-          "type": "circle_opt",
-          "shortTitle": "Review: muloqot",
+          "type": "drag_fill",
+          "shortTitle": "Review 5: iboralar",
           "category": "Review · Units 9 and 10",
-          "title": "Review 7: Circle the correct functional language options.",
+          "title": "Review 5. Match the verbs to the words to make verb phrases and complete the sentences (Page 83).",
+          "hint": "Qutidagi fe’l iboralarini mos gaplarga qo‘ying.",
+          "bank": [
+            { "text": "have a headache", "example": true },
+            "change jobs",
+            "go to the doctor",
+            "move abroad",
+            "miss my train"
+          ],
+          "items": [
+            { "before": "I usually drink a cup of tea when I", "example": "have a headache", "after": "." },
+            { "before": "Theo doesn't like his boss so he wants to", "ans": "change jobs", "after": "." },
+            { "before": "Rosie felt sick, but she didn't", "ans": "go to the doctor", "after": "." },
+            { "before": "We're sad because our best friends are going to", "ans": "move abroad", "after": "." },
+            { "before": "The bus to the station was late, but I didn't", "ans": "miss my train", "after": "." }
+          ]
+        },
+        {
+          "type": "quick_choice",
+          "shortTitle": "Review 6: in/on/at",
+          "category": "Review · Units 9 and 10",
+          "title": "Review 6. Complete the text about Norway's midnight sun with in, on or at (Page 83).",
+          "hint": "Har bir bo‘sh o‘rin uchun to‘g‘ri predlogni (in, on, at) tanlang.",
+          "options": ["in", "on", "at"],
+          "items": [
+            { "before": "", "example": "In", "after": "summer, the days are very long in countries like Norway." },
+            { "before": "", "ans": "In", "after": "May, June and July, you can see the sun..." },
+            { "before": "...", "ans": "at", "after": "12 o'clock..." },
+            { "before": "...", "ans": "at", "after": "night in the north of the country. That's why this time of year is called 'the midnight sun'." },
+            { "before": "On the island of Svalbard, the midnight sun starts", "ans": "on", "after": "20th April and continues until 22nd August." },
+            { "before": "Of course, the opposite is true", "ans": "in", "after": "winter." },
+            { "before": "The days are very short because there isn't much sun", "ans": "in", "after": "the morning or the afternoon." }
+          ]
+        },
+        {
+          "type": "circle_opt",
+          "shortTitle": "Review 7: muloqot",
+          "category": "Review · Units 9 and 10",
+          "title": "Review 7. Circle the correct functional language options (Page 83).",
           "hint": "Kafe va ob-havo muloqotlarida to‘g‘ri variantni belgilang.",
           "items": [
             {

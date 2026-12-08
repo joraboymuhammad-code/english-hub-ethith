@@ -507,7 +507,7 @@ window.ETHITH_UNIT_DATA = {
           type: 'reading_qa',
           shortTitle: 'The Everest Story (6.5)',
           category: 'Reading · Reading for pleasure',
-          title: 'Read the extract from The Everest Story and answer the questions.',
+          title: '1-3. Read the extract from The Everest Story and answer the questions.',
           hint: 'Matn va rasmlarni diqqat bilan o‘rganib, savollarga to‘g‘ri javob bering.',
           figureImg: 'assets/p44_1.jpg',
           figureCaption: 'Oxford Navigate B1+ · 44-bet · George Mallory and Edward Norton on Mount Everest (1924)',

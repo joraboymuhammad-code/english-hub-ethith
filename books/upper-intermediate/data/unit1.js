@@ -42,14 +42,14 @@ window.ETHITH_UNIT_DATA = {
           bank: [{ text: 'good impression', example: true }, 'awkward', 'put my foot in it', 'appropriate', 'enthusiastically', 'misunderstanding', 'hit it off', 'small talk', 'offended'],
           items: [
             { before: 'It was my first dinner party in France and I was keen to make a', example: 'good impression', after: 'on the host couple.' },
-            { before: "All was going well until I asked: 'How did the two of you meet?' There was an", ans: 'awkward', after: 'silence, and my (French) husband shot me a look of horror.' },
+            { before: "All was going well until I asked: 'How did the two of you meet?' There was an", ans: 'awkward', after: "silence, and my (French) husband shot me a look of horror. Asking a French stranger that question, he later explained, is 'like asking them the colour of their underpants'." },
             { before: 'I had completely', ans: 'put my foot in it', after: '.' },
-            { before: "But I'd learnt an important lesson about what questions are or aren't", ans: 'appropriate', after: 'to ask someone from another culture.' },
-            { before: "Coconuts, such as Russians and Germans, rarely smile at strangers, and generally listen and talk less", ans: 'enthusiastically', after: 'than peaches.' },
-            { before: 'An example of a', ans: 'misunderstanding', after: 'between a peach and coconut happened when a Russian colleague sat next to an American stranger on a flight.' },
-            { before: 'My Russian colleague shared his personal story, thinking he had really', ans: 'hit it off', after: 'with this guy and made a new friend.' },
+            { before: "But I'd learnt an important lesson about what questions are or aren't", ans: 'appropriate', after: "to ask someone from another culture. The mistake I'd made was a classic example of what is known as the 'peach and coconut' divide. This theory, popularized by culture expert Fons Trompenaars, suggests that the world is divided into 'peach' and 'coconut' cultures. Peach cultures, such as North Americans and Brazilians, are 'soft' on the outside: they smile at strangers, share information about themselves, and ask personal questions of those they hardly know. But after a while, you may hit the 'hard stone' in the middle when the peach suddenly isn't willing to share any more." },
+            { before: "Coconuts, on the other hand, such as Russians and Germans, have 'a hard shell'. They rarely smile at strangers, and generally listen and talk less", ans: 'enthusiastically', after: 'than peaches. Once you get past the shell, however, coconuts gradually become warmer and friendlier. Relationships are built up slowly, but tend to last longer.' },
+            { before: 'An example of a', ans: 'misunderstanding', after: 'between a peach and coconut happened when a Russian colleague of mine sat next to an American stranger on a flight to New York. The American gave very personal information about himself, including information about his relationship with his wife.' },
+            { before: 'In turn, my Russian colleague shared his personal story, thinking he had really', ans: 'hit it off', after: 'with this guy and made a new friend.' },
             { before: 'After all, their conversation had been more than', ans: 'small talk', after: '.' },
-            { before: 'He felt quite', ans: 'offended', after: "when, at the end of the flight, the American just stood up and said: 'Have a great trip!'" }
+            { before: 'He felt quite', ans: 'offended', after: "when, at the end of the flight, as he was preparing to swap phone numbers, the American just stood up and with a wave of his hand said: 'Have a great trip!'" }
           ]
         },
         {

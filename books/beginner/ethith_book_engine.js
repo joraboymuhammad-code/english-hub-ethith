@@ -70,7 +70,7 @@
       .toLowerCase();
   }
 
-  var BOOK_ENGINE_VERSION = 'v2026.12.08.1445';
+  var BOOK_ENGINE_VERSION = 'v2026.12.08.1525';
 
   // 5 distinct signature level palettes (each level has 4 harmonious variations cycling by unit)
   var LEVEL_PALETTES = {
@@ -983,17 +983,18 @@
           var isAct = idx === state.step;
           var sc = state.scores[k];
           var isDone = isFin && state.checked[k] && sc && sc.total > 0 && sc.correct === sc.total;
+          var bookNum = extractBookExNum(ex, idx);
           var stLabel = ex.shortTitle;
           if (!stLabel && ex.title) {
             var cleanedT = String(ex.title)
-              .replace(/^(Vocabulary extension|Vocabulary|Grammar|Reading|Speaking|Writing|Review)\s*:\s*/i, '')
-              .replace(/^\d+[a-z]?\.\s*/i, '')
+              .replace(/^(Vocabulary extension|Vocabulary development|Vocabulary|Grammar|Reading|Speaking|Writing|Review)\s*:\s*/i, '')
+              .replace(/^(?:Review\s+)?\d+[a-z]?(?:-\d+[a-z]?)?\.?\s*/i, '')
               .trim();
             stLabel = cleanedT.length > 24 ? (cleanedT.slice(0, 22).trim() + '…') : cleanedT;
           }
           sHtml += '<button class="step-pill ' + (isAct ? 'active' : '') + ' ' + (isDone ? 'done' : '') + '" data-step="' + idx + '">' +
-            '<span class="num">' + (isDone ? ico('check', 'sm') : (idx + 1)) + '</span>' +
-            '<span>' + esc(stLabel || ('Mashq ' + (idx + 1))) + '</span>' +
+            '<span class="num">' + (isDone ? ico('check', 'sm') : esc(bookNum)) + '</span>' +
+            '<span>' + esc(stLabel || ('Mashq ' + bookNum)) + '</span>' +
           '</button>';
         });
         sHtml += '<button class="step-pill ' + (state.step === exCount ? 'active' : '') + '" data-step="' + exCount + '">' +
@@ -1025,11 +1026,23 @@
         }
       }
 
+      function extractBookExNum(ex, idx) {
+        if (ex && ex.num) return String(ex.num).replace(/^Review\s*/i, 'R');
+        var t = String((ex && ex.title) || '').trim();
+        var mRev = t.match(/^Review\s+(\d+[a-z]?)/i);
+        if (mRev) return 'R' + mRev[1];
+        var mLead = t.match(/^(?:\d+\.\d+\s+Ex\s+)?(\d+[a-z]?)(?:[-–&]\d+[a-z]?)?[\.\s:)]/i);
+        if (mLead) return mLead[1];
+        return String(idx + 1);
+      }
+
       function scoreBadgeHtml(exIdx) {
         var les = curLesson();
         var k = exKey(exIdx);
+        var bNum = extractBookExNum(les.exercises[exIdx], exIdx);
         if (!state.finished[les.code] || !state.checked[k]) {
-          return '<div class="ex-score-badge">Mashq ' + (exIdx + 1) + ' / ' + les.exercises.length + '</div>';
+          var lbl = /^R/i.test(bNum) ? ('Review ' + bNum.slice(1)) : ('Ex ' + bNum);
+          return '<div class="ex-score-badge">' + esc(lbl) + ' · ' + (exIdx + 1) + ' / ' + les.exercises.length + '</div>';
         }
         var r = state.scores[k] || gradeExercise(exIdx);
         var perf = r.total > 0 && r.correct === r.total;
