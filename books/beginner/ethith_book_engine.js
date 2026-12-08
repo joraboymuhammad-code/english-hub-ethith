@@ -70,21 +70,40 @@
       .toLowerCase();
   }
 
-  var BOOK_ENGINE_VERSION = 'v2026.12.08.1415';
+  var BOOK_ENGINE_VERSION = 'v2026.12.08.1445';
 
-  var UNIT_THEMES = {
-    1: { grad: 'linear-gradient(135deg,#10b981,#059669)', hero: 'linear-gradient(125deg,#059669 0%,#10b981 48%,#0284c7 100%)' },
-    2: { grad: 'linear-gradient(135deg,#0284c7,#2563eb)', hero: 'linear-gradient(125deg,#1d4ed8 0%,#0284c7 52%,#06b6d4 100%)' },
-    3: { grad: 'linear-gradient(135deg,#7c3aed,#6366f1)', hero: 'linear-gradient(125deg,#6d28d9 0%,#7c3aed 50%,#ec4899 100%)' },
-    4: { grad: 'linear-gradient(135deg,#ea580c,#f59e0b)', hero: 'linear-gradient(125deg,#c2410c 0%,#ea580c 50%,#f59e0b 100%)' },
-    5: { grad: 'linear-gradient(135deg,#db2777,#9333ea)', hero: 'linear-gradient(125deg,#be185d 0%,#db2777 50%,#7c3aed 100%)' },
-    6: { grad: 'linear-gradient(135deg,#0d9488,#0284c7)', hero: 'linear-gradient(125deg,#0f766e 0%,#0d9488 50%,#0284c7 100%)' },
-    7: { grad: 'linear-gradient(135deg,#4f46e5,#0ea5e9)', hero: 'linear-gradient(125deg,#4338ca 0%,#4f46e5 50%,#0ea5e9 100%)' },
-    8: { grad: 'linear-gradient(135deg,#b45309,#d97706)', hero: 'linear-gradient(125deg,#92400e 0%,#b45309 50%,#ea580c 100%)' },
-    9: { grad: 'linear-gradient(135deg,#059669,#0d9488)', hero: 'linear-gradient(125deg,#047857 0%,#059669 50%,#0891b2 100%)' },
-    10:{ grad: 'linear-gradient(135deg,#2563eb,#7c3aed)', hero: 'linear-gradient(125deg,#1e40af 0%,#2563eb 50%,#7c3aed 100%)' },
-    11:{ grad: 'linear-gradient(135deg,#0891b2,#2563eb)', hero: 'linear-gradient(125deg,#0e7490 0%,#0891b2 50%,#3b82f6 100%)' },
-    12:{ grad: 'linear-gradient(135deg,#9333ea,#db2777)', hero: 'linear-gradient(125deg,#7e22ce 0%,#9333ea 50%,#e11d48 100%)' }
+  // 5 distinct signature level palettes (each level has 4 harmonious variations cycling by unit)
+  var LEVEL_PALETTES = {
+    a1: [
+      { grad: 'linear-gradient(135deg,#10b981,#059669)', hero: 'linear-gradient(125deg,#047857 0%,#10b981 52%,#14b8a6 100%)' },
+      { grad: 'linear-gradient(135deg,#0d9488,#059669)', hero: 'linear-gradient(125deg,#0f766e 0%,#0d9488 52%,#10b981 100%)' },
+      { grad: 'linear-gradient(135deg,#059669,#16a34a)', hero: 'linear-gradient(125deg,#065f46 0%,#059669 52%,#22c55e 100%)' },
+      { grad: 'linear-gradient(135deg,#14b8a6,#0891b2)', hero: 'linear-gradient(125deg,#0f766e 0%,#14b8a6 52%,#06b6d4 100%)' }
+    ],
+    a2: [
+      { grad: 'linear-gradient(135deg,#0284c7,#2563eb)', hero: 'linear-gradient(125deg,#0369a1 0%,#0284c7 50%,#38bdf8 100%)' },
+      { grad: 'linear-gradient(135deg,#0891b2,#0284c7)', hero: 'linear-gradient(125deg,#155e75 0%,#0891b2 50%,#0ea5e9 100%)' },
+      { grad: 'linear-gradient(135deg,#2563eb,#0ea5e9)', hero: 'linear-gradient(125deg,#1e40af 0%,#2563eb 52%,#0ea5e9 100%)' },
+      { grad: 'linear-gradient(135deg,#0369a1,#06b6d4)', hero: 'linear-gradient(125deg,#075985 0%,#0284c7 52%,#06b6d4 100%)' }
+    ],
+    b1_pre: [
+      { grad: 'linear-gradient(135deg,#7c3aed,#a855f7)', hero: 'linear-gradient(125deg,#5b21b6 0%,#7c3aed 52%,#c026d3 100%)' },
+      { grad: 'linear-gradient(135deg,#6d28d9,#db2777)', hero: 'linear-gradient(125deg,#4c1d95 0%,#7c3aed 50%,#db2777 100%)' },
+      { grad: 'linear-gradient(135deg,#9333ea,#6366f1)', hero: 'linear-gradient(125deg,#6b21a8 0%,#9333ea 52%,#6366f1 100%)' },
+      { grad: 'linear-gradient(135deg,#7e22ce,#ec4899)', hero: 'linear-gradient(125deg,#581c87 0%,#9333ea 50%,#ec4899 100%)' }
+    ],
+    b1: [
+      { grad: 'linear-gradient(135deg,#1e3a8a,#d97706)', hero: 'linear-gradient(125deg,#0f172a 0%,#1e3a8a 52%,#b45309 100%)' },
+      { grad: 'linear-gradient(135deg,#1d4ed8,#b45309)', hero: 'linear-gradient(125deg,#172554 0%,#1d4ed8 52%,#d97706 100%)' },
+      { grad: 'linear-gradient(135deg,#1e40af,#ca8a04)', hero: 'linear-gradient(125deg,#0f172a 0%,#1e40af 52%,#ca8a04 100%)' },
+      { grad: 'linear-gradient(135deg,#312e81,#d97706)', hero: 'linear-gradient(125deg,#1e1b4b 0%,#1e3a8a 52%,#d97706 100%)' }
+    ],
+    b2: [
+      { grad: 'linear-gradient(135deg,#ea580c,#f59e0b)', hero: 'linear-gradient(125deg,#9a3412 0%,#ea580c 52%,#f59e0b 100%)' },
+      { grad: 'linear-gradient(135deg,#c2410c,#ea580c)', hero: 'linear-gradient(125deg,#7c2d12 0%,#c2410c 52%,#f97316 100%)' },
+      { grad: 'linear-gradient(135deg,#dc2626,#ea580c)', hero: 'linear-gradient(125deg,#991b1b 0%,#dc2626 48%,#ea580c 100%)' },
+      { grad: 'linear-gradient(135deg,#b45309,#ea580c)', hero: 'linear-gradient(125deg,#78350f 0%,#b45309 50%,#ea580c 100%)' }
+    ]
   };
 
   // Ordered master lists of all A1 Beginner & A2 Elementary lesson codes for lock progression
@@ -130,14 +149,15 @@
     init: function(unitData) {
       if (!unitData || !Array.isArray(unitData.lessons) || unitData.lessons.length === 0) return;
 
-      var theme = UNIT_THEMES[unitData.unit] || UNIT_THEMES[1];
-      document.documentElement.style.setProperty('--unit-grad', theme.grad);
-      document.documentElement.style.setProperty('--unit-hero', theme.hero);
-
       var isEmbedded = false;
       try { isEmbedded = (new URLSearchParams(window.location.search).get('embedded') === '1') || (window.self !== window.top); } catch(e) {}
       var rawLvl = String(unitData.level || 'a1').toLowerCase();
       var bookLevel = (rawLvl === 'b2' || rawLvl === 'b1' || rawLvl === 'b1_pre' || rawLvl === 'a2') ? rawLvl : 'a1';
+      var lvlPal = LEVEL_PALETTES[bookLevel] || LEVEL_PALETTES.a1;
+      var unitIdx0 = Math.max(0, (parseInt(unitData.unit, 10) || 1) - 1);
+      var theme = lvlPal[unitIdx0 % lvlPal.length];
+      document.documentElement.style.setProperty('--unit-grad', theme.grad);
+      document.documentElement.style.setProperty('--unit-hero', theme.hero);
       var isA2 = (bookLevel === 'a2');
       var isB1Pre = (bookLevel === 'b1_pre');
       var isB1 = (bookLevel === 'b1');
@@ -963,9 +983,17 @@
           var isAct = idx === state.step;
           var sc = state.scores[k];
           var isDone = isFin && state.checked[k] && sc && sc.total > 0 && sc.correct === sc.total;
+          var stLabel = ex.shortTitle;
+          if (!stLabel && ex.title) {
+            var cleanedT = String(ex.title)
+              .replace(/^(Vocabulary extension|Vocabulary|Grammar|Reading|Speaking|Writing|Review)\s*:\s*/i, '')
+              .replace(/^\d+[a-z]?\.\s*/i, '')
+              .trim();
+            stLabel = cleanedT.length > 24 ? (cleanedT.slice(0, 22).trim() + '…') : cleanedT;
+          }
           sHtml += '<button class="step-pill ' + (isAct ? 'active' : '') + ' ' + (isDone ? 'done' : '') + '" data-step="' + idx + '">' +
             '<span class="num">' + (isDone ? ico('check', 'sm') : (idx + 1)) + '</span>' +
-            '<span>' + esc(ex.shortTitle || ('Mashq ' + (idx + 1))) + '</span>' +
+            '<span>' + esc(stLabel || ('Mashq ' + (idx + 1))) + '</span>' +
           '</button>';
         });
         sHtml += '<button class="step-pill ' + (state.step === exCount ? 'active' : '') + '" data-step="' + exCount + '">' +
@@ -1048,11 +1076,23 @@
         lb.onclick = function() { lb.classList.remove('open'); };
       }
 
+      function deriveCategory(ex) {
+        if (ex.category) return ex.category;
+        var t = String(ex.title || '');
+        var m = t.match(/^(Vocabulary extension|Vocabulary|Grammar|Reading|Speaking|Writing|Review)\b/i);
+        if (m) return m[1];
+        if (ex.type === 'reading_qa') return 'Reading';
+        if (ex.type === 'dialogue') return 'Speaking';
+        return isTestMode ? 'Test' : 'Practice';
+      }
+
       function exHeaderHtml(ex, exIdx, extraRight) {
+        var catLbl = deriveCategory(ex);
+        var hintTxt = ex.hint || ex.instruction || '';
         return '<div class="ex-header"><div>' +
-          '<span class="ex-cat ' + catClass(ex.category) + '">' + esc(ex.category || 'Exercise') + '</span>' +
+          '<span class="ex-cat ' + catClass(catLbl) + '">' + esc(catLbl) + '</span>' +
           '<h2 class="ex-title highlightable" data-hlid="' + exKey(exIdx) + '_t">' + esc(ex.title) + '</h2>' +
-          (ex.hint ? '<p class="ex-hint">' + esc(ex.hint) + '</p>' : '') +
+          (hintTxt ? '<p class="ex-hint">' + esc(hintTxt) + '</p>' : '') +
         '</div><div style="display:flex;gap:8px;align-items:center;">' + (extraRight || '') + scoreBadgeHtml(exIdx) + '</div></div>' + exFiguresHtml(ex);
       }
 
@@ -1686,7 +1726,7 @@
               var beforeHtml = it.before ? ('<span class="circle-inline-txt">' + esc(it.before) + '</span> ') : '';
               var afterHtml = it.after ? (' <span class="circle-inline-txt">' + esc(it.after) + '</span>') : '';
               return '<div class="sentence-row circle-inline-row"><div class="row-left">' +
-                '<span class="row-num" style="background:linear-gradient(135deg,#0284c7,#2563eb);">' + (i + 1) + '</span>' +
+                '<span class="row-num">' + (i + 1) + '</span>' +
                 '<span class="circle-inline-sentence">' + beforeHtml + '<span class="circle-inline-group">' + optsHtml + '</span>' + afterHtml + '</span>' +
               '</div>' + (it.example ? '<span style="font-size:12px;font-weight:800;color:var(--primary-dark);">Namuna</span>' : '') + '</div>';
             }).join('') + '</div></div>';
@@ -1697,7 +1737,7 @@
               var chosen = it.example ? it.ans : ans[i];
               var stemTxt = it.stem || (((it.before || '') + ' _____ ' + (it.after || '')).trim());
               return '<div class="circle-card"><div class="circle-q">' +
-                '<span class="row-num" style="background:linear-gradient(135deg,#0284c7,#2563eb);">' + (i + 1) + '</span>' +
+                '<span class="row-num">' + (i + 1) + '</span>' +
                 '<span class="highlightable" data-hlid="' + exKey(exIdx) + '_co' + i + '">' + esc(stemTxt) + '</span>' +
                 (it.example ? '<span style="font-size:11.5px;color:var(--primary-dark);margin-left:auto;">Namuna</span>' : '') +
               '</div><div class="circle-options">' + it.options.map(function(optTxt, oi) {
@@ -1744,7 +1784,7 @@
               return '<span class="' + cls + '" data-xrow="' + i + '" data-xidx="' + wi + '">' + esc(w) + '</span>';
             }).join(' <span style="color:var(--text-muted);font-weight:700;">/</span> ');
             return '<div class="sentence-row"><div class="row-left">' +
-              '<span class="row-num" style="background:linear-gradient(135deg,#e11d48,#f43f5e);">' + (i + 1) + '</span>' +
+              '<span class="row-num">' + (i + 1) + '</span>' +
               '<span>' + esc(prefix) + ' ' + pairHtml + ' ' + esc(it.after || '') + '</span>' +
             '</div>' + (it.example ? '<span style="font-size:12px;font-weight:800;color:var(--primary-dark);">Namuna</span>' : '') + '</div>';
           }).join('') + '</div></div>';

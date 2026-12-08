@@ -177770,7 +177770,7 @@
     }
     return '<div style="background:linear-gradient(135deg,rgba(234,179,8,0.18),rgba(202,138,4,0.28));border:1.5px solid #eab308;padding:16px 22px;border-radius:18px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 10px 25px rgba(234,179,8,0.25);">' +
       '<div style="display:flex;align-items:center;gap:12px;">' +
-        '<div style="font-size:28px;">📌</div>' +
+        '<div style="width:42px;height:42px;border-radius:12px;background:rgba(245,158,11,0.22);color:#fde047;display:grid;place-items:center;flex-shrink:0;">' + WB._a1Svg('clock', 22) + '</div>' +
         '<div>' +
           '<div style="font-weight:900;font-size:14px;color:#fde047;text-transform:uppercase;letter-spacing:0.04em;">Ustozingiz Faol Uy Vazifasi Belgilagan:</div>' +
           '<div style="font-size:13.5px;color:#fef9c3;font-weight:700;margin-top:2px;">Unit ' + lock.assignedUnit + ' — ' + lock.assignedTitle + '</div>' +
@@ -177779,8 +177779,8 @@
       '</div>' +
       '<div>' +
         (lock.isCompleted ?
-          '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.25);border:1.5px solid #10b981;color:#34d399;font-weight:900;font-size:12.5px;padding:6px 14px;border-radius:12px;">✅ Vazifa Topshirilgan</span>' :
-          '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.25);border:1.5px solid #f59e0b;color:#fde047;font-weight:900;font-size:12.5px;padding:6px 14px;border-radius:12px;animation:pulse 1.5s infinite;">⏳ Topshirish Kutilmoqda</span>') +
+          '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.25);border:1.5px solid #10b981;color:#34d399;font-weight:900;font-size:12.5px;padding:6px 14px;border-radius:12px;">' + WB._a1Svg('checkCircle', 14) + ' Vazifa Topshirilgan</span>' :
+          '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.25);border:1.5px solid #f59e0b;color:#fde047;font-weight:900;font-size:12.5px;padding:6px 14px;border-radius:12px;animation:pulse 1.5s infinite;">' + WB._a1Svg('clock', 14) + ' Topshirish Kutilmoqda</span>') +
       '</div>' +
     '</div>';
   };
@@ -177886,9 +177886,9 @@
           'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(16,185,129,0.12);border:1.5px solid #10b981;cursor:default;box-shadow:0 0 15px rgba(16,185,129,0.2);">' +
           '<div style="min-width:0;flex:1;">' +
             '<div style="font-size:13.5px;font-weight:800;color:#34d399;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
-            '<div style="font-size:11.5px;color:#a7f3d0;font-weight:700;">✅ Topshirildi (Natijangiz jurnalga yozildi)</div>' +
+            '<div style="font-size:11.5px;color:#a7f3d0;font-weight:700;">Topshirildi (Natijangiz jurnalga yozildi)</div>' +
           '</div>' +
-          '<button type="button" style="flex:none;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:10px;padding:7px 16px;font-size:12px;font-weight:900;cursor:default;">✅ Topshirilgan</button>' +
+          '<button type="button" style="flex:none;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:10px;padding:7px 16px;font-size:12px;font-weight:900;cursor:default;">Topshirilgan</button>' +
         '</div>';
       }
 
@@ -177898,12 +177898,12 @@
           'onclick="if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
           'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:12px;background:rgba(245,158,11,0.18);border:2px solid #f59e0b;cursor:pointer;box-shadow:0 0 25px rgba(245,158,11,0.45);">' +
           '<div style="min-width:0;flex:1;">' +
-            '<div style="font-size:14px;font-weight:900;color:#fde047;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">⚡ ' + les.title + ' <span style="font-size:11px;background:#f59e0b;color:#000;padding:2px 6px;border-radius:6px;margin-left:4px;">VAZIFA</span></div>' +
+            '<div style="font-size:14px;font-weight:900;color:#fde047;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + ' <span style="font-size:11px;background:#f59e0b;color:#000;padding:2px 6px;border-radius:6px;margin-left:4px;">VAZIFA</span></div>' +
             '<div style="font-size:11.5px;color:#fef08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.desc + '</div>' +
           '</div>' +
           '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
             'style="flex:none;background:linear-gradient(135deg, #f59e0b, #d97706);color:#000;border:none;border-radius:10px;padding:8px 18px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 0 15px rgba(245,158,11,0.6);">' +
-            '⚡ Boshlash ➔' +
+            'Boshlash →' +
           '</button>' +
         '</div>';
       }
@@ -177914,9 +177914,9 @@
         'style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.1);opacity:0.45;filter:grayscale(0.7);cursor:not-allowed;">' +
         '<div style="min-width:0;flex:1;">' +
           '<div style="font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + les.title + '</div>' +
-          '<div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🔒 Vazifaga kiritilmagan (Qulflangan)</div>' +
+          '<div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Vazifaga kiritilmagan (Qulflangan)</div>' +
         '</div>' +
-        '<button type="button" style="flex:none;background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:7px 14px;font-size:12px;font-weight:700;cursor:not-allowed;">🔒 Qulflangan</button>' +
+        '<button type="button" style="flex:none;background:rgba(255,255,255,0.06);color:#94a3b8;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:7px 14px;font-size:12px;font-weight:700;cursor:not-allowed;">Qulflangan</button>' +
       '</div>';
     }
 
@@ -177930,7 +177930,7 @@
       '</div>' +
       '<button type="button" onclick="event.stopPropagation(); if(window.ETHITH_WORKBOOK_B1) window.ETHITH_WORKBOOK_B1.' + openFnName + '(' + unitNum + ', \'' + les.code + '\');" ' +
         'style="flex:none;background:' + gradient + ';color:#fff;border:none;border-radius:10px;padding:7px 16px;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px ' + shadowColor + ';">' +
-        'Boshlash ➔' +
+        'Boshlash →' +
       '</button>' +
     '</div>';
   };
@@ -178274,7 +178274,7 @@
       '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">' +
         '<div>' +
           '<div style="display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;padding:4px 12px;border-radius:16px;font-size:11.5px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">' +
-            (isInteractive ? (WB._a1Svg(isProgress ? 'chart' : 'fileText', 13) + ' ' + (isProgress ? 'PROGRESS TESTLAR MARKAZI' : 'UNIT TESTLAR MARKAZI')) : (isProgress ? '📈 PROGRESS TESTLAR MARKAZI' : '📝 UNIT TESTLAR MARKAZI')) + ' (' + levelLabel + ')' +
+            (isInteractive ? (WB._a1Svg(isProgress ? 'chart' : 'fileText', 13) + ' ' + (isProgress ? 'PROGRESS TESTLAR MARKAZI' : 'UNIT TESTLAR MARKAZI')) : (isProgress ? 'PROGRESS TESTLAR MARKAZI' : 'UNIT TESTLAR MARKAZI')) + ' (' + levelLabel + ')' +
           '</div>' +
           '<h3 style="margin:0 0 6px;font-size:22px;font-weight:900;color:#fff;">' +
             (isProgress ? ('Oxford Navigate ' + levelLabel + ' Progress Imtihonlari') : ('Oxford Navigate ' + levelLabel + ' Oraliq Unit Testlari')) +
@@ -178329,7 +178329,7 @@
                 ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● ' + matching.length + ' ta test mavjud</span>') :
                 hasPdfPages ?
                   ('<span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:12px;background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.4);color:#10b981;">● PDF tayyor (' + pgs.length + ' bet)</span>') :
-                  '<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.05);color:#64748b;">🔒 Hozircha bo‘sh</span>'
+                  '<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,0.05);color:#64748b;">Hozircha bo‘sh</span>'
             ) +
           '</div>' +
           '<h4 style="margin:0 0 8px;font-size:18px;font-weight:900;color:#fff;">' + slotTitle + '</h4>' +
@@ -178349,7 +178349,7 @@
           var bHtml = '<div style="display:flex;flex-direction:column;gap:8px;">' +
             '<div style="display:flex;gap:8px;">' +
               '<button type="button" class="eth-cur-start-direct-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" style="flex:1;background:' + (isB1 ? 'linear-gradient(135deg,#0284c7,#2563eb)' : isB1Pre ? 'linear-gradient(135deg,#7c3aed,#8b5cf6)' : isA2 ? 'linear-gradient(135deg,#0284c7,#0ea5e9)' : 'linear-gradient(135deg,#059669,#10b981)') + ';color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 15px ' + (isB1 ? 'rgba(37,99,235,0.35)' : isB1Pre ? 'rgba(139,92,246,0.35)' : isA2 ? 'rgba(2,132,199,0.35)' : 'rgba(16,185,129,0.35)') + ';">' +
-                (isInteractive ? (WB._a1Svg('play', 14) + ' Testni Ishlash (Interaktiv)') : ('🚀 Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')')) +
+                (isInteractive ? (WB._a1Svg('play', 14) + ' Testni Ishlash (Interaktiv)') : ('Testni Ishlash (PDF ' + (pgs.length ? pgs.length + ' bet' : '') + ')')) +
               '</button>' +
               '<button type="button" class="eth-cur-copy-link-btn" data-testkey="' + testKeyParam + '" title="To‘g‘ridan-to‘g‘ri test silkasini nusxalash" style="flex:none;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.4);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">' +
                 WB._a1Svg('link', 14) + ' Silka' +
@@ -178357,7 +178357,7 @@
             '</div>';
           if (isStaff && !isInteractive) {
             bHtml += '<button type="button" class="eth-cur-assign-hw-btn" data-level="' + bookLevel + '" data-code="' + testCode + '" data-num="' + slotNum + '" data-title="' + esc(slotTitle) + ' (PDF)" style="width:100%;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:none;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(139,92,246,0.35);">' +
-              '🎯 Uyga vazifa qilib berish' +
+              'Uyga vazifa qilib berish' +
             '</button>';
           }
           bHtml += '</div>';
@@ -178415,8 +178415,8 @@
     }
 
     var activeFilterText = (selectedTeacherId === 'ALL') ?
-      '🌐 Barcha O‘qituvchilar testlari ko‘rsatilmoqda' :
-      ('👨‍🏫 Tanlangan ustoz: <b style="color:#38bdf8;">' + (selectedTeacherObj ? selectedTeacherObj.name : selectedTeacherId) + '</b>');
+      'Barcha O‘qituvchilar testlari ko‘rsatilmoqda' :
+      ('Tanlangan ustoz: <b style="color:#38bdf8;">' + (selectedTeacherObj ? selectedTeacherObj.name : selectedTeacherId) + '</b>');
 
     // Hub Header
     var h = '<div style="margin-bottom:20px;">' +
@@ -178428,7 +178428,7 @@
         '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;">' +
           '<div>' +
             '<div style="display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.45);color:#38bdf8;padding:4px 14px;border-radius:20px;font-size:11.5px;font-weight:900;text-transform:uppercase;margin-bottom:8px;">' +
-              '📘 Oxford Navigate ' + levelLabel + ' » ' + slotBadgeLabel +
+              'Oxford Navigate ' + levelLabel + ' » ' + slotBadgeLabel +
             '</div>' +
             '<h2 style="margin:0 0 6px;font-size:24px;font-weight:900;color:#fff;">' + slotTitle + ' — Barcha Testlar Markazi</h2>' +
             '<p style="margin:0;font-size:14px;color:#cbd5e1;max-width:720px;line-height:1.5;">' +
@@ -178438,7 +178438,7 @@
 
           (isStaff ?
             ('<button type="button" class="eth-cur-hub-add-btn" data-level="' + bookLevel + '" data-type="' + (isProgress ? 'progress' : 'unit') + '" data-num="' + slotNum + '" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:14px;padding:12px 22px;font-size:14px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 22px rgba(16,185,129,0.4);transition:all 0.2s;">' +
-              '➕ Yangi PDF Test Qo‘shish' +
+              'Yangi PDF Test Qo‘shish' +
             '</button>') : '') +
         '</div>' +
       '</div>' +
@@ -178449,9 +178449,9 @@
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">' +
         // Teacher Filter Dropdown
         '<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:280px;">' +
-          '<label style="font-size:12.5px;font-weight:800;color:#cbd5e1;white-space:nowrap;">👨‍🏫 Ustoz bo‘yicha filter:</label>' +
+          '<label style="font-size:12.5px;font-weight:800;color:#cbd5e1;white-space:nowrap;">Ustoz bo‘yicha filter:</label>' +
           '<select class="eth-cur-teacher-select" style="flex:1;background:rgba(30,41,59,0.9);color:#f8fafc;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;outline:none;cursor:pointer;">' +
-            '<option value="ALL"' + (selectedTeacherId === 'ALL' ? ' selected' : '') + '>🌐 Barcha O‘qituvchilar testlari (' + slotTests.length + ' ta test)</option>';
+            '<option value="ALL"' + (selectedTeacherId === 'ALL' ? ' selected' : '') + '>Barcha O‘qituvchilar testlari (' + slotTests.length + ' ta test)</option>';
     teachers.forEach(function(t) {
       var tTestsCount = slotTests.filter(function(test) {
         return test.authorId === t.id || test.teacherId === t.id || (test.authorName && test.authorName.toLowerCase() === t.name.toLowerCase());
@@ -178465,8 +178465,8 @@
         // Realtime Search Bar
         '<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:260px;">' +
           '<div style="position:relative;width:100%;">' +
-            '<input type="text" class="eth-cur-search-input" value="' + (WB._curTestsSearchQuery || '') + '" placeholder="🔍 Test nomi, kodi (TST-...) yoki ustoz ismi..." style="width:100%;box-sizing:border-box;background:rgba(30,41,59,0.9);color:#fff;border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:9px 34px 9px 12px;font-size:13px;outline:none;">' +
-            (WB._curTestsSearchQuery ? '<button type="button" class="eth-cur-search-clear-btn" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:#94a3b8;font-size:14px;cursor:pointer;">✕</button>' : '') +
+            '<input type="text" class="eth-cur-search-input" value="' + (WB._curTestsSearchQuery || '') + '" placeholder="Test nomi, kodi (TST-...) yoki ustoz ismi..." style="width:100%;box-sizing:border-box;background:rgba(30,41,59,0.9);color:#fff;border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:9px 34px 9px 12px;font-size:13px;outline:none;">' +
+            (WB._curTestsSearchQuery ? '<button type="button" class="eth-cur-search-clear-btn" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:#94a3b8;font-size:14px;cursor:pointer;">×</button>' : '') +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -178499,22 +178499,22 @@
             '</div>' +
             '<h4 style="margin:0 0 10px;font-size:18px;font-weight:900;color:#fff;">' + (test.title || slotTitle) + '</h4>' +
             '<div style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:12px 14px;margin-bottom:16px;display:flex;flex-direction:column;gap:6px;">' +
-              '<div style="font-size:12.5px;color:#94a3b8;">🔑 Maxsus Test Kodi: <span style="font-family:monospace;font-weight:900;color:#38bdf8;background:rgba(56,189,248,0.12);padding:2px 8px;border-radius:5px;letter-spacing:0.5px;">' + test.id + '</span></div>' +
-              '<div style="font-size:12.5px;color:#cbd5e1;">👨‍🏫 Tuzuvchi Ustoz: <b style="color:#f8fafc;">' + realAuthor + '</b></div>' +
-              '<div style="font-size:12px;color:#64748b;">📅 Yaratilgan: ' + createdDateStr + '</div>' +
-              '<div style="font-size:12.5px;color:#10b981;font-weight:800;margin-top:2px;">📝 ' + questionsCount + ' ta interaktiv shaffof topshiriq</div>' +
+              '<div style="font-size:12.5px;color:#94a3b8;">Maxsus Test Kodi: <span style="font-family:monospace;font-weight:900;color:#38bdf8;background:rgba(56,189,248,0.12);padding:2px 8px;border-radius:5px;letter-spacing:0.5px;">' + test.id + '</span></div>' +
+              '<div style="font-size:12.5px;color:#cbd5e1;">Tuzuvchi Ustoz: <b style="color:#f8fafc;">' + realAuthor + '</b></div>' +
+              '<div style="font-size:12px;color:#64748b;">Yaratilgan: ' + createdDateStr + '</div>' +
+              '<div style="font-size:12.5px;color:#10b981;font-weight:800;margin-top:2px;">' + questionsCount + ' ta interaktiv shaffof topshiriq</div>' +
             '</div>' +
           '</div>' +
 
           '<div>' +
             (isStaff ?
               ('<div style="display:flex;gap:8px;align-items:center;">' +
-                '<button type="button" class="eth-cur-take-test-btn" data-tid="' + test.id + '" style="flex:1;background:rgba(56,189,248,0.15);border:1px solid #38bdf8;color:#38bdf8;border-radius:10px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;">👁️ Sinash</button>' +
-                '<button type="button" class="eth-cur-edit-test-btn" data-tid="' + test.id + '" data-level="' + bookLevel + '" data-type="' + (isProgress ? 'progress' : 'unit') + '" data-num="' + slotNum + '" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:10px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;">✏️ Tahrir</button>' +
-                '<button type="button" class="eth-cur-delete-test-btn" data-tid="' + test.id + '" title="Testni butunlay o‘chirish" style="background:rgba(239,68,68,0.15);border:1px solid #ef4444;color:#f87171;border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer;">🗑️</button>' +
+                '<button type="button" class="eth-cur-take-test-btn" data-tid="' + test.id + '" style="flex:1;background:rgba(56,189,248,0.15);border:1px solid #38bdf8;color:#38bdf8;border-radius:10px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;">Sinash</button>' +
+                '<button type="button" class="eth-cur-edit-test-btn" data-tid="' + test.id + '" data-level="' + bookLevel + '" data-type="' + (isProgress ? 'progress' : 'unit') + '" data-num="' + slotNum + '" style="flex:1;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:10px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;">Tahrir</button>' +
+                '<button type="button" class="eth-cur-delete-test-btn" data-tid="' + test.id + '" title="Testni butunlay o‘chirish" style="background:rgba(239,68,68,0.15);border:1px solid #ef4444;color:#f87171;border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer;"></button>' +
               '</div>') :
               ('<button type="button" class="eth-cur-take-test-btn" data-tid="' + test.id + '" style="width:100%;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(2,132,199,0.4);">' +
-                '🚀 Testni Ishlash (Boshlash)' +
+                'Testni Ishlash (Boshlash)' +
               '</button>')
             ) +
           '</div>' +
@@ -178524,7 +178524,7 @@
     } else {
       // Empty Hub View
       h += '<div style="background:radial-gradient(circle at 10% 20%, rgba(56,189,248,0.1), transparent 40%), linear-gradient(135deg,rgba(15,23,42,0.9),rgba(30,41,59,0.85));border:1.5px dashed rgba(56,189,248,0.3);border-radius:24px;padding:50px 30px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,0.5);">' +
-        '<div style="font-size:54px;margin-bottom:14px;">📝</div>' +
+        '<div style="margin-bottom:14px;color:#38bdf8;">' + WB._a1Svg('fileText', 44) + '</div>' +
         '<h3 style="margin:0 0 8px;font-size:20px;font-weight:900;color:#fff;">Hozircha ' + slotTitle + ' uchun testlar mavjud emas</h3>' +
         '<p style="margin:0 auto 20px;max-width:540px;font-size:14px;color:#94a3b8;line-height:1.6;">' +
           (selectedTeacherId !== 'ALL' ?
@@ -178533,7 +178533,7 @@
         '</p>' +
         (isStaff ?
           ('<button type="button" class="eth-cur-hub-add-btn" data-level="' + bookLevel + '" data-type="' + (isProgress ? 'progress' : 'unit') + '" data-num="' + slotNum + '" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:14px;padding:13px 26px;font-size:14px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(16,185,129,0.4);">' +
-            '➕ Birinchi bo‘lib PDF Test Qo‘shish' +
+            'Birinchi bo‘lib PDF Test Qo‘shish' +
           '</button>') : '') +
       '</div>';
     }
@@ -179419,7 +179419,7 @@
       if (lockState.isLocked) {
         if (lockState.isCompleted) {
           container.innerHTML = '<div style="max-width:540px;margin:50px auto;text-align:center;background:linear-gradient(145deg,rgba(15,23,42,0.95),rgba(30,41,59,0.9));border:1.5px solid rgba(16,185,129,0.45);border-radius:24px;padding:36px 24px;box-shadow:0 20px 60px rgba(0,0,0,0.7);color:#fff;">' +
-            '<div style="font-size:52px;margin-bottom:12px;">✅</div>' +
+            '<div style="margin-bottom:12px;color:#10b981;">' + WB._a1Svg('checkCircle', 44) + '</div>' +
             '<h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#34d399;">Siz Ushbu Vazifani Topshirgansiz!</h2>' +
             '<div style="display:inline-block;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.4);border-radius:12px;padding:8px 20px;font-size:18px;font-weight:900;color:#34d399;margin-bottom:14px;">' +
               'Baho: 5 (100%)' +
@@ -179434,7 +179434,7 @@
           return;
         } else {
           container.innerHTML = '<div style="max-width:540px;margin:50px auto;text-align:center;background:linear-gradient(145deg,rgba(15,23,42,0.95),rgba(30,41,59,0.9));border:1.5px solid rgba(239,68,68,0.45);border-radius:24px;padding:36px 24px;box-shadow:0 20px 60px rgba(0,0,0,0.7);color:#fff;">' +
-            '<div style="font-size:52px;margin-bottom:12px;">🔒</div>' +
+            '<div style="margin-bottom:12px;color:#94a3b8;">' + WB._a1Svg('lock', 44) + '</div>' +
             '<h2 style="font-size:22px;font-weight:900;margin:0 0 10px;color:#f87171;">Ushbu Dars Qulflangan!</h2>' +
             '<p style="font-size:14px;color:#cbd5e1;line-height:1.5;margin:0 0 24px;">' +
               (lockState.message || "Ustozingiz faqat belgilangan uy vazifalarini bajarishga ruxsat bergan.<br>Barcha boshqa unitlar va darslar qulflangan.") +
@@ -179504,7 +179504,7 @@
           // Interactive Book Zoom Bar (Kattalashtirish / Kichraytirish)
           '<div style="display:inline-flex;align-items:center;background:var(--soft);border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:3px;gap:3px;" title="Kitobni kattalashtirish yoki kichraytirish">' +
             '<button type="button" id="ethWbZoomOutBtn" style="border:none;background:rgba(255,255,255,0.08);color:var(--text);width:28px;height:28px;border-radius:7px;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">−</button>' +
-            '<button type="button" id="ethWbZoomResetBtn" style="border:none;background:transparent;color:#38bdf8;padding:4px 8px;border-radius:7px;font-weight:900;font-size:11.5px;cursor:pointer;min-width:52px;text-align:center;">🔍 ' + curZoomPct + '%</button>' +
+            '<button type="button" id="ethWbZoomResetBtn" style="border:none;background:transparent;color:#38bdf8;padding:4px 8px;border-radius:7px;font-weight:900;font-size:11.5px;cursor:pointer;min-width:52px;text-align:center;">' + curZoomPct + '%</button>' +
             '<button type="button" id="ethWbZoomInBtn" style="border:none;background:rgba(255,255,255,0.08);color:var(--text);width:28px;height:28px;border-radius:7px;font-weight:900;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">+</button>' +
           '</div>' +
 
@@ -179514,7 +179514,7 @@
     pages.forEach(function(p, idx) {
       var dispP = WB.getDisplayPageNum(p);
       h += '<button class="eth-wb-jump-btn" data-target="ethWbPage_' + p + '" style="border:none;background:transparent;color:var(--text);padding:6px 12px;border-radius:8px;font-weight:800;font-size:11.5px;cursor:pointer;">' +
-        '📄 ' + (idx + 1) + '-bet (' + dispP + '-sahifa)' +
+        '' + (idx + 1) + '-bet (' + dispP + '-sahifa)' +
       '</button>';
     });
 
@@ -179523,7 +179523,7 @@
     // Visual Editor Mode Toggle: STRICTLY FOR TEACHERS ONLY
     if (isTeacher) {
       h += '<button id="ethWbToggleEditor" style="background:' + (isEditor ? '#ef4444' : '#10b981') + ';color:#fff;border:none;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(16,185,129,0.3);">' +
-        (isEditor ? '✖ Tahrirlashni Yopish' : '✏️ Visual Editor (Ustoz)') +
+        (isEditor ? '× Tahrirlashni Yopish' : 'Visual Editor (Ustoz)') +
       '</button>';
     }
 
@@ -179534,14 +179534,14 @@
       h += '<div id="ethWbEditorToolbar" style="background:rgba(15,23,42,0.95);border:2px solid #38bdf8;border-radius:14px;padding:12px 18px;margin-bottom:14px;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.4);">' +
         '<div style="font-size:13px;line-height:1.5;">' +
           '<b style="color:#38bdf8;">Visual Editor Faol:</b> ' +
-          '<span>🖱️ <b>Sichqonchaning o‘ng tugmasi:</b> bosilganda katakcha darhol o‘chadi! | </span>' +
-          '<span>✋ <b>Chap tugma bilan bosib tortish:</b> katakchani xohlagan joyga ko‘chiradi! | </span>' +
-          '<span>➕ <b>Bo‘sh joyda tortish:</b> yangi katakcha chizadi.</span>' +
+          '<span><b>Sichqonchaning o‘ng tugmasi:</b> bosilganda katakcha darhol o‘chadi! | </span>' +
+          '<span><b>Chap tugma bilan bosib tortish:</b> katakchani xohlagan joyga ko‘chiradi! | </span>' +
+          '<span><b>Bo‘sh joyda tortish:</b> yangi katakcha chizadi.</span>' +
         '</div>' +
         '<div style="display:flex;gap:8px;align-items:center;">' +
-          '<button id="ethWbAddNewBoxBtn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(2,132,199,0.4);" title="Yangi interaktiv katakcha qo‘shish"><span>➕</span> Yangi Katakcha</button>' +
-          '<button id="ethWbExportBtn" style="background:#0284c7;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;">📋 JSON Nusxa</button>' +
-          '<button id="ethWbSaveAllBtn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,0.4);">☁️ O‘quvchilarga Tarqatish (Sync All)</button>' +
+          '<button id="ethWbAddNewBoxBtn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(2,132,199,0.4);" title="Yangi interaktiv katakcha qo‘shish">Yangi Katakcha</button>' +
+          '<button id="ethWbExportBtn" style="background:#0284c7;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;">JSON Nusxa</button>' +
+          '<button id="ethWbSaveAllBtn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,0.4);">O‘quvchilarga Tarqatish (Sync All)</button>' +
           '<button id="ethWbResetCoordsBtn" style="background:#64748b;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;">↺ Asliga qaytarish</button>' +
         '</div>' +
       '</div>';
@@ -179550,21 +179550,21 @@
     // Interactive Instruction Badge: Teacher vs Student
     if (isTeacher) {
       h += '<div style="margin-bottom:14px;background:rgba(16,185,129,0.12);border:1.5px solid rgba(16,185,129,0.4);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text);flex-wrap:wrap;">' +
-        '<span style="font-weight:900;color:#10b981;">👨‍🏫 Ustoz Rejimi (To‘g‘ri javoblar ko‘rsatilgan):</span>' +
-        '<span>✏️ <b>Javobni tahrirlash:</b> istalgan katakcha ustiga bosing</span>' +
-        '<span>📐 <b>Katakchalarni surish / chizish:</b> pastdagi "Visual Editor" tugmasini bosing</span>' +
-        '<span>💾 <b>Saqlash:</b> pastdagi "Saqlash (Hammaga Tarqatish)" tugmasini bosing</span>' +
-        '<span style="margin-left:auto;color:#38bdf8;font-size:11.5px;font-weight:700;">🔍 Zoom: (− / +) yoki ikki barmoq bilan</span>' +
+        '<span style="font-weight:900;color:#10b981;">Ustoz Rejimi (To‘g‘ri javoblar ko‘rsatilgan):</span>' +
+        '<span><b>Javobni tahrirlash:</b> istalgan katakcha ustiga bosing</span>' +
+        '<span><b>Katakchalarni surish / chizish:</b> pastdagi "Visual Editor" tugmasini bosing</span>' +
+        '<span><b>Saqlash:</b> pastdagi "Saqlash (Hammaga Tarqatish)" tugmasini bosing</span>' +
+        '<span style="margin-left:auto;color:#38bdf8;font-size:11.5px;font-weight:700;">Zoom: (− / +) yoki ikki barmoq bilan</span>' +
       '</div>';
     } else {
       h += '<div style="margin-bottom:14px;background:rgba(14,165,233,0.1);border:1px solid rgba(56,189,248,0.3);border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--text);flex-wrap:wrap;">' +
-        '<span style="font-weight:800;color:#0284c7;">🎯 Mashq qilish:</span>' +
-        '<span>✍️ <b>Yozish:</b> chiziqqa bosing</span>' +
-        '<span>✂️ <b>O‘chirish:</b> noto‘g‘ri so‘zga bosing</span>' +
-        '<span>🔘 <b>Tanlash:</b> to‘g‘ri variantga bosing</span>' +
-        '<span>🔗 <b>Bog‘lash:</b> harf katagiga bosing</span>' +
-        '<span>📍 <b>Joylashtirish:</b> so‘zlar orasiga bosing</span>' +
-        '<span style="margin-left:auto;color:#38bdf8;font-size:11.5px;font-weight:700;">🔍 Ikki barmoq bilan yoki (− / +) tugmalari orqali kitobni kattalashtiring/kichraytiring</span>' +
+        '<span style="font-weight:800;color:#0284c7;">Mashq qilish:</span>' +
+        '<span><b>Yozish:</b> chiziqqa bosing</span>' +
+        '<span><b>O‘chirish:</b> noto‘g‘ri so‘zga bosing</span>' +
+        '<span><b>Tanlash:</b> to‘g‘ri variantga bosing</span>' +
+        '<span><b>Bog‘lash:</b> harf katagiga bosing</span>' +
+        '<span><b>Joylashtirish:</b> so‘zlar orasiga bosing</span>' +
+        '<span style="margin-left:auto;color:#38bdf8;font-size:11.5px;font-weight:700;">Ikki barmoq bilan yoki (− / +) tugmalari orqali kitobni kattalashtiring/kichraytiring</span>' +
       '</div>';
     }
 
@@ -179585,15 +179585,15 @@
       h += '<div style="position:sticky;bottom:16px;z-index:90;margin-top:24px;background:rgba(15,23,42,0.96);backdrop-filter:blur(14px);border:1.5px solid #10b981;border-radius:18px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,0.6);color:#fff;">' +
         '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
           '<span style="background:linear-gradient(135deg,rgba(16,185,129,0.25),rgba(5,150,105,0.3));border:1.5px solid #10b981;color:#34d399;font-weight:900;font-size:13px;padding:6px 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 16px rgba(16,185,129,0.3);">' +
-            '<span>👨‍🏫</span> Ustoz Rejimi: Barcha To‘g‘ri Javoblar (Tahrirlash uchun katakchaga bosing)' +
+            'Ustoz Rejimi: Barcha To‘g‘ri Javoblar (Tahrirlash uchun katakchaga bosing)' +
           '</span>' +
           '<button id="ethWbToggleEditorBottom" style="background:rgba(56,189,248,0.15);border:1.5px solid #38bdf8;color:#38bdf8;padding:8px 16px;border-radius:10px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' +
-            (isEditor ? '✖ Tahrirlashni Yopish' : '✏️ Katakchalarni Ko‘chirish / Chizish') +
+            (isEditor ? '× Tahrirlashni Yopish' : 'Katakchalarni Ko‘chirish / Chizish') +
           '</button>' +
           (isEditor ? (
             '<button id="ethWbQuickPrevPageBtn" style="background:rgba(56,189,248,0.15);border:1px solid #38bdf8;color:#38bdf8;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;" title="Belgilangan katakchalarni oldingi sahifaga o\'tkazish">⬅ Oldingi sahifaga</button>' +
-            '<button id="ethWbQuickNextPageBtn" style="background:rgba(56,189,248,0.15);border:1px solid #38bdf8;color:#38bdf8;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;" title="Belgilangan katakchalarni keyingi sahifaga o\'tkazish">Keyingi sahifaga ➡</button>' +
-            '<button id="ethWbQuickCustomPageBtn" style="background:rgba(168,85,247,0.15);border:1px solid #a855f7;color:#c084fc;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;" title="Istalgan sahifaga o\'tkazish">📑 Sahifaga ko\'chirish...</button>'
+            '<button id="ethWbQuickNextPageBtn" style="background:rgba(56,189,248,0.15);border:1px solid #38bdf8;color:#38bdf8;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;" title="Belgilangan katakchalarni keyingi sahifaga o\'tkazish">Keyingi sahifaga →</button>' +
+            '<button id="ethWbQuickCustomPageBtn" style="background:rgba(168,85,247,0.15);border:1px solid #a855f7;color:#c084fc;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;" title="Istalgan sahifaga o\'tkazish">Sahifaga ko\'chirish...</button>'
           ) : '') +
           '<button id="ethWbResetToDefaultBtn" style="background:rgba(239,68,68,0.15);border:1.5px solid #ef4444;color:#f87171;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;">' +
             '↺ Asliga Qaytarish' +
@@ -179601,7 +179601,7 @@
         '</div>' +
         '<div style="display:flex;align-items:center;gap:10px;">' +
           '<button id="ethWbBottomSaveBtn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;padding:12px 28px;border-radius:14px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 6px 24px rgba(16,185,129,0.5);display:inline-flex;align-items:center;gap:8px;letter-spacing:0.3px;">' +
-            '<span>💾</span> Saqlash (Hammaga Tarqatish)' +
+            'Saqlash (Hammaga Tarqatish)' +
           '</button>' +
         '</div>' +
       '</div>';
@@ -179616,16 +179616,16 @@
 
         '<div style="display:flex;align-items:center;gap:10px;">' +
           (isTeacher ? ('<button id="ethWbShowAnsBtn" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;padding:9px 18px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,0.3);">' +
-            '👁️ Javoblar' +
+            'Javoblar' +
           '</button>') : '') +
           '<button id="ethWbResetBtn" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:9px 18px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;">' +
             '↻ Tozalash' +
           '</button>' +
           '<button id="ethWbBoostersBtn" type="button" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 16px rgba(37,99,235,0.45);transition:all 0.15s;">' +
-            '⚡ Kuchaytirgichlar (19 ta)' +
+            'Kuchaytirgichlar (19 ta)' +
           '</button>' +
           '<button id="ethWbCheckBtn" style="background:linear-gradient(135deg,#0284c7,#154b89);color:#fff;border:none;padding:10px 24px;border-radius:12px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(2,132,199,0.4);">' +
-            '✓ Tekshirish (Check Both Pages)' +
+            'Tekshirish (Check Both Pages)' +
           '</button>' +
         '</div>' +
       '</div>';
@@ -179641,10 +179641,10 @@
               '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px #38bdf8;"></span>' +
               '<h3 id="ethWbModalTitle" style="font-size:14px;font-weight:900;margin:0;color:#38bdf8;">Katakcha Sozlamalari</h3>' +
             '</div>' +
-            '<button id="ethWbModalCloseX" style="background:transparent;border:none;color:#94a3b8;font-size:16px;font-weight:900;cursor:pointer;padding:2px 6px;line-height:1;">✕</button>' +
+            '<button id="ethWbModalCloseX" style="background:transparent;border:none;color:#94a3b8;font-size:16px;font-weight:900;cursor:pointer;padding:2px 6px;line-height:1;">×</button>' +
           '</div>' +
           '<div style="margin-bottom:10px;background:rgba(56,189,248,0.08);padding:8px;border-radius:10px;border:1px solid rgba(56,189,248,0.2);">' +
-            '<label style="display:block;font-size:11px;font-weight:800;margin-bottom:4px;color:#38bdf8;">📄 Sahifa raqami (istalgan sahifaga o\'tkazish):</label>' +
+            '<label style="display:block;font-size:11px;font-weight:800;margin-bottom:4px;color:#38bdf8;">Sahifa raqami (istalgan sahifaga o\'tkazish):</label>' +
             '<div style="display:flex;gap:6px;align-items:center;">' +
               '<button type="button" id="ethWbModalPrevPageBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#38bdf8;font-weight:900;cursor:pointer;font-size:13px;" title="Oldingi sahifaga o\'tkazish">←</button>' +
               '<input type="number" id="ethWbModalPage" style="flex:1;padding:7px 10px;border-radius:8px;border:1.5px solid #38bdf8;background:#1e293b;color:#38bdf8;font-weight:900;font-size:13px;text-align:center;box-sizing:border-box;" />' +
@@ -179675,8 +179675,8 @@
             '<label id="ethWbModalCorrectLabel" style="display:block;font-size:11px;font-weight:800;margin-bottom:4px;color:#94a3b8;">To‘g‘ri Javob ("or" bilan variantlar):</label>' +
             '<input type="text" id="ethWbModalCorrect" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-weight:700;font-size:12px;box-sizing:border-box;" placeholder="masalan: coast yoki a" />' +
             '<div id="ethWbModalChooseHelper" style="display:none;margin-top:6px;gap:6px;">' +
-              '<button type="button" id="ethWbModalBtnTrue" style="flex:1;background:rgba(16,185,129,0.15);border:1.5px solid #10b981;color:#34d399;border-radius:6px;padding:6px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;">✓ To‘g‘ri variant</button>' +
-              '<button type="button" id="ethWbModalBtnFalse" style="flex:1;background:rgba(239,68,68,0.15);border:1.5px solid #ef4444;color:#f87171;border-radius:6px;padding:6px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;">✕ Noto‘g‘ri variant</button>' +
+              '<button type="button" id="ethWbModalBtnTrue" style="flex:1;background:rgba(16,185,129,0.15);border:1.5px solid #10b981;color:#34d399;border-radius:6px;padding:6px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;">To‘g‘ri variant</button>' +
+              '<button type="button" id="ethWbModalBtnFalse" style="flex:1;background:rgba(239,68,68,0.15);border:1.5px solid #ef4444;color:#f87171;border-radius:6px;padding:6px;font-size:11px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;">× Noto‘g‘ri variant</button>' +
             '</div>' +
           '</div>' +
           '<div style="display:flex;justify-content:space-between;gap:8px;">' +
@@ -179704,7 +179704,7 @@
     var h = '<div id="ethWbPage_' + pageNum + '" class="eth-wb-page-box' + (isEditor ? ' is-editing' : '') + (isTeacher ? ' is-teacher-view' : '') + '" data-page="' + pageNum + '" style="--wb-zoom:' + curZoom + ';container-type:inline-size;position:relative;width:calc(100% * var(--wb-zoom, 1));max-width:calc(920px * var(--wb-zoom, 1));margin:0 auto 30px auto;box-shadow:0 10px 40px rgba(0,0,0,0.25);border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);">' +
       // Top indicator banner
       '<div style="background:#0f172a;color:#fff;padding:6px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;">' +
-        '<span>📄 ' + pageIndex + '-bet (' + bookLabel + ' Page ' + dispP + ')</span>' +
+        '<span>' + pageIndex + '-bet (' + bookLabel + ' Page ' + dispP + ')</span>' +
         '<span style="color:' + (isTeacher ? '#34d399' : '#38bdf8') + ';">' + inputs.length + ' ta interaktiv topshiriq' + (isTeacher ? ' (To‘g‘ri javoblar ko‘rsatilgan)' : '') + '</span>' +
       '</div>' +
       '<div style="position:relative;width:100%;">' +
@@ -179769,7 +179769,7 @@
             'readonly ' +
             'style="width:100%;height:100%;min-height:22px;background:rgba(16,185,129,0.18);border:1.5px solid #10b981;color:#059669;font-weight:900;border-radius:6px;cursor:pointer;box-shadow:0 0 6px rgba(16,185,129,0.3);line-height:1.2;box-sizing:border-box;' + 
             (isSmallLetter ? 'text-align:center;padding:0;font-size:13px;' : 'padding:2px 8px;font-size:13.5px;') + '" ' +
-            'title="✏️ To‘g‘ri javob: ' + corrDisplay.replace(/"/g, '&quot;') + ' (Tahrirlash uchun bosing)" autocomplete="off" spellcheck="false" />' +
+            'title="To‘g‘ri javob: ' + corrDisplay.replace(/"/g, '&quot;') + ' (Tahrirlash uchun bosing)" autocomplete="off" spellcheck="false" />' +
             '<div class="eth-wb-hint-badge" style="display:none;position:absolute;top:100%;left:0;background:#1e293b;color:#38bdf8;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;white-space:nowrap;z-index:90;box-shadow:0 4px 12px rgba(0,0,0,0.3);margin-top:3px;pointer-events:none;"></div>';
         } else {
           var inputStyle = 'width:100%;height:100%;' + 
@@ -179797,7 +179797,7 @@
           'data-incorrect="' + (item.incorrect === true ? 'true' : 'false') + '" ' +
           'data-text="' + (item.text || '').replace(/"/g, '&quot;') + '" ' +
           'style="width:100%;height:100%;' + (isEditor ? 'pointer-events:none;' : 'cursor:pointer;') + (isTeacher && isCrossedCorrect ? 'border:1.5px solid #10b981;background:rgba(16,185,129,0.18);' : '') + '" ' +
-          'title="' + (isTeacher ? ('✏️ Tahrirlash uchun bosing: ' + (item.text || '') + (isCrossedCorrect ? ' (O‘chiriladigan so‘z)' : '')) : ('O‘chirish uchun bosing: ' + (item.text || ''))) + '"></div>' +
+          'title="' + (isTeacher ? ('Tahrirlash uchun bosing: ' + (item.text || '') + (isCrossedCorrect ? ' (O‘chiriladigan so‘z)' : '')) : ('O‘chirish uchun bosing: ' + (item.text || ''))) + '"></div>' +
           '<div class="eth-wb-hint-badge" style="display:none;position:absolute;top:100%;left:0;background:#1e293b;color:#38bdf8;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;white-space:nowrap;z-index:90;box-shadow:0 4px 12px rgba(0,0,0,0.3);margin-top:3px;pointer-events:none;"></div>';
       } else if (itemType === 'choose' || itemType === 'choice') {
         var isItemCorrect = (item.correct === true || item.correct === 'true' || item.isCorrect === true || item.isCorrect === 'true' || item.correct === 'To‘g‘ri' || item.correct === 'to\'g\'ri' || item.correct === 'ha' || item.correct === 'yes');
@@ -179810,7 +179810,7 @@
           'data-correct="' + (isItemCorrect ? 'true' : 'false') + '" ' +
           'data-text="' + (item.text || item.label || '').replace(/"/g, '&quot;') + '" ' +
           'style="width:100%;height:100%;' + (isEditor ? 'pointer-events:none;' : 'cursor:pointer;') + (isTeacher && isItemCorrect ? 'border:1.5px solid #10b981;background:rgba(16,185,129,0.22);' : '') + '" ' +
-          'title="' + (isTeacher ? ('✏️ Tahrirlash uchun bosing: ' + (item.text || item.label || '') + (isItemCorrect ? ' (To‘g‘ri variant)' : '')) : ('Tanlash uchun bosing: ' + (item.text || item.label || ''))) + '"></div>' +
+          'title="' + (isTeacher ? ('Tahrirlash uchun bosing: ' + (item.text || item.label || '') + (isItemCorrect ? ' (To‘g‘ri variant)' : '')) : ('Tanlash uchun bosing: ' + (item.text || item.label || ''))) + '"></div>' +
           '<div class="eth-wb-hint-badge" style="display:none;position:absolute;top:100%;left:0;background:#1e293b;color:#38bdf8;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;white-space:nowrap;z-index:90;box-shadow:0 4px 12px rgba(0,0,0,0.3);margin-top:3px;pointer-events:none;"></div>';
       } else if (itemType === 'match') {
         var rawMatchCorr = Array.isArray(item.correct) ? (item.correct[0] || '') : String(item.correct || '');
@@ -179823,7 +179823,7 @@
           'data-correct="' + matchCorr.replace(/"/g, '&quot;') + '" ' +
           (customLettersAttr ? ('data-letters="' + customLettersAttr.replace(/"/g, '&quot;') + '" ') : '') +
           'style="width:100%;height:100%;' + (isEditor ? 'pointer-events:none;' : 'cursor:pointer;') + (isTeacher ? 'background:rgba(16,185,129,0.18);border:1.5px solid #10b981;color:#059669;font-weight:900;display:flex;align-items:center;justify-content:center;' : '') + '" ' +
-          'title="' + (isTeacher ? ('✏️ Tahrirlash uchun bosing: ' + matchCorr) : 'Javob harfini tanlang') + '">' + (isTeacher && matchCorr ? matchCorr : '?') + '</div>' +
+          'title="' + (isTeacher ? ('Tahrirlash uchun bosing: ' + matchCorr) : 'Javob harfini tanlang') + '">' + (isTeacher && matchCorr ? matchCorr : '?') + '</div>' +
           '<div class="eth-wb-hint-badge" style="display:none;position:absolute;top:100%;left:0;background:#1e293b;color:#38bdf8;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;white-space:nowrap;z-index:90;box-shadow:0 4px 12px rgba(0,0,0,0.3);margin-top:3px;pointer-events:none;"></div>';
       } else if (itemType === 'insert') {
         var isInsCorr = (item.correct === true);
@@ -179835,7 +179835,7 @@
           'data-word="' + (item.word || '') + '" ' +
           'data-correct="' + (item.correct === true ? 'true' : 'false') + '" ' +
           'style="width:100%;height:100%;' + (isEditor ? 'pointer-events:none;' : 'cursor:pointer;') + (isTeacher && isInsCorr ? 'border:1.5px solid #10b981;background:rgba(16,185,129,0.2);' : '') + '" ' +
-          'title="' + (isTeacher ? '✏️ Tahrirlash uchun bosing' : 'So‘zni shu yerga joylashtirish') + '">' +
+          'title="' + (isTeacher ? 'Tahrirlash uchun bosing' : 'So‘zni shu yerga joylashtirish') + '">' +
             '<span class="wb-insert-text">' + (item.word || '') + '</span>' +
           '</div>' +
           '<div class="eth-wb-hint-badge" style="display:none;position:absolute;top:100%;left:0;background:#1e293b;color:#38bdf8;font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;white-space:nowrap;z-index:90;box-shadow:0 4px 12px rgba(0,0,0,0.3);margin-top:3px;pointer-events:none;"></div>';
@@ -179849,7 +179849,7 @@
           'data-correct="' + corrOpt.replace(/"/g, '&quot;') + '" ' +
           (isEditor || isTeacher ? 'disabled ' : '') +
           'style="width:100%;height:100%;' + (isEditor ? 'pointer-events:none;' : 'cursor:pointer;') + (isTeacher ? 'background:rgba(16,185,129,0.18);border:1.5px solid #10b981;color:#059669;font-weight:900;' : '') + '" ' +
-          'title="' + (isTeacher ? ('✏️ Tahrirlash uchun bosing: ' + corrOpt) : 'Variant tanlang') + '">' +
+          'title="' + (isTeacher ? ('Tahrirlash uchun bosing: ' + corrOpt) : 'Variant tanlang') + '">' +
           '<option value="">-- Tanlang --</option>';
         opts.forEach(function(opt) {
           var isSel = isTeacher && (String(opt).trim().toLowerCase() === corrOpt.trim().toLowerCase());
@@ -179910,7 +179910,7 @@
       var z = Math.max(0.5, Math.min(3.0, Math.round(newZoom * 20) / 20));
       window._ethWbZoom = z;
       if (zoomResetBtn) {
-        zoomResetBtn.textContent = '🔍 ' + Math.round(z * 100) + '%';
+        zoomResetBtn.textContent = '' + Math.round(z * 100) + '%';
       }
       container.querySelectorAll('.eth-wb-page-box').forEach(function(box) {
         box.style.setProperty('--wb-zoom', z);
@@ -180035,7 +180035,7 @@
       WB.savePageInputs(targetPageNum, targetInputs);
       selectedItemIds.clear();
       renderLesson(container, unitNum, lessonCode, bookLevel);
-      if (window.toast) window.toast('✨ ' + movedCount + ' ta katakcha ' + targetPageNum + '-sahifaga muvaffaqiyatli ko\'chirildi!');
+      if (window.toast) window.toast('' + movedCount + ' ta katakcha ' + targetPageNum + '-sahifaga muvaffaqiyatli ko\'chirildi!');
     }
 
     var qPrev = container.querySelector('#ethWbQuickPrevPageBtn');
@@ -180127,9 +180127,9 @@
         }
 
         // 0ms instant UI response
-        var origHtml = '<span>💾</span> Saqlash (Hammaga Tarqatish)';
+        var origHtml = 'Saqlash (Hammaga Tarqatish)';
         bottomSaveBtn.disabled = false;
-        bottomSaveBtn.innerHTML = '<span>✅</span> Saqlandi va Hammaga Tarqatildi (0ms)!';
+        bottomSaveBtn.innerHTML = 'Saqlandi va Hammaga Tarqatildi (0ms)!';
         bottomSaveBtn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
         setTimeout(function() {
           bottomSaveBtn.innerHTML = origHtml;
@@ -180137,7 +180137,7 @@
         }, 1800);
 
         if (window.toast) {
-          window.toast('✅ Barcha to‘g‘ri javoblar va tahrirlar saqlandi hamda barcha o‘quvchilarga bir zumda yetkazildi!');
+          window.toast('Barcha to‘g‘ri javoblar va tahrirlar saqlandi hamda barcha o‘quvchilarga bir zumda yetkazildi!');
         }
       });
     }
@@ -180240,7 +180240,7 @@
     function openModal(isNew, pageNum, item, anchorRect) {
       if (!isTeacherRole() || !modal) return;
       currentTarget = { isNew: isNew, page: pageNum, item: item, anchorRect: anchorRect };
-      if (modalTitle) modalTitle.textContent = isNew ? '➕ Yangi Katakcha' : '✏️ Katakcha (' + (item.label || item.id) + ')';
+      if (modalTitle) modalTitle.textContent = isNew ? 'Yangi Katakcha' : 'Katakcha (' + (item.label || item.id) + ')';
       var itemType = (item.type === 'choice' ? 'choose' : (item.type || 'fill'));
       if (modalType) modalType.value = itemType;
       if (modalLabel) modalLabel.value = item.label || item.group || '';
@@ -180423,7 +180423,7 @@
           closeModal();
           renderLesson(container, unitNum, lessonCode, bookLevel);
           window.scrollTo(0, curScroll);
-          if (window.toast) window.toast('✅ Yangi katakcha muvaffaqiyatli qo‘shildi!');
+          if (window.toast) window.toast('Yangi katakcha muvaffaqiyatli qo‘shildi!');
           return;
         }
 
@@ -180456,7 +180456,7 @@
           closeModal();
           renderLesson(container, unitNum, lessonCode, bookLevel);
           window.scrollTo(0, curScroll);
-          if (window.toast) window.toast('✨ Katakcha ' + targetPage + '-sahifaga o\'tkazildi!');
+          if (window.toast) window.toast('Katakcha ' + targetPage + '-sahifaga o\'tkazildi!');
           return;
         }
 
@@ -180491,7 +180491,7 @@
         if (WB.liveRefreshPage) {
           WB.liveRefreshPage(origPage, inputs);
         }
-        if (window.toast) window.toast('✅ Javob bir zumda saqlandi (0ms)!');
+        if (window.toast) window.toast('Javob bir zumda saqlandi (0ms)!');
       });
     }
 
@@ -180566,7 +180566,7 @@
               selectedItemIds.clear();
               updateSelectionVisuals();
               renderLesson(container, unitNum, lessonCode, bookLevel);
-              if (window.toast) window.toast('🗑️ ' + delCount + ' ta katakcha o‘chirildi');
+              if (window.toast) window.toast('' + delCount + ' ta katakcha o‘chirildi');
             }
             return;
           }
@@ -180578,7 +180578,7 @@
           wrap.remove();
           selectedItemIds.delete(id);
           if (window.toast) {
-            window.toast('🗑️ "' + lbl + '" katakchasi o‘chirildi');
+            window.toast('"' + lbl + '" katakchasi o‘chirildi');
           }
         });
 
@@ -180760,7 +180760,7 @@
                   selectedItemIds.clear();
                   renderLesson(container, unitNum, lessonCode, bookLevel);
                   if (window.toast) {
-                    window.toast('✨ ' + draggedItems.length + ' ta katakcha ' + targetPageNum + '-sahifaga o\'tkazildi!');
+                    window.toast('' + draggedItems.length + ' ta katakcha ' + targetPageNum + '-sahifaga o\'tkazildi!');
                   }
                   return;
                 }
@@ -180778,7 +180778,7 @@
               });
               WB.savePageInputs(page, inputs);
               if (window.toast && draggedItems.length > 1) {
-                window.toast('✨ ' + draggedItems.length + ' ta katakcha yangi o‘ringa ko‘chirildi');
+                window.toast('' + draggedItems.length + ' ta katakcha yangi o‘ringa ko‘chirildi');
               }
             } else {
               if (draggedItems.length === 1) {
@@ -180891,7 +180891,7 @@
                 found.height = parseFloat(curHPct.toFixed(1));
                 WB.savePageInputs(page, inputs);
                 if (window.toast) {
-                  window.toast('📐 Katakcha o‘lchami saqlandi: ' + found.width + '% × ' + found.height + '%');
+                  window.toast('Katakcha o‘lchami saqlandi: ' + found.width + '% × ' + found.height + '%');
                 }
               }
             }
@@ -181026,7 +181026,7 @@
           if (wasMarquee) {
             updateSelectionVisuals();
             if (selectedItemIds.size > 0 && window.toast) {
-              window.toast('🟦 ' + selectedItemIds.size + ' ta katakcha belgilandi. Istalgan birini ushlab birgalikda surishingiz mumkin!');
+              window.toast('' + selectedItemIds.size + ' ta katakcha belgilandi. Istalgan birini ushlab birgalikda surishingiz mumkin!');
             }
             return;
           }
@@ -181106,7 +181106,7 @@
             window.EthithSync.syncAllLocalWorkbookOverridesToCloud();
           }
           if (window.toast) {
-            window.toast('☁️ Barcha tahrirlar bulutga saqlandi va barcha o‘quvchilarga bir zumda yetkazildi!');
+            window.toast('Barcha tahrirlar bulutga saqlandi va barcha o‘quvchilarga bir zumda yetkazildi!');
           } else {
             alert('Barcha tahrirlar bulutga saqlandi va barcha o‘quvchilarga bir zumda yetkazildi!');
           }
@@ -181419,7 +181419,7 @@
           var isShowing = showAnsBtn.getAttribute('data-showing') === 'true';
         if (isShowing) {
           showAnsBtn.setAttribute('data-showing', 'false');
-          showAnsBtn.innerHTML = '👁️ Javoblar';
+          showAnsBtn.innerHTML = 'Javoblar';
           container.querySelectorAll('.eth-wb-hint-badge').forEach(function(h) {
             h.style.display = 'none';
           });
@@ -181444,7 +181444,7 @@
           updateCount();
         } else {
           showAnsBtn.setAttribute('data-showing', 'true');
-          showAnsBtn.innerHTML = '🙈 Yashirish';
+          showAnsBtn.innerHTML = 'Yashirish';
           function getCleanAns(raw) {
             if (!raw) return '';
             var str = String(raw).trim();
@@ -181560,7 +181560,7 @@
                   var p = JSON.parse(rawCorr);
                   if (Array.isArray(p)) displayCorrect = p.join(' or ');
                 } catch(e) {}
-                hint.textContent = '✓ ' + displayCorrect;
+                hint.textContent = '' + displayCorrect;
                 hint.style.display = 'block';
               } else if (hint) {
                 hint.style.display = 'none';
@@ -181640,7 +181640,7 @@
                   var hintC = wrapC ? wrapC.querySelector('.eth-wb-hint-badge') : null;
                   if (hintC) {
                     var cText = correctChip.getAttribute('data-text') || '';
-                    hintC.innerHTML = '<span style="color:#22c55e;font-weight:900;">✓ To‘g‘ri javob' + (cText ? (': ' + cText) : '') + '</span>';
+                    hintC.innerHTML = '<span style="color:#22c55e;font-weight:900;">To‘g‘ri javob' + (cText ? (': ' + cText) : '') + '</span>';
                     hintC.style.display = 'block';
                     hintC.style.background = 'rgba(6, 78, 59, 0.95)';
                     hintC.style.borderColor = '#10b981';
@@ -181668,7 +181668,7 @@
               slot.classList.add('incorrect');
               slot.classList.remove('correct');
               if (hint && isTeacher) {
-                hint.textContent = '✓ ' + correctLetter.toUpperCase();
+                hint.textContent = '' + correctLetter.toUpperCase();
                 hint.style.display = 'block';
               } else if (hint) {
                 hint.style.display = 'none';
@@ -181714,7 +181714,7 @@
               sel.classList.add('incorrect');
               sel.classList.remove('correct');
               if (hint && isTeacher) {
-                hint.textContent = '✓ ' + correctRaw;
+                hint.textContent = '' + correctRaw;
                 hint.style.display = 'block';
               } else if (hint) {
                 hint.style.display = 'none';
@@ -181817,17 +181817,17 @@
     if (existing) existing.remove();
 
     var title = "Natijangiz";
-    var emoji = "🎉";
+    var badgeIcon = WB._a1Svg('checkCircle', 34);
     var subtitle = "Ajoyib natija! Barakalla!";
     var themeColor = "#10b981";
 
     if (pct < 60) {
-      emoji = "💪";
+      badgeIcon = WB._a1Svg('clock', 34);
       title = "Harakat qiling!";
       subtitle = "Xatolarni ko‘rib chiqib, yana bir bor urinib ko‘ring.";
       themeColor = "#ef4444";
     } else if (pct < 85) {
-      emoji = "👏";
+      badgeIcon = WB._a1Svg('chart', 34);
       title = "Yaxshi Natija!";
       subtitle = "Biroz e’tiborliroq bo‘lsangiz, a’lo bo‘ladi!";
       themeColor = "#f59e0b";
@@ -181848,8 +181848,8 @@
 
     ov.innerHTML = 
       '<div style="width:100%;max-width:440px;background:linear-gradient(145deg, #1e293b, #0f172a);border:2px solid ' + themeColor + ';border-radius:24px;box-shadow:0 25px 60px rgba(0,0,0,0.8), 0 0 40px ' + themeColor + '33;padding:28px 24px;text-align:center;color:#f8fafc;position:relative;">' +
-        '<button id="ethWbModalCloseX" style="position:absolute;top:16px;right:18px;background:none;border:none;color:#94a3b8;font-size:20px;font-weight:900;cursor:pointer;line-height:1;padding:4px 8px;">✕</button>' +
-        '<div style="font-size:56px;margin-bottom:8px;line-height:1;">' + emoji + '</div>' +
+        '<button id="ethWbModalCloseX" style="position:absolute;top:16px;right:18px;background:none;border:none;color:#94a3b8;font-size:20px;font-weight:900;cursor:pointer;line-height:1;padding:4px 8px;">&times;</button>' +
+        '<div style="width:68px;height:68px;border-radius:20px;background:' + themeColor + '22;border:1.5px solid ' + themeColor + '55;color:' + themeColor + ';display:inline-grid;place-items:center;margin-bottom:12px;">' + badgeIcon + '</div>' +
         '<h2 style="font-size:24px;font-weight:900;margin:0 0 6px;letter-spacing:-0.5px;">' + title + '</h2>' +
         '<p style="font-size:13.5px;color:#94a3b8;margin:0 0 20px;">' + subtitle + '</p>' +
         '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:16px;margin-bottom:20px;">' +
@@ -181868,11 +181868,11 @@
         '</div>' +
         '<div style="display:flex;flex-direction:column;gap:10px;">' +
           '<button id="ethWbModalReviewBtn" style="background:linear-gradient(135deg, #0284c7, #0369a1);color:#fff;border:none;border-radius:14px;padding:14px;font-size:14.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(2,132,199,0.35);">' +
-            '<span>🔍</span> Xatolarni Ko‘rish' +
+            WB._a1Svg('fileText', 16) + ' Xatolarni Ko‘rish' +
           '</button>' +
           (isStudentUser ? 
             ('<button id="ethWbModalExitBtn" style="background:linear-gradient(135deg, #10b981, #059669);color:#fff;border:none;border-radius:14px;padding:14px;font-size:14.5px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(16,185,129,0.35);">' +
-              '<span>🏠</span> Bosh Sahifaga Chiqish' +
+              WB._a1Svg('arrowRight', 16) + ' Bosh Sahifaga Chiqish' +
             '</button>') :
             ('<button id="ethWbModalRetakeBtn" style="background:rgba(255,255,255,0.06);color:#f1f5f9;border:1.5px solid rgba(255,255,255,0.15);border-radius:14px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">' +
               '<span>↻</span> Qaytadan boshlash' +
