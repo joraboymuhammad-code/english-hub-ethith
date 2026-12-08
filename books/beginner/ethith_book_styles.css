@@ -1158,6 +1158,23 @@ body.level-b1 .step-pill.active { border-color: #d97706; box-shadow: 0 8px 22px 
 body.level-b1.dark-mode { --bg: #0c1220; --surface: #151e32; --surface-soft: #1d2842; }
 body.level-b1.dark-mode .level-pill { color: #fbbf24; }
 
+/* Upper-Intermediate B2: Oxford Terracotta Orange & Warm Slate Editorial */
+body.level-b2 {
+  --bg: #fff7f2;
+  --bg-grad-1: rgba(234, 88, 12, 0.14);
+  --bg-grad-2: rgba(245, 158, 11, 0.13);
+  --primary: #ea580c;
+  --primary-dark: #c2410c;
+  --accent: #d97706;
+}
+body.level-b2 .topbar { border-bottom: 2px solid rgba(234, 88, 12, 0.28); }
+body.level-b2 .ex-card { border-radius: 22px; border-top: 4px solid #ea580c; border-left: 4px solid rgba(234, 88, 12, 0.22); box-shadow: 0 20px 48px rgba(194, 65, 12, 0.09); }
+body.level-b2 .row-num { background: linear-gradient(135deg, #ea580c, #f59e0b); border-radius: 9px; }
+body.level-b2 .level-pill { background: rgba(234, 88, 12, 0.16); color: #9a3412; }
+body.level-b2 .step-pill.active { border-color: #ea580c; box-shadow: 0 8px 22px rgba(234, 88, 12, 0.2); }
+body.level-b2.dark-mode { --bg: #170e0b; --surface: #241712; --surface-soft: #312019; }
+body.level-b2.dark-mode .level-pill { color: #fb923c; }
+
 /* ==================== REAL BOOK FIGURE GALLERY & LIGHTBOX ==================== */
 .ex-figures-strip {
   display: grid;

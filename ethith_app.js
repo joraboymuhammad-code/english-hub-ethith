@@ -1808,14 +1808,15 @@
     var num = parseInt(m[3], 10) || 1;
     var code = (kind === 'progress' ? 'progress_test_' : 'unit_test_') + num;
 
-    // For Beginner A1, Elementary A2, Pre-Intermediate B1 & Intermediate B1+ tests, redirect cleanly to the standalone interactive HTML test page
-    if (lvl === 'a1' || lvl === 'a2' || lvl === 'b1_pre' || lvl === 'b1') {
+    // For all 5 Oxford levels (A1, A2, B1-Pre, B1+, B2), redirect cleanly to the standalone interactive HTML test page
+    if (lvl === 'a1' || lvl === 'a2' || lvl === 'b1_pre' || lvl === 'b1' || lvl === 'b2') {
       var isA2Deep = (lvl === 'a2');
       var isB1PreDeep = (lvl === 'b1_pre');
       var isB1Deep = (lvl === 'b1');
-      var folder = isB1Deep ? 'books/intermediate/' : (isB1PreDeep ? 'books/pre-intermediate/' : (isA2Deep ? 'books/elementary/' : 'books/beginner/'));
-      var maxU = (isA2Deep || isB1PreDeep || isB1Deep) ? 12 : 10;
-      var maxP = (isA2Deep || isB1PreDeep || isB1Deep) ? 4 : 3;
+      var isB2Deep = (lvl === 'b2');
+      var folder = isB2Deep ? 'books/upper-intermediate/' : (isB1Deep ? 'books/intermediate/' : (isB1PreDeep ? 'books/pre-intermediate/' : (isA2Deep ? 'books/elementary/' : 'books/beginner/')));
+      var maxU = (isA2Deep || isB1PreDeep || isB1Deep || isB2Deep) ? 12 : 10;
+      var maxP = (isA2Deep || isB1PreDeep || isB1Deep || isB2Deep) ? 4 : 3;
       var targetFile = (kind === 'progress' && num >= 1 && num <= maxP)
         ? (folder + 'progress-test-' + num + '.html')
         : (kind === 'unit' && num >= 1 && num <= maxU ? (folder + 'unit-test-' + num + '.html') : null);
